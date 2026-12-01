@@ -30,3 +30,4 @@ notes:
   - Earth satellites (ISS, Hubble, ...) still have no model; NASA 3D Resources has ISS, Hubble, Landsat, TDRS and GOES if wanted.
   - npm run models needs the Playwright Chromium; sources are cached in .cache/models (about 80 MB, includes unused candidates). JUICE could get a model if ESA states terms for the SPICE archive's OBJ files.
   - T-047 (needs-user) skipped - Settings > Actions > "Allow GitHub Actions to create pull requests".
+  - nightly 4276688-nightly ok; web app LAN http://192.168.1.166:8770/ (200) and http://localhost:8770/ (200).
