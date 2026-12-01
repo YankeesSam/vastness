@@ -68,6 +68,10 @@ describe("view store", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);

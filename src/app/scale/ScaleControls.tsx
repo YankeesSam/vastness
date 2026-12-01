@@ -1,4 +1,4 @@
-import { CLASS_FACTOR, type ScaleMode } from "../../core/scale/mapping";
+import { CLASS_FACTOR, MAJOR_MOON_FACTOR, type ScaleMode } from "../../core/scale/mapping";
 import { DRAWN_BODIES, SCALE_TABLE } from "../../scene/bodies/positions";
 import type { Layer } from "../store/view";
 import { useView, viewStore } from "../store/view";
@@ -11,7 +11,7 @@ const MOON_STRETCH = SCALE_TABLE.stretch[DRAWN_BODIES.findIndex((b) => b.horizon
 /** VN-SCL-002: the factors, as shown under the view in exaggerated scale. */
 export const FACTOR_NOTE =
   `Exaggerated scale: Sun ×${CLASS_FACTOR.star}, rocky planets and Moon ×${CLASS_FACTOR.terrestrial}, ` +
-  `giant planets ×${CLASS_FACTOR.giant}; the Moon's distance ×${Math.round(MOON_STRETCH)}. Distances between ` +
+  `giant planets ×${CLASS_FACTOR.giant}, their moons ×${MAJOR_MOON_FACTOR}; the Moon's distance ×${Math.round(MOON_STRETCH)}. Distances between ` +
   `planets are true.`;
 
 export function ScaleSelect({ className }: { className?: string | undefined }) {
@@ -53,6 +53,10 @@ const LAYERS: readonly [Layer, string][] = [
   ["spaceweather", "Space weather (CMEs, flares, solar wind)"],
   ["comets", "Comets and their tails"],
   ["dwarfs", "Dwarf planets"],
+  ["smallbodies", "Asteroids and Kuiper belt (approximate)"],
+  ["moons", "Major moons"],
+  ["names", "Surface names"],
+  ["topography", "Topography (elevation colours)"],
 ];
 
 /** VN-SCL-001, VN-SCN-003: each layer can be turned off. */

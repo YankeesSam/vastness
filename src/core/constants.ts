@@ -48,3 +48,11 @@ export const BODIES: Readonly<Record<BodyId, Body>> = {
   799: body(799, "Uranus", 25_362, 5_794_556.4, WGCCRE, DE440_SYSTEM),
   899: body(899, "Neptune", 24_622, 6_836_527.10058, WGCCRE, DE440_SYSTEM),
 };
+
+/**
+ * GM of every centre orbits are fitted about, km^3/s^2: the body table's, and the Pluto system's (Pluto and Charon,
+ * DE440), which is not in the body table (T-114: Charon relative to Pluto).
+ */
+export function centreGm(id: number): number | undefined {
+  return id === 999 ? 975.5 : BODIES[id as BodyId]?.gmKm3S2;
+}

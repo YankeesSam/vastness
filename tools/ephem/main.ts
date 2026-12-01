@@ -14,6 +14,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ELEMENTS_NS_FILE_VERSION, POSITION_FILE_VERSION, writeEphemeris } from "../../src/core/ephem/format.ts";
+import type { ManifestObject } from "../../src/core/ephem/ephemeris.ts";
 import { J2000_JD, SECONDS_PER_DAY, calendarToJd } from "../../src/core/time/scales.ts";
 import { HorizonsClient, type CachedResponse } from "./client.ts";
 import { TOLERANCE_KM, fitAdaptive, type FitResult } from "./fit.ts";
@@ -373,7 +374,62 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
     chunk_years: span,
     objects,
   };
+  setManifest(files, manifest);
+  return files;
+}
+
+interface ManifestFile {
+  format_version: number;
+  objects: ManifestObject[];
+}
+
+/** Adds manifest.json (provenance) and index.json (what the app reads) to the files. */
+function setManifest(files: Map<string, Uint8Array>, manifest: unknown): void {
   files.set("manifest.json", new TextEncoder().encode(stableStringify(manifest)));
+  files.set("index.json", new TextEncoder().encode(ephemIndex(manifest as ManifestFile)));
+}
+
+/**
+ * T-114 (VN-PRF-004): the part of the manifest the app needs to find and evaluate chunks, one object per line with
+ * sorted keys. The provenance (queries, hashes, errors) stays in manifest.json, which the app does not download.
+ */
+export function ephemIndex(manifest: { objects: ManifestObject[] }): string {
+  const lines = manifest.objects.map((o) =>
+    JSON.stringify({
+      ...(o.center === undefined ? {} : { center: o.center }),
+      ...(o.chunks === undefined
+        ? {}
+        : {
+            chunks: o.chunks.map((c) => ({
+              ...(c.bytes === undefined ? {} : { bytes: c.bytes }),
+              ...(c.center === undefined ? {} : { center: c.center }),
+              coverage: { end: c.coverage.end, start: c.coverage.start },
+              file: c.file,
+            })),
+          }),
+      id: o.id,
+      ...(o.illustrative === undefined ? {} : { illustrative: o.illustrative }),
+      name: o.name,
+      ...(o.origin === undefined ? {} : { origin: o.origin }),
+    }),
+  );
+  return `{"objects":[\n${lines.join(",\n")}\n]}\n`;
+}
+
+/**
+ * T-114: a run over some objects merged into the files of a whole run: those objects' entries replaced or added, the
+ * others' kept as they are (what the whole run would write for them, VN-GEN-010).
+ */
+export function mergeFiles(base: ManifestFile, part: ReadonlyMap<string, Uint8Array>): Map<string, Uint8Array> {
+  const files = new Map([...part].filter(([k]) => k.endsWith(".bin")));
+  const add = JSON.parse(new TextDecoder().decode(part.get("manifest.json")!)) as ManifestFile;
+  const ids = new Set(add.objects.map((o) => o.id));
+  const manifest = {
+    ...base,
+    format_version: Math.max(base.format_version, add.format_version),
+    objects: [...base.objects.filter((o) => !ids.has(o.id)), ...add.objects].sort((a, b) => a.id - b.id),
+  };
+  setManifest(files, manifest);
   return files;
 }
 
@@ -402,6 +458,10 @@ export function writeOutputs(outDir: string, files: Map<string, Uint8Array>): vo
       .join("/");
     if (!keep.has(rel)) rmSync(join(entry.parentPath, entry.name));
   }
+  writeFiles(outDir, files);
+}
+
+function writeFiles(outDir: string, files: ReadonlyMap<string, Uint8Array>): void {
   for (const [rel, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : 1))) {
     const path = join(outDir, rel);
     mkdirSync(dirname(path), { recursive: true });
@@ -427,7 +487,10 @@ async function main(): Promise<void> {
   const to = arg("to");
   // A measurement run over some objects only (with --out elsewhere: it would remove the others' files).
   const only = arg("only")?.split(",").map(Number);
-  if (only && !arg("out")) throw new Error("--only needs --out=<folder>");
+  // --merge: write those objects into public/ephem (or --out), keeping the others.
+  const merge = process.argv.includes("--merge");
+  if (only && !arg("out") && !merge) throw new Error("--only needs --out=<folder> or --merge");
+  if (merge && !only) throw new Error("--merge needs --only=<ids>");
   const files = await generate({
     bodies,
     ...(only ? { only } : {}),
@@ -440,7 +503,15 @@ async function main(): Promise<void> {
     log: (line) => console.error(line),
   });
   const out = resolve(root, arg("out") ?? "public/ephem");
-  writeOutputs(out, files);
+  if (merge) {
+    const base = JSON.parse(readFileSync(join(out, "manifest.json"), "utf8")) as ManifestFile;
+    const ids = new Set(only);
+    for (const o of base.objects) {
+      if (!ids.has(o.id)) continue;
+      for (const c of o.chunks ?? []) if (!files.has(c.file)) rmSync(join(out, c.file), { force: true });
+    }
+    writeFiles(out, mergeFiles(base, files));
+  } else writeOutputs(out, files);
   console.error(`wrote ${files.size} files to ${out}; ${client.requests} requests, ${client.cacheHits} cache hits`);
 }
 

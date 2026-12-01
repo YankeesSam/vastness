@@ -1,4 +1,5 @@
 import { AU_KM, BODIES, type BodyId } from "../constants";
+import { RINGS_OUTER_KM } from "../rings";
 
 // VN-SCL-001, VN-SCL-002 (ADR-0004): the scale mapping. A pure function from true positions and radii to drawn ones;
 // the scene never scales anything on its own. True scale draws everything as it is. Exaggerated scale enlarges radii
@@ -43,10 +44,32 @@ const MOON_MIN_DISTANCE_KM: Readonly<Partial<Record<BodyId, { parent: BodyId; km
 /** At its closest, a stretched moon's centre is this many times the sum of the two enlarged radii from its parent's. */
 export const MOON_CLEARANCE = 1.5;
 
+/**
+ * T-114 (VN-SCL-002): the major moons of Mars to Neptune. Their distances are pushed out with their planet as any small
+ * object's (mapSmall), which keeps the true gaps between them, so their radius factor is bounded by those gaps (the
+ * tightest is Tethys to Enceladus and Ariel to Miranda, about 70 times the two radii).
+ */
+export const MAJOR_MOON_FACTOR = 30;
+
+/** Drawn radius of a major moon at a scale amount; `pushed` is whether its planet is in the scale table (not Pluto). */
+export function moonRadius(radiusKm: number, amount: number, pushed: boolean): number {
+  return pushed ? radiusKm * Math.pow(MAJOR_MOON_FACTOR, Math.min(1, Math.max(0, amount))) : radiusKm;
+}
+
+/**
+ * T-114: how far from a body's centre its enlarged extent reaches, km: the radius, or the outer edge of Saturn's rings
+ * (drawn enlarged with Saturn), so what orbits outside the rings is drawn outside them.
+ */
+function clearKm(id: BodyId): number {
+  return id === 699 ? RINGS_OUTER_KM : BODIES[id].radiusKm;
+}
+
 export interface ScaleTable {
   /** Number of bodies (the first entries of the position buffers). */
   readonly n: number;
   readonly radiusKm: Float64Array;
+  /** The enlarged extent in true scale (clearKm): the radius, or Saturn's ring edge. */
+  readonly clearKm: Float64Array;
   /** Exaggerated radius factor per body. */
   readonly factor: Float64Array;
   /** Index of the parent body for a moon, -1 otherwise. */
@@ -86,6 +109,7 @@ export function scaleTable(ids: readonly BodyId[]): ScaleTable {
   const t = {
     n,
     radiusKm: new Float64Array(n),
+    clearKm: new Float64Array(n),
     factor: new Float64Array(n),
     parent: new Int32Array(n).fill(-1),
     stretch: new Float64Array(n).fill(1),
@@ -95,8 +119,9 @@ export function scaleTable(ids: readonly BodyId[]): ScaleTable {
   ids.forEach((id, i) => {
     t.radiusKm[i] = BODIES[id].radiusKm;
     t.factor[i] = CLASS_FACTOR[CLASS_OF[id]];
-    // The zone at amount 1 is the widest: the enlarged radius plus twice its growth.
-    const r = t.radiusKm[i]!;
+    t.clearKm[i] = clearKm(id);
+    // The zone at amount 1 is the widest: the enlarged extent plus twice its growth.
+    const r = t.clearKm[i]!;
     const zone = r * t.factor[i]! + 2 * (r * t.factor[i]! - r);
     const [q, Q] = HELIO_RANGE_AU[id];
     t.reachMin[i] = Math.max(0, q * (1 - RANGE_MARGIN) * AU_KM - zone);
@@ -174,11 +199,10 @@ export function mapSmall(
   let bestD = 0;
   for (let j = 0; j < table.n; j++) {
     if (!ok[j]) continue;
-    const grow = drawnRadius[j]! - table.radiusKm[j]!;
-    if (!(grow > 0)) continue;
+    if (!(drawnRadius[j]! > table.radiusKm[j]!)) continue;
     const q = 3 * j;
     const d = Math.hypot(x - truePos[q]!, y - truePos[q + 1]!, z - truePos[q + 2]!);
-    const w = pushWeight(d, drawnRadius[j]!, grow);
+    const w = zoneWeight(table, j, drawnRadius[j]!, d);
     if (w > 0 && (best < 0 || d < bestD)) {
       bestW = w;
       best = j;
@@ -192,13 +216,31 @@ export function mapSmall(
     return;
   }
   const q = 3 * best;
-  const push = (drawnRadius[best]! - table.radiusKm[best]!) * bestW;
+  const push = pushKm(table, best, drawnRadius[best]!, bestD);
   const k = bestD > 0 ? (bestD + push) / bestD : 1;
   for (let c = 0; c < 3; c++) {
     const rel = truePos[o + c]! - truePos[q + c]!;
     // carried with the body's own move (a stretched moon), then pushed out along the same ray
     out[o + c] = truePos[q + c]! + bestW * (drawnPos[q + c]! - truePos[q + c]!) + rel * k;
   }
+}
+
+/** How strongly body j, drawn with the given radius, carries a point at true distance d: pushWeight of its extent. */
+export function zoneWeight(table: ScaleTable, j: number, drawnRadius: number, d: number): number {
+  const c = table.clearKm[j]!;
+  const f = drawnRadius / table.radiusKm[j]!;
+  return f > 1 ? pushWeight(d, c * f, c * (f - 1)) : 0;
+}
+
+/**
+ * How far body j, drawn with the given radius, pushes a point at true distance d outward, km: by the growth of its
+ * extent; between the surface and the edge of Saturn's rings, everything grows with the rings.
+ */
+export function pushKm(table: ScaleTable, j: number, drawnRadius: number, d: number): number {
+  const r = table.radiusKm[j]!;
+  const f = drawnRadius / r;
+  if (!(f > 1)) return 0;
+  return (f - 1) * Math.min(table.clearKm[j]!, Math.max(r, d)) * zoneWeight(table, j, drawnRadius, d);
 }
 
 /** 1 up to the enlarged radius, falling linearly to 0 over twice the growth beyond it. */

@@ -1,5 +1,6 @@
 import type { StoreApi } from "zustand/vanilla";
 import { BODIES } from "../core/constants";
+import { isMoon } from "../core/moons";
 import { parseUtc } from "../core/time/scales";
 import type { Layer, ViewState } from "./store/view";
 
@@ -42,6 +43,10 @@ const LAYERS: readonly Layer[] = [
   "spaceweather",
   "comets",
   "dwarfs",
+  "moons",
+  "names",
+  "topography",
+  "smallbodies",
 ];
 const DEG = Math.PI / 180;
 
@@ -58,7 +63,7 @@ export function parseTestParams(search: string): TestParams {
     }
   }
   const cam = q.get("cam")?.split(",").map(Number);
-  if (cam && cam.length === 4 && cam.every(Number.isFinite) && cam[0]! in BODIES && cam[1]! > 0) {
+  if (cam && cam.length === 4 && cam.every(Number.isFinite) && (cam[0]! in BODIES || isMoon(cam[0]!)) && cam[1]! > 0) {
     out.cam = { target: cam[0]!, distanceKm: cam[1]!, azimuth: cam[2]! * DEG, elevation: cam[3]! * DEG };
   }
   if (q.get("still") === "1") out.still = true;
@@ -76,6 +81,10 @@ export function parseTestParams(search: string): TestParams {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }

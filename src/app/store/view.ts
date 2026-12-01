@@ -20,6 +20,10 @@ export { advanceTime, MAX_FRAME_DT_S };
  * spaceweather: VN-EXT-005 CME storms, flares, arrivals and the L1 solar wind (off by default).
  * comets: VN-EXT-015 comets with their tails, markers, labels and trails (off by default).
  * dwarfs: VN-SCN-008 dwarf planets, markers, labels and trails (off by default).
+ * moons: VN-SCN-008 the major moons of Mars to Pluto, near their planet (off by default).
+ * names: VN-EXT-008 surface feature names on the body in view (off by default).
+ * topography: VN-SCN-006 colour-coded elevation in place of the surface maps (off by default).
+ * smallbodies: VN-EXT-010 the asteroid belt and other small bodies as a point cloud (off by default).
  */
 export type Layer =
   | "bodies"
@@ -32,7 +36,11 @@ export type Layer =
   | "stars"
   | "spaceweather"
   | "comets"
-  | "dwarfs";
+  | "dwarfs"
+  | "moons"
+  | "names"
+  | "topography"
+  | "smallbodies";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -132,6 +140,10 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",

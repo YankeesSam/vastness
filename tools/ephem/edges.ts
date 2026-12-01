@@ -3,7 +3,7 @@
 // orbit before), from the stored files themselves; the app draws the two-body ellipse of those elements outside the
 // span, labelled illustrative. Pure function of the generated files: deterministic (VN-GEN-010).
 
-import { BODIES, type BodyId } from "../../src/core/constants.ts";
+import { centreGm } from "../../src/core/constants.ts";
 import { evaluateFile } from "../../src/core/ephem/ephemeris.ts";
 import { stateToElements } from "../../src/core/ephem/elements.ts";
 import { readEphemeris } from "../../src/core/ephem/format.ts";
@@ -46,7 +46,7 @@ export function addIllustrativeEdges(objects: unknown[], files: ReadonlyMap<stri
     if (o.kind !== "spacecraft" || o.center === undefined || o.center === 10 || !o.coverage || !o.chunks?.length) {
       continue;
     }
-    const mu = BODIES[o.center as BodyId]?.gmKm3S2;
+    const mu = centreGm(o.center);
     if (!mu) continue;
     const last = files.get(o.chunks.at(-1)!.file);
     const first = files.get(o.chunks[0]!.file);

@@ -1,0 +1,248 @@
+{
+  "bodies": {
+    "199": {
+      "bytes": 559382,
+      "credit": "Mercury topography: MESSENGER global DEM, USGS Astrogeology (Becker et al. 2016), NASA/JHUAPL/ASU",
+      "datum": "a sphere of 2439.4 km",
+      "file": "mercury.jpg",
+      "height": 1024,
+      "max": 4435,
+      "min": -5357,
+      "ramp": [
+        [
+          -4500,
+          "#282878"
+        ],
+        [
+          -2970,
+          "#286eaa"
+        ],
+        [
+          -1610,
+          "#3ca58c"
+        ],
+        [
+          -250,
+          "#96be64"
+        ],
+        [
+          940,
+          "#e1be5f"
+        ],
+        [
+          2300,
+          "#b95f3c"
+        ],
+        [
+          3320,
+          "#aa8c82"
+        ],
+        [
+          4000,
+          "#faf8f5"
+        ]
+      ],
+      "retrieved": "2026-12-01",
+      "sha256": "f044c6ee2b1afe16b315f31cc9051b6ed08c85e2e180e4a9e9a0bc775deac3ba",
+      "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+      "width": 2048
+    },
+    "299": {
+      "bytes": 304521,
+      "credit": "Venus topography: Magellan GTDR (Ford and Pettengill 1992), NASA/JPL/MIT, USGS Astrogeology",
+      "datum": "a sphere of 6051 km",
+      "file": "venus.jpg",
+      "height": 1024,
+      "max": 11367,
+      "min": -2885,
+      "ramp": [
+        [
+          -2000,
+          "#282878"
+        ],
+        [
+          -560,
+          "#286eaa"
+        ],
+        [
+          720,
+          "#3ca58c"
+        ],
+        [
+          2000,
+          "#96be64"
+        ],
+        [
+          3120,
+          "#e1be5f"
+        ],
+        [
+          4400,
+          "#b95f3c"
+        ],
+        [
+          5360,
+          "#aa8c82"
+        ],
+        [
+          6000,
+          "#faf8f5"
+        ]
+      ],
+      "retrieved": "2026-12-01",
+      "sha256": "c8c7fce7912d24a6ecfb92baa489dd285ed15cf8581dabfa2152c0a2606f4e84",
+      "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif",
+      "width": 2048
+    },
+    "301": {
+      "bytes": 661140,
+      "credit": "Moon topography: LRO LOLA LDEM_16, NASA/GSFC, PDS Geosciences Node",
+      "datum": "a sphere of 1737.4 km",
+      "file": "moon.jpg",
+      "height": 1024,
+      "max": 10513,
+      "min": -8698,
+      "ramp": [
+        [
+          -7000,
+          "#282878"
+        ],
+        [
+          -4390,
+          "#286eaa"
+        ],
+        [
+          -2070,
+          "#3ca58c"
+        ],
+        [
+          250,
+          "#96be64"
+        ],
+        [
+          2280,
+          "#e1be5f"
+        ],
+        [
+          4600,
+          "#b95f3c"
+        ],
+        [
+          6340,
+          "#aa8c82"
+        ],
+        [
+          7500,
+          "#faf8f5"
+        ]
+      ],
+      "retrieved": "2026-12-01",
+      "sha256": "f88783859ff85fc9f0f7bf699d48349dae6152e892e26026885bd5247a30a576",
+      "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img",
+      "width": 2048
+    },
+    "399": {
+      "bytes": 353307,
+      "credit": "Earth topography: ETOPO 2022 (NOAA National Centers for Environmental Information, doi:10.25921/fd45-gt74)",
+      "datum": "sea level",
+      "file": "earth.jpg",
+      "height": 1024,
+      "max": 6259,
+      "min": -9961,
+      "ramp": [
+        [
+          -10000,
+          "#0a1446"
+        ],
+        [
+          -5000,
+          "#1e468c"
+        ],
+        [
+          -200,
+          "#5a96c8"
+        ],
+        [
+          -1,
+          "#aad7eb"
+        ],
+        [
+          0,
+          "#467d46"
+        ],
+        [
+          500,
+          "#82a050"
+        ],
+        [
+          1500,
+          "#c8b46e"
+        ],
+        [
+          3000,
+          "#96694b"
+        ],
+        [
+          4500,
+          "#b4a5a0"
+        ],
+        [
+          6000,
+          "#fafafa"
+        ]
+      ],
+      "retrieved": "2026-12-01",
+      "sha256": "9f592c9041821004e3fa880fed0e104e7a92e507bf22d0f92e2ab3c9b8a3db1f",
+      "url": "https://www.ngdc.noaa.gov/thredds/dodsC/global/ETOPO2022/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc.dods?z[0:5:10799][0:5:21599]",
+      "width": 2048
+    },
+    "499": {
+      "bytes": 311599,
+      "credit": "Mars topography: MGS MOLA MEGDR, NASA/GSFC, PDS Geosciences Node",
+      "datum": "the areoid",
+      "file": "mars.jpg",
+      "height": 1024,
+      "max": 21138,
+      "min": -8115,
+      "ramp": [
+        [
+          -8000,
+          "#282878"
+        ],
+        [
+          -4400,
+          "#286eaa"
+        ],
+        [
+          -1200,
+          "#3ca58c"
+        ],
+        [
+          2000,
+          "#96be64"
+        ],
+        [
+          4800,
+          "#e1be5f"
+        ],
+        [
+          8000,
+          "#b95f3c"
+        ],
+        [
+          10400,
+          "#aa8c82"
+        ],
+        [
+          12000,
+          "#faf8f5"
+        ]
+      ],
+      "retrieved": "2026-12-01",
+      "sha256": "f9e3745dc0d5b33ba24d8dd386f953d9cc40ef71c87893d06281f89c86186dc4",
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+      "width": 2048
+    }
+  },
+  "projection": "equirectangular, planetocentric latitude, longitude -180 to 180 east, north up"
+}

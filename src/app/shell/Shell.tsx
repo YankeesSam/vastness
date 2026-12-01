@@ -15,6 +15,8 @@ import { InfoPanel } from "../info/InfoPanel";
 import { SpaceWeatherPanel } from "../info/SpaceWeatherPanel";
 import { PulseControl } from "../scale/PulseControl";
 import { ScaleBar } from "../scale/ScaleBar";
+import { SmallBodyNote } from "../scale/SmallBodyNote";
+import { TopoLegend } from "../scale/TopoLegend";
 import { LayerSwitches, ScaleNote, ScaleSelect } from "../scale/ScaleControls";
 import { Share } from "../share/Share";
 import { SkyControls } from "../sky/SkyControls";
@@ -286,6 +288,8 @@ export function Shell() {
 
       {webgl2 && (
         <div className={styles.overlay}>
+          <SmallBodyNote className={styles.note} />
+          <TopoLegend className={styles.note} />
           <ScaleNote className={styles.note} />
           <ScaleBar />
         </div>

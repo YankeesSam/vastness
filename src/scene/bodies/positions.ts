@@ -2,11 +2,12 @@ import { CATALOG } from "../../app/catalog";
 import { BODIES, type Body, type BodyId } from "../../core/constants";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
-import { mapBodies, mapSmall, scaleTable } from "../../core/scale/mapping";
+import { moonParent } from "../../core/moons";
+import { mapBodies, mapSmall, moonRadius, scaleTable } from "../../core/scale/mapping";
 
 // VN-SCN-001, VN-CAT-006: the objects in the scene and their float64 world positions (scene frame, km) for a time.
 // Bodies come first (drawn as spheres, in DRAWN_BODIES order), then the catalog's spacecraft (markers only), then its
-// dwarf planets (markers, VN-SCN-008), its comets (markers and tails, VN-EXT-015), then its Earth satellites (markers near Earth, VN-CAT-007).
+// dwarf planets and major moons (markers and spheres, VN-SCN-008), its comets (markers and tails, VN-EXT-015), then its Earth satellites (markers near Earth, VN-CAT-007).
 
 /** Sun, planets in order from the Sun, the Moon after Earth. */
 export const DRAWN_BODIES: readonly Body[] = [10, 199, 299, 399, 301, 499, 599, 699, 799, 899].map(
@@ -26,7 +27,7 @@ export interface SceneObject {
   id: number;
   name: string;
   radiusKm: number;
-  kind: "body" | "spacecraft" | "dwarf" | "comet" | "satellite";
+  kind: "body" | "spacecraft" | "dwarf" | "moon" | "comet" | "satellite";
 }
 
 export const SCENE_OBJECTS: readonly SceneObject[] = [
@@ -38,12 +39,20 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
     .filter((o) => o.type === "dwarf")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km ?? COMET_RADIUS_KM, kind: "dwarf" as const })),
   ...CATALOG.objects
+    .filter((o) => o.type === "moon" && o.radius_km !== undefined)
+    .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km!, kind: "moon" as const })),
+  ...CATALOG.objects
     .filter((o) => o.type === "comet")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: COMET_RADIUS_KM, kind: "comet" as const })),
   ...CATALOG.objects
     .filter((o) => o.type === "satellite")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: SPACECRAFT_RADIUS_KM, kind: "satellite" as const })),
 ];
+
+/** 1 for moons whose planet the scale table enlarges (all but Pluto's Charon). */
+const PUSHED = Uint8Array.from(SCENE_OBJECTS, (o) =>
+  o.kind === "moon" && DRAWN_BODIES.some((b) => b.horizonsId === moonParent(o.id)) ? 1 : 0,
+);
 
 export function objectIndex(id: number | null): number {
   return id === null ? -1 : SCENE_OBJECTS.findIndex((o) => o.id === id);
@@ -56,7 +65,8 @@ const scene = new Float64Array(3);
  * World positions of SCENE_OBJECTS at TDB time t into out (3 per object); ok[i] is 1 where the ephemeris gave a
  * state; outside[i] is 1 where it has none to give (not in the ephemeris, or t outside its coverage, VN-EPH-007).
  * VN-EPH-011: an orbiter outside its stored span with an illustrative orbit is placed on that orbit, ok[i] 1 and
- * illustrative[i] 1, never at an exact position. Returns how many were ok. Allocates nothing.
+ * illustrative[i] 1, never at an exact position. T-114: where `wanted` is 0 nothing is asked for (moons far away):
+ * ok[i] 0 and outside[i] 1. Returns how many were ok. Allocates nothing.
  */
 export function worldPositions(
   eph: Ephemeris,
@@ -65,9 +75,16 @@ export function worldPositions(
   ok: Uint8Array,
   outside?: Uint8Array,
   illustrative?: Uint8Array,
+  wanted?: Uint8Array,
 ): number {
   let n = 0;
   for (let i = 0; i < SCENE_OBJECTS.length; i++) {
+    if (wanted && wanted[i] === 0) {
+      ok[i] = 0;
+      if (outside) outside[i] = 1;
+      if (illustrative) illustrative[i] = 0;
+      continue;
+    }
     const id = SCENE_OBJECTS[i]!.id;
     let st = eph.has(id) ? eph.state(id, t, state) : "outside";
     let ill = 0;
@@ -106,7 +123,8 @@ export function drawnPositions(
 ): void {
   mapBodies(SCALE_TABLE, amount, truth, ok, world, radius);
   for (let i = DRAWN_BODIES.length; i < SCENE_OBJECTS.length; i++) {
-    radius[i] = SCENE_OBJECTS[i]!.radiusKm;
+    const o = SCENE_OBJECTS[i]!;
+    radius[i] = o.kind === "moon" ? moonRadius(o.radiusKm, amount, PUSHED[i] === 1) : o.radiusKm;
     if (ok[i]) mapSmall(SCALE_TABLE, truth, ok, world, radius, 3 * i, world);
   }
 }

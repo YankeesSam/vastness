@@ -1,5 +1,6 @@
 import satellites from "../../../data/satellites.json";
 import { createEphemeris, type Ephemeris, type EphemerisManifest } from "../../core/ephem/ephemeris";
+import { isMoon } from "../../core/moons";
 import { launchFrom, satelliteTracks, withSatellites, type SatellitesData } from "../../scene/satellites/satellites";
 import { CATALOG_BY_ID } from "../catalog";
 
@@ -43,11 +44,11 @@ export async function loadAsset(path: string): Promise<ArrayBuffer> {
 let ephemeris: Promise<Ephemeris> | null = null;
 
 /**
- * The app's ephemeris over public/ephem (manifest once, chunks lazily), with the Earth satellites propagated from the
+ * The app's ephemeris over public/ephem (its index once, chunks lazily), with the Earth satellites propagated from the
  * bundled GP elements (VN-CAT-007).
  */
 export function loadEphemeris(): Promise<Ephemeris> {
-  ephemeris ??= loadAsset("ephem/manifest.json").then((buf) => {
+  ephemeris ??= loadAsset("ephem/index.json").then((buf) => {
     const manifest = JSON.parse(new TextDecoder().decode(buf)) as EphemerisManifest;
     const tracks = satelliteTracks(satellites as SatellitesData, launchFrom(CATALOG_BY_ID));
     return withSatellites(
@@ -68,11 +69,6 @@ let ready: Promise<Ephemeris> | null = null;
 /** T-107: small-body SPK IDs (comets 1000001 and up) load with the spacecraft, after the first frame. */
 export const SMALL_BODY_MIN_ID = 1_000_000;
 const firstFrame = (id: number): boolean => id > 0 && id < SMALL_BODY_MIN_ID && !isMoon(id);
-/**
- * T-112: a planet's moon (Horizons x01..x98 for planet x99; not the Moon, 301). Their files are in the manifest but
- * nothing loads them until the scene draws moons (T-114), so neither the first frame nor the stream asks for them.
- */
-export const isMoon = (id: number): boolean => id >= 401 && id <= 998 && id % 100 !== 99;
 
 export function preloadEphemeris(t: number): Promise<Ephemeris> {
   ready ??= loadEphemeris().then(async (e) => {
@@ -82,7 +78,10 @@ export function preloadEphemeris(t: number): Promise<Ephemeris> {
   return ready;
 }
 
-/** VN-UI-005: loads the spacecraft (and comet) chunks for time t; the scene calls it once the first frame is up. */
+/**
+ * VN-UI-005: loads the spacecraft (and comet) chunks for time t; the scene calls it once the first frame is up.
+ * T-114: the moons' chunks load on demand, when the scene shows a moon.
+ */
 export function streamSpacecraft(e: Ephemeris, t: number): Promise<void> {
   return e.load(
     t,

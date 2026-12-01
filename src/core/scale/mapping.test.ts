@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { BODIES, type BodyId } from "../constants";
 import { createEphemeris, type EphemerisManifest } from "../ephem/ephemeris";
 import { sceneFromEcliptic } from "../frames";
+import { RINGS_OUTER_KM } from "../rings";
 import { PLANET_COVERAGE } from "../time/clock";
 import {
   amountFor,
@@ -13,10 +14,18 @@ import {
   mapBodies,
   mapSmall,
   mapTrail,
+  moonRadius,
+  pushKm,
   pushWeight,
   scaleTable,
   stepAmount,
 } from "./mapping";
+
+const CATALOG = (
+  JSON.parse(readFileSync(new URL("../../../data/catalog.json", import.meta.url), "utf8")) as {
+    objects: { id: number; type: string; parent?: number; radius_km?: number }[];
+  }
+).objects;
 
 const IDS: BodyId[] = [10, 199, 299, 399, 301, 499, 599, 699, 799, 899];
 const at = (id: BodyId) => IDS.indexOf(id);
@@ -181,7 +190,7 @@ describe("scale mapping", () => {
       for (let i = 0; i < n; i++) {
         expect(eph.state(IDS[i]!, t, st)).toBe("ok");
         const d = Math.hypot(st[0]!, st[1]!, st[2]!);
-        const rad = table.radiusKm[i]!;
+        const rad = table.clearKm[i]!;
         const zone = rad * table.factor[i]! + 2 * (rad * table.factor[i]! - rad);
         // Any point within the zone of the body lies inside the reach (triangle inequality).
         expect(Math.max(0, d - zone)).toBeGreaterThanOrEqual(table.reachMin[i]! - 1e-6);
@@ -202,6 +211,64 @@ describe("scale mapping", () => {
       prev = f;
     }
   });
+
+  it("VN-SCL-002, T-114: moons and orbiters outside Saturn's rings are drawn outside the enlarged rings, in order", () => {
+    const j = at(699);
+    for (const f of [1, 3, 30, CLASS_FACTOR.giant]) {
+      const r = BODIES[699].radiusKm * f;
+      let prev = -Infinity;
+      for (let d = BODIES[699].radiusKm; d < 5e6; d += 500) {
+        const drawn = d + pushKm(table, j, r, d);
+        expect(drawn).toBeGreaterThan(prev);
+        prev = drawn;
+        // within the rings a point keeps its place against the drawn rings
+        if (d <= RINGS_OUTER_KM) expect(drawn / (d * f)).toBeCloseTo(1, 9);
+        else if (d < RINGS_OUTER_KM * f) expect(drawn - RINGS_OUTER_KM * f).toBeCloseTo(d - RINGS_OUTER_KM, 4);
+      }
+    }
+  });
+
+  it("VN-SCL-002, T-114: no major moon overlaps its planet, the rings or another moon at 60 times over its data", async () => {
+    const dir = new URL("../../../public/ephem/", import.meta.url);
+    const index = JSON.parse(readFileSync(new URL("index.json", dir), "utf8")) as EphemerisManifest;
+    const eph = createEphemeris(index, async (file) => readFileSync(new URL(file, dir)));
+    const moons = CATALOG.filter((o) => o.type === "moon" && o.parent !== 399);
+    expect(moons).toHaveLength(20);
+    const rand = rng(20261201);
+    const st = new Float64Array(6);
+    for (const parent of [499, 599, 699, 799, 899] as const) {
+      const own = moons.filter((m) => m.parent === parent);
+      const covs = own.map((m) => eph.coverage(m.id)!);
+      const t0 = Math.max(...covs.map((c) => c.start));
+      const t1 = Math.min(...covs.map((c) => c.end));
+      const j = at(parent);
+      const r = table.radiusKm[j]! * table.factor[j]!;
+      const edge = table.clearKm[j]! * table.factor[j]!;
+      for (let s = 0; s < 60; s++) {
+        const t = t0 + rand() * (t1 - t0);
+        await eph.load(
+          t,
+          own.map((m) => m.id),
+        );
+        const pos = own.map((m) => {
+          expect(eph.relativeState(m.id, t, st)).toBe("ok");
+          const d = Math.hypot(st[0]!, st[1]!, st[2]!);
+          const k = (d + pushKm(table, j, r, d)) / d;
+          return { r: moonRadius(m.radius_km!, 1, true), p: [st[0]! * k, st[1]! * k, st[2]! * k] as const };
+        });
+        for (let a = 0; a < pos.length; a++) {
+          const pa = pos[a]!;
+          expect(Math.hypot(...pa.p) - pa.r).toBeGreaterThan(edge);
+          for (let b = a + 1; b < pos.length; b++) {
+            const pb = pos[b]!;
+            const gap = Math.hypot(pa.p[0] - pb.p[0], pa.p[1] - pb.p[1], pa.p[2] - pb.p[2]);
+            expect(gap).toBeGreaterThan(pa.r + pb.r);
+          }
+        }
+      }
+    }
+    expect(moonRadius(606, 1, false)).toBe(606);
+  }, 60_000);
 
   it("VN-SCL-003: a switch takes 1 s, and is instant with reduced motion", () => {
     expect(amountFor("true")).toBe(0);

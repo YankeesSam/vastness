@@ -1,0 +1,17 @@
+{
+  "bytes": 750032,
+  "count": 50000,
+  "counts": {
+    "hilda": 2500,
+    "kuiper": 3500,
+    "main": 34000,
+    "neo": 4500,
+    "other": 1500,
+    "trojan": 4000
+  },
+  "credit": "Small-body orbits from MPCORB, provided by the International Astronomical Union's Minor Planet Center",
+  "epoch": "2026-06-09",
+  "orbits_read": 1594142,
+  "retrieved": "2026-12-01",
+  "source": "https://www.minorplanetcenter.net/iau/MPCORB/MPCORB.DAT.gz"
+}

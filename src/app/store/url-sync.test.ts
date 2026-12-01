@@ -55,6 +55,10 @@ describe("url sync", () => {
           spaceweather: false,
           comets: false,
           dwarfs: false,
+          moons: false,
+          names: false,
+          topography: false,
+          smallbodies: false,
         },
       }),
     );
@@ -80,6 +84,10 @@ describe("url sync", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

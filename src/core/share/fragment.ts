@@ -13,7 +13,8 @@ import { formatUtc, parseUtc } from "../time/scales";
 //   c  camera: target ID, distance km, azimuth and elevation in degrees
 //   l  layers that are on: b bodies, u surface textures (VN-SCN-006), l labels, m markers, o orbits, t trails, d distance callouts, s stars,
 //      w space weather (VN-EXT-005; links made before it open with it off), k comets (VN-EXT-015, likewise),
-//      f dwarf planets (VN-SCN-008, likewise)
+//      f dwarf planets (VN-SCN-008, likewise), n major moons (VN-SCN-008, likewise), g surface names (VN-EXT-008, likewise),
+//      h topography (VN-SCN-006, likewise), a small bodies (VN-EXT-010, likewise)
 //   x  scale: e exaggerated, t true; left out for true scale (links made before it still open, VN-SCL-002)
 //
 // Decoding checks each field on its own and drops what does not pass, so a damaged link still opens what it can.
@@ -35,7 +36,11 @@ export type FragmentLayer =
   | "stars"
   | "spaceweather"
   | "comets"
-  | "dwarfs";
+  | "dwarfs"
+  | "moons"
+  | "names"
+  | "topography"
+  | "smallbodies";
 
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
@@ -49,6 +54,10 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["spaceweather", "w"],
   ["comets", "k"],
   ["dwarfs", "f"],
+  ["moons", "n"],
+  ["names", "g"],
+  ["topography", "h"],
+  ["smallbodies", "a"],
 ];
 
 export interface FragmentCamera {
@@ -160,7 +169,7 @@ export function decodeFragment(s: string, known: (id: number) => boolean): Parti
   }
 
   const l = f.get("l");
-  if (l !== undefined && /^[a-z]{0,10}$/.test(l)) {
+  if (l !== undefined && /^[a-z]{0,26}$/.test(l)) {
     out.layers = Object.fromEntries(LAYER_LETTERS.map(([k, letter]) => [k, l.includes(letter)])) as Record<
       FragmentLayer,
       boolean

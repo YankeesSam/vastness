@@ -70,7 +70,7 @@ export interface CatalogObject {
   colour: string;
   /** Marker and label priority: higher wins declutter and pick ties. */
   priority: number;
-  /** Dwarf planets only (T-084): mean radius, km, for the camera's closest approach. */
+  /** Dwarf planets (T-084) and the moons other than Earth's (T-114, IAU WGCCRE 2015): mean radius, km. */
   radius_km?: number;
 }
 
@@ -209,10 +209,12 @@ export function validateCatalog(json: unknown): Catalog {
         if (!isSafeUrl(s?.url)) bad(`sources[${j}].url must be an https URL`);
       });
     if (typeof o.colour !== "string" || !COLOUR.test(o.colour)) bad("colour must be #rrggbb (lower case)");
-    if (o.radius_km !== undefined && (o.type !== "dwarf" || !(typeof o.radius_km === "number" && o.radius_km > 0))) {
-      bad("radius_km must be a positive number, on a dwarf planet");
+    const sized = o.type === "dwarf" || (o.type === "moon" && o.parent !== 399); // the Moon's is in the body table
+    if (o.radius_km !== undefined && (!sized || !(typeof o.radius_km === "number" && o.radius_km > 0))) {
+      bad("radius_km must be a positive number, on a dwarf planet or a planet's moon");
     }
-    if (o.type === "dwarf" && o.radius_km === undefined) bad("a dwarf planet needs radius_km");
+    if (sized && o.radius_km === undefined)
+      bad(o.type === "dwarf" ? "a dwarf planet needs radius_km" : "a moon needs radius_km");
     if (!Number.isInteger(o.priority) || (o.priority as number) < 0 || (o.priority as number) > 100) {
       bad("priority must be an integer 0..100");
     }

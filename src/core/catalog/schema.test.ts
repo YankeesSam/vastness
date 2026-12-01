@@ -146,6 +146,11 @@ describe("catalog schema", () => {
     expect(check({ ...dwarf, radius_km: undefined })).toThrow(/a dwarf planet needs radius_km/);
     expect(check({ ...dwarf, radius_km: -1 })).toThrow(/radius_km must be a positive number/);
     expect(check({ ...comet, radius_km: 5 })).toThrow(/radius_km must be a positive number, on a dwarf planet/);
+    // T-114: a planet's moon carries its radius (the Moon's is in the body table)
+    const mars = { ...sun, id: 499, name: "Mars", type: "planet", parent: 10 };
+    const moon = { ...sun, id: 401, name: "Phobos", type: "moon", parent: 499, radius_km: 11.08 };
+    expect(check(mars, moon)).not.toThrow();
+    expect(check(mars, { ...moon, radius_km: undefined })).toThrow(/a moon needs radius_km/);
   });
 
   it("rejects a launch date on a planet", () => {

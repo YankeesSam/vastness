@@ -31,3 +31,20 @@ test.describe("labels", () => {
     await page.screenshot({ path: test.info().outputPath("labels-far.png") });
   });
 });
+
+test("VN-EXT-008: surface names on the near Moon, off by default and on their turning places", async ({ page }) => {
+  const names = async () =>
+    ((await page.locator("canvas").getAttribute("data-names")) ?? "").split(",").filter(Boolean);
+  await page.goto("./?t=2026-01-03T00:00:00Z&still=1&cam=301,5000,0,0");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  expect(await names()).toEqual([]);
+  // from Earth's side (the Moon near full on 2026-01-03; the sub-Earth side faces Earth)
+  await page.goto("./?t=2026-01-03T00:00:00Z&still=1&cam=301,6000,-78,0&layers=bodies,textures,names");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect.poll(names, { timeout: 15_000 }).not.toEqual([]);
+  const list = await names();
+  expect(list.length).toBeLessThanOrEqual(30);
+  await expect(page.getByTestId("names").getByText(list[0]!, { exact: true })).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("moon-names.png") });
+});

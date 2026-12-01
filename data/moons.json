@@ -21,6 +21,7 @@
     { "id": 703, "name": "Titania", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 120 },
     { "id": 704, "name": "Oberon", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 180 },
     { "id": 705, "name": "Miranda", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 20 },
-    { "id": 801, "name": "Triton", "center": 899, "tolerance": "moon", "kind": "moon", "base_step_min": 90 }
+    { "id": 801, "name": "Triton", "center": 899, "tolerance": "moon", "kind": "moon", "base_step_min": 90 },
+    { "id": 901, "name": "Charon", "center": 999, "tolerance": "moon", "kind": "moon", "base_step_min": 120 }
   ]
 }

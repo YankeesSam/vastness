@@ -1,7 +1,10 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { BufferAttribute, BufferGeometry, Color, Line, ShaderMaterial, Vector3 } from "three";
+import { CATALOG_BY_ID } from "../../app/catalog";
 import { viewStore } from "../../app/store/view";
+import { isMoon, MOON_PERIOD_DAYS, moonParent } from "../../core/moons";
+import { pushKm } from "../../core/scale/mapping";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
 import {
@@ -16,11 +19,12 @@ import {
   type OrbitWindow,
 } from "../../core/orbits/sample";
 import type { BodyFrame } from "../bodies/Bodies";
-import { DRAWN_BODIES, SCALE_TABLE } from "../bodies/positions";
+import { DRAWN_BODIES, objectIndex, SCALE_TABLE, SCENE_OBJECTS } from "../bodies/positions";
 import { colourOf } from "../colours";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
 
+// T-114: the major moons' paths about their planets, while shown.
 // VN-SCN-002: orbit paths for the planets (heliocentric) and the Moon (about Earth, drawn around Earth's current
 // position, stretched with it in exaggerated scale, VN-SCL-002). VN-SCN-004: vertices are relative-to-eye encoded (high and low float32 parts); the anchor minus the
 // camera is taken in float64 on the CPU and split the same way, so a 30 AU path stays exact near the camera.
@@ -63,8 +67,13 @@ void main() {
 interface Track {
   index: number;
   id: number;
-  /** Index in DRAWN_BODIES of the body the path is drawn around (-1: the frame origin). */
+  /** Index in SCENE_OBJECTS of the body the path is drawn around (-1: the frame origin). */
   anchor: number;
+  /** T-114: for a major moon, its index in SCENE_OBJECTS; -1 for the planets and the Moon. */
+  moon: number;
+  /** For a major moon, its planet's index in the scale table (-1: not enlarged), and the amount mapped at. */
+  pushedBy: number;
+  amount: number;
   periodS: number;
   coverage: { start: number; end: number } | null;
   window: OrbitWindow;
@@ -91,7 +100,8 @@ function makeEvaluate(eph: Ephemeris, id: number, gate: LoadGate): Evaluate {
     return true;
   };
   // The Moon about Earth, as stored (geocentric); its 27-day path lies in the chunks loaded for now.
-  if (id === 301) return (t, out, o) => eph.relativeState(301, t, st) === "ok" && write(out, o);
+  // T-114: so are the moons about their planets, asked for only while their moon is shown.
+  if (id === 301 || isMoon(id)) return (t, out, o) => eph.relativeState(id, t, st) === "ok" && write(out, o);
   return (t, out, o) => (gate.open ? eph.state(id, t, st) : eph.peek(id, t, st)) === "ok" && write(out, o);
 }
 
@@ -103,8 +113,13 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
   const tracks = useMemo<Track[]>(() => {
     if (!eph) return [];
     const out: Track[] = [];
-    DRAWN_BODIES.forEach((b, index) => {
-      const days = ORBIT_PERIOD_DAYS[b.horizonsId];
+    const paths = [
+      ...DRAWN_BODIES.map((b, index) => ({ id: b.horizonsId as number, name: b.name, index, moon: -1 })),
+      ...SCENE_OBJECTS.flatMap((o, i) => (o.kind === "moon" ? [{ id: o.id, name: o.name, index: -1, moon: i }] : [])),
+    ];
+    paths.forEach((b) => {
+      const { index } = b;
+      const days = ORBIT_PERIOD_DAYS[b.id] ?? MOON_PERIOD_DAYS[b.id];
       if (!days) return;
       const samples = createOrbitSamples();
       const high = new Float32Array(3 * samples.n);
@@ -120,7 +135,7 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
           offHigh: { value: new Vector3() },
           offLow: { value: new Vector3() },
           stretch: { value: 1 },
-          color: { value: new Color(colourOf(b.horizonsId)) },
+          color: { value: new Color(b.moon < 0 ? colourOf(b.id) : CATALOG_BY_ID.get(b.id)!.colour) },
         },
         transparent: true,
         depthWrite: false,
@@ -131,13 +146,16 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       line.name = `orbit-${b.name}`;
       out.push({
         index,
-        id: b.horizonsId,
-        anchor: b.horizonsId === 301 ? DRAWN_BODIES.findIndex((d) => d.horizonsId === 399) : -1,
+        id: b.id,
+        anchor: b.moon >= 0 ? objectIndex(moonParent(b.id)) : b.id === 301 ? objectIndex(399) : -1,
+        moon: b.moon,
+        pushedBy: b.moon >= 0 ? DRAWN_BODIES.findIndex((d) => d.horizonsId === moonParent(b.id)) : -1,
+        amount: -1,
         periodS: days * DAY,
-        coverage: eph.has(b.horizonsId) ? eph.coverage(b.horizonsId) : null,
+        coverage: eph.has(b.id) ? eph.coverage(b.id) : null,
         window: { t0: 0, span: 0 },
         samples,
-        evaluate: makeEvaluate(eph, b.horizonsId, gate),
+        evaluate: makeEvaluate(eph, b.id, gate),
         line,
         high,
         low,
@@ -166,6 +184,8 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       gate.open = all === 1; // the first frame with every object placed (or outside its coverage) has been drawn: now the paths may load
     }
     let complete = 0;
+    let moons = 0;
+    let push = 1;
     for (const tr of tracks) {
       const s = tr.samples;
       const cov = tr.coverage;
@@ -174,10 +194,23 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         tr.line.visible = false;
         continue;
       }
-      if (needsResample(s, st.t)) {
-        sampleOrbit(tr.evaluate, st.t, tr.periodS, s, tr.window);
+      // T-114: a moon's path only while the moon is shown (its data is in memory or on its way)
+      if (tr.moon >= 0 && (!st.layers.orbits || !frame.ok[tr.moon])) {
+        tr.line.visible = false;
+        continue;
+      }
+      const amount = tr.pushedBy < 0 ? 0 : frame.scale.amount;
+      const resample = needsResample(s, st.t);
+      if (resample || amount !== tr.amount) {
+        tr.amount = amount;
+        if (resample) sampleOrbit(tr.evaluate, st.t, tr.periodS, s, tr.window);
         for (let i = 0; i < 3 * s.n; i++) {
-          splitDouble(s.pos[i]!, split, 0);
+          // VN-SCL-002: a moon's path is pushed out of its enlarged planet as the moon is (positions about the planet)
+          if (tr.pushedBy >= 0 && i % 3 === 0) {
+            const d = Math.hypot(s.pos[i]!, s.pos[i + 1]!, s.pos[i + 2]!);
+            push = d > 0 ? (d + pushKm(SCALE_TABLE, tr.pushedBy, frame.radius[tr.pushedBy]!, d)) / d : 1;
+          } else if (tr.pushedBy < 0) push = 1;
+          splitDouble(s.pos[i]! * push, split, 0);
           tr.high[i] = split[0]!;
           tr.low[i] = split[1]!;
         }
@@ -187,14 +220,17 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         g.getAttribute("low").needsUpdate = true;
         g.getAttribute("alpha").needsUpdate = true;
       }
-      if (s.missing === 0) complete++;
+      if (s.missing === 0) {
+        if (tr.moon < 0) complete++;
+        else moons++;
+      }
       const a = tr.anchor;
       const anchored = a < 0 || frame.ok[a] === 1;
       tr.line.visible = st.layers.orbits && anchored && s.missing < s.n;
       if (!tr.line.visible) continue;
       const u = tr.line.material.uniforms;
       // VN-SCL-002: the Moon's path is stretched about Earth with the Moon (1 in true scale: exact as before)
-      u.stretch!.value = Math.pow(SCALE_TABLE.stretch[tr.index]!, frame.scale.amount);
+      u.stretch!.value = tr.moon >= 0 ? 1 : Math.pow(SCALE_TABLE.stretch[tr.index]!, frame.scale.amount);
       const hi = u.offHigh!.value as Vector3;
       const lo = u.offLow!.value as Vector3;
       for (let k = 0; k < 3; k++) {
@@ -207,12 +243,14 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
     // For e2e specs: how many orbits have every sample.
     const c = String(complete);
     if (canvas.dataset.orbits !== c) canvas.dataset.orbits = c;
+    const mo = String(moons);
+    if (canvas.dataset.moonOrbits !== mo) canvas.dataset.moonOrbits = mo;
   }, PRIORITY.objects);
 
   return (
     <>
       {tracks.map((tr) => (
-        <primitive key={tr.index} object={tr.line} />
+        <primitive key={tr.id} object={tr.line} />
       ))}
     </>
   );

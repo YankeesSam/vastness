@@ -3,11 +3,11 @@ project: vastness
 milestone: M7
 phase: 7
 status: ready
-active_task_id: T-114
-active_task: "T-114 draw the major moons: load the 19 moons' files on demand, spheres and radii, Moons layer, add Charon"
+active_task_id: T-096
+active_task: "T-096 real spacecraft models from NASA 3D Resources (ESA for JUICE), reduced at build time, loaded in range"
 next_skill: vastness-execute
-session: 22
-updated: 2026-12-01T01:25:00-05:00
+session: 23
+updated: 2026-12-01T09:40:00-05:00
 branch: main
 last_commit: 140b5e8
 push: ok

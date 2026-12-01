@@ -26,16 +26,19 @@ import { CalloutLabels, Callouts, createCalloutFrame } from "./callouts/Callouts
 import { Controls } from "./camera/Controls";
 import { LightPulse } from "./pulse/Pulse";
 import { Labels } from "./labels/Labels";
+import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { Markers } from "./labels/Markers";
 import { createScreenFrame } from "./labels/screen";
 import { Orbits } from "./orbits/Orbits";
 import { SpacecraftModels } from "./spacecraft/Model";
+import { SmallBodies, wantMoons } from "./bodies/Small";
 import { SaturnRings } from "./bodies/Rings";
 import { Stars } from "./stars/Stars";
 import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
 import { L1Marker } from "./spaceweather/L1";
 import { Storms } from "./spaceweather/Storms";
+import { SmallBodyCloud } from "./smallbodies/SmallBodyCloud";
 import { CometTails } from "./comets/Tails";
 import { Trails } from "./trails/Trails";
 import { Picker } from "./Picker";
@@ -55,6 +58,7 @@ function FrameClock() {
  */
 function BodyStates({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame }) {
   const canvas = useThree((s) => s.gl.domElement);
+  const rig = useRig();
   const first = useMemo(() => ({ done: false }), []);
   useFrame((_, dt) => {
     const st = viewStore.getState();
@@ -62,7 +66,8 @@ function BodyStates({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame })
     // a view that starts in exaggerated scale (a link, F5) is placed at once
     frame.scale.amount = first.done ? stepAmount(frame.scale.amount, target, dt, reducedMotion()) : target;
     first.done = true;
-    if (eph) worldPositions(eph, st.t, frame.truth, frame.ok, frame.outside, frame.illustrative);
+    wantMoons(frame, st, rig.cam); // T-114: moons far from the camera are not asked for
+    if (eph) worldPositions(eph, st.t, frame.truth, frame.ok, frame.outside, frame.illustrative, frame.wanted);
     drawnPositions(frame.scale.amount, frame.truth, frame.ok, frame.world, frame.radius);
     // For e2e specs: the scale amount, 2 decimals.
     const a = frame.scale.amount.toFixed(2);
@@ -157,6 +162,7 @@ export function SceneView() {
   }, []);
   const frame = useMemo(() => createBodyFrame(), []);
   const screen = useMemo(() => createScreenFrame(), []);
+  const names = useMemo(() => createNameFrame(), []);
   const callouts = useMemo(() => createCalloutFrame(), []);
   const [eph, setEph] = useState<Ephemeris | null>(null);
   const [failed, setFailed] = useState(false);
@@ -194,16 +200,19 @@ export function SceneView() {
           <OriginCamera />
           <Stars />
           <Bodies frame={frame} />
+          <SmallBodies frame={frame} />
           <SaturnRings frame={frame} />
           <SunImage frame={frame} />
           <SunGlow frame={frame} />
           <Storms frame={frame} />
+          <SmallBodyCloud frame={frame} />
           <CometTails eph={eph} frame={frame} />
           <L1Marker frame={frame} />
           <Orbits eph={eph} frame={frame} />
           <Trails eph={eph} frame={frame} />
           <SpacecraftModels frame={frame} />
           <Markers frame={frame} screen={screen} />
+          <SurfaceNamesLayer frame={frame} names={names} />
           <Picker screen={screen} />
           <ScaleProbe frame={frame} />
           <Callouts frame={frame} screen={screen} callouts={callouts} />
@@ -220,6 +229,7 @@ export function SceneView() {
           />
         </RigContext.Provider>
       </Canvas>
+      <SurfaceLabels names={names} />
       <Labels screen={screen} />
       <CalloutLabels callouts={callouts} />
     </div>

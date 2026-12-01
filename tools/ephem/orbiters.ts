@@ -8,7 +8,7 @@
 // WINDOW_DAYS of the build date. Deterministic on a warm cache (VN-GEN-010).
 
 import { createHash } from "node:crypto";
-import { BODIES, type BodyId } from "../../src/core/constants.ts";
+import { centreGm } from "../../src/core/constants.ts";
 import { evaluateFile } from "../../src/core/ephem/ephemeris.ts";
 import { fitSegment } from "../../src/core/ephem/chebyshev.ts";
 import { elementSeries, fitElementSegment } from "../../src/core/ephem/elements.ts";
@@ -300,7 +300,7 @@ export async function fitKind(
   samples: Sample[],
   acc: Fetched,
 ): Promise<Piece | undefined> {
-  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const mu = centreGm(o.center)!;
   const tol = TOLERANCE_KM[o.tolerance];
   const target = tol * oo.targetFraction;
   const base = oo.initialIntervals ?? INITIAL_INTERVALS;
@@ -341,7 +341,7 @@ export async function fitKind(
  * when this kind cannot follow a run at all.
  */
 async function refine(oo: OrbiterOptions, o: OrbiterSpec, piece: Piece, acc: Fetched): Promise<boolean> {
-  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const mu = centreGm(o.center)!;
   const tol = TOLERANCE_KM[o.tolerance];
   const fine = fineStep(oo, o);
   const errors = () => {
@@ -444,7 +444,7 @@ async function refineSubMinute(
   errors: () => (Miss & { seg: SegmentInput })[],
 ): Promise<void> {
   const tol = TOLERANCE_KM[o.tolerance];
-  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const mu = centreGm(o.center)!;
   const left = missRuns(errors().filter((m) => m.errorKm > tol && piece.fine.has(m.seg)));
   if (left.length > MAX_RUNS) return;
   // Grown to segment boundaries on the minute grid (one placed at a seam is off it), which requests need.
@@ -512,7 +512,7 @@ const single = (p: Piece): Candidate => ({
  * seam swung by 1.5 million km on LRO's 2026 seams). Undefined when no window is taken.
  */
 export function mixKinds(o: OrbiterSpec, el: Piece, pos: Piece, samples: readonly Sample[]): Candidate | undefined {
-  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const mu = centreGm(o.center)!;
   const tol = TOLERANCE_KM[o.tolerance];
   const thr = Math.min(JUMP_KM, tol / 2);
   const check = [...samples].sort((x, y) => x.t - y.t);
@@ -579,7 +579,7 @@ export function mixKinds(o: OrbiterSpec, el: Piece, pos: Piece, samples: readonl
 
 /** Each file's own misses (its segments over the tolerance), set on it; all of them, merged. */
 function fileMisses(o: OrbiterSpec, files: readonly Piece[], samples: readonly Sample[]): Miss[] {
-  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const mu = centreGm(o.center)!;
   const tol = TOLERANCE_KM[o.tolerance];
   const check = [...samples].sort((x, y) => x.t - y.t);
   for (const f of files) {
@@ -662,7 +662,7 @@ export async function generateOrbiters(
   const objects: unknown[] = [];
   const cfg = oo.orbiters;
   for (const o of [...cfg.orbiters].sort((a, b) => a.id - b.id)) {
-    const mu = BODIES[o.center as BodyId].gmKm3S2;
+    const mu = centreGm(o.center)!;
     const tol = TOLERANCE_KM[o.tolerance];
     const stepMin = o.base_step_min ?? oo.baseStepMin ?? BASE_STEP_MIN;
     const found = await discoverCoverage(oo.client, o.id, oo.fromYear, oo.toYear, o.center);

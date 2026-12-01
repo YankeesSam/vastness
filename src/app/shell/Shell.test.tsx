@@ -119,7 +119,8 @@ describe("app shell", () => {
       "Uranus",
       "Neptune",
     ]);
-    expect(group("Moons")).toEqual(["Moon"]);
+    expect(group("Moons")).toHaveLength(21); // T-114: the Moon and the 20 major moons, from the Sun outwards
+    expect(group("Moons").slice(0, 4)).toEqual(["Moon", "Phobos", "Deimos", "Io"]);
     expect(group("Spacecraft")).toHaveLength(18); // T-085: Cassini, Galileo, Rosetta, Pioneer 10 and 11
     expect(group("Comets")).toHaveLength(9); // T-107
     expect(group("Dwarf planets")).toEqual(["Ceres", "Pluto", "Haumea", "Makemake", "Eris"]); // T-084, from the Sun outwards

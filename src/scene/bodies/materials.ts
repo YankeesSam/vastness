@@ -1,5 +1,6 @@
 import { SRGBColorSpace, Texture } from "three";
 import textures from "../../../data/textures.json";
+import topo from "../../../data/topo.json";
 import { loadAsset } from "../../app/assets/loader";
 
 // VN-SCN-006, VN-PRF-002: body surface textures (data/textures.json, public/textures). A body's map loads only
@@ -13,15 +14,17 @@ export const LOAD_PX = 6;
 /** ...and release it once it falls below this many. */
 export const RELEASE_PX = 2;
 
-const FILES = new Map<number, string>(
-  Object.entries((textures as { bodies: Record<string, { file: string }> }).bodies).map(([id, e]) => [
-    Number(id),
-    `textures/${e.file}`,
-  ]),
-);
+type Files = ReadonlyMap<number, string>;
+
+const files = (m: { bodies: Record<string, { file: string }> }, dir: string): Files =>
+  new Map(Object.entries(m.bodies).map(([id, e]) => [Number(id), `${dir}/${e.file}`]));
+
+export const TEXTURES: Files = files(textures, "textures");
+/** T-111: the topographic maps (data/topo.json, public/topo), drawn in place of the surface map. */
+export const TOPOGRAPHY: Files = files(topo, "topo");
 
 /** Horizons IDs with a surface map. */
-export const TEXTURED_BODIES: readonly number[] = [...FILES.keys()];
+export const TEXTURED_BODIES: readonly number[] = [...TEXTURES.keys()];
 
 /** The drawn radius in pixels of a sphere of radius r at distance d, for a vertical field of view and height. */
 export function radiusPx(r: number, d: number, fovDeg: number, heightPx: number): number {
@@ -56,6 +59,7 @@ export class BodyTextures {
   constructor(
     maxEdge: number,
     private readonly onChange: () => void,
+    private readonly files: Files = TEXTURES,
   ) {
     this.maxEdge = maxEdge;
   }
@@ -75,7 +79,7 @@ export class BodyTextures {
 
   /** Asks for body `id`'s map to be held or not; loads or releases as needed. */
   want(id: number, on: boolean): void {
-    const path = FILES.get(id);
+    const path = this.files.get(id);
     if (!path) return;
     let s = this.slots.get(id);
     if (!s) {

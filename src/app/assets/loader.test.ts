@@ -35,17 +35,13 @@ const chunks = () => requested.filter((p) => p.endsWith(".bin"));
 const isCraft = (p: string) => /^ephem\/-\d+\//.test(p);
 
 describe("asset loader", () => {
-  it("T-112: moons are the x01..x98 IDs of the planets, not the Moon or a planet", async () => {
-    const { isMoon } = await import("./loader");
-    expect([401, 501, 606, 705, 801].every(isMoon)).toBe(true);
-    expect([301, 399, 499, 599, 999, 10, -82, 20000001].some(isMoon)).toBe(false);
-  });
-
   it("VN-UI-005, VN-PRF-004: the first-frame preload fetches the planets' chunks and no spacecraft chunk", async () => {
     const { preloadEphemeris } = await import("./loader");
     const eph = await preloadEphemeris(T_2026);
     expect(chunks().length).toBeGreaterThan(0);
     expect(chunks().filter(isCraft)).toEqual([]);
+    expect(requested).toContain("ephem/index.json"); // T-114: not the manifest with its provenance
+    expect(requested).not.toContain("ephem/manifest.json");
     const out = new Float64Array(6);
     expect(eph.state(499, T_2026, out)).toBe("ok"); // Mars is ready for the first frame
   });
@@ -68,8 +64,8 @@ describe("asset loader", () => {
     clearInterval(drain);
     off();
     expect(chunks().filter(isCraft).length).toBeGreaterThan(0);
-    // T-112: the moons' files are in the manifest but neither the preload nor the stream fetches them.
-    expect(chunks().filter((f) => /^ephem\/(40[12]|50[1-4]|60[1-8]|70[1-5]|801)\//.test(f))).toEqual([]);
+    // T-114: neither the preload nor the stream fetches the moons' files (on demand only).
+    expect(chunks().filter((f) => /^ephem\/(40[12]|50[1-4]|60[1-8]|70[1-5]|801|901)\//.test(f))).toEqual([]);
     expect(chunkActivity.pending()).toBe(0);
     expect(Math.max(...seen)).toBeGreaterThan(0);
     expect(seen.at(-1)).toBe(0);

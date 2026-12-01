@@ -13,6 +13,7 @@ import {
   type DistanceUnit,
   type Readout,
 } from "../../core/readouts";
+import { isMoon } from "../../core/moons";
 import { elementsAge } from "../../scene/satellites/satellites";
 import { coverageState, reasonText } from "../../scene/spacecraft/coverage";
 import { parseUtc } from "../../core/time/scales";
@@ -34,7 +35,11 @@ const ELEMENT_EPOCHS = new Map(
 );
 
 export function bodyType(id: number): string {
-  if (CATALOG_BY_ID.get(id)?.type === "satellite") return "Earth satellite";
+  const type = CATALOG_BY_ID.get(id)?.type;
+  if (type === "satellite") return "Earth satellite";
+  if (type === "dwarf") return "Dwarf planet";
+  if (type === "comet") return "Comet";
+  if (type === "moon") return "Moon";
   if (id < 0) return "Spacecraft";
   if (id === 10) return "Star";
   if (id > 100 && id % 100 === 99) return "Planet";
@@ -46,7 +51,7 @@ type Shown =
 
 function compute(eph: Ephemeris, id: number, t: number, body: Float64Array, earth: Float64Array): Shown {
   // VN-EPH-007: outside a spacecraft's coverage, say why instead of showing numbers.
-  if (id < 0) {
+  if (id < 0 || isMoon(id)) {
     const entry = CATALOG_BY_ID.get(id);
     const cov = eph.has?.(id) ? eph.coverage(id) : null;
     const c = coverageState(t, cov, entry, launchTdb(entry, parseUtc));

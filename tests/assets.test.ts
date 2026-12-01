@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import type { TopoManifest } from "../tools/topo/build";
 import { jpegSize, verify, type TextureManifest } from "../tools/textures/fetch";
 
 // T-062 (VN-SCN-006, VN-DOC-002): the body textures in public/textures match data/textures.json byte for byte,
@@ -51,5 +52,25 @@ describe("body textures", () => {
     expect(sources).toContain("Solar System Scope");
     expect(sources).toContain("public/textures");
     expect(sources).toContain(manifest.credit);
+  });
+});
+
+describe("topographic maps (T-111)", () => {
+  const topo = JSON.parse(readFileSync(new URL("data/topo.json", root), "utf8")) as TopoManifest;
+  const bodies = Object.values(topo.bodies);
+
+  it("VN-SCN-006, VN-DOC-002: the five maps match their manifest, fit the texture budget and are credited", () => {
+    expect(Object.keys(topo.bodies).map(Number)).toEqual([199, 299, 301, 399, 499]);
+    expect(readdirSync(new URL("public/topo/", root)).sort()).toEqual(bodies.map((e) => e.file).sort());
+    const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
+    for (const e of bodies) {
+      expect(verify(e, readFileSync(new URL(`public/topo/${e.file}`, root)))).toEqual([]);
+      expect([e.width, e.height]).toEqual([2048, 1024]);
+      expect(e.bytes).toBeLessThanOrEqual(MAX_BYTES);
+      expect(sources).toContain(e.credit);
+    }
+    // the range of the reduced grids is each body's own (2k cells average peaks down)
+    expect(topo.bodies["499"]!.max).toBeGreaterThan(20_000);
+    expect(topo.bodies["399"]!.min).toBeLessThan(-9500);
   });
 });

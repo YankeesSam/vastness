@@ -5,7 +5,13 @@ import { formatUtc } from "../../core/time/scales";
 // end of Horizons' predictions). Outside it nothing is drawn and the info panel says why. Pure.
 
 export type CoverageReason =
-  "before-launch" | "no-data-yet" | "mission-ended" | "beyond-predictions" | "no-trajectory" | "elements-stale";
+  | "before-launch"
+  | "no-data-yet"
+  | "mission-ended"
+  | "beyond-predictions"
+  | "no-trajectory"
+  | "elements-stale"
+  | "not-stored";
 
 /** VN-CAT-007: GP elements are drawn exactly this many days either side of their epoch (ADR-0007). */
 const SATELLITE_VALID_S = 14 * 86400;
@@ -29,6 +35,8 @@ export function coverageState(
 ): CoverageState {
   if (!coverage) return { drawn: false, reason: "no-trajectory" };
   if (t >= coverage.start && t <= coverage.end) return { drawn: true, reason: null };
+  // T-114: a moon's span is what is stored for it (its size sets it), not what Horizons has.
+  if (entry?.type === "moon") return { drawn: false, reason: "not-stored" };
   // VN-CAT-007: a satellite's coverage is the 14 days either side of its element epoch.
   if (entry?.type === "satellite" && (launchT === null || t >= launchT))
     return { drawn: false, reason: "elements-stale" };
@@ -56,6 +64,9 @@ export function reasonText(
       return `This is beyond Horizons' predictions for ${name}, which end on ${date(coverage!.end)}.`;
     case "no-trajectory":
       return `No trajectory for ${name} is loaded yet.`;
+    case "not-stored":
+      // the stored span is whole TDB years; 0h TDB is about 69 s before 0h UTC
+      return `Positions for ${name} are stored only from ${date(coverage!.start + 120)} to ${date(coverage!.end + 120)}.`;
     case "elements-stale":
       return (
         `This is more than 14 days from ${name}'s orbital elements (epoch ${date(coverage!.end - SATELLITE_VALID_S)}), ` +

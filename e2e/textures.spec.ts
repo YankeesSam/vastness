@@ -37,3 +37,20 @@ test.describe("surface textures", () => {
     await expect(canvas).toHaveAttribute("data-surfaces", "");
   });
 });
+
+test("VN-SCN-006, T-111: the Topography layer drapes elevation colours on Mars with a legend, and lets the photo map go", async ({
+  page,
+}) => {
+  await page.goto("./?t=2026-06-21T12:00:00Z&cam=499,1.2e4,-60,10&still=1");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-surfaces", /499/, { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-topography", "");
+  const layers = page.getByRole("region", { name: "Layers" });
+  await layers.getByRole("checkbox", { name: /^Topography/ }).check();
+  await expect(canvas).toHaveAttribute("data-topography", "499", { timeout: 15_000 });
+  await expect(canvas).not.toHaveAttribute("data-surfaces", /499/);
+  await expect(page.getByRole("note", { name: "Elevation colours" })).toContainText("Mars: height above the areoid");
+  await layers.getByRole("checkbox", { name: "Surface names" }).check();
+  await expect(canvas).toHaveAttribute("data-names", /Mons|Planitia|Terra|Vallis|Valles/, { timeout: 15_000 });
+  await page.screenshot({ path: test.info().outputPath("mars-topography.png") });
+});

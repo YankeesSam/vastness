@@ -92,9 +92,17 @@ describe("data sources (T-024)", () => {
   };
 
   it("VN-DOC-002: every file under data/, testdata/, public/ephem/, public/textures/ and public/spaceweather/ is listed", () => {
-    const all = ["data", "testdata", "public/ephem", "public/textures", "public/spaceweather", "public/sun"].flatMap(
-      files,
-    );
+    const all = [
+      "data",
+      "testdata",
+      "public/ephem",
+      "public/textures",
+      "public/spaceweather",
+      "public/sun",
+      "public/names",
+      "public/topo",
+      "public/smallbodies",
+    ].flatMap(files);
     expect(all.length).toBeGreaterThan(0);
     expect(all.filter((f) => !listed(f))).toEqual([]);
   });

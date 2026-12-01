@@ -26,6 +26,10 @@ describe("test params (F5)", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     });
   });
 
@@ -57,6 +61,10 @@ describe("test params (F5)", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));

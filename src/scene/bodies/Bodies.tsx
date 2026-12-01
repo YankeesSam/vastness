@@ -18,7 +18,7 @@ import { toCamera } from "../origin";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
 import { colourOf } from "../colours";
-import { BodyTextures, radiusPx, wantTexture } from "./materials";
+import { BodyTextures, radiusPx, TOPOGRAPHY, wantTexture } from "./materials";
 import { bodyMeshMatrix } from "./orient";
 import { ringLookup, shadowedLambert, shadowUniforms } from "./shadow";
 import { DRAWN_BODIES, SCENE_OBJECTS } from "./positions";
@@ -43,6 +43,8 @@ export interface BodyFrame {
   readonly outside: Uint8Array;
   /** 1 where an orbiter is drawn on its illustrative orbit, outside its stored span (VN-EPH-011). */
   readonly illustrative: Uint8Array;
+  /** 0 for moons not shown now, whose data is not asked for (T-114); 1 for everything else. */
+  readonly wanted: Uint8Array;
 }
 
 export function createBodyFrame(): BodyFrame {
@@ -55,6 +57,7 @@ export function createBodyFrame(): BodyFrame {
     ok: new Uint8Array(n),
     outside: new Uint8Array(n),
     illustrative: new Uint8Array(n),
+    wanted: new Uint8Array(n).fill(1),
   };
 }
 
@@ -86,6 +89,9 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
   const edge = useView((s) => QUALITY[s.quality].textureSize);
   const maps = useMemo(() => new BodyTextures(edge, () => invalidate()), [edge, invalidate]);
   useEffect(() => () => maps.dispose(), [maps]);
+  // T-111: topographic maps, the same way; only one of a body's two maps is held once the wanted one is in
+  const topo = useMemo(() => new BodyTextures(edge, () => invalidate(), TOPOGRAPHY), [edge, invalidate]);
+  useEffect(() => () => topo.dispose(), [topo]);
   const white = useMemo(() => new Color("#ffffff"), []);
   // VN-SCN-010: per body the shadow uniforms its material reads (the Sun's disc is not shadowed)
   const shadows = useMemo(() => DRAWN_BODIES.map(() => shadowUniforms()), []);
@@ -125,10 +131,13 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
       const id = DRAWN_BODIES[i]!.horizonsId;
       const fov = camera instanceof PerspectiveCamera ? camera.fov : 50;
       const px = radiusPx(frame.radius[i]!, Math.hypot(rel[0]!, rel[1]!, rel[2]!), fov, canvas.clientHeight || 800);
-      maps.want(id, m.visible && st.layers.textures && wantTexture(px, maps.get(id) !== null));
+      const relief = st.layers.topography && TOPOGRAPHY.has(id);
+      topo.want(id, m.visible && relief && wantTexture(px, topo.get(id) !== null));
+      const held = maps.get(id) !== null;
+      maps.want(id, m.visible && st.layers.textures && !(relief && topo.get(id)) && wantTexture(px, held));
       const mat = m.material;
       if (mat instanceof MeshLambertMaterial) {
-        const map = st.layers.textures ? maps.get(id) : null;
+        const map = (relief ? topo.get(id) : null) ?? (st.layers.textures ? maps.get(id) : null);
         if (mat.map !== map) {
           mat.map = map;
           mat.color.copy(map ? white : plain[i]!);
@@ -178,6 +187,8 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
     // For e2e specs: which bodies have their map in.
     const held = maps.held().join(",");
     if (canvas.dataset.surfaces !== held) canvas.dataset.surfaces = held;
+    const reliefs = topo.held().join(",");
+    if (canvas.dataset.topography !== reliefs) canvas.dataset.topography = reliefs;
   }, PRIORITY.objects);
 
   return (

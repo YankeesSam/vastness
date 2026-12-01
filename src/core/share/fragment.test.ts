@@ -25,6 +25,10 @@ const view: ViewFragment = {
     spaceweather: false,
     comets: false,
     dwarfs: false,
+    moons: false,
+    names: false,
+    topography: false,
+    smallbodies: false,
   },
 };
 
@@ -76,6 +80,10 @@ describe("view fragment", () => {
         spaceweather: false,
         comets: false,
         dwarfs: false,
+        moons: false,
+        names: false,
+        topography: false,
+        smallbodies: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -94,7 +102,17 @@ describe("view fragment", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      moons: false,
+      names: false,
+      topography: false,
+      smallbodies: false,
     });
+  });
+
+  it("VN-UI-002: a link with every layer on keeps them all (more than ten letters)", () => {
+    const all = Object.fromEntries(Object.keys(view.layers).map((k) => [k, true])) as typeof view.layers;
+    expect(Object.keys(all).length).toBeGreaterThan(10);
+    expect(decodeFragment(encodeFragment({ ...view, layers: all }), known).layers).toEqual(all);
   });
 
   it("VN-SCN-008: the dwarf planets layer is f; links made before it open with it off", () => {

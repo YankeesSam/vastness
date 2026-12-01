@@ -10,6 +10,7 @@ import { canonicalQuery } from "./horizons.ts";
 import {
   CREDIT,
   generate,
+  mergeFiles,
   horizonsCommand,
   stableStringify,
   writeOutputs,
@@ -172,6 +173,7 @@ describe("npm run ephem (T-018)", () => {
       "301/2001.bin",
       "399/2000.bin",
       "399/2001.bin",
+      "index.json",
       "manifest.json",
     ]);
     const out = new Float64Array(6);
@@ -304,6 +306,36 @@ describe("npm run ephem (T-018)", () => {
     expect(horizonsCommand({ id: 20136199, designation: "136199" })).toBe("136199;");
     expect(horizonsCommand({ id: 1000036, designation: "1P" })).toBe("DES=1P;CAP;NOFRAG");
     expect(horizonsCommand({ id: 999 })).toBe("999");
+  });
+
+  it("T-114, VN-PRF-004: index.json holds what the app reads of the manifest, without the provenance", async () => {
+    const files = await generate({ bodies: SMALL, client: new FakeClient(), only: [10, 399, 301] });
+    const m = manifestOf(files);
+    const text = new TextDecoder().decode(files.get("index.json")!);
+    const index = JSON.parse(text) as { objects: Array<Record<string, unknown>> };
+    expect(index.objects.map((o) => o.id)).toEqual(m.objects.map((o) => o.id));
+    expect(text).not.toMatch(/sha256|query|retrieved|max_error_km|start_tdb/);
+    for (const [i, o] of m.objects.entries()) {
+      const x = index.objects[i]! as { center?: number; chunks?: Array<{ file: string; coverage: unknown }> };
+      expect(x.center).toBe(o.center);
+      expect(x.chunks?.map((c) => c.file)).toEqual(o.chunks?.map((c) => c.file));
+      for (const [k, c] of (o.chunks ?? []).entries()) {
+        const cov = c.coverage as { start: number; end: number };
+        expect(x.chunks![k]!.coverage).toEqual({ start: cov.start, end: cov.end });
+      }
+    }
+  });
+
+  it("T-114, VN-GEN-010: a partial run merged into a whole run gives the whole run's files byte for byte", async () => {
+    const whole = await generate({ bodies: SMALL, client: new FakeClient(), only: [10, 301, 399] });
+    const rest = await generate({ bodies: SMALL, client: new FakeClient(), only: [10, 399] });
+    const part = await generate({ bodies: SMALL, client: new FakeClient(), only: [301] });
+    const merged = mergeFiles(JSON.parse(new TextDecoder().decode(rest.get("manifest.json")!)), part);
+    for (const k of ["manifest.json", "index.json"])
+      expect(new TextDecoder().decode(merged.get(k)!)).toBe(new TextDecoder().decode(whole.get(k)!));
+    const own = [...merged.keys()].filter((k) => k.endsWith(".bin"));
+    expect(own.length).toBeGreaterThan(0);
+    for (const k of own) expect([...merged.get(k)!]).toEqual([...whole.get(k)!]);
   });
 
   it("VN-GEN-010: writeOutputs writes every file and removes stale chunks", () => {

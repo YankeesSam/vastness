@@ -1,9 +1,8 @@
-# Context (session 23, T-114)
+# Context (session 24, T-096)
 
 - agent/STATE.md
 - agent/PLAN.md
-- data/moons.json
-- src/app/assets/loader.ts
-- src/core/scale/mapping.ts
-- src/scene/bodies/Bodies.tsx
-- src/core/ephem/ephemeris.ts
+- src/scene/spacecraft/Model.tsx
+- src/scene/spacecraft/model.ts
+- tools/topo/build.ts
+- docs/DATA_SOURCES.md

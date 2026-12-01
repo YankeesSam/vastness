@@ -106,6 +106,8 @@ Spacecraft chunk files start at the coverage start (`<id>/<year of start>.bin`) 
 
 Before fitting, the pipeline checks that the response's target, centre, frame (Ecliptic of J2000.0) and time scale (TDB) are what was asked for, and that the records run from the chunk start to its end at the requested step; anything else stops the run.
 
+`public/ephem/index.json` (T-114) is written with it: per object the ID, name, centre, chunk files with their coverage, size and centre, and the illustrative edges, one object per line, without the provenance. The app reads only this (about 18 KB compressed against 149 KB for the manifest). `npm run ephem -- --only=<ids> --merge` runs some objects and puts them into the existing files, giving what a whole run would (VN-GEN-010).
+
 ## Fitting method
 
 1. Sample the object from Horizons (geometric state vectors, TDB) over each chunk at `step_hours` (a divisor of 12 h, so every chunk has an even number of intervals). Even-indexed samples are fitted; odd-indexed ones, the midpoints, are held out.

@@ -65,6 +65,20 @@ export function About({ onClose }: { onClose: () => void }) {
           data. Body orientation from the IAU WGCCRE 2015 rotation models (Archinal et al. 2018).
         </p>
         <p>
+          Small-body orbits from <a href="https://www.minorplanetcenter.org/iau/MPCORB/MPCORB.DAT">MPCORB</a>, provided
+          by the International Astronomical Union&apos;s Minor Planet Center (
+          <a href="smallbodies/MPCORB-HEADER.txt">its header and terms</a>).
+        </p>
+        <p>
+          Topography: Mercury MESSENGER global DEM (USGS Astrogeology, NASA/JHUAPL/ASU); Venus Magellan GTDR
+          (NASA/JPL/MIT, USGS Astrogeology); Moon LRO LOLA and Mars MGS MOLA (NASA/GSFC, PDS Geosciences Node); Earth
+          ETOPO 2022 (NOAA National Centers for Environmental Information).
+        </p>
+        <p>
+          Surface names from the <a href="https://planetarynames.wr.usgs.gov/">Gazetteer of Planetary Nomenclature</a>{" "}
+          (IAU Working Group for Planetary System Nomenclature and USGS).
+        </p>
+        <p>
           Space weather: CMEs, storms and shocks from NASA DONKI (Community Coordinated Modeling Center, NASA GSFC); CME
           mass and energy from the SOHO/LASCO CME catalog (CDAW Data Center, NASA and The Catholic University of
           America, with the Naval Research Laboratory; SOHO is an ESA and NASA project); solar wind and Kp from NOAA
