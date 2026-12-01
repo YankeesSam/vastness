@@ -17,12 +17,12 @@ do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, testdata, .cache, dist
-tests: pass (vitest 605; e2e 81/81 with --workers=2, D-008 at the default 4; ephem:check 61/61; check-ids 106; typecheck, prettier, check-deps, check-size 419 KB clean)
-commit: pending
-push: pending
+tests: pass (vitest 606; e2e 81/81 with --workers=2, D-008 at the default 4; ephem:check 61/61; check-ids 106; typecheck, prettier, check-deps, check-size 419 KB clean)
+commit: 9a274b2
+push: ok
 notes:
   - Session 23 was a user-asked batch of four tasks around bodies and surfaces. No screenshot baseline changed; every new layer is off by default.
-  - The app now loads ephem/index.json, not manifest.json; both are written by npm run ephem. The merged Charon output was still being compared with a whole offline run at commit time.
+  - The app now loads ephem/index.json, not manifest.json; both are written by npm run ephem. A whole offline run matches public/ephem in all 1860 files except index.json, which differed only in key order (merge vs fresh); the writer is fixed (D-010, after 9a274b2) and reproduces the committed index.json from both, so a further whole run was not repeated.
   - Saturn's exaggerated zone now reaches its ring edge (clearKm), so spacecraft near Saturn (Cassini) are also pushed clear of the drawn rings.
   - Share links dropped the layer list when more than ten layers were on (the pattern allowed 10 letters); fixed, with a test.
   - .cache/topo holds 650 MB and .cache/mpc 95 MB of source files; both tools run --offline from them. A tool run needs the Playwright Chromium for topo only.

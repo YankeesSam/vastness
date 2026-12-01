@@ -10,6 +10,7 @@ import { canonicalQuery } from "./horizons.ts";
 import {
   CREDIT,
   generate,
+  ephemIndex,
   mergeFiles,
   horizonsCommand,
   stableStringify,
@@ -336,6 +337,14 @@ describe("npm run ephem (T-018)", () => {
     const own = [...merged.keys()].filter((k) => k.endsWith(".bin"));
     expect(own.length).toBeGreaterThan(0);
     for (const k of own) expect([...merged.get(k)!]).toEqual([...whole.get(k)!]);
+  });
+
+  it("VN-GEN-010: index.json does not depend on the key order of the manifest objects (a merge reads them sorted)", () => {
+    const manifest = {
+      objects: [{ name: "X", id: 1, illustrative: { after: { t: 1, mu: 2, elements: [6, 5, 4, 3, 2, 1] } } }],
+    } as unknown as Parameters<typeof ephemIndex>[0];
+    const reread = JSON.parse(stableStringify(manifest)) as Parameters<typeof ephemIndex>[0];
+    expect(ephemIndex(manifest)).toBe(ephemIndex(reread));
   });
 
   it("VN-GEN-010: writeOutputs writes every file and removes stale chunks", () => {

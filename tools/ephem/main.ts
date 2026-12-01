@@ -394,7 +394,9 @@ function setManifest(files: Map<string, Uint8Array>, manifest: unknown): void {
  * sorted keys. The provenance (queries, hashes, errors) stays in manifest.json, which the app does not download.
  */
 export function ephemIndex(manifest: { objects: ManifestObject[] }): string {
-  const lines = manifest.objects.map((o) =>
+  // Read back sorted, so a fresh run and a merge (which reads manifest.json) write the same bytes (VN-GEN-010).
+  const sorted = JSON.parse(stableStringify(manifest)) as { objects: ManifestObject[] };
+  const lines = sorted.objects.map((o) =>
     JSON.stringify({
       ...(o.center === undefined ? {} : { center: o.center }),
       ...(o.chunks === undefined
