@@ -3,11 +3,11 @@ project: vastness
 milestone: M7
 phase: 7
 status: ready
-active_task_id: T-096
-active_task: "T-096 real spacecraft models from NASA 3D Resources (ESA for JUICE), reduced at build time, loaded in range"
+active_task_id: T-106
+active_task: "T-106 SPICE C-kernel attitude: CK reader, quaternion tracks, models turn by it"
 next_skill: vastness-execute
-session: 23
-updated: 2026-12-01T17:20:00-05:00
+session: 24
+updated: 2026-12-01T17:50:00-05:00
 branch: main
 last_commit: 742e9ba
 push: ok

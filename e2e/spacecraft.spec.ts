@@ -6,6 +6,11 @@ test.describe("spacecraft model", () => {
   test("VN-CAT-006: none at the default view; flying to JWST draws its model", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    const models: string[] = [];
+    page.on("request", (r) => {
+      const m = r.url().match(/\/models\/(.+)$/);
+      if (m) models.push(m[1]!);
+    });
     await page.goto("./?t=2026-01-01T00:00:00Z");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
@@ -15,7 +20,31 @@ test.describe("spacecraft model", () => {
     await search.press("Enter");
     await expect(canvas).toHaveAttribute("data-models", "James Webb Space Telescope", { timeout: 10_000 });
     await page.waitForTimeout(4500); // the fly-to settles (under 4 s, VN-CAM-002)
+    // T-096: its published model replaces the generic one, and nothing else was fetched
+    await expect(canvas).toHaveAttribute("data-real-models", "James Webb Space Telescope", { timeout: 20_000 });
+    expect(models).toEqual(["jwst.glb"]);
     await page.screenshot({ path: test.info().outputPath("jwst-model.png") });
+    expect(errors).toEqual([]);
+  });
+
+  test("VN-CAT-006: a textured model is drawn, released out of range; a spacecraft without one stays generic", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("./?t=2026-01-01T00:00:00Z");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("searchbox", { name: "Search objects" });
+    await search.fill("clipper");
+    await search.press("Enter");
+    await expect(canvas).toHaveAttribute("data-real-models", "Europa Clipper", { timeout: 20_000 });
+    await page.waitForTimeout(4500);
+    await page.screenshot({ path: test.info().outputPath("clipper-model.png") });
+    await search.fill("psyche");
+    await search.press("Enter");
+    await expect(canvas).toHaveAttribute("data-models", "Psyche", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-real-models", "");
     expect(errors).toEqual([]);
   });
 });

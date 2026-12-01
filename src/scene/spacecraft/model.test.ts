@@ -30,6 +30,12 @@ describe("spacecraft model sizing", () => {
     }
   });
 
+  it("VN-CAT-006: a spacecraft with a published model has that model's true size", () => {
+    expect(drawnRadiusKm(0.1, FOV, H, 0.015)).toBe(0.015);
+    expect(drawnRadiusKm(50_000, FOV, H, 0.015)).toBe(0.015);
+    expect(drawnRadiusKm(1_000, FOV, H, 0.015)).toBe(drawnRadiusKm(1_000, FOV, H)); // the icon
+  });
+
   it("VN-CAT-006: close up the true size wins over the icon size", () => {
     expect(drawnRadiusKm(0.02, FOV, H)).toBe(SPACECRAFT_RADIUS_KM); // the fly-to framing distance
   });

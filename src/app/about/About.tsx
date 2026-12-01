@@ -75,6 +75,10 @@ export function About({ onClose }: { onClose: () => void }) {
           ETOPO 2022 (NOAA National Centers for Environmental Information).
         </p>
         <p>
+          Spacecraft models from <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources</a> (NASA and its
+          contributors), reduced for this app; attitudes are conventional, not measured.
+        </p>
+        <p>
           Surface names from the <a href="https://planetarynames.wr.usgs.gov/">Gazetteer of Planetary Nomenclature</a>{" "}
           (IAU Working Group for Planetary System Nomenclature and USGS).
         </p>

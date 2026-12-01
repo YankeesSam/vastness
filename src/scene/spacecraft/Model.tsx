@@ -5,6 +5,7 @@ import {
   BufferGeometry,
   CylinderGeometry,
   Group,
+  Matrix4,
   Mesh,
   MeshLambertMaterial,
   PerspectiveCamera,
@@ -14,18 +15,27 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { viewStore } from "../../app/store/view";
 import { CATALOG_BY_ID } from "../../app/catalog";
 import type { BodyFrame } from "../bodies/Bodies";
-import { SCENE_OBJECTS } from "../bodies/positions";
+import { objectIndex, SCENE_OBJECTS } from "../bodies/positions";
 import { colourOf } from "../colours";
 import { toCamera } from "../origin";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
+import { attitude } from "./attitude";
+import { CRAFT_MODELS, type Target } from "./catalog";
+import { attach, CraftModelLoader, type LoadedModel } from "./loader";
 import { drawnRadiusKm, modelShown } from "./model";
 
-// VN-CAT-006: a simple generic spacecraft (a bus in the catalog colour, two solar panels, a dish) drawn within
-// 10,000 km of the camera, sized by drawnRadiusKm and turned so its panels face the Sun. One mesh per spacecraft,
-// hidden beyond range (no draw call); data-models on the canvas lists the names drawn, for e2e specs.
+// VN-CAT-006, T-096: within 10,000 km of the camera a spacecraft is drawn as its published model (data/models.json),
+// loaded when it comes in range and turned to its conventional attitude; until it is in, and where there is none, as a
+// simple generic spacecraft (a bus in the catalog colour, two solar panels, a dish) with its panels to the Sun. Both
+// are sized by drawnRadiusKm and hidden beyond range (no draw call). On the canvas, for e2e specs: data-models lists
+// the names drawn, data-real-models those drawn as their published model.
 
-const CRAFT = SCENE_OBJECTS.map((o, i) => ({ ...o, i })).filter((o) => o.kind === "spacecraft");
+const CRAFT = SCENE_OBJECTS.map((o, i) => ({ ...o, i, model: CRAFT_MODELS.get(o.id) ?? null })).filter(
+  (o) => o.kind === "spacecraft",
+);
+const SUN = objectIndex(10);
+const EARTH = objectIndex(399);
 
 /** Unit model: bounding radius 1, panels in the x-y plane (facing +z), dish on -z. Group 0 bus and dish, 1 panels. */
 function unitGeometry(): BufferGeometry {
@@ -46,8 +56,11 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
   const camera = useThree((s) => s.camera);
   const canvas = useThree((s) => s.gl.domElement);
   const size = useThree((s) => s.size);
+  const invalidate = useThree((s) => s.invalidate);
+  const loader = useMemo(() => new CraftModelLoader(() => invalidate()), [invalidate]);
+  useEffect(() => () => loader.dispose(), [loader]);
 
-  const { group, meshes, geometry, materials } = useMemo(() => {
+  const { group, meshes, real, geometry, materials } = useMemo(() => {
     const geometry = unitGeometry();
     const panels = new MeshLambertMaterial({ color: "#2a3f6b" });
     const buses = CRAFT.map(
@@ -62,7 +75,13 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
       group.add(m);
       return m;
     });
-    return { group, meshes, geometry, materials: [...buses, panels] };
+    const real = CRAFT.map(() => {
+      const g = new Group();
+      g.visible = false;
+      group.add(g);
+      return { group: g, model: null as LoadedModel | null };
+    });
+    return { group, meshes, real, geometry, materials: [...buses, panels] };
   }, []);
   useEffect(
     () => () => {
@@ -72,22 +91,35 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
     [geometry, materials],
   );
 
-  const scratch = useMemo(
-    () => ({ rel: new Float64Array(3), sun: new Float64Array(3), look: new Vector3(), shown: "" }),
-    [],
-  );
+  const scratch = useMemo(() => {
+    const dir = { sun: new Float64Array(3), earth: new Float64Array(3), north: Float64Array.of(0, 1, 0) };
+    return {
+      rel: new Float64Array(3),
+      sun: new Float64Array(3),
+      look: new Vector3(),
+      turn: new Matrix4(),
+      dir: dir satisfies Record<Target, Float64Array>,
+      shown: "",
+      shownReal: "",
+    };
+  }, []);
 
   useFrame(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
     const on = viewStore.getState().layers.markers;
     const fov = (camera.fov * Math.PI) / 180;
-    const sunOk = frame.ok[0] === 1;
-    if (sunOk) toCamera(frame.world, rig.cam, scratch.sun, 0);
+    const sunOk = frame.ok[SUN] === 1;
+    if (sunOk) toCamera(frame.world, rig.cam, scratch.sun, 3 * SUN);
+    const { dir } = scratch;
     let names = "";
+    let realNames = "";
+    loader.begin();
     for (let k = 0; k < CRAFT.length; k++) {
       const c = CRAFT[k]!;
       const m = meshes[k]!;
+      const r = real[k]!;
       m.visible = false;
+      r.group.visible = false;
       // VN-EPH-011: no model on an illustrative orbit; the marker and its label say what it is.
       if (!on || !frame.ok[c.i] || frame.illustrative[c.i]) continue;
       toCamera(frame.world, rig.cam, scratch.rel, 3 * c.i);
@@ -96,15 +128,52 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
       const z = scratch.rel[2]!;
       const d = Math.hypot(x, y, z);
       if (!modelShown(d)) continue;
+      const radius = drawnRadiusKm(d, fov, size.height, c.radiusKm);
+      names += names ? `,${c.name}` : c.name;
+      if (c.model) {
+        loader.want(c.model);
+        const loaded = loader.get(c.model);
+        if (loaded !== r.model) {
+          r.group.clear();
+          r.model = loaded;
+          if (loaded) attach(r.group, loaded);
+        }
+      }
+      if (c.model && r.model) {
+        r.group.visible = true;
+        r.group.position.set(x, y, z);
+        r.group.scale.setScalar(radius);
+        for (let a = 0; a < 3; a++) {
+          const here = frame.world[3 * c.i + a]!;
+          if (sunOk) dir.sun[a] = frame.world[3 * SUN + a]! - here;
+          if (frame.ok[EARTH]) dir.earth[a] = frame.world[3 * EARTH + a]! - here;
+        }
+        const { primary, secondary } = c.model;
+        const e = scratch.turn.elements;
+        if (attitude(primary.axis, secondary.axis, dir[primary.target], dir[secondary.target], e))
+          r.group.quaternion.setFromRotationMatrix(scratch.turn);
+        realNames += realNames ? `,${c.name}` : c.name;
+        continue;
+      }
       m.visible = true;
       m.position.set(x, y, z);
-      m.scale.setScalar(drawnRadiusKm(d, fov, size.height));
+      m.scale.setScalar(radius);
       if (sunOk) m.lookAt(scratch.look.set(scratch.sun[0]!, scratch.sun[1]!, scratch.sun[2]!));
-      names += names ? `,${c.name}` : c.name;
     }
+    loader.sweep((gone) => {
+      for (const r of real)
+        if (r.model === gone) {
+          r.group.clear();
+          r.model = null;
+        }
+    });
     if (names !== scratch.shown || canvas.dataset.models === undefined) {
       scratch.shown = names;
       canvas.dataset.models = names;
+    }
+    if (realNames !== scratch.shownReal || canvas.dataset.realModels === undefined) {
+      scratch.shownReal = realNames;
+      canvas.dataset.realModels = realNames;
     }
   }, PRIORITY.objects);
 

@@ -4,9 +4,10 @@ import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
 import { moonParent } from "../../core/moons";
 import { mapBodies, mapSmall, moonRadius, scaleTable } from "../../core/scale/mapping";
+import { CRAFT_MODELS } from "../spacecraft/catalog";
 
 // VN-SCN-001, VN-CAT-006: the objects in the scene and their float64 world positions (scene frame, km) for a time.
-// Bodies come first (drawn as spheres, in DRAWN_BODIES order), then the catalog's spacecraft (markers only), then its
+// Bodies come first (drawn as spheres, in DRAWN_BODIES order), then the catalog's spacecraft (markers, and models up close), then its
 // dwarf planets and major moons (markers and spheres, VN-SCN-008), its comets (markers and tails, VN-EXT-015), then its Earth satellites (markers near Earth, VN-CAT-007).
 
 /** Sun, planets in order from the Sun, the Moon after Earth. */
@@ -17,7 +18,7 @@ export const DRAWN_BODIES: readonly Body[] = [10, 199, 299, 399, 301, 499, 599, 
 /** VN-SCL-002: the scale table for DRAWN_BODIES, in the same order. */
 export const SCALE_TABLE = scaleTable(DRAWN_BODIES.map((b) => b.horizonsId as BodyId));
 
-/** A spacecraft's nominal size for the camera (closest approach, framing), km. Models are T-044. */
+/** A spacecraft's nominal size for the camera (closest approach, framing), km, where no published model gives it. */
 export const SPACECRAFT_RADIUS_KM = 0.005;
 
 /** A comet nucleus's nominal radius for the camera, km (nuclei are about 1 to 30 km). */
@@ -34,7 +35,12 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
   ...DRAWN_BODIES.map((b) => ({ id: b.horizonsId, name: b.name, radiusKm: b.radiusKm, kind: "body" as const })),
   ...CATALOG.objects
     .filter((o) => o.type === "spacecraft")
-    .map((o) => ({ id: o.id, name: o.name, radiusKm: SPACECRAFT_RADIUS_KM, kind: "spacecraft" as const })),
+    .map((o) => ({
+      id: o.id,
+      name: o.name,
+      radiusKm: CRAFT_MODELS.get(o.id)?.radiusKm ?? SPACECRAFT_RADIUS_KM,
+      kind: "spacecraft" as const,
+    })),
   ...CATALOG.objects
     .filter((o) => o.type === "dwarf")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km ?? COMET_RADIUS_KM, kind: "dwarf" as const })),

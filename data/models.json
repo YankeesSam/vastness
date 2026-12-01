@@ -1,0 +1,439 @@
+{
+  "licence": "NASA 3D Resources: free and without copyright; NASA media usage guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/)",
+  "models": {
+    "cassini": {
+      "bytes": 762420,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "cassini.glb",
+      "ids": [
+        -82
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Cassini-Huygens%20(A)",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 10.687,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "f7e3a1eedb1e7d26c4360fa9ce86dafc399ca1be52996c9ed43d0fac8be08472",
+      "size_m": [
+        17.983,
+        11.663,
+        13.106
+      ],
+      "source_sha256": "f8bc110e23821021e99b88634843449cc8e98d86d0d8561c612c1cf0404e64e7",
+      "triangles": 25724,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Cassini-Huygens%20(A)/Cassini-Huygens%20(A).glb"
+    },
+    "europa-clipper": {
+      "bytes": 870884,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "europa-clipper.glb",
+      "ids": [
+        -159
+      ],
+      "page": "https://science.nasa.gov/resource/europa-clipper-3d-model/",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "sun"
+      },
+      "radius_m": 15.429,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "target": "earth"
+      },
+      "sha256": "70e07f01d84dfb2ceb3776569ee57bf5ec699183fbaf979d5004c6d39d9b9655",
+      "size_m": [
+        30.5,
+        11.253,
+        18.003
+      ],
+      "source_sha256": "a3f5e4533b31bf4bb25f4332f6879055dfd744f3ff9add23bfa9bdfbefd4f7fe",
+      "triangles": 16567,
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/clipper_spacecraft.glb"
+    },
+    "galileo": {
+      "bytes": 260432,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "galileo.glb",
+      "ids": [
+        -77
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Galileo",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "earth"
+      },
+      "radius_m": 10.723,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "f9f4d81738c4d339169e8c3b32bb92a697766c90a040623987f56b6d2d5f575e",
+      "size_m": [
+        11.478,
+        13.732,
+        8.679
+      ],
+      "source_sha256": "d192caaa4973c99187aadf9d4758ac286c564e7edb4d15305787579476eba2f7",
+      "triangles": 13401,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Galileo/Galileo.glb"
+    },
+    "juno": {
+      "bytes": 874116,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "juno.glb",
+      "ids": [
+        -61
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Juno%20(A)",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 11.622,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "0a2b8324a72ca1dbc08a16cd3e430c1e0629cb615f3a1190e806fdd9aa72a513",
+      "size_m": [
+        17.655,
+        4.251,
+        18.543
+      ],
+      "source_sha256": "13f6bd48ff830a1890b21ef6e0182bb1043926feebb77af9733e7374b050367a",
+      "triangles": 16392,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Juno%20(A)/Juno%20(A).glb"
+    },
+    "jwst": {
+      "bytes": 915864,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "jwst.glb",
+      "ids": [
+        -170
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/James%20Webb%20Space%20Telescope%20(B)",
+      "primary": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "target": "sun"
+      },
+      "radius_m": 11.456,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "1b4ce6b6dc73b4c41b9849bc3ac7a917c0ff2969afc1e4eac8b1adb8b13a6482",
+      "size_m": [
+        12.871,
+        11.257,
+        20.996
+      ],
+      "source_sha256": "4958e61e5a564f2efcc32cd516b9d36ea0b9bc644f64dbcfe182ce8a422ae526",
+      "triangles": 29994,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/James%20Webb%20Space%20Telescope%20(B)/James%20Webb%20Space%20Telescope%20(B).glb"
+    },
+    "lro": {
+      "bytes": 331984,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "lro.glb",
+      "ids": [
+        -85
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(B)",
+      "primary": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "target": "sun"
+      },
+      "radius_m": 3.67,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "target": "earth"
+      },
+      "sha256": "bd1a30f162f22ca6c315629b312d154e0240296249b71ed5f14269faedb3dfaa",
+      "size_m": [
+        5.446,
+        3.663,
+        5.505
+      ],
+      "source_sha256": "c868a65e36ed293476be3d05e7e60968778c5cf4b2a7aba8859fcc20242a0612",
+      "triangles": 8130,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(B)/Lunar%20Reconnaissance%20Orbiter%20(B).glb"
+    },
+    "new-horizons": {
+      "bytes": 287956,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "new-horizons.glb",
+      "ids": [
+        -98
+      ],
+      "page": "https://science.nasa.gov/resource/new-horizons-3d-model/",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 2.224,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "69fa4f9e1860f119ccfeb0f5632598f514711ae88e2dc4625711543ac59ac29b",
+      "size_m": [
+        2.775,
+        2.263,
+        3.324
+      ],
+      "source_sha256": "cf152d8cea17c4a83711041cb0d29ca1d980bfafa084ada2656569ea92cdd73f",
+      "triangles": 8268,
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/New_Horizons.glb"
+    },
+    "osiris-apex": {
+      "bytes": 846572,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "osiris-apex.glb",
+      "ids": [
+        -64
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Origins%2C%20Spectral%20Interpretation%2C%20Resource%20Identification%2C%20and%20Security%20-%20Regolith%20Explorer%20(OSIRIS-REx)",
+      "primary": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "target": "sun"
+      },
+      "radius_m": 3.264,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "target": "earth"
+      },
+      "sha256": "52863127afb1a7fb89dfcf36cb2debd498d69d73673b0c45182c90dc56159011",
+      "size_m": [
+        2.456,
+        2.149,
+        6.2
+      ],
+      "source_sha256": "ef8e0429ee4dd8e918908923d5efdc6d3576b9216cc8e16533b50dd28c196bca",
+      "triangles": 29962,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Origins%2C%20Spectral%20Interpretation%2C%20Resource%20Identification%2C%20and%20Security%20-%20Regolith%20Explorer%20(OSIRIS-REx)/OSIRIS-REx.glb"
+    },
+    "parker": {
+      "bytes": 994312,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "parker.glb",
+      "ids": [
+        -96
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Parker%20Solar%20Probe",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "target": "sun"
+      },
+      "radius_m": 5.321,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "cf77227c1c2d73239c3f12b83d571ee68546b8f1cb1b2c41d975b4f277f6c215",
+      "size_m": [
+        5.748,
+        5.263,
+        6.611
+      ],
+      "source_sha256": "4d26e84efd29a78c5d07e474f6272bb111668b58da5a7555e305a65c72ddb1c5",
+      "triangles": 25495,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Parker%20Solar%20Probe/Parker%20Solar%20Probe.glb"
+    },
+    "pioneer": {
+      "bytes": 328060,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "pioneer.glb",
+      "ids": [
+        -23,
+        -24
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Pioneer%2010",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "target": "earth"
+      },
+      "radius_m": 6.821,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "a1b2ac1f1baf85451b35e327a23d598ff03584f336bdfdb3886095dba891cd52",
+      "size_m": [
+        4.516,
+        8.247,
+        2.541
+      ],
+      "source_sha256": "81443a7fa01cca0dda878cd27692b3307f9c332c4eb8e55a844499d7b350573c",
+      "triangles": 8184,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Pioneer%2010/Pioneer%2010.glb"
+    },
+    "rosetta": {
+      "bytes": 657372,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "rosetta.glb",
+      "ids": [
+        -226
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Rosetta",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "sun"
+      },
+      "radius_m": 16.04,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "b66807c30fc396c6bdd40e97e9ba75650109cb263020754473fc47840456265a",
+      "size_m": [
+        31.959,
+        6.922,
+        4.555
+      ],
+      "source_sha256": "92b3a6a2a24b4fce0ea1ba1ecc9b47d699a396422d096ef9e21b9ba97a5125c4",
+      "triangles": 17418,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Rosetta/Rosetta.glb"
+    },
+    "voyager": {
+      "bytes": 877280,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "voyager.glb",
+      "ids": [
+        -31,
+        -32
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Voyager%20Probe%20(B)",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 13.972,
+      "retrieved": "2026-12-01",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "ab2362cc306d899dfddb0c54a0319f4c7e4e4a6917f855cfbc9595a37d183347",
+      "size_m": [
+        7.447,
+        10.603,
+        16.243
+      ],
+      "source_sha256": "bd86ded828dd3f459293aee4ffc3cd0998d8db67439317c8299650a1174c3289",
+      "triangles": 20374,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Voyager%20Probe%20(B)/Voyager%20Probe%20(B).glb"
+    }
+  }
+}

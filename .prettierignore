@@ -21,3 +21,4 @@ test-results/
 .claude/
 public/names/
 data/topo.json
+data/models.json

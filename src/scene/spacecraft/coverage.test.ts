@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG } from "../../app/catalog";
 import { parseUtc } from "../../core/time/scales";
+import { CRAFT_MODELS } from "./catalog";
 import { SCENE_OBJECTS, DRAWN_BODIES, SPACECRAFT_RADIUS_KM } from "../bodies/positions";
 import { coverageState, reasonText } from "./coverage";
 
@@ -69,6 +70,6 @@ describe("spacecraft coverage", () => {
         .map((o) => o.id)
         .sort(),
     );
-    for (const c of craft) expect(c.radiusKm).toBe(SPACECRAFT_RADIUS_KM);
+    for (const c of craft) expect(c.radiusKm).toBe(CRAFT_MODELS.get(c.id)?.radiusKm ?? SPACECRAFT_RADIUS_KM);
   });
 });
