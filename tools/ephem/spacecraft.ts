@@ -18,6 +18,8 @@ export interface SpacecraftSpec {
   name: string;
   /** Centre the states are relative to (default 10, the Sun); orbiters use their parent (VN-EPH-009). */
   center?: number;
+  /** T-113: fit only up to this epoch (TDB s since J2000): an orbiter's heliocentric cruise, its parent years after. */
+  until?: number;
 }
 
 /** Sample steps in minutes, coarse to fine; each divides the one before. The last is the step limit. */
@@ -468,13 +470,14 @@ async function fitAcrossJumps(
   };
 }
 
-/** Samples (a, b) at GAP_INTERVALS equal intervals (Horizons STEP_SIZE as a count). */
+/** Samples (a, b) at `n` equal intervals (Horizons STEP_SIZE as a count; default GAP_INTERVALS). */
 export async function fetchGap(
   client: Fetcher,
   sc: SpacecraftSpec,
   a: number,
   b: number,
   acc: Fetched,
+  n = GAP_INTERVALS,
 ): Promise<Sample[]> {
   const res = await client.get(
     vectorParams({
@@ -482,17 +485,17 @@ export async function fetchGap(
       center: `500@${sc.center ?? 10}`,
       start: tdbText(a),
       stop: tdbText(b),
-      step: String(GAP_INTERVALS),
+      step: String(n),
     }),
   );
   acc.requests++;
   const v = parseVectors(res.body, res.query);
-  if (v.records.length !== GAP_INTERVALS + 1) {
-    throw new HorizonsError("format", `expected ${GAP_INTERVALS + 1} gap records, got ${v.records.length}`, res.query);
+  if (v.records.length !== n + 1) {
+    throw new HorizonsError("format", `expected ${n + 1} gap records, got ${v.records.length}`, res.query);
   }
   acc.retrieved.push(res.retrieved);
   acc.sources.add(v.header.source);
-  const h = (b - a) / GAP_INTERVALS;
+  const h = (b - a) / n;
   return v.records.map((r, i) => ({ t: a + i * h, x: r.x, y: r.y, z: r.z, vx: r.vx, vy: r.vy, vz: r.vz }));
 }
 
@@ -571,7 +574,9 @@ export async function generateSpacecraft(
   const objects: unknown[] = [];
   const tol = TOLERANCE_KM.cruise;
   for (const sc of [...o.spacecraft].sort((a, b) => a.id - b.id)) {
-    const cov = await discoverCoverage(o.client, sc.id, o.fromYear, o.toYear);
+    const found = await discoverCoverage(o.client, sc.id, o.fromYear, o.toYear);
+    const cov = sc.until === undefined ? found : { ...found, end: Math.min(found.end, sc.until) };
+    if (!(cov.end > cov.start)) throw new RangeError(`${sc.name}: nothing to fit before ${tdbText(cov.end)}`);
     const acc: Fetched = { samples: [], seams: [], retrieved: [], sources: new Set(), requests: 0 };
     const chunks: unknown[] = [];
     const misses: Miss[] = [];

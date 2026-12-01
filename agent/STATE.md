@@ -3,11 +3,11 @@ project: vastness
 milestone: M7
 phase: 7
 status: ready
-active_task_id: T-097
-active_task: "T-097 LRO whole mission under 5 MB: let a yearly part mix element and position files (format v3 landed, 5.66 MB measured)"
+active_task_id: T-114
+active_task: "T-114 draw the major moons: load the 19 moons' files on demand, spheres and radii, Moons layer, add Charon"
 next_skill: vastness-execute
-session: 21
-updated: 2026-11-28T01:30:00-05:00
+session: 22
+updated: 2026-12-01T01:25:00-05:00
 branch: main
 last_commit: 6335194
 push: ok

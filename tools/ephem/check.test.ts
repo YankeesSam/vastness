@@ -9,6 +9,7 @@ import {
   spacecraftEpochs,
   TLIST_BATCH,
   checkEphemerides,
+  epochCenter,
   formatTable,
   recordReferences,
   referenceEpochs,
@@ -112,6 +113,49 @@ describe("ephem:check (T-019)", () => {
     expect(checkEphemerides(MANIFEST, load, [wrongCentre])[0]!.note).toMatch(/centre 0 is not 10/);
   });
 
+  it("VN-EPH-008, VN-EPH-009: a chunk stored about another centre is compared through both centres (T-113)", () => {
+    // A probe 1000 km ahead of Earth in x, stored heliocentric, framed (and referenced) relative to Earth.
+    const probe = fitAdaptive(
+      samples.map((p) => ({ ...p, x: p.x + 1000 })),
+      { toleranceKm: 10, targetKm: 5 },
+    );
+    const file = writeEphemeris({ objectId: -5, centerId: 10, degree: probe.degree, segments: probe.segments });
+    const manifest: Manifest = {
+      objects: [
+        ...MANIFEST.objects,
+        {
+          id: -5,
+          name: "Probe",
+          center: 399,
+          tolerance_km: 50,
+          chunks: [{ file: "-5/2000.bin", coverage: { start: T0, end: T1 }, center: 10 }],
+        },
+      ],
+    };
+    const ld = (f: string): Uint8Array => (f === "-5/2000.bin" ? file : load(f));
+    const ref: ReferenceFile = {
+      ...reference(INSIDE),
+      id: -5,
+      center: 399,
+      samples: INSIDE.map((jd) => ({ jd, t: secondsFromJdText(jd), x: 1000, y: 0, z: 0 })),
+    };
+    const row = checkEphemerides(manifest, ld, [reference(INSIDE), ref]).find((r) => r.id === -5)!;
+    expect(row).toMatchObject({ checked: 3, uncovered: 0, pass: true });
+    expect(row.maxErrorKm).toBeLessThan(20); // the two fits' errors at most
+    const off = { ...ref, samples: ref.samples.map((x) => ({ ...x, x: 0 })) };
+    expect(checkEphemerides(manifest, ld, [off]).find((r) => r.id === -5)!.maxErrorKm).toBeGreaterThan(980);
+    // T-113: a sample about the chunk's own centre is compared with the chunk as stored, with no other file between.
+    // Horizons' Saturn-centred and Sun-centred Cassini differ by 700 km before 2001: only the one fitted can agree.
+    const own = {
+      ...ref,
+      samples: reference(INSIDE).samples.map((x) => ({ ...x, x: x.x + 1000, center: 10 })),
+    };
+    const direct = checkEphemerides(manifest, ld, [own]).find((r) => r.id === -5)!;
+    expect(direct).toMatchObject({ checked: 3, uncovered: 0, pass: true });
+    const ownOff = { ...own, samples: own.samples.map((x) => ({ ...x, x: x.x - 1000 })) };
+    expect(checkEphemerides(manifest, ld, [ownOff]).find((r) => r.id === -5)!.pass).toBe(false);
+  });
+
   it("VN-EPH-008: reference epochs are seeded, span the coverage and avoid the fitting grid", () => {
     const a = referenceEpochs(599, 1900, 2100, REFERENCE_EPOCHS);
     expect(referenceEpochs(599, 1900, 2100, REFERENCE_EPOCHS)).toEqual(a);
@@ -134,7 +178,7 @@ describe("ephem:check (T-019)", () => {
     // VN-EPH-008: and every spacecraft in the manifest, at its own epochs (T-038; orbiters T-089).
     const manifest = JSON.parse(readFileSync(new URL("../../public/ephem/manifest.json", import.meta.url), "utf8"));
     const craft = (manifest.objects as Array<{ id: number; kind?: string; center?: number }>).filter(
-      (o) => o.kind === "spacecraft",
+      (o) => o.kind === "spacecraft" || o.kind === "moon",
     );
     const expected = [
       ...bodies.bodies.filter((b) => !b.origin).map((b) => `${b.id}.json`),
@@ -150,6 +194,13 @@ describe("ephem:check (T-019)", () => {
         SPACECRAFT_FLYBY_EPOCHS,
       );
       expect(ref.samples.map((x) => x.jd)).toEqual(jds.map((j) => `${j}000`));
+      // T-113: about the centre of the chunk each epoch falls in.
+      for (const x of ref.samples) {
+        const own = (o as { chunks?: { coverage: { start: number; end: number }; center?: number }[] }).chunks!.find(
+          (c) => x.t >= c.coverage.start && x.t < c.coverage.end,
+        )!.center;
+        expect(x.center).toBe(own === (o.center ?? 10) ? undefined : own);
+      }
     }
     for (const b of bodies.bodies.filter((x) => !x.origin)) {
       const ref = JSON.parse(readFileSync(new URL(`${b.id}.json`, dir), "utf8")) as ReferenceFile;
@@ -161,6 +212,18 @@ describe("ephem:check (T-019)", () => {
       expect(ref.samples.map((s) => s.jd)).toEqual(jds.map((j) => `${j}000`));
       for (const s of ref.samples) expect(s.t).toBe(secondsFromJdText(s.jd));
     }
+  });
+
+  it("VN-EPH-008: epochs in a chunk with a centre of its own are asked about that centre (T-113)", () => {
+    const o = {
+      id: -5,
+      center: 699,
+      chunks: [{ coverage: { start: 0, end: 86400 }, center: 10 }, { coverage: { start: 86400, end: 200000 } }],
+    };
+    const jd = (t: number): string => (2451545 + t / 86400).toFixed(6);
+    expect(epochCenter(o, jd(43200))).toBe(10);
+    expect(epochCenter(o, jd(100000))).toBe(699);
+    expect(epochCenter({ id: -6, center: 10 }, jd(5))).toBe(10);
   });
 
   it("VN-EPH-008: recording asks Horizons for the listed epochs in batches and keeps them in order", async () => {

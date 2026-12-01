@@ -67,7 +67,12 @@ let ready: Promise<Ephemeris> | null = null;
  */
 /** T-107: small-body SPK IDs (comets 1000001 and up) load with the spacecraft, after the first frame. */
 export const SMALL_BODY_MIN_ID = 1_000_000;
-const firstFrame = (id: number): boolean => id > 0 && id < SMALL_BODY_MIN_ID;
+const firstFrame = (id: number): boolean => id > 0 && id < SMALL_BODY_MIN_ID && !isMoon(id);
+/**
+ * T-112: a planet's moon (Horizons x01..x98 for planet x99; not the Moon, 301). Their files are in the manifest but
+ * nothing loads them until the scene draws moons (T-114), so neither the first frame nor the stream asks for them.
+ */
+export const isMoon = (id: number): boolean => id >= 401 && id <= 998 && id % 100 !== 99;
 
 export function preloadEphemeris(t: number): Promise<Ephemeris> {
   ready ??= loadEphemeris().then(async (e) => {
@@ -81,6 +86,6 @@ export function preloadEphemeris(t: number): Promise<Ephemeris> {
 export function streamSpacecraft(e: Ephemeris, t: number): Promise<void> {
   return e.load(
     t,
-    e.ids.filter((id) => !firstFrame(id)),
+    e.ids.filter((id) => !firstFrame(id) && !isMoon(id)),
   );
 }

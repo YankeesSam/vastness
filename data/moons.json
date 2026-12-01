@@ -1,0 +1,26 @@
+{
+  "build_date": "2026-11-26",
+  "window_days": 0,
+  "budget_bytes": 1000000,
+  "orbiters": [
+    { "id": 401, "name": "Phobos", "center": 499, "tolerance": "moon", "kind": "moon", "base_step_min": 5 },
+    { "id": 402, "name": "Deimos", "center": 499, "tolerance": "moon", "kind": "moon", "base_step_min": 20 },
+    { "id": 501, "name": "Io", "center": 599, "tolerance": "moon", "kind": "moon", "base_step_min": 30 },
+    { "id": 502, "name": "Europa", "center": 599, "tolerance": "moon", "kind": "moon", "base_step_min": 60 },
+    { "id": 503, "name": "Ganymede", "center": 599, "tolerance": "moon", "kind": "moon", "base_step_min": 120 },
+    { "id": 504, "name": "Callisto", "center": 599, "tolerance": "moon", "kind": "moon", "base_step_min": 240 },
+    { "id": 601, "name": "Mimas", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 15 },
+    { "id": 602, "name": "Enceladus", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 20 },
+    { "id": 603, "name": "Tethys", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 30 },
+    { "id": 604, "name": "Dione", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 40 },
+    { "id": 605, "name": "Rhea", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 60 },
+    { "id": 606, "name": "Titan", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 240 },
+    { "id": 608, "name": "Iapetus", "center": 699, "tolerance": "moon", "kind": "moon", "base_step_min": 720 },
+    { "id": 701, "name": "Ariel", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 40 },
+    { "id": 702, "name": "Umbriel", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 60 },
+    { "id": 703, "name": "Titania", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 120 },
+    { "id": 704, "name": "Oberon", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 180 },
+    { "id": 705, "name": "Miranda", "center": 799, "tolerance": "moon", "kind": "moon", "base_step_min": 20 },
+    { "id": 801, "name": "Triton", "center": 899, "tolerance": "moon", "kind": "moon", "base_step_min": 90 }
+  ]
+}

@@ -12,6 +12,11 @@ export interface ManifestChunk {
   file: string;
   coverage: { start: number; end: number };
   bytes?: number;
+  /**
+   * T-113: the centre this chunk's states are relative to, when not the object's own (Cassini's cruise is stored
+   * heliocentric, its Saturn years relative to Saturn). The object's `center` stays the one the app frames it by.
+   */
+  center?: number;
 }
 
 export interface ManifestObject {
@@ -45,6 +50,9 @@ interface ChunkSlot {
   end: number;
   bytes: number;
   state: number;
+  /** Index of the body this chunk is relative to (the object's parent unless the chunk names a centre). */
+  parent: number;
+  center: number | undefined;
   data: EphemerisFile | null;
   promise: Promise<void> | null;
   error: unknown;
@@ -59,8 +67,9 @@ interface Body {
   chunks: ChunkSlot[];
   /** Chunk starts, then the last chunk's end: the chunk search table. */
   starts: Float64Array;
-  /** Scratch for composing this body's parent state. */
+  /** Scratch for composing this body's parent state, and for relativeState through a chunk centre. */
   scratch: Float64Array;
+  rel: Float64Array;
   illustrative: Illustrative | undefined;
 }
 
@@ -140,6 +149,8 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
         end: c.coverage.end,
         bytes: c.bytes ?? 0,
         state: EMPTY,
+        parent: -1,
+        center: c.center,
         data: null,
         promise: null,
         error: null,
@@ -161,6 +172,7 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
       chunks,
       starts,
       scratch: new Float64Array(6),
+      rel: new Float64Array(6),
       illustrative: o.illustrative,
     };
   });
@@ -171,15 +183,29 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
     const p = index.get(o.center);
     if (p === undefined) throw new RangeError(`object ${o.id}: centre ${o.center} is not in the manifest`);
     b.parent = p;
-  });
-  // Reject cycles: every chain must reach the origin.
-  bodies.forEach((b) => {
-    let k = 0;
-    for (let p = b.parent; p >= 0; p = bodies[p]!.parent) {
-      if (++k > bodies.length) throw new RangeError(`object ${b.id}: centre chain does not reach the origin`);
+    for (const c of b.chunks) {
+      if (c.center === undefined) c.parent = p;
+      else {
+        const q = index.get(c.center);
+        if (q === undefined)
+          throw new RangeError(`object ${o.id}: chunk ${c.file} centre ${c.center} is not in the manifest`);
+        c.parent = q;
+      }
     }
-    if (!b.origin && b.parent < 0) throw new RangeError(`object ${b.id} has no centre`);
   });
+  // Reject cycles: every chain, through any chunk's centre, must reach the origin.
+  const reaches = new Map<number, boolean>();
+  const visit = (i: number, path: Set<number>): void => {
+    if (reaches.get(i)) return;
+    if (path.has(i)) throw new RangeError(`object ${bodies[i]!.id}: centre chain does not reach the origin`);
+    const b = bodies[i]!;
+    if (!b.origin && b.parent < 0) throw new RangeError(`object ${b.id} has no centre`);
+    path.add(i);
+    for (const p of new Set([b.parent, ...b.chunks.map((c) => c.parent)])) if (p >= 0) visit(p, path);
+    path.delete(i);
+    reaches.set(i, true);
+  };
+  bodies.forEach((_, i) => visit(i, new Set()));
   const ids = bodies.map((b) => b.id);
 
   function body(id: number): Body {
@@ -213,12 +239,14 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
 
   /** Chunks needed for b at t, itself and its parents, into acc. */
   function collect(b: Body, t: number, acc: Set<ChunkSlot>, owners: Map<ChunkSlot, number>): void {
-    for (let x: Body | undefined = b; x && !x.origin; x = x.parent >= 0 ? bodies[x.parent] : undefined) {
+    for (let x: Body | undefined = b; x && !x.origin;) {
       const c = findChunk(x.chunks, t);
+      const p: number = c >= 0 ? x.chunks[c]!.parent : x.parent;
       if (c >= 0) {
         acc.add(x.chunks[c]!);
         owners.set(x.chunks[c]!, x.id);
       }
+      x = p >= 0 ? bodies[p] : undefined;
     }
   }
 
@@ -229,10 +257,13 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
   const clock = new Float64Array(1);
   /** Set while peek runs: missing chunks are not requested. */
   let quiet = false;
+  /** Set by `relative` on "ok": the index of the body the state it wrote is relative to (the chunk's centre). */
+  let relParent = -1;
 
   function relative(b: Body, out: Float64Array, o: number): EvalStatus {
     if (b.origin) {
       for (let k = 0; k < 6; k++) out[o + k] = 0;
+      relParent = -1;
       return "ok";
     }
     const t = clock[0]!;
@@ -251,6 +282,7 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
       if (slot.state === EMPTY && !quiet) requestQuietly(b.id, slot);
       return slot.state === FAILED ? "error" : "loading";
     }
+    relParent = slot.parent;
     const f = slot.data!;
     const t0 = f.t0;
     let s = 0;
@@ -301,11 +333,23 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
     const st = relative(b, out, o);
     if (st !== "ok") return st;
     const tmp = b.scratch;
-    for (let p = b.parent; p >= 0 && !bodies[p]!.origin; p = bodies[p]!.parent) {
+    for (let p = relParent; p >= 0 && !bodies[p]!.origin; p = relParent) {
       const ps = relative(bodies[p]!, tmp, 0);
       if (ps !== "ok") return ps;
       for (let k = 0; k < 6; k++) out[o + k] = out[o + k]! + tmp[k]!;
     }
+    return "ok";
+  }
+
+  /** State relative to the object's own centre, also where a chunk is stored about another one (T-113). */
+  function relativeToCenter(b: Body, out: Float64Array, o: number): EvalStatus {
+    const st = relative(b, out, o);
+    if (st !== "ok" || relParent === b.parent) return st;
+    const s = compose(b, out, o);
+    if (s !== "ok") return s;
+    const p = compose(bodies[b.parent]!, b.rel, 0);
+    if (p !== "ok") return p;
+    for (let k = 0; k < 6; k++) out[o + k] = out[o + k]! - b.rel[k]!;
     return "ok";
   }
 
@@ -336,7 +380,7 @@ export function createEphemeris(manifest: EphemerisManifest, loader: ChunkLoader
     },
     relativeState(id, t, out, offset = 0) {
       clock[0] = t;
-      return relative(body(id), out, offset);
+      return relativeToCenter(body(id), out, offset);
     },
     state(id, t, out, offset = 0) {
       clock[0] = t;

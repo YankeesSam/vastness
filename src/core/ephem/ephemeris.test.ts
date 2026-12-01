@@ -228,6 +228,66 @@ describe("runtime ephemeris: body tree composition", () => {
   });
 });
 
+describe("runtime ephemeris: a chunk with a centre of its own (T-113)", () => {
+  // A probe heliocentric in its cruise chunk [0, 100] and relative to the Moon after it [100, 200].
+  function cruise() {
+    const { manifest, loader: base } = synthetic();
+    const files = new Map<string, Uint8Array>([
+      ["-5/0.bin", linearFile(-5, 10, 0, 100, 500, 400)],
+      ["-5/100.bin", linearFile(-5, 301, 100, 200, 3, 1)],
+    ]);
+    manifest.objects.push({
+      id: -5,
+      name: "Probe",
+      center: 301,
+      chunks: [
+        { file: "-5/0.bin", coverage: { start: 0, end: 100 }, center: 10 },
+        { file: "-5/100.bin", coverage: { start: 100, end: 200 } },
+      ],
+    });
+    const loader: ChunkLoader = async (file) => files.get(file) ?? base(file);
+    return { manifest, loader };
+  }
+
+  it("VN-EPH-009: the cruise chunk is composed from the Sun, the later one through the Moon and Earth", async () => {
+    const { manifest, loader } = cruise();
+    const e = createEphemeris(manifest, loader);
+    expect(e.center(-5)).toBe(301);
+    // The cruise chunk needs no parent chunk; the bound one needs the Moon's and Earth's.
+    expect(e.chunksAt(50, [-5]).map((c) => c.file)).toEqual(["-5/0.bin"]);
+    expect(
+      e
+        .chunksAt(150, [-5])
+        .map((c) => c.file)
+        .sort(),
+    ).toEqual(["-5/100.bin", "301/100.bin", "399/100.bin"]);
+    await e.load(50, [-5]);
+    await e.load(150, [-5]);
+    const out = new Float64Array(6);
+    expect(e.state(-5, 50, out)).toBe("ok");
+    expect(out[0]).toBeCloseTo(700, 9); // 500 + 400 * 0.5, heliocentric as stored
+    expect(out[1]).toBeCloseTo(2, 9);
+    expect(e.state(-5, 150, out)).toBe("ok");
+    expect(out[0]).toBeCloseTo(3.5 + 11.5 + 1150, 9); // probe + Moon + Earth
+    expect(out[1]).toBeCloseTo(6, 9);
+    // Relative to the object's centre (the Moon) in both chunks.
+    await e.load(50);
+    expect(e.relativeState(-5, 50, out)).toBe("ok");
+    expect(out[0]).toBeCloseTo(700 - (10.5 + 1050), 9);
+    expect(out[1]).toBeCloseTo(2 - 4, 9);
+    expect(e.relativeState(-5, 150, out)).toBe("ok");
+    expect(out[0]).toBeCloseTo(3.5, 9);
+  });
+
+  it("rejects a chunk centre that is not in the manifest or closes a cycle", () => {
+    const { manifest, loader } = cruise();
+    manifest.objects.at(-1)!.chunks![0]!.center = 42;
+    expect(() => createEphemeris(manifest, loader)).toThrow(/centre 42/);
+    manifest.objects.at(-1)!.chunks![0]!.center = -5;
+    expect(() => createEphemeris(manifest, loader)).toThrow(/does not reach the origin/);
+  });
+});
+
 describe("runtime ephemeris over the committed files (F3) against Horizons (F2)", () => {
   const root = new URL("../../../", import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL("public/ephem/manifest.json", root), "utf8")) as EphemerisManifest;
@@ -236,7 +296,9 @@ describe("runtime ephemeris over the committed files (F3) against Horizons (F2)"
 
   it("VN-EPH-010: the Sun, planets and Moon for the current decade are under 1 MB", () => {
     const e = createEphemeris(manifest, loader);
-    const bodies = e.ids.filter((id) => id > 0); // spacecraft (negative IDs) stream separately (T-046)
+    // Spacecraft (negative IDs) stream separately (T-046); no planet's moons load before they are drawn (T-112).
+    const moons = new Set(manifest.objects.filter((o) => (o as { kind?: string }).kind === "moon").map((o) => o.id));
+    const bodies = e.ids.filter((id) => id > 0 && !moons.has(id));
     const chunks = e.chunksAt(t2025, bodies);
     expect(chunks.length).toBe(bodies.length - 1); // every body but the origin
     const bytes = chunks.reduce((s, c) => s + (c.bytes ?? 0), 0);
@@ -251,13 +313,15 @@ describe("runtime ephemeris over the committed files (F3) against Horizons (F2)"
       if (id === 10) continue;
       const ref = JSON.parse(readFileSync(new URL(`testdata/reference/${id}.json`, root), "utf8")) as {
         center: number;
-        samples: Array<{ t: number; x: number; y: number; z: number }>;
+        samples: Array<{ t: number; x: number; y: number; z: number; center?: number }>;
       };
       expect(ref.center).toBe(e.center(id));
       const tol = manifest.objects.find((o) => o.id === id) as unknown as { tolerance_km: number };
       for (const s of ref.samples.slice(0, 12)) {
         await e.load(s.t, [id]);
-        expect(e.relativeState(id, s.t, out)).toBe("ok");
+        // T-113: a sample in the cruise is about the Sun, as its chunk is stored.
+        if (s.center === 10) expect(e.state(id, s.t, out)).toBe("ok");
+        else expect(e.relativeState(id, s.t, out)).toBe("ok");
         expect(Math.hypot(out[0]! - s.x, out[1]! - s.y, out[2]! - s.z)).toBeLessThan(tol.tolerance_km);
       }
     }

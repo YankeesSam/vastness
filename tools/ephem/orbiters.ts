@@ -28,6 +28,7 @@ import type { Fetcher } from "./main.ts";
 import {
   JUMP_KM,
   chunkBounds,
+  generateSpacecraft,
   discoverCoverage,
   fetchGap,
   fetchSamples,
@@ -51,6 +52,17 @@ export interface OrbiterSpec {
   tolerance: keyof typeof TOLERANCE_KM;
   /** T-085: the mission ended by entering the parent (Galileo into Jupiter): no illustrative orbit after it. */
   ends_in_parent?: boolean;
+  /**
+   * T-113 (D-007): until this date (YYYY-MM-DD, 0h TDB) the cruise is fitted heliocentric like any spacecraft
+   * (spacecraft.ts, its 1 min ladder for flybys far from the parent) and stored in chunks centred on the Sun; the
+   * years after it relative to the parent. Cassini and Galileo, whose cruise flybys of Venus, Earth and asteroids
+   * relative to the parent missed by hundreds of km.
+   */
+  cruise_until?: string;
+  /** T-112: moons go through the same fit with a base step of their own (minutes; default BASE_STEP_MIN). */
+  base_step_min?: number;
+  /** Manifest kind (default "spacecraft"); moons are "moon". */
+  kind?: "spacecraft" | "moon";
 }
 
 export interface OrbitersFile {
@@ -72,6 +84,11 @@ export const MAX_RUNS = 48;
 export const SETTLE_S = 2 * 86400;
 /** A fine refit covers at least this span, so both sides of a seam inside it have enough points. */
 export const MIN_RUN_S = 2 * 3600;
+/**
+ * Position segments still over the tolerance after the fine refit are sampled at this step: Horizons can swing
+ * between two arcs within a few minutes (LRO 2009-06-24: 28 km in a minute), which 1 min samples cannot follow.
+ */
+export const SUBMINUTE_STEP_S = 5;
 
 const MIN = 60;
 const DAY = SECONDS_PER_DAY;
@@ -113,7 +130,7 @@ export function referenceMeanMotion(samples: readonly Sample[], mu: number): num
   return (m[m.length - 1]! - m[0]!) / (samples.at(-1)!.t - samples[0]!.t);
 }
 
-interface Piece {
+export interface Piece {
   kind: typeof KIND_POSITION | typeof ELEMENT_KIND;
   degree: number;
   segments: SegmentInput[];
@@ -276,7 +293,7 @@ function fitAcrossSeams(
   return out;
 }
 
-async function fitKind(
+export async function fitKind(
   oo: OrbiterOptions,
   o: OrbiterSpec,
   kind: Piece["kind"],
@@ -326,7 +343,7 @@ async function fitKind(
 async function refine(oo: OrbiterOptions, o: OrbiterSpec, piece: Piece, acc: Fetched): Promise<boolean> {
   const mu = BODIES[o.center as BodyId].gmKm3S2;
   const tol = TOLERANCE_KM[o.tolerance];
-  const fine = oo.fineStepMin ?? FINE_STEP_MIN;
+  const fine = fineStep(oo, o);
   const errors = () => {
     const check = [...acc.samples].sort((x, y) => x.t - y.t);
     const e = fileErrors(parse(fileOf(o, piece, mu)), check, Math.min(JUMP_KM, tol / 2));
@@ -356,7 +373,7 @@ async function refine(oo: OrbiterOptions, o: OrbiterSpec, piece: Piece, acc: Fet
     const out = segs.filter((s) => !runs.some((r) => s.t0 >= r.t0 && s.t1 <= r.t1));
     for (const r of runs) {
       const pts = await fetchSamples(oo.client, o, r.t0, r.t1, fine, oo.maxIntervals ?? 20_000, acc);
-      acc.samples.push(...pts);
+      for (const p of pts) acc.samples.push(p);
       piece.refined.push({ t0: r.t0, t1: r.t1, step_minutes: fine });
       let sub: SegmentInput[];
       try {
@@ -369,13 +386,13 @@ async function refine(oo: OrbiterOptions, o: OrbiterSpec, piece: Piece, acc: Fet
           const dense: Sample[] = [];
           let from = 0;
           for (const j of jumps) {
-            dense.push(...pts.slice(from, j));
+            for (let k = from; k < j; k++) dense.push(pts[k]!);
             const gap = await fetchGap(oo.client, o, pts[j - 1]!.t, pts[j]!.t, acc);
             acc.samples.push(...gap);
             dense.push(...gap.slice(1, -1));
             from = j;
           }
-          dense.push(...pts.slice(from));
+          for (let k = from; k < pts.length; k++) dense.push(pts[k]!);
           jumps = jumpIndices(dense, thr);
           sub = fitAcrossSeams(piece, dense, jumps, mu, tol * oo.targetFraction);
           for (const j of jumps) {
@@ -402,14 +419,225 @@ async function refine(oo: OrbiterOptions, o: OrbiterSpec, piece: Piece, acc: Fet
     }
     piece.segments = out.sort((a, b) => a.t0 - b.t0);
   }
+  if (piece.kind === KIND_POSITION && o.kind !== "moon") await refineSubMinute(oo, o, piece, acc, errors);
   piece.misses = missRuns(errors().filter((m) => m.errorKm > tol));
-  piece.refined = missRuns(piece.refined.map((r) => ({ t0: r.t0, t1: r.t1, errorKm: 0 }))).map((r) => ({
-    t0: r.t0,
-    t1: r.t1,
-    step_minutes: fine,
-  }));
+  piece.refined = mergeRefined(piece.refined);
   return true;
 }
+
+/** Refined windows merged where they touch, per step. */
+function mergeRefined(refined: Piece["refined"]): Piece["refined"] {
+  const steps = [...new Set(refined.map((r) => r.step_minutes))].sort((x, y) => y - x);
+  return steps.flatMap((step_minutes) =>
+    missRuns(
+      refined.filter((r) => r.step_minutes === step_minutes).map((r) => ({ t0: r.t0, t1: r.t1, errorKm: 0 })),
+    ).map((r) => ({ t0: r.t0, t1: r.t1, step_minutes })),
+  );
+}
+
+/** The last rung for positions: runs the fine refit left over the tolerance, from SUBMINUTE_STEP_S samples. */
+async function refineSubMinute(
+  oo: OrbiterOptions,
+  o: OrbiterSpec,
+  piece: Piece,
+  acc: Fetched,
+  errors: () => (Miss & { seg: SegmentInput })[],
+): Promise<void> {
+  const tol = TOLERANCE_KM[o.tolerance];
+  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const left = missRuns(errors().filter((m) => m.errorKm > tol && piece.fine.has(m.seg)));
+  if (left.length > MAX_RUNS) return;
+  // Grown to segment boundaries on the minute grid (one placed at a seam is off it), which requests need.
+  const segs = piece.segments;
+  const runs = missRuns(
+    left.map((r) => {
+      let i = segs.findIndex((x) => x.t0 === r.t0);
+      let j = segs.findIndex((x) => x.t1 === r.t1);
+      while (i > 0 && segs[i]!.t0 % MIN !== 0) i--;
+      while (j < segs.length - 1 && segs[j]!.t1 % MIN !== 0) j++;
+      return { t0: segs[i]!.t0, t1: segs[j]!.t1, errorKm: r.errorKm };
+    }),
+  );
+  const step = round(SUBMINUTE_STEP_S / MIN, 4);
+  for (const r of runs) {
+    const n = (r.t1 - r.t0) / SUBMINUTE_STEP_S;
+    // Not at an edge off the grid, and of a length one request holds.
+    if (r.t0 % MIN !== 0 || r.t1 % MIN !== 0 || n > (oo.maxIntervals ?? 20_000)) continue;
+    const pts = await fetchGap(oo.client, o, r.t0, r.t1, acc, n);
+    for (const p of pts) acc.samples.push(p);
+    let sub: SegmentInput[];
+    try {
+      sub = fitAdaptive(pts, piece.opts(n, [piece.degree])).segments;
+    } catch (e) {
+      if (!(e instanceof RangeError)) throw e;
+      continue;
+    }
+    // Kept where it is closer to everything sampled there (a real seam is better served by the cut at it).
+    const inside = (s: SegmentInput): boolean => s.t0 >= r.t0 && s.t1 <= r.t1;
+    const check = acc.samples.filter((p) => p.t >= r.t0 && p.t <= r.t1).sort((x, y) => x.t - y.t);
+    const worst = (segments: SegmentInput[]): number =>
+      perSegmentMax(fileErrors(parse(fileOf(o, piece, mu, segments)), check, Math.min(JUMP_KM, tol / 2)));
+    if (!(worst(sub) < worst(piece.segments.filter(inside)))) continue;
+    for (const x of sub) piece.fine.add(x);
+    piece.segments = piece.segments
+      .filter((x) => !inside(x))
+      .concat(sub)
+      .sort((x, y) => x.t0 - y.t0);
+    piece.refined.push({ t0: r.t0, t1: r.t1, step_minutes: step });
+  }
+}
+
+/** A part's candidate: one kind for the whole part, or elements with position files where elements miss (T-097). */
+export interface Candidate {
+  label: "position" | "elements" | "mixed";
+  /** Consecutive files, contiguous: each shares its last segment end with the next one's first segment start. */
+  files: Piece[];
+  misses: Miss[];
+  refined: Piece["refined"];
+  seams: Seam[];
+}
+
+const single = (p: Piece): Candidate => ({
+  label: p.kind === ELEMENT_KIND ? "elements" : "position",
+  files: [p],
+  misses: p.misses,
+  refined: p.refined,
+  seams: p.seams,
+});
+
+/**
+ * T-097: the element piece with position files in place of its element segments over the tolerance (at the samples
+ * or between them), where the positions do better there. Each window grows outwards to element segment boundaries
+ * that are position segment boundaries too, so no segment is fitted again (a refit on the few samples left beside a
+ * seam swung by 1.5 million km on LRO's 2026 seams). Undefined when no window is taken.
+ */
+export function mixKinds(o: OrbiterSpec, el: Piece, pos: Piece, samples: readonly Sample[]): Candidate | undefined {
+  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const tol = TOLERANCE_KM[o.tolerance];
+  const thr = Math.min(JUMP_KM, tol / 2);
+  const check = [...samples].sort((x, y) => x.t - y.t);
+  const elErr = fileErrors(parse(fileOf(o, el, mu)), check, thr).perSegment;
+  const es = el.segments;
+  const ps = pos.segments;
+  const at = (t0: number, t1: number) => check.filter((p) => p.t >= t0 && p.t <= t1);
+  // Element segments over the tolerance, as runs of consecutive indices [i, j].
+  const runs: [number, number][] = [];
+  es.forEach((_, i) => {
+    if (!(elErr[i]! > tol)) return;
+    const last = runs.at(-1);
+    if (last && last[1] === i - 1) last[1] = i;
+    else runs.push([i, i]);
+  });
+  // Position segments over [a, b], when both edges are position segment boundaries too.
+  const starts = new Map(ps.map((x, k) => [x.t0, k]));
+  const ends = new Map(ps.map((x, k) => [x.t1, k]));
+  const clip = (a: number, b: number): SegmentInput[] | undefined => {
+    const k0 = starts.get(a);
+    const k1 = ends.get(b);
+    return k0 === undefined || k1 === undefined || k1 < k0 ? undefined : ps.slice(k0, k1 + 1);
+  };
+  const windows: { i: number; j: number; segs: SegmentInput[] }[] = [];
+  for (const [i0, j0] of runs) {
+    // Each edge moved out, one element segment at a time, to where a position segment boundary meets it.
+    let i = i0;
+    let j = j0;
+    while (i > 0 && !starts.has(es[i]!.t0)) i--;
+    while (j < es.length - 1 && !ends.has(es[j]!.t1)) j++;
+    const segs = clip(es[i]!.t0, es[j]!.t1);
+    if (!segs) continue;
+    const prev = windows.at(-1);
+    if (prev && i <= prev.j + 1) {
+      // Grown into the window before: one window over both.
+      windows[windows.length - 1] = { i: prev.i, j, segs: clip(es[prev.i]!.t0, es[j]!.t1)! };
+      continue;
+    }
+    windows.push({ i, j, segs });
+  }
+  // Kept where the positions' worst error in the window is under the elements' there.
+  const kept = windows.filter((w) => {
+    const pts = at(es[w.i]!.t0, es[w.j]!.t1);
+    const p = perSegmentMax(fileErrors(parse(fileOf(o, pos, mu, w.segs)), pts, thr));
+    const e = Math.max(...Array.from(elErr.subarray(w.i, w.j + 1)));
+    return p < e;
+  });
+  // Positions over the whole part are the position candidate already.
+  if (kept.length === 0 || (kept.length === 1 && kept[0]!.i === 0 && kept[0]!.j === es.length - 1)) return undefined;
+  const files: Piece[] = [];
+  const sub = (p: Piece, segments: SegmentInput[]): Piece => ({ ...p, segments, misses: [], refined: [], seams: [] });
+  let next = 0;
+  for (const w of kept) {
+    if (w.i > next) files.push(sub(el, es.slice(next, w.i)));
+    files.push(sub(pos, w.segs));
+    next = w.j + 1;
+  }
+  if (next < es.length) files.push(sub(el, es.slice(next)));
+  const misses = fileMisses(o, files, check);
+  const seams = [...el.seams, ...pos.seams.filter((x) => !el.seams.some((y) => y.t === x.t))].sort((x, y) => x.t - y.t);
+  const refined = mergeRefined([...el.refined, ...pos.refined]);
+  return { label: "mixed", files, misses: missRuns(misses), refined, seams };
+}
+
+/** Each file's own misses (its segments over the tolerance), set on it; all of them, merged. */
+function fileMisses(o: OrbiterSpec, files: readonly Piece[], samples: readonly Sample[]): Miss[] {
+  const mu = BODIES[o.center as BodyId].gmKm3S2;
+  const tol = TOLERANCE_KM[o.tolerance];
+  const check = [...samples].sort((x, y) => x.t - y.t);
+  for (const f of files) {
+    const pts = check.filter((p) => p.t >= f.segments[0]!.t0 && p.t <= f.segments.at(-1)!.t1);
+    const e = fileErrors(parse(fileOf(o, f, mu)), pts, Math.min(JUMP_KM, tol / 2)).perSegment;
+    f.misses = missRuns(
+      f.segments.map((s, k) => ({ t0: s.t0, t1: s.t1, errorKm: e[k]! })).filter((m) => m.errorKm > tol),
+    );
+  }
+  return missRuns(files.flatMap((f) => f.misses));
+}
+
+/**
+ * The mix's position files refined where they still miss: over a whole part positions may miss too often to be
+ * refined at all (MAX_RUNS; LRO's 2011), over the few windows a mix takes from them they are.
+ */
+async function refineMix(oo: OrbiterOptions, o: OrbiterSpec, mix: Candidate, acc: Fetched): Promise<Candidate> {
+  for (const f of mix.files) {
+    if (f.kind === KIND_POSITION && f.misses.length > 0) await refine(oo, o, f, acc);
+  }
+  return {
+    ...mix,
+    misses: fileMisses(o, mix.files, acc.samples),
+    refined: mergeRefined([...mix.refined, ...mix.files.flatMap((f) => f.refined)]),
+    seams: [...mix.seams, ...mix.files.flatMap((f) => f.seams)]
+      .filter((x, i, all) => all.findIndex((y) => y.t === x.t) === i)
+      .sort((x, y) => x.t - y.t),
+  };
+}
+
+/** The parts of a heliocentric spacecraft object (spacecraft.ts) an orbiter's cruise takes over. */
+interface CruiseObject {
+  coverage: { start: number; end: number };
+  chunks: Record<string, unknown>[];
+  max_error_km: { km: number; epoch: number; jd_tdb: string };
+  misses: { t0: number; t1: number; error_km: number }[];
+  refined: { t0: number; t1: number; step_minutes: number }[];
+  seams: { t: number; t_after: number; jump_km: number }[];
+  query: Record<string, string>;
+}
+
+/**
+ * The refit step: FINE_STEP_MIN, except for a moon, whose segments at its base step can span hundreds of days
+ * (Callisto at 4 h): the largest divisor of its base step no more than a tenth of it (Callisto 24 min, Io 3 min).
+ */
+export function fineStep(oo: Pick<OrbiterOptions, "fineStepMin" | "baseStepMin">, o: OrbiterSpec): number {
+  if (oo.fineStepMin !== undefined) return oo.fineStepMin;
+  if (o.kind !== "moon") return FINE_STEP_MIN;
+  const base = o.base_step_min ?? oo.baseStepMin ?? BASE_STEP_MIN;
+  for (let d = Math.floor(base / 10); d > 1; d--) if (base % d === 0) return d;
+  return FINE_STEP_MIN;
+}
+
+/** TDB seconds since J2000 at 0h TDB of an ISO date. */
+const dateTdb = (iso: string): number => {
+  const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
+  return (calendarToJd(y, m, d, 0) - J2000_JD) * DAY;
+};
 
 /** TDB seconds since J2000 at 0h UTC of an ISO date, near enough (TDB - UTC is about a minute) to centre a window. */
 const dateSeconds = (iso: string): number => {
@@ -432,19 +660,62 @@ export async function generateOrbiters(
 ): Promise<{ files: Map<string, Uint8Array>; objects: unknown[] }> {
   const files = new Map<string, Uint8Array>();
   const objects: unknown[] = [];
-  const stepMin = oo.baseStepMin ?? BASE_STEP_MIN;
   const cfg = oo.orbiters;
   for (const o of [...cfg.orbiters].sort((a, b) => a.id - b.id)) {
     const mu = BODIES[o.center as BodyId].gmKm3S2;
     const tol = TOLERANCE_KM[o.tolerance];
-    const cov = await discoverCoverage(oo.client, o.id, oo.fromYear, oo.toYear, o.center);
+    const stepMin = o.base_step_min ?? oo.baseStepMin ?? BASE_STEP_MIN;
+    const found = await discoverCoverage(oo.client, o.id, oo.fromYear, oo.toYear, o.center);
+    // T-113: the heliocentric cruise first, then the parent years from where it ends.
+    let cruise: { files: Map<string, Uint8Array>; object: CruiseObject } | undefined;
+    let cov = found;
+    if (o.cruise_until) {
+      // The heliocentric pipeline holds the cruise tolerance (50 km) only.
+      if (o.tolerance !== "cruise") throw new RangeError(`${o.name}: cruise_until needs the cruise tolerance`);
+      const until = dateTdb(o.cruise_until);
+      if (!(until > found.start && until < found.end)) {
+        throw new RangeError(`${o.name}: cruise_until ${o.cruise_until} is outside the coverage`);
+      }
+      const r = await generateSpacecraft({
+        client: oo.client,
+        spacecraft: [{ id: o.id, name: o.name, until }],
+        fromYear: oo.fromYear,
+        toYear: oo.toYear,
+        chunkYears: 10,
+        targetFraction: oo.targetFraction,
+        ...(oo.maxIntervals ? { maxIntervals: oo.maxIntervals } : {}),
+        ...(oo.log ? { log: oo.log } : {}),
+      });
+      cruise = { files: r.files, object: r.objects[0] as CruiseObject };
+      cov = { ...found, start: until };
+    }
     const acc: Fetched = { samples: [], seams: [], retrieved: [], sources: new Set(), requests: 0 };
-    const pieces: (Piece & { t0: number; t1: number; candidates: unknown[] })[] = [];
+    const pieces: (Piece & { t0: number; t1: number })[] = [];
+    const parts: { t0: number; t1: number; best: Candidate; candidates: unknown[] }[] = [];
     let allSamples: Sample[] = [];
-    for (const [a, b] of chunkBounds(cov.start, cov.end, 1, oo.fromYear)) {
+    // A moon at a step of an hour or more is fetched a decade per request (a year would be a request of its own).
+    const decades = new Map<number, Sample[]>();
+    const yearSamples = async (a: number, b: number): Promise<Sample[]> => {
+      const max = oo.maxIntervals ?? 20_000;
+      if (o.kind !== "moon" || stepMin < 60) return fetchSamples(oo.client, o, a, b, stepMin, max, acc);
+      const [d0, d1] = chunkBounds(cov.start, cov.end, 10, oo.fromYear).find(([x, y]) => a >= x && a < y)!;
+      // Only where the year's edges fall on the decade's sample grid, so each year starts and ends on a sample.
+      const g = stepMin * MIN;
+      if ((a - d0) % g !== 0 || (b - d0) % g !== 0) return fetchSamples(oo.client, o, a, b, stepMin, max, acc);
+      let d = decades.get(d0);
+      if (!d) {
+        d = await fetchSamples(oo.client, o, d0, d1, stepMin, max, acc);
+        decades.set(d0, d);
+      }
+      return d.filter((p) => p.t >= a && p.t <= b);
+    };
+    // One year fitted: its files and manifest parts, committed by the caller.
+    const fitYear = async (a: number, b: number) => {
+      const pieces: (Piece & { t0: number; t1: number })[] = [];
+      const parts: { t0: number; t1: number; best: Candidate; candidates: unknown[] }[] = [];
       acc.samples.length = 0;
-      const samples = await fetchSamples(oo.client, o, a, b, stepMin, oo.maxIntervals ?? 20_000, acc);
-      acc.samples.push(...samples);
+      const samples = await yearSamples(a, b);
+      for (const p of samples) acc.samples.push(p);
       const k = captureIndex(samples, mu);
       // Split at the first even sample from which the orbiter stays bound; the parts need a few samples each.
       let split = k <= 0 ? k : k + (k % 2);
@@ -463,14 +734,26 @@ export async function generateOrbiters(
         }
         // Each kind against the fine samples the other fetched too.
         for (const c of candidates) await refine(oo, o, c, acc);
-        const sized = candidates.map((c) => {
-          const bytes = fileOf(o, c, mu);
-          return { c, bytes: bytes.byteLength, err: fileErrors(parse(bytes), acc.samples) };
+        const all = candidates.map(single);
+        const el = candidates.find((c) => c.kind === ELEMENT_KIND);
+        if (pos && el) {
+          const mixed = mixKinds(o, el, pos, acc.samples);
+          if (mixed) all.push(await refineMix(oo, o, mixed, acc));
+        }
+        const sized = all.map((c) => {
+          let km = 0;
+          let bytes = 0;
+          for (const f of c.files) {
+            const b = fileOf(o, f, mu);
+            bytes += b.byteLength;
+            km = Math.max(km, fileErrors(parse(b), acc.samples).km);
+          }
+          return { c, bytes, err: { km } };
         });
         if (sized.length === 0) {
           throw new RangeError(`${o.name}: no fit for ${tdbText(part[0]!.t)}..${tdbText(part.at(-1)!.t)}`);
         }
-        // The smaller of those within tolerance everywhere; when neither is, the one with the smaller worst error.
+        // The smaller of those within tolerance everywhere; when none is, the one with the smaller worst error.
         const missing = (z: (typeof sized)[number]): number => (z.c.misses.length > 0 ? 1 : 0);
         sized.sort((x, y) => missing(x) - missing(y) || (missing(x) ? x.err.km - y.err.km : 0) || x.bytes - y.bytes);
         return { part, sized };
@@ -481,12 +764,12 @@ export async function generateOrbiters(
           : split === 0
             ? [await fitPart(samples, true)]
             : [await fitPart(samples.slice(0, split + 1), false), await fitPart(samples.slice(split), true)];
-      // Elements cannot follow the end of an insertion burn: when they lose to misses within SETTLE_S of capture,
+      // Elements cannot follow the end of an insertion burn: when they lose (to positions or a mix) to misses within SETTLE_S of capture,
       // the transfer is taken to end after the last of those and both parts are fitted again.
       for (let tries = 0; tries < 3 && fitted.length === 2; tries++) {
         const bound = fitted[1]!.sized;
-        const el = bound.find((z) => z.c.kind === ELEMENT_KIND);
-        if (!el || bound[0]!.c.kind === ELEMENT_KIND) break;
+        const el = bound.find((z) => z.c.label === "elements");
+        if (!el || bound[0]!.c.label === "elements") break;
         const early = el.c.misses.filter((x) => x.t0 < samples[split]!.t + SETTLE_S);
         if (early.length === 0) break;
         const m = Math.max(...early.map((x) => x.t1));
@@ -498,15 +781,17 @@ export async function generateOrbiters(
       }
       for (const { part: s, sized } of fitted) {
         const best = sized[0]!.c;
-        pieces.push({
-          ...best,
+        for (const f of best.files) pieces.push({ ...f, t0: f.segments[0]!.t0, t1: f.segments.at(-1)!.t1 });
+        parts.push({
           t0: s[0]!.t,
           t1: s.at(-1)!.t,
+          best,
           candidates: sized.map((z) => ({
-            kind: z.c.kind === ELEMENT_KIND ? "elements" : "position",
+            kind: z.c.label,
             bytes: z.bytes,
-            degree: z.c.degree,
-            segments: z.c.segments.length,
+            degree: z.c.label === "mixed" ? undefined : z.c.files[0]!.degree,
+            files: z.c.files.length,
+            segments: z.c.files.reduce((n, f) => n + f.segments.length, 0),
             max_error_km: round(z.err.km, 4),
             misses: z.c.misses.length,
           })),
@@ -516,24 +801,70 @@ export async function generateOrbiters(
             sized
               .map(
                 (z) =>
-                  `${z.c.kind === ELEMENT_KIND ? "elements" : "position"} ${z.bytes} B, max ${z.err.km.toFixed(3)} km, ` +
-                  `${z.c.misses.length} misses`,
+                  `${z.c.label} ${z.bytes} B${z.c.files.length > 1 ? ` in ${z.c.files.length} files` : ""}, ` +
+                  `max ${z.err.km.toFixed(3)} km, ${z.c.misses.length} misses`,
               )
               .join("; ") +
-            ` -> ${best.kind === ELEMENT_KIND ? "elements" : "position"}`,
+            ` -> ${best.label}`,
         );
       }
-      allSamples = allSamples.concat(acc.samples.filter((p) => p.t >= a && p.t <= b));
-    }
+      const bytes = pieces.reduce((n, p) => n + fileOf(o, p, mu).byteLength, 0);
+      return { pieces, parts, bytes, samples: acc.samples.filter((p) => p.t >= a && p.t <= b) };
+    };
+    const commit = (y: Awaited<ReturnType<typeof fitYear>>): void => {
+      pieces.push(...y.pieces);
+      parts.push(...y.parts);
+      allSamples = allSamples.concat(y.samples);
+    };
+    const years = chunkBounds(cov.start, cov.end, 1, oo.fromYear);
+    let span: { budget: number; bytes: number } | undefined;
+    if (o.kind === "moon") {
+      // T-112: a moon's span grows a year at a time from the build year, later then earlier, while the stored
+      // bytes stay within the budget; each side stops at the first year that would overrun it (or at the coverage).
+      const build = dateSeconds(cfg.build_date);
+      const k0 = Math.max(
+        0,
+        years.findIndex(([, b]) => b > build),
+      );
+      const first = await fitYear(...years[k0]!);
+      if (first.bytes > cfg.budget_bytes) {
+        throw new RangeError(`${o.name}: one year (${first.bytes} B) is over the budget of ${cfg.budget_bytes} B`);
+      }
+      commit(first);
+      let bytes = first.bytes;
+      let [lo, hi] = [k0 - 1, k0 + 1];
+      let open = { early: lo >= 0, late: hi < years.length };
+      while (open.early || open.late) {
+        const late = open.late && (!open.early || hi - k0 <= k0 - lo);
+        const k = late ? hi : lo;
+        const y = await fitYear(...years[k]!);
+        if (bytes + y.bytes > cfg.budget_bytes) {
+          open = late ? { ...open, late: false } : { ...open, early: false };
+          continue;
+        }
+        commit(y);
+        bytes += y.bytes;
+        if (late) hi++;
+        else lo--;
+        open = { early: open.early && lo >= 0, late: open.late && hi < years.length };
+      }
+      pieces.sort((x, y) => x.t0 - y.t0);
+      parts.sort((x, y) => x.t0 - y.t0);
+      span = { budget: cfg.budget_bytes, bytes };
+    } else for (const [a, b] of years) commit(await fitYear(a, b));
     allSamples.sort((x, y) => x.t - y.t);
     // Whole mission, measured: bytes and worst error at every sample fetched.
-    const missionBytes = pieces.reduce((n, p) => n + fileOf(o, p, mu).byteLength, 0);
-    let missionWorst = { km: 0, epoch: cov.start };
+    const cruiseBytes = cruise ? [...cruise.files.values()].reduce((n, b) => n + b.byteLength, 0) : 0;
+    const missionBytes = pieces.reduce((n, p) => n + fileOf(o, p, mu).byteLength, cruiseBytes);
+    let missionWorst = cruise
+      ? { km: cruise.object.max_error_km.km, epoch: cruise.object.max_error_km.epoch }
+      : { km: 0, epoch: cov.start };
     for (const p of pieces) {
       const e = fileErrors(parse(fileOf(o, p, mu)), allSamples);
       if (e.km > missionWorst.km) missionWorst = { km: e.km, epoch: e.epoch };
     }
-    const whole = missionBytes <= cfg.budget_bytes;
+    // A moon's span was chosen within the budget: all of it is stored.
+    const whole = span !== undefined || missionBytes <= cfg.budget_bytes;
     // The window: segments overlapping build date +- window_days (clamped into the mission when it lies outside).
     let w0 = dateSeconds(cfg.build_date) - cfg.window_days * DAY;
     let w1 = dateSeconds(cfg.build_date) + cfg.window_days * DAY;
@@ -541,6 +872,12 @@ export async function generateOrbiters(
     if (w1 < cov.start) [w0, w1] = [cov.start, cov.start + 2 * cfg.window_days * DAY];
     const chunks: unknown[] = [];
     const stored: OrbiterChunk[] = [];
+    // The cruise is kept with the whole mission only; a window around the build date lies in the parent years.
+    const keepCruise = cruise !== undefined && whole;
+    if (keepCruise) {
+      for (const [k, v] of cruise!.files) files.set(k, v);
+      for (const c of cruise!.object.chunks) chunks.push({ ...c, center: 10, segment_kind: "position" });
+    }
     for (const p of pieces) {
       const segs = whole ? p.segments : p.segments.filter((s) => s.t1 > w0 && s.t0 < w1);
       if (segs.length === 0) continue;
@@ -574,16 +911,18 @@ export async function generateOrbiters(
         const e = fileErrors(parse(c.bytes), allSamples);
         return e.km > w.km ? { km: e.km, epoch: e.epoch } : w;
       },
-      { km: 0, epoch: cov.start },
+      keepCruise
+        ? { km: cruise!.object.max_error_km.km, epoch: cruise!.object.max_error_km.epoch }
+        : { km: 0, epoch: cov.start },
     );
-    const first = stored[0]!.segments[0]!.t0;
+    const first = keepCruise ? cruise!.object.coverage.start : stored[0]!.segments[0]!.t0;
     const last = stored.at(-1)!.segments.at(-1)!.t1;
     const template = Object.fromEntries(
       Object.entries(
         vectorParams({ command: String(o.id), center: `500@${o.center}`, start: "", stop: "", step: "" }),
       ).filter(([k]) => k !== "START_TIME" && k !== "STOP_TIME" && k !== "STEP_SIZE"),
     );
-    const missed = pieces.flatMap((p) => p.misses).filter((m) => whole || (m.t1 > first && m.t0 < last));
+    const missed = parts.flatMap((p) => p.best.misses).filter((m) => whole || (m.t1 > first && m.t0 < last));
     oo.log?.(
       `${o.name}: mission ${missionBytes} B, max ${missionWorst.km.toFixed(3)} km; ` +
         `${whole ? "whole mission" : `window ${tdbText(Math.round(first / MIN) * MIN)}..${tdbText(Math.round(last / MIN) * MIN)}`}; ` +
@@ -592,9 +931,9 @@ export async function generateOrbiters(
     objects.push({
       id: o.id,
       name: o.name,
-      kind: "spacecraft",
+      kind: o.kind ?? "spacecraft",
       center: o.center,
-      query: { ...template, STEP_SIZE: `'${stepMin} m' | '${oo.fineStepMin ?? FINE_STEP_MIN} m'` },
+      query: { ...template, STEP_SIZE: `'${stepMin} m' | '${fineStep(oo, o)} m'` },
       retrieved: [...acc.retrieved].sort().at(-1),
       source: [...acc.sources].sort().join("; "),
       horizons_coverage: {
@@ -602,7 +941,12 @@ export async function generateOrbiters(
         last: cov.last === null ? null : round(cov.last, 4),
       },
       mission: {
-        coverage: { start: cov.start, end: cov.end, start_tdb: tdbText(cov.start), end_tdb: tdbText(cov.end) },
+        coverage: {
+          start: found.start,
+          end: cov.end,
+          start_tdb: tdbText(found.start),
+          end_tdb: tdbText(cov.end),
+        },
         bytes: missionBytes,
         budget_bytes: cfg.budget_bytes,
         max_error_km: {
@@ -610,14 +954,31 @@ export async function generateOrbiters(
           epoch: missionWorst.epoch,
           jd_tdb: (J2000_JD + missionWorst.epoch / DAY).toFixed(6),
         },
-        parts: pieces.map((p) => ({
-          start_tdb: tdbText(Math.round(p.t0 / MIN) * MIN),
-          end_tdb: tdbText(Math.round(p.t1 / MIN) * MIN),
-          kept: p.kind === ELEMENT_KIND ? "elements" : "position",
-          candidates: p.candidates,
-        })),
+        // A moon's chunks say the same per year (its parts would triple the manifest the app loads first).
+        ...(o.kind === "moon"
+          ? {}
+          : {
+              parts: parts.map((p) => ({
+                start_tdb: tdbText(Math.round(p.t0 / MIN) * MIN),
+                end_tdb: tdbText(Math.round(p.t1 / MIN) * MIN),
+                kept: p.best.label,
+                candidates: p.candidates,
+              })),
+            }),
       },
-      stored: whole ? "mission" : "window",
+      ...(cruise
+        ? {
+            cruise: {
+              center: 10,
+              until_tdb: tdbText(cov.start),
+              bytes: cruiseBytes,
+              max_error_km: cruise.object.max_error_km,
+              query: cruise.object.query,
+              stored: keepCruise,
+            },
+          }
+        : {}),
+      stored: span ? "span" : whole ? "mission" : "window",
       ...(o.ends_in_parent ? { ends_in_parent: true } : {}),
       ...(whole ? {} : { window: { build_date: cfg.build_date, days: cfg.window_days } }),
       coverage: {
@@ -633,16 +994,21 @@ export async function generateOrbiters(
         epoch: storedWorst.epoch,
         jd_tdb: (J2000_JD + storedWorst.epoch / DAY).toFixed(6),
       },
-      misses: missed.map((m) => ({ t0: m.t0, t1: m.t1, error_km: round(m.errorKm, 4) })),
-      refined: pieces
-        .flatMap((p) => p.refined)
-        .filter((r) => whole || (r.t1 > first && r.t0 < last))
-        .sort((x, y) => x.t0 - y.t0),
-      seams: pieces
-        .flatMap((p) => p.seams)
-        .filter((x) => whole || (x.t > first && x.t < last))
-        .sort((x, y) => x.t - y.t)
-        .map((x) => ({ t: round(x.t, 3), t_after: round(x.t_after, 3), jump_km: round(x.jump_km, 3) })),
+      misses: [
+        ...(keepCruise ? cruise!.object.misses : []),
+        ...missed.map((m) => ({ t0: m.t0, t1: m.t1, error_km: round(m.errorKm, 4) })),
+      ],
+      refined: [
+        ...(keepCruise ? cruise!.object.refined : []),
+        ...parts.flatMap((p) => p.best.refined).filter((r) => whole || (r.t1 > first && r.t0 < last)),
+      ].sort((x, y) => x.t0 - y.t0 || x.step_minutes - y.step_minutes),
+      seams: [
+        ...(keepCruise ? cruise!.object.seams : []),
+        ...parts
+          .flatMap((p) => p.best.seams)
+          .filter((x) => whole || (x.t > first && x.t < last))
+          .map((x) => ({ t: round(x.t, 3), t_after: round(x.t_after, 3), jump_km: round(x.jump_km, 3) })),
+      ].sort((x, y) => x.t - y.t),
       fallbacks: [],
     });
   }

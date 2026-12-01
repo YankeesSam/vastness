@@ -1,8 +1,9 @@
-# Context (session 22, T-097)
+# Context (session 23, T-114)
 
 - agent/STATE.md
 - agent/PLAN.md
-- tools/ephem/orbiters.ts
-- src/core/ephem/format.ts
-- src/core/ephem/elements.ts
-- docs/EPHEMERIS_FORMAT.md
+- data/moons.json
+- src/app/assets/loader.ts
+- src/core/scale/mapping.ts
+- src/scene/bodies/Bodies.tsx
+- src/core/ephem/ephemeris.ts

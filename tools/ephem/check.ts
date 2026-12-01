@@ -28,6 +28,8 @@ export interface ReferenceSample {
   x: number;
   y: number;
   z: number;
+  /** T-113: the centre this sample is relative to, when it is not the file's. */
+  center?: number;
 }
 
 export interface ReferenceFile {
@@ -45,7 +47,8 @@ interface ManifestObject {
   origin?: boolean;
   center?: number;
   tolerance_km?: number;
-  chunks?: Array<{ file: string; coverage: { start: number; end: number } }>;
+  /** `center`: T-113, a chunk stored about another centre than the object's (Cassini's heliocentric cruise). */
+  chunks?: Array<{ file: string; coverage: { start: number; end: number }; center?: number }>;
 }
 
 export interface Manifest {
@@ -76,6 +79,28 @@ export function checkEphemerides(
 ): CheckRow[] {
   const refs = new Map(references.map((r) => [r.id, r]));
   const out = new Float64Array(6);
+  const byId = new Map(manifest.objects.map((o) => [o.id, o]));
+  const parsed = new Map<string, EphemerisFile>();
+  const fileOf = (file: string): EphemerisFile => {
+    let f = parsed.get(file);
+    if (!f) {
+      const b = loadChunk(file);
+      f = readEphemeris(b.buffer, b.byteOffset, b.byteLength);
+      parsed.set(file, f);
+    }
+    return f;
+  };
+  /** Heliocentric position of an object at t through each chunk's centre, or null outside its coverage. */
+  const helio = (id: number, t: number): [number, number, number] | null => {
+    const o = byId.get(id);
+    if (!o || o.origin) return [0, 0, 0];
+    const c = (o.chunks ?? []).find((x) => findSegment(fileOf(x.file), t) >= 0);
+    if (!c) return null;
+    const s = new Float64Array(6);
+    evaluateFile(fileOf(c.file), t, s, 0);
+    const p = helio(c.center ?? o.center!, t);
+    return p ? [s[0]! + p[0], s[1]! + p[1], s[2]! + p[2]] : null;
+  };
   const rows: CheckRow[] = [];
   for (const o of [...manifest.objects].sort((a, b) => a.id - b.id)) {
     if (o.origin) continue;
@@ -100,17 +125,26 @@ export function checkEphemerides(
       row.note = `reference centre ${ref.center} is not ${o.center}`;
       continue;
     }
-    const files: EphemerisFile[] = (o.chunks ?? []).map((c) => {
-      const b = loadChunk(c.file);
-      return readEphemeris(b.buffer, b.byteOffset, b.byteLength);
-    });
+    const chunks = (o.chunks ?? []).map((c) => ({ c, f: fileOf(c.file) }));
     for (const s of ref.samples) {
-      const f = files.find((x) => findSegment(x, s.t) >= 0);
-      if (!f) {
+      const hit = chunks.find((x) => findSegment(x.f, s.t) >= 0);
+      if (!hit) {
         row.uncovered++;
         continue;
       }
-      evaluateFile(f, s.t, out, 0);
+      evaluateFile(hit.f, s.t, out, 0);
+      const stored = hit.c.center ?? o.center!;
+      const about = s.center ?? ref.center;
+      if (stored !== about) {
+        // Stored about another centre than the reference's: compared through both.
+        const a = helio(stored, s.t);
+        const b = helio(about, s.t);
+        if (!a || !b) {
+          row.uncovered++;
+          continue;
+        }
+        for (let k = 0; k < 3; k++) out[k] = out[k]! + a[k]! - b[k]!;
+      }
       const e = Math.hypot(out[0]! - s.x, out[1]! - s.y, out[2]! - s.z);
       row.checked++;
       if (e > row.maxErrorKm || row.worstJd === "") {
@@ -178,6 +212,19 @@ interface SpacecraftObject {
   center?: number;
   coverage?: { start: number; end: number };
   refined?: Array<{ t0: number; t1: number; step_minutes: number }>;
+  chunks?: Array<{ coverage: { start: number; end: number }; center?: number }>;
+}
+
+/**
+ * The centre a reference epoch is asked about: that of the chunk it falls in. Horizons' Cassini and Galileo
+ * trajectories were solved with older planetary ephemerides, so their planet-centred and Sun-centred vectors disagree
+ * by 350 to 740 km in the cruise years (measured against Horizons' own 699 and 599, T-113); a chunk can agree only
+ * with the vectors it was fitted to.
+ */
+export function epochCenter(o: SpacecraftObject, jd: string): number {
+  const t = (Number(jd) - J2000_JD) * 86400;
+  const c = (o.chunks ?? []).find((x) => t >= x.coverage.start && t < x.coverage.end);
+  return c?.center ?? o.center ?? 10;
 }
 
 /**
@@ -209,16 +256,19 @@ export function spacecraftEpochs(o: SpacecraftObject, scattered: number, flyby: 
   return [...out].sort();
 }
 
-/** Fetches F2 for heliocentric spacecraft named in the manifest. */
+/** Fetches F2 for the spacecraft named in the manifest (heliocentric and orbiters) and the moons (T-112). */
 export async function recordSpacecraftReferences(
   manifest: { objects: SpacecraftObject[] },
   client: Fetcher,
 ): Promise<Map<string, string>> {
   const files = new Map<string, string>();
   for (const o of [...manifest.objects].sort((x, y) => x.id - y.id)) {
-    if (o.kind !== "spacecraft" || !o.coverage) continue;
+    if ((o.kind !== "spacecraft" && o.kind !== "moon") || !o.coverage) continue;
     const jds = spacecraftEpochs(o, SPACECRAFT_EPOCHS, SPACECRAFT_FLYBY_EPOCHS);
-    files.set(`${o.id}.json`, await recordOne(o.id, o.center ?? 10, jds, client));
+    files.set(
+      `${o.id}.json`,
+      await recordOne(o.id, o.center ?? 10, jds, client, String(o.id), (jd) => epochCenter(o, jd)),
+    );
   }
   return files;
 }
@@ -229,14 +279,20 @@ async function recordOne(
   jds: readonly string[],
   client: Fetcher,
   command = String(id),
+  centerOf: (jd: string) => number = () => center,
 ): Promise<string> {
   const params = vectorParamsAt(command, `500@${center}`, jds);
   const records: VectorRecord[] = [];
   const retrieved: string[] = [];
   const sources = new Set<string>();
-  for (let k = 0; k < jds.length; k += TLIST_BATCH) {
-    const batch = jds.slice(k, k + TLIST_BATCH);
-    const res = await client.get(vectorParamsAt(command, `500@${center}`, batch));
+  const about = jds.map(centerOf);
+  for (let k = 0; k < jds.length;) {
+    // A batch is a run of epochs about one centre, TLIST_BATCH at most.
+    let n = 1;
+    while (n < TLIST_BATCH && k + n < jds.length && about[k + n] === about[k]) n++;
+    const batch = jds.slice(k, k + n);
+    k += n;
+    const res = await client.get(vectorParamsAt(command, `500@${about[k - 1]!}`, batch));
     const v = parseVectors(res.body, res.query);
     if (v.records.length !== batch.length || v.records.some((r, i) => r.jd !== `${batch[i]}000`)) {
       throw new Error(
@@ -253,7 +309,14 @@ async function recordOne(
     query: canonicalQuery({ ...params, TLIST: `(${jds.length} epochs in requests of ${TLIST_BATCH}, listed below)` }),
     retrieved: retrieved.sort().at(-1)!,
     source: [...sources].sort().join("; "),
-    samples: records.map((r) => ({ jd: r.jd, t: r.t, x: r.x, y: r.y, z: r.z })),
+    samples: records.map((r, i) => ({
+      jd: r.jd,
+      t: r.t,
+      x: r.x,
+      y: r.y,
+      z: r.z,
+      ...(about[i] === center ? {} : { center: about[i]! }),
+    })),
   };
   return stableStringify(ref);
 }
@@ -279,7 +342,7 @@ async function main(): Promise<number> {
   const refDir = join(root, "testdata/reference");
   if (process.argv.includes("--record")) {
     const bodies = JSON.parse(readFileSync(join(root, "data/bodies.json"), "utf8")) as BodiesFile;
-    const client = new HorizonsClient({ cacheDir: join(root, ".cache/horizons"), budget: 80 });
+    const client = new HorizonsClient({ cacheDir: join(root, ".cache/horizons"), budget: 250 });
     const files = await recordReferences(bodies, client, REFERENCE_EPOCHS);
     const manifestFile = join(root, "public/ephem/manifest.json");
     if (existsSync(manifestFile)) {

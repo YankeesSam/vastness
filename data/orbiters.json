@@ -4,7 +4,22 @@
   "budget_bytes": 5000000,
   "orbiters": [
     { "id": -61, "name": "Juno", "center": 599, "tolerance": "cruise" },
-    { "id": -77, "name": "Galileo", "center": 599, "tolerance": "cruise", "ends_in_parent": true },
+    {
+      "id": -77,
+      "name": "Galileo",
+      "center": 599,
+      "tolerance": "cruise",
+      "ends_in_parent": true,
+      "cruise_until": "1995-01-01"
+    },
+    {
+      "id": -82,
+      "name": "Cassini",
+      "center": 699,
+      "tolerance": "cruise",
+      "ends_in_parent": true,
+      "cruise_until": "2004-01-01"
+    },
     { "id": -85, "name": "LRO", "center": 301, "tolerance": "lunarOrbit" },
     { "id": -1176, "name": "CAPSTONE", "center": 301, "tolerance": "lunarOrbit" }
   ]

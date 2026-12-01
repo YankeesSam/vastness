@@ -81,6 +81,8 @@ export interface GenerateOptions {
   spacecraft?: readonly SpacecraftSpec[];
   /** Orbiters stored relative to their parent (VN-EPH-009, VN-EPH-011), from data/orbiters.json. */
   orbiters?: OrbitersFile;
+  /** T-112: major moons relative to their planet, each span grown within a budget, from data/moons.json. */
+  moons?: OrbitersFile;
   /** Limit to these body and spacecraft IDs (tests and partial runs). */
   only?: readonly number[];
   fromYear?: number;
@@ -344,6 +346,22 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
       x.chunks.some((c) => c.segment_kind === "elements"),
     );
   }
+  const moons = (o.moons?.orbiters ?? []).filter((c) => !o.only || o.only.includes(c.id));
+  if (moons.length > 0) {
+    const mb = await generateOrbiters({
+      client: o.client,
+      orbiters: { ...o.moons!, orbiters: moons },
+      fromYear: from,
+      toYear: to,
+      targetFraction: FIT_TARGET_FRACTION,
+      ...(o.log ? { log: o.log } : {}),
+    });
+    for (const [k, v] of mb.files) files.set(k, v);
+    objects.push(...mb.objects);
+    elementFiles ||= (mb.objects as { chunks: { segment_kind: string }[] }[]).some((x) =>
+      x.chunks.some((c) => c.segment_kind === "elements"),
+    );
+  }
   objects.sort((a, b) => (a as { id: number }).id - (b as { id: number }).id);
   // VN-EPH-011: the osculating elements at each orbiter's span edges, for the illustrative orbit outside it.
   addIllustrativeEdges(objects, files);
@@ -398,6 +416,7 @@ async function main(): Promise<void> {
   const bodies = JSON.parse(readFileSync(join(root, "data/bodies.json"), "utf8")) as BodiesFile;
   const catalog = JSON.parse(readFileSync(join(root, "data/catalog.json"), "utf8")) as CatalogFile;
   const orbiters = JSON.parse(readFileSync(join(root, "data/orbiters.json"), "utf8")) as OrbitersFile;
+  const moonsFile = JSON.parse(readFileSync(join(root, "data/moons.json"), "utf8")) as OrbitersFile;
   const budget = arg("budget");
   const client = new HorizonsClient({
     cacheDir: join(root, ".cache/horizons"),
@@ -406,11 +425,16 @@ async function main(): Promise<void> {
   });
   const from = arg("from");
   const to = arg("to");
+  // A measurement run over some objects only (with --out elsewhere: it would remove the others' files).
+  const only = arg("only")?.split(",").map(Number);
+  if (only && !arg("out")) throw new Error("--only needs --out=<folder>");
   const files = await generate({
     bodies,
+    ...(only ? { only } : {}),
     client,
     spacecraft: heliocentricSpacecraft(catalog),
     orbiters,
+    moons: moonsFile,
     ...(from ? { fromYear: Number(from) } : {}),
     ...(to ? { toYear: Number(to) } : {}),
     log: (line) => console.error(line),

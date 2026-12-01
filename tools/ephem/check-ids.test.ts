@@ -97,6 +97,8 @@ describe("check-ids (VN-DAT-008)", () => {
     });
     expect(c.at(-1)).toEqual({ id: -170, name: "Webb", horizonsName: "JWST", source: "data/catalog.json" });
     expect(c.filter((x) => x.source === "data/bodies.json").length).toBe(bodies.bodies.length);
+    const moons = { orbiters: [{ id: 501, name: "Io" }] };
+    expect(claimsFrom(bodies, undefined, moons).at(-1)).toEqual({ id: 501, name: "Io", source: "data/moons.json" });
   });
 
   it("T-107, VN-DAT-008: a comet matches by name and must carry the designation we query by", () => {

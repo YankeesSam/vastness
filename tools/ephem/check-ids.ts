@@ -140,6 +140,7 @@ export async function checkIds(claims: readonly IdClaim[], client: Fetcher): Pro
 export function claimsFrom(
   bodies: BodiesFile,
   catalog?: { objects?: Array<{ id: number; name: string; horizons_name?: string; type?: string }> },
+  moons?: { orbiters: Array<{ id: number; name: string }> },
 ): IdClaim[] {
   const out: IdClaim[] = bodies.bodies.map((b) => ({
     id: b.id,
@@ -157,6 +158,8 @@ export function claimsFrom(
       source: "data/catalog.json",
     });
   }
+  // T-112: the moons the pipeline asks for by ID.
+  for (const m of moons?.orbiters ?? []) out.push({ id: m.id, name: m.name, source: "data/moons.json" });
   return out;
 }
 
@@ -182,7 +185,8 @@ async function main(): Promise<void> {
     offline: process.argv.includes("--offline"),
     budget: 100,
   });
-  const rows = await checkIds(claimsFrom(bodies, catalog), client);
+  const moons = JSON.parse(readFileSync(`${root}data/moons.json`, "utf8"));
+  const rows = await checkIds(claimsFrom(bodies, catalog, moons), client);
   process.stdout.write(formatReport(rows));
   const failed = rows.filter((r) => !r.pass);
   process.stdout.write(

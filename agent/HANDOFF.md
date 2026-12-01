@@ -1,31 +1,31 @@
 schema: 1
-from_session: 21
-to_session: 22
-completed: [T-085, T-107, T-084]
+from_session: 22
+to_session: 23
+completed: [T-097, T-113, T-112, T-087]
 failed: []
-next_task_id: T-097
-next_task: "T-097 LRO whole mission under 5 MB: let a yearly part mix element and position files (format v3 landed, 5.66 MB measured)"
+next_task_id: T-114
+next_task: "T-114 draw the major moons: load the 19 moons' files on demand, spheres and radii, Moons layer, add Charon"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - tools/ephem/orbiters.ts
-  - src/core/ephem/format.ts
-  - src/core/ephem/elements.ts
-  - docs/EPHEMERIS_FORMAT.md
+  - data/moons.json
+  - src/app/assets/loader.ts
+  - src/core/scale/mapping.ts
+  - src/scene/bodies/Bodies.tsx
+  - src/core/ephem/ephemeris.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
-  - public/ephem, public/spaceweather, public/sun, public/stars.bin, public/textures, testdata, .cache, dist
-tests: pass (vitest 567; e2e chromium 74/74; ephem:check 40/40; typecheck, prettier, check-deps, check-size 410 KB clean)
-commit: 6335194
-push: ok
+  - public/ephem, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, testdata, .cache, dist
+tests: pass (vitest 580; e2e 74/74 with --workers=2, D-008 at the default 4; ephem:check 60/60; typecheck, prettier, check-deps, check-size 410 KB clean)
+commit: SHA22
+push: pending
 notes:
-  - Session 21 batch at the user's request, the Horizons pipeline: T-097 part (format v3 non-singular elements, the stash applied and dropped), T-085 ended missions, T-107 comets with tails, T-084 dwarf planets (moons split to T-112). T-097 stays NOW.
-  - LRO: non-singular elements nearly hold 2010-2011 (5 and 14 misses, max 11.8 km) but lose to positions on the misses rule; 2026 seams still need positions (1.8 MB). Mixing kinds within a part would bring the whole mission to about 3.9 MB.
-  - Cassini held out of data/orbiters.json (D-007, T-113): F2 151 km at 2017-09-15 10:30 TDB outside its listed misses. Galileo passes but lists 5 cruise misses up to 299 km.
-  - Fixes on the way: spacecraft.ts fits a sub-step piece after a seam on a window's last sample (Rosetta 2010); check-ids caught the dwarf SPK IDs (20000001, not 2000001); Pluto needs 6 h samples (12 h gave 18 km between samples near segment ends).
-  - New layers off by default: comets (fragment k), dwarfs (f); no baseline changed. Comets and dwarfs load after the first frame with the spacecraft (SMALL_BODY_MIN_ID).
-  - Per-body initial_intervals (512) in data/bodies.json: slow small bodies are about 85-100 KB per 200 years; public/ephem now 22 MB.
-  - e2e budget low tier once drew 34 calls against 32 for high (passed in the full run); watch it.
-  - nightly 6335194-nightly ok; LAN http://192.168.1.166:8770/ (200)
+  - Session 22 finished the batch an earlier session started (it stopped on the weekly limit). T-112 is its pipeline half only; the scene half is T-114, and the app does not load the moons yet. Charon is still missing from data/moons.json. T-087 is data only, no scene view.
+  - LRO whole mission 2.13 MB, max 1.923 km, 0 misses (mixed parts, 5 s sub-minute rung). Cassini 733 KB and Galileo 387 KB with heliocentric cruise, 0 misses. D-007 closed.
+  - The checker changed as well as the data - F2 samples in Cassini and Galileo cruise chunks are now about the Sun, the chunk's own centre, because Horizons' Sun-centred and planet-centred answers for those trajectories differ by 351-740 km (EPHEMERIS_FORMAT.md). No tolerance changed. Galileo steps about 640 km at its 1995-01-01 changeover for the same reason.
+  - The earlier session's 19 moon id lookups briefly overlapped the running pipeline (two Horizons requests in flight, against the serial rule). Do not run check-ids during a pipeline run.
+  - Moon spans are set by size - Mimas 2024-2030, Io and Enceladus 2020-2033, Iapetus 1900-2100. public/ephem is now 42 MB (was 22) and the manifest 142 KB gz (was 54), half of it moon file hashes; see T-114.
+  - npm run ephem -- --only=<ids> --out=<dir> refits a few objects into a scratch folder (the full offline run takes about 70 min).
+  - e2e/spacecraft-list.spec.ts expectations follow the data - LRO exact with a trail at 2026, Cassini drawn at 2000.
