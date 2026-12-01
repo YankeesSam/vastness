@@ -18,7 +18,7 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, testdata, .cache, dist
 tests: pass (vitest 606; e2e 81/81 with --workers=2, D-008 at the default 4; ephem:check 61/61; check-ids 106; typecheck, prettier, check-deps, check-size 419 KB clean)
-commit: 9a274b2
+commit: 742e9ba
 push: ok
 notes:
   - Session 23 was a user-asked batch of four tasks around bodies and surfaces. No screenshot baseline changed; every new layer is off by default.
@@ -29,3 +29,4 @@ notes:
   - Venus topography has the Magellan data's polar and strip gaps filled from neighbours; seams are in the source. The Mercury GeoTIFF starts at longitude 0 with scale 0.5 (caught by the anchor check).
   - Moons have no textures or rotation; their eclipse shadows on planets are not drawn.
   - T-047 (needs-user) skipped - Settings > Actions > "Allow GitHub Actions to create pull requests".
+  - nightly 742e9ba-nightly ok; web app LAN http://192.168.1.166:8770/ (200) and http://localhost:8770/ (200); D-009 closed.
