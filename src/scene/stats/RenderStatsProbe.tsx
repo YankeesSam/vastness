@@ -6,7 +6,7 @@ import { recordFrame, renderStats, textureBytes } from "../../app/stats/stats";
 // VN-PRF-001, VN-PRF-002: each frame, the last render's renderer.info (three resets it when a render starts, so
 // before this frame's render it still holds the previous frame's) and the frame time go to the app's stats; the
 // scene's texture memory is counted every 30 frames. For the budget spec the canvas carries data-draw-calls,
-// data-triangles, data-textures and data-texture-bytes.
+// data-triangles, data-lines, data-points, data-textures and data-texture-bytes.
 
 const isTexture = (v: unknown): v is Texture => typeof v === "object" && v !== null && "isTexture" in v;
 
@@ -55,6 +55,8 @@ export function RenderStatsProbe() {
     const el = gl.domElement;
     put(el, "drawCalls", s.drawCalls);
     put(el, "triangles", s.triangles);
+    put(el, "lines", s.lines);
+    put(el, "points", s.points);
     put(el, "textures", s.textures);
     put(el, "textureBytes", s.textureBytes);
   });

@@ -12,6 +12,9 @@ async function settled(page: Page) {
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 30_000 });
   await expect(canvas).toHaveAttribute("data-stars", /^\d+$/, { timeout: 30_000 });
+  // Every trail in range sampled whole: under load the last few arrive seconds apart, and a one-second pause between
+  // them read as settled (32 draw calls instead of 35, CI run 46899988840).
+  await expect(canvas).toHaveAttribute("data-trails-pending", "0", { timeout: 30_000 });
   const n = async (k: string) => Number(await canvas.getAttribute(k));
   // Trails sampled and a few frames drawn with everything in: the draw calls hold for a second (under load the
   // trails can take several seconds after the scene is ready).

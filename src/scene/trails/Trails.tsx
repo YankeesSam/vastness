@@ -229,6 +229,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       gate.open = all === 1;
     }
     let shown = 0;
+    let pending = 0;
     let gap = 0;
     for (const tr of trails) {
       const cov = tr.coverage;
@@ -286,6 +287,8 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         g.getAttribute("position").needsUpdate = true;
         g.getAttribute("low").needsUpdate = true;
       }
+      // Still waiting on chunks: nothing complete drawn yet, or the range moved and the resample is not in.
+      if (!tr.complete || trailStale(s, tr.range)) pending++;
       tr.line.visible = tr.drawn > 1;
       if (!tr.line.visible) continue;
       shown++;
@@ -312,9 +315,11 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         lo.setComponent(k, split[1]!);
       }
     }
-    // For e2e specs: how many trails are drawn.
+    // For e2e specs: how many trails are drawn, and how many in range still wait on their samples.
     const c = String(shown);
     if (canvas.dataset.trails !== c) canvas.dataset.trails = c;
+    const p = String(pending);
+    if (canvas.dataset.trailsPending !== p) canvas.dataset.trailsPending = p;
     const g = gap.toExponential(0);
     if (canvas.dataset.trailGap !== g) canvas.dataset.trailGap = g;
   }, PRIORITY.objects);
