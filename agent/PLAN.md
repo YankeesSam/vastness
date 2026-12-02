@@ -47,9 +47,14 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M9 expansion
 
+- [ ] T-115 P2 @phase9 slice: (user, session 28) Pioneer 10 and 11 in "Measured on board": CDAWeb PIONEER10_COHO1HR_MERGED_MAG_PLASMA and PIONEER11_COHO1HR_MERGED_MAG_PLASMA (same form as the Voyagers; check their parameters with /info), daily means, events (Jupiter and Saturn flybys)  req: VN-EXT-013  files: data/insitu.json, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
+- [ ] T-116 P2 @phase9 slice: (user, session 28) Cassini and New Horizons in "Measured on board" from CDAWeb: CASSINI_MAG_1MIN_MAGNETIC_FIELD (field only; bin to keep the file near 400 KB, finer within the Saturn years if the size allows) and a New Horizons PEPSSI particle series (22 datasets: pick one documented channel and say which); measure file sizes before choosing bins  req: VN-EXT-013  files: data/insitu.json, tools/hapi/, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
+- [ ] T-117 P2 @phase9 slice: (user, session 28) in-situ from two more HAPI servers, so tools/hapi takes a server per entry: NASA PDS PPI (https://pds-ppi.igpp.ucla.edu/hapi, HAPI 3.1; Galileo MAG cruise and Jupiter, urn:nasa:pds:galileo-mag-*) and CDPP AMDA (https://amda.irap.omp.eu/service/hapi, HAPI 2.0; Juno FGM juno-fgm-cruise60 and juno-fgm-orb60, Rosetta MAG ros-magib-*); vector parameters (size [3]) read as their magnitude where the server gives none; read and record each server's terms and credit lines before adding a row (AMDA credits CDPP and the data provider, e.g. PDS); both servers answered /catalog, /info and /data on 2026-12-02  req: VN-EXT-013  files: data/insitu.json, tools/hapi/, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
 - [ ] T-108 P2 @phase9 slice: NASA Exoplanet Archive (TAP, pscomppars) host stars cross-matched to the star catalogue, marked in the star field, planets listed in the info panel  req: VN-EXT-014  files: tools/exoplanets/, public/exoplanets.json, src/scene/stars/  test: tools/exoplanets/parse.test.ts
 
 ### Revisit (user W-017, not yet planned)
+
+- [ ] P2 note: in-situ data not found in any HAPI server (checked 2026-12-02: CDAWeb, PDS PPI, AMDA): JUICE (AMDA has only planned trajectories and raw RADEM housekeeping), Lucy, Psyche, Europa Clipper, LRO, CAPSTONE, OSIRIS-APEX, JWST; recheck as archives add them (JUICE, Europa Clipper)
 
 - [ ] P2 note: NASA GIBS (Worldview) daily Earth imagery, real clouds for the date shown
 - [ ] P2 note: NASA EPIC (DSCOVR) full-disc Earth images for the info panel
