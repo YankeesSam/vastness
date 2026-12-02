@@ -49,6 +49,38 @@ function buildJson(info: ReturnType<typeof buildInfo>): Plugin {
   };
 }
 
+// VN-GEN-009: a strict Content Security Policy as a meta tag (GitHub Pages cannot set response headers). Build
+// only: the dev server injects an inline React Refresh preamble. Workers and model textures use blob: URLs, the
+// GLTF loader data: URIs; style-src allows inline style attributes that libraries set as markup.
+export const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "connect-src 'self'",
+  "img-src 'self'",
+  "style-src 'self'",
+  "font-src 'self'",
+  "worker-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
+function csp(): Plugin {
+  return {
+    name: "vastness-csp",
+    apply: "build",
+    // Right after the charset declaration, ahead of every script and stylesheet the page names.
+    transformIndexHtml: {
+      order: "post",
+      handler: (html) =>
+        html.replace(
+          /(<meta charset="UTF-8" \/>)/,
+          `$1\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+        ),
+    },
+  };
+}
+
 const info = buildInfo();
 
 // VN-GEN-001: a static build. Relative base for the LAN server and the nightly zip; the Pages workflow sets
@@ -56,7 +88,7 @@ const info = buildInfo();
 export default defineConfig({
   base: process.env.VASTNESS_BASE || "./",
   define: { __VASTNESS_BUILD__: JSON.stringify(info) },
-  plugins: [react(), legalFiles(), buildJson(info)],
+  plugins: [react(), csp(), legalFiles(), buildJson(info)],
   worker: { format: "es" },
   // The real budget is scripts/check-size.mjs (1.5 MB compressed, VN-PRF-004); three.js alone is over Vite's
   // 500 kB raw default.
