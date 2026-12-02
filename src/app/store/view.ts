@@ -6,6 +6,7 @@ import type { QualityTier } from "../../core/quality";
 import type { FragmentCamera } from "../../core/share/fragment";
 import type { ScaleMode } from "../../core/scale/mapping";
 import type { Pulse, PulseOrigin } from "../../scene/pulse/pulse";
+import type { Command } from "../../scene/signal/signal";
 import { TRAIL_DEFAULT_DAYS } from "../../core/trails/sample";
 
 // VN-TIM-004: the view store. Simulation time is one float64 TDB seconds value since J2000 (ADR-0003), advanced by
@@ -76,6 +77,8 @@ export interface ViewState {
   scale: ScaleMode;
   /** VN-SCL-007: the light-speed pulse, or null when off. */
   pulse: Pulse | null;
+  /** VN-EXT-004: the command sent to a spacecraft (its reply follows), or null when none. */
+  command: Command | null;
   /** VN-CAT-004: spacecraft trail range, days back and ahead (Infinity: the whole coverage). */
   trailDays: number;
   sky: SkySettings;
@@ -102,6 +105,8 @@ export interface ViewState {
   setScale(scale: ScaleMode): void;
   /** VN-SCL-007: sends a pulse from the origin now (simulation time); null turns it off. */
   setPulse(origin: PulseOrigin | null): void;
+  /** VN-EXT-004: sends a command from Earth to the spacecraft now (simulation time); null clears it. */
+  sendCommand(craft: number | null): void;
   /** Values are clamped to their ranges. */
   setSky(patch: Partial<SkySettings>): void;
   setQuality(quality: QualityTier): void;
@@ -150,6 +155,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     trailDays: TRAIL_DEFAULT_DAYS,
     scale: "true",
     pulse: null,
+    command: null,
     tick: (dt) =>
       set((s) => {
         const c = clampToRange(advanceTime(s.t, s.rate, dt, s.paused), PLANET_COVERAGE.start, PLANET_COVERAGE.end);
@@ -172,6 +178,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     setLayer: (layer, on) => set((s) => ({ layers: { ...s.layers, [layer]: on } })),
     setScale: (scale) => set({ scale }),
     setPulse: (origin) => set((s) => ({ pulse: origin === null ? null : { origin, t0: s.t } })),
+    sendCommand: (craft) => set((s) => ({ command: craft === null ? null : { craft, sent: s.t } })),
     setSky: (patch) =>
       set((s) => ({
         sky: {

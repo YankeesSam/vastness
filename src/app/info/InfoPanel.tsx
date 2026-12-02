@@ -24,6 +24,7 @@ import { isSafeUrl, type CatalogObject } from "../../core/catalog/schema";
 import { CATALOG_BY_ID, launchTdb } from "../catalog";
 import { viewStore } from "../store/view";
 import styles from "./InfoPanel.module.css";
+import { SignalControl } from "./SignalControl";
 
 // VN-INF-001, VN-INF-002, VN-INF-004: the info panel for the selected body: name and type, distances from the Sun
 // and Earth with light-time, heliocentric speed and speed relative to Earth, at the current simulation time.
@@ -306,6 +307,9 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex 
         </p>
       )}
       {elements(selection, age)}
+      {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
+        <SignalControl craft={selection} name={name} eph={eph} />
+      )}
       {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} attitude={attitude} />}
       <label className={styles.units}>
         Units{" "}

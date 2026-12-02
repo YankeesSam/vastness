@@ -87,6 +87,12 @@ describe("view store", () => {
     expect(store.getState().pulse).toEqual({ origin: 399, t0: 500 });
     s.setPulse(null);
     expect(store.getState().pulse).toBeNull();
+    // VN-EXT-004: a command to a spacecraft is sent at the current simulation time
+    expect(store.getState().command).toBeNull();
+    s.sendCommand(-31);
+    expect(store.getState().command).toEqual({ craft: -31, sent: 500 });
+    s.sendCommand(null);
+    expect(store.getState().command).toBeNull();
   });
 
   it("setTime replaces time without touching the rate", () => {

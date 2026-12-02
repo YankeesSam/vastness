@@ -25,6 +25,7 @@ import { FAR_KM, MIN_NEAR_KM } from "./origin";
 import { CalloutLabels, Callouts, createCalloutFrame } from "./callouts/Callouts";
 import { Controls } from "./camera/Controls";
 import { LightPulse } from "./pulse/Pulse";
+import { CommandSignal } from "./signal/Signal";
 import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { Markers } from "./labels/Markers";
@@ -217,6 +218,7 @@ export function SceneView() {
           <ScaleProbe frame={frame} />
           <Callouts frame={frame} screen={screen} callouts={callouts} />
           <LightPulse frame={frame} />
+          <CommandSignal eph={eph} />
           <ReadyMarker
             frame={frame}
             failed={failed}

@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M8
 phase: 8
-status: ready
-active_task_id: T-082
-active_task: "T-082 user guide and Help menu"
+status: running
+active_task_id: T-088
+active_task: "T-088 command light-time animation (cluster: T-088, T-110, T-109 spacecraft signals and measurements)"
 next_skill: vastness-execute
-session: 27
-updated: 2026-12-02T10:30:00-05:00
+session: 28
+updated: 2026-12-02T12:00:00-05:00
 branch: main
 last_commit: 9c1b6f0
 push: ok
