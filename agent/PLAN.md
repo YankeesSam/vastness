@@ -41,11 +41,8 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M8 release 1.0
 
-- [ ] NOW T-078 P0 @phase8 slice: CSP meta tag and its e2e check  req: VN-GEN-009  files: index.html, e2e/csp.spec.ts  test: e2e/csp.spec.ts
-- [ ] T-079 P0 @phase8 slice: PWA: manifest, service worker caching the app and ephemeris chunks by content hash, offline e2e  req: VN-WEB-003  files: src/sw.ts, public/manifest.webmanifest  test: e2e/offline.spec.ts
 - [ ] T-080 P0 @phase8 slice: custom domain on Pages with HTTPS and redirect; needs-user: OI-2 domain bought and DNS access  req: VN-WEB-004  files: docs/TESTBED.md, scripts/check-pages.sh  test: bash scripts/check-pages.sh
-- [ ] T-081 P1 @phase8 slice: Open Graph metadata and preview images rendered by Playwright per preset  req: VN-WEB-005  files: scripts/og-images.mjs, index.html  test: tests/og.test.ts
-- [ ] T-082 P1 @phase8 slice: user guide and Help menu  req: VN-DOC-004  files: docs/USER_GUIDE.md, src/app/help/  test: tests/docs.test.ts
+- [ ] NOW T-082 P1 @phase8 slice: user guide and Help menu  req: VN-DOC-004  files: docs/USER_GUIDE.md, src/app/help/  test: tests/docs.test.ts
 - [ ] T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
 
 ### M9 expansion
@@ -66,6 +63,9 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-081 social preview: src/core/share/og.ts (card tags on index.html at build, p/<preset>.html per preset with its own card, refresh into the app at the preset camera, no script), public/og/<preset>.png 1200x630 by scripts/og-images.mjs; VASTNESS_SITE_URL overrides the Pages address; vitest 651, e2e 89/89; session 27
+- [x] T-079 PWA: public/manifest.webmanifest and icons (scripts/icons.mjs), src/sw.ts built by the vastness-sw plugin (shell precached; every public/ file cached as path?v=<sha256> so only changed content is refetched; page back-fills files loaded before control); offline e2e; session 27
+- [x] T-078 strict CSP (src/core/share/csp.ts) injected after the charset at build only; e2e/csp.spec.ts checks the directives, a blocked inline script and no violation across textures, topography, a model and the tour; session 27
 - [x] T-059 "How vast is it?" engine: src/app/tour (tour.ts steps place the camera or fly to a target, set time, rate, layers, scale, selection and a light pulse; snapshot and restore), Tour.tsx non-modal panel (Back, Next/Done, Skip; Esc skips and restores, arrows and Page Up/Down step with focus in the panel), top-bar button; 4 provisional steps in steps.ts for T-060 to replace; D-011 budget-spec fix; vitest 641, e2e 84/84; session 26
 - [x] T-106 SPICE C-kernel attitude: tools/spice reads DAF, CK types 2 and 3, SCLK type 1 and text kernels without CSPICE (matches CKGP, SCT2E, PXFORM from CSPICE N0067 to 1e-12); `npm run attitude` builds public/attitude (Voyager 1 and 2 whole-mission tracks, 0.1 deg, 268 and 300 KB); Voyager models turn by it where covered, conventional elsewhere; info panel and About say which; other missions' public C-kernels listed in data/attitude.json; vitest 630, e2e 83/83; session 25
 - [x] T-096 real spacecraft models: tools/models (npm run models) turns 12 published NASA models (Draco decoded, meshopt simplified at build time) into quantized GLB with WebP textures, 0.26 to 0.99 MB, scaled to published dimensions; 14 of 18 spacecraft (JUICE, Lucy, Psyche, CAPSTONE: none with stated terms, generic model); src/scene/spacecraft (glb, loader, attitude, catalog): loaded in range, released out of it, true size, conventional attitude; vitest 617, e2e 82/82; session 24

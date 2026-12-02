@@ -3,13 +3,13 @@ project: vastness
 milestone: M8
 phase: 8
 status: ready
-active_task_id: T-078
-active_task: "T-078 CSP meta tag and its e2e check"
+active_task_id: T-082
+active_task: "T-082 user guide and Help menu"
 next_skill: vastness-execute
-session: 26
-updated: 2026-12-02T11:20:00-05:00
+session: 27
+updated: 2026-12-02T10:30:00-05:00
 branch: main
-last_commit: db1f952
+last_commit: 9c1b6f0
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
