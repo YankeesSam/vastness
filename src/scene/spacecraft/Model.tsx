@@ -20,16 +20,20 @@ import { colourOf } from "../colours";
 import { toCamera } from "../origin";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
-import { attitude } from "./attitude";
+import { attitudeAt } from "../../core/attitude/track";
+import { attitude, measuredAttitude } from "./attitude";
 import { CRAFT_MODELS, type Target } from "./catalog";
 import { attach, CraftModelLoader, type LoadedModel } from "./loader";
 import { drawnRadiusKm, modelShown } from "./model";
+import { AttitudeTracks } from "./tracks";
 
 // VN-CAT-006, T-096: within 10,000 km of the camera a spacecraft is drawn as its published model (data/models.json),
 // loaded when it comes in range and turned to its conventional attitude; until it is in, and where there is none, as a
 // simple generic spacecraft (a bus in the catalog colour, two solar panels, a dish) with its panels to the Sun. Both
-// are sized by drawnRadiusKm and hidden beyond range (no draw call). On the canvas, for e2e specs: data-models lists
-// the names drawn, data-real-models those drawn as their published model.
+// are sized by drawnRadiusKm and hidden beyond range (no draw call). T-106 (VN-EXT-011): where a measured attitude
+// track (public/attitude, from NAIF SPICE C-kernels) covers the time, the model turns by it instead. On the canvas,
+// for e2e specs: data-models lists the names drawn, data-real-models those drawn as their published model and
+// data-measured those of them turned by a measured attitude.
 
 const CRAFT = SCENE_OBJECTS.map((o, i) => ({ ...o, i, model: CRAFT_MODELS.get(o.id) ?? null })).filter(
   (o) => o.kind === "spacecraft",
@@ -59,6 +63,7 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
   const invalidate = useThree((s) => s.invalidate);
   const loader = useMemo(() => new CraftModelLoader(() => invalidate()), [invalidate]);
   useEffect(() => () => loader.dispose(), [loader]);
+  const tracks = useMemo(() => new AttitudeTracks(() => invalidate()), [invalidate]);
 
   const { group, meshes, real, geometry, materials } = useMemo(() => {
     const geometry = unitGeometry();
@@ -98,9 +103,11 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
       sun: new Float64Array(3),
       look: new Vector3(),
       turn: new Matrix4(),
+      q: new Float64Array(4),
       dir: dir satisfies Record<Target, Float64Array>,
       shown: "",
       shownReal: "",
+      shownMeasured: "",
     };
   }, []);
 
@@ -113,6 +120,8 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
     const { dir } = scratch;
     let names = "";
     let realNames = "";
+    let measuredNames = "";
+    const t = viewStore.getState().t;
     loader.begin();
     for (let k = 0; k < CRAFT.length; k++) {
       const c = CRAFT[k]!;
@@ -150,7 +159,12 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
         }
         const { primary, secondary } = c.model;
         const e = scratch.turn.elements;
-        if (attitude(primary.axis, secondary.axis, dir[primary.target], dir[secondary.target], e))
+        const measured = tracks.get(c.id);
+        if (measured && attitudeAt(measured.track, t, scratch.q)) {
+          measuredAttitude(scratch.q, measured.turn, e);
+          r.group.quaternion.setFromRotationMatrix(scratch.turn);
+          measuredNames += measuredNames ? `,${c.name}` : c.name;
+        } else if (attitude(primary.axis, secondary.axis, dir[primary.target], dir[secondary.target], e))
           r.group.quaternion.setFromRotationMatrix(scratch.turn);
         realNames += realNames ? `,${c.name}` : c.name;
         continue;
@@ -170,6 +184,10 @@ export function SpacecraftModels({ frame }: { frame: BodyFrame }) {
     if (names !== scratch.shown || canvas.dataset.models === undefined) {
       scratch.shown = names;
       canvas.dataset.models = names;
+    }
+    if (measuredNames !== scratch.shownMeasured || canvas.dataset.measured === undefined) {
+      scratch.shownMeasured = measuredNames;
+      canvas.dataset.measured = measuredNames;
     }
     if (realNames !== scratch.shownReal || canvas.dataset.realModels === undefined) {
       scratch.shownReal = realNames;

@@ -16,6 +16,8 @@ import {
 import { isMoon } from "../../core/moons";
 import { elementsAge } from "../../scene/satellites/satellites";
 import { coverageState, reasonText } from "../../scene/spacecraft/coverage";
+import { loadAttitudeIndex } from "../../scene/spacecraft/tracks";
+import { attitudeCovers, attitudeEntry, type AttitudeIndexFile } from "../../core/attitude/track";
 import { parseUtc } from "../../core/time/scales";
 import { loadEphemeris } from "../assets/loader";
 import { isSafeUrl, type CatalogObject } from "../../core/catalog/schema";
@@ -103,7 +105,19 @@ const STATE_TEXT = { operating: "Operating", ended: "Ended", unclear: "Unclear" 
 
 // VN-INF-003: the mission facts from the catalog. Links open in a new tab with rel="noopener noreferrer"; only
 // https URLs are rendered (the catalog checker already insists, this is the second guard).
-function Mission({ o }: { o: CatalogObject }) {
+/** T-106 (VN-EXT-011): which attitude the spacecraft's model is drawn with at t, and why. */
+export function attitudeText(index: AttitudeIndexFile | null, id: number, t: number): { text: string; note?: string } {
+  const e = index ? attitudeEntry(index, id) : null;
+  if (e && attitudeCovers(e, t))
+    return {
+      text: `Measured, from NASA/JPL NAIF SPICE C-kernels (drawn within ${index!.tolerance_deg}°)`,
+      note: e.note,
+    };
+  if (e) return { text: "Conventional at this date: the C-kernels hold no attitude here" };
+  return { text: "Conventional, not measured (no public C-kernel used)" };
+}
+
+function Mission({ o, attitude }: { o: CatalogObject; attitude: { text: string; note?: string } | null }) {
   const links = o.sources.filter((s) => isSafeUrl(s.url));
   return (
     <section className={styles.mission} aria-labelledby="mission-heading">
@@ -134,6 +148,15 @@ function Mission({ o }: { o: CatalogObject }) {
           <>
             <dt>Agency</dt>
             <dd>{o.agency}</dd>
+          </>
+        )}
+        {attitude && (
+          <>
+            <dt>Attitude</dt>
+            <dd data-attitude>
+              {attitude.text}
+              {attitude.note && <small className={styles.note}>{attitude.note}</small>}
+            </dd>
           </>
         )}
       </dl>
@@ -176,10 +199,14 @@ export interface InfoPanelProps {
   onUnits(units: DistanceUnit): void;
   /** The ephemeris; defaults to the app's (tests pass their own). */
   ephemeris?: Promise<Ephemeris>;
+  /** The attitude index (public/attitude); defaults to the app's. */
+  attitudeIndex?: Promise<AttitudeIndexFile>;
 }
 
-export function InfoPanel({ selection, units, onUnits, ephemeris }: InfoPanelProps) {
+export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex }: InfoPanelProps) {
   const [eph, setEph] = useState<Ephemeris | null>(null);
+  const [attIndex, setAttIndex] = useState<AttitudeIndexFile | null>(null);
+  const [attitude, setAttitude] = useState<{ text: string; note?: string } | null>(null);
   const [shown, setShown] = useState<Shown>({ status: "loading" });
   const [age, setAge] = useState<string | null>(null);
 
@@ -196,6 +223,32 @@ export function InfoPanel({ selection, units, onUnits, ephemeris }: InfoPanelPro
       live = false;
     };
   }, [ephemeris]);
+
+  useEffect(() => {
+    let live = true;
+    (attitudeIndex ?? loadAttitudeIndex())
+      .then((i) => {
+        if (live) setAttIndex(i);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [attitudeIndex]);
+
+  useEffect(() => {
+    if (selection === null || CATALOG_BY_ID.get(selection)?.type !== "spacecraft") {
+      setAttitude(null);
+      return;
+    }
+    const update = () => {
+      const next = attitudeText(attIndex, selection, viewStore.getState().t);
+      setAttitude((prev) => (prev && prev.text === next.text && prev.note === next.note ? prev : next));
+    };
+    update();
+    const timer = setInterval(update, READOUT_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [attIndex, selection]);
 
   useEffect(() => {
     if (!eph || selection === null) return;
@@ -253,7 +306,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris }: InfoPanelPro
         </p>
       )}
       {elements(selection, age)}
-      {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} />}
+      {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} attitude={attitude} />}
       <label className={styles.units}>
         Units{" "}
         <select aria-label="Distance units" value={units} onChange={(e) => onUnits(e.target.value as DistanceUnit)}>

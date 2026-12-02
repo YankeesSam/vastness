@@ -10,8 +10,8 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Next
 
+- [ ] NOW T-059 P0 @phase5 slice: overlay engine for "How vast is it?": steps drive camera, time and layers; skip; keyboard  req: VN-SCL-006  files: src/app/tour/  test: src/app/tour/Tour.test.tsx
 - [ ] T-047 P1 @phase3 slice: `ephem:refresh` and a scheduled workflow (also `workflow_dispatch` for a manual refresh, OI-7) that reports moved objects and opens a pull request; needs-user: Settings > Actions > "Allow GitHub Actions to create pull requests"  req: VN-DAT-006  files: tools/ephem/refresh.ts, .github/workflows/refresh.yml  test: tools/ephem/refresh.test.ts
-- [ ] NOW T-106 P1 @phase9 slice: SPICE C-kernel attitude: a TypeScript reader for DAF/CK type 2 and 3 in tools/ (no CSPICE), the public NAIF kernels per mission listed with frames, sampled to a compact quaternion track with tolerance; models (T-096) turn by it; conventional attitude elsewhere, said in the info panel  req: VN-EXT-011  files: tools/spice/, public/attitude/, src/scene/spacecraft/Model.tsx, docs/DATA_SOURCES.md  test: tools/spice/ck.test.ts
 
 ## Later
 
@@ -30,7 +30,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M5 scale and education
 
-- [ ] T-059 P0 @phase5 slice: overlay engine for "How vast is it?": steps drive camera, time and layers; skip; keyboard  req: VN-SCL-006  files: src/app/tour/  test: src/app/tour/Tour.test.tsx
 - [ ] T-060 P1 @phase5 slice: tour content in docs/content/tour.md wired into steps; needs-user: review of the texts  req: VN-SCL-006  files: docs/content/tour.md, src/app/tour/steps.ts  test: src/app/tour/steps.test.ts
 
 ### M6 visual polish
@@ -68,6 +67,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-106 SPICE C-kernel attitude: tools/spice reads DAF, CK types 2 and 3, SCLK type 1 and text kernels without CSPICE (matches CKGP, SCT2E, PXFORM from CSPICE N0067 to 1e-12); `npm run attitude` builds public/attitude (Voyager 1 and 2 whole-mission tracks, 0.1 deg, 268 and 300 KB); Voyager models turn by it where covered, conventional elsewhere; info panel and About say which; other missions' public C-kernels listed in data/attitude.json; vitest 630, e2e 83/83; session 25
 - [x] T-096 real spacecraft models: tools/models (npm run models) turns 12 published NASA models (Draco decoded, meshopt simplified at build time) into quantized GLB with WebP textures, 0.26 to 0.99 MB, scaled to published dimensions; 14 of 18 spacecraft (JUICE, Lucy, Psyche, CAPSTONE: none with stated terms, generic model); src/scene/spacecraft (glb, loader, attitude, catalog): loaded in range, released out of it, true size, conventional attitude; vitest 617, e2e 82/82; session 24
 - [x] T-114 major moons drawn: Charon added (whole 1900-2100, 176 KB, max 1.841 km; F2 pass), 20 catalog moons with radii, Moons layer (n, off), files asked for only near the planet or when picked (src/core/moons.ts, frame.wanted), spheres for moons and dwarf planets (src/scene/bodies/Small.tsx), orbit paths, span ends said in the panel; exaggerated scale pushes moons out of the planet and Saturn's rings (clearKm, pushKm; moons x30, property-tested); ephem/index.json (18 KB gz) replaces the manifest (149 KB) in the app; `--only --merge`; e2e/moons.spec.ts; session 23
 - [x] T-103 surface names: tools/names reads the IAU/USGS gazetteer zips (Mercury 589, Venus 1974, Moon 2020, Mars 1927; public domain; no satellite craters or albedo features), src/core/names/surface.ts (size and facing), src/scene/labels/Surface.tsx (30 DOM names at most), Names layer (g, off); session 23

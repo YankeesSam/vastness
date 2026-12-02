@@ -60,3 +60,34 @@ export function attitude(primary: Vec, secondary: Vec, to1: Vec, to2: Vec, out16
     for (let r = 0; r < 3; r++) out16[4 * c + r] = w[r]! * m[c]! + w[3 + r]! * m[3 + c]! + w[6 + r]! * m[6 + c]!;
   return true;
 }
+
+/**
+ * T-106 (VN-EXT-011): a measured attitude as the model's rotation in the scene. q (w, x, y, z) is the C-kernel's
+ * rotation from ecliptic J2000 to the body frame (SPICE order, src/core/attitude/track.ts); turn16 the fixed turn from
+ * model to body axes (column-major, as `attitude` writes it). Writes model -> scene into the upper-left 3x3 of the
+ * column-major out16: S C^T F, S the ecliptic-to-scene axes of src/core/frames.ts, (x, y, z) -> (x, z, -y).
+ */
+export function measuredAttitude(q: Vec, turn16: Vec, out16: { [i: number]: number }): void {
+  const qw = q[0]!;
+  const qx = q[1]!;
+  const qy = q[2]!;
+  const qz = q[3]!;
+  // C^T (body -> ecliptic), row-major
+  m[0] = 1 - 2 * (qy * qy + qz * qz);
+  m[1] = 2 * (qx * qy + qw * qz);
+  m[2] = 2 * (qx * qz - qw * qy);
+  m[3] = 2 * (qx * qy - qw * qz);
+  m[4] = 1 - 2 * (qx * qx + qz * qz);
+  m[5] = 2 * (qy * qz + qw * qx);
+  m[6] = 2 * (qx * qz + qw * qy);
+  m[7] = 2 * (qy * qz - qw * qx);
+  m[8] = 1 - 2 * (qx * qx + qy * qy);
+  for (let c = 0; c < 3; c++) {
+    // column c of C^T F, in ecliptic axes
+    for (let r = 0; r < 3; r++)
+      w[r] = m[3 * r]! * turn16[4 * c]! + m[3 * r + 1]! * turn16[4 * c + 1]! + m[3 * r + 2]! * turn16[4 * c + 2]!;
+    out16[4 * c] = w[0]!;
+    out16[4 * c + 1] = w[2]!;
+    out16[4 * c + 2] = -w[1]!;
+  }
+}

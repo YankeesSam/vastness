@@ -1,0 +1,64 @@
+{
+  "comment": "T-106 (VN-EXT-011): spacecraft attitude from public NAIF SPICE C-kernels, built by `npm run attitude` (tools/spice/build.ts) into public/attitude. Per craft: the kernels, the body frame the C-kernel gives, and the fixed turn from the model (data/models.json) to that frame as two axis pairs (model axis -> body axis). Missions whose kernels are public but not yet wired are listed in `candidates` with what stands in the way.",
+  "max_bytes": 524288,
+  "tolerance_deg": 0.1,
+  "craft": {
+    "voyager-1": {
+      "body": { "frame": "VG1_SC_BUS", "id": -31000 },
+      "ids": [-31],
+      "kernels": {
+        "ck": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ck/vgr1_super_v2.bc",
+        "fk": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/fk/vg1_v02.tf",
+        "sclk": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/sclk/vg100051.tsc"
+      },
+      "model": "voyager",
+      "note": "C-kernel made at JPL (J. Bytof) from the Voyager SEDRs: reconstructed to 1990-04-16, predicted after (vgr1_super_v2.cmt).",
+      "sclk_id": -31,
+      "turn": {
+        "primary": {
+          "body": [0, 0, -1],
+          "model": [0, 1, 0],
+          "what": "high-gain antenna boresight (bus -Z, PDS VG1HOST.CAT)"
+        },
+        "secondary": {
+          "body": [0, 1, 0],
+          "model": [0, 0, -1],
+          "what": "science boom (bus +Y; RTG boom -Y, PDS VG1HOST.CAT)"
+        }
+      }
+    },
+    "voyager-2": {
+      "body": { "frame": "VG2_SC_BUS", "id": -32000 },
+      "ids": [-32],
+      "kernels": {
+        "ck": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ck/vgr2_super_v2.bc",
+        "fk": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/fk/vg2_v02.tf",
+        "sclk": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/sclk/vg200051.tsc"
+      },
+      "model": "voyager",
+      "note": "C-kernel made at JPL (J. Bytof) from the Voyager SEDRs: reconstructed to 1989-10-02, predicted after (vgr2_super_v2.cmt).",
+      "sclk_id": -32,
+      "turn": {
+        "primary": {
+          "body": [0, 0, -1],
+          "model": [0, 1, 0],
+          "what": "high-gain antenna boresight (bus -Z, PDS VG2HOST.CAT)"
+        },
+        "secondary": {
+          "body": [0, 1, 0],
+          "model": [0, 0, -1],
+          "what": "science boom (bus +Y; RTG boom -Y, PDS VG2HOST.CAT)"
+        }
+      }
+    }
+  },
+  "candidates": {
+    "galileo": "https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ck/ (gll_plt_rec_*: yearly, 0.1 to 313 MB; spin-stabilised rotor, the despun section's frame differs)",
+    "juno": "https://naif.jpl.nasa.gov/pub/naif/JUNO/kernels/ck/ (weekly reconstructed files of 2 to 50 MB each; spinner at 2 to 5 rpm: a window around the build date would fit)",
+    "new-horizons": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/ (PDS archive by mission phase)",
+    "cassini": "https://naif.jpl.nasa.gov/pub/naif/CASSINI/kernels/ck/ (reconstructed files per few days, hundreds of GB in all)",
+    "lro": "https://naif.jpl.nasa.gov/pub/naif/LRO/kernels/ck/ (daily reconstructed files)",
+    "europa-clipper": "https://naif.jpl.nasa.gov/pub/naif/EUROPACLIPPER/kernels/ck/",
+    "osiris-apex": "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/ck/"
+  }
+}

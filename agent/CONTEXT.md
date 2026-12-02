@@ -1,8 +1,8 @@
-# Context (session 25, T-106)
+# Context (session 26, T-059)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/scene/spacecraft/Model.tsx
-- src/scene/spacecraft/attitude.ts
-- tools/models/sources.ts
-- docs/DATA_SOURCES.md
+- src/app/App.tsx
+- src/app/store/view.ts
+- src/app/keys
+- src/core/camera

@@ -38,6 +38,7 @@
     "models": "node --experimental-strip-types --no-warnings tools/models/build.ts",
     "names": "node --experimental-strip-types --no-warnings tools/names/build.ts",
     "neo": "node --experimental-strip-types --no-warnings tools/neo/build.ts",
+    "attitude": "node --experimental-strip-types --no-warnings tools/spice/build.ts",
     "sun": "node --experimental-strip-types --no-warnings tools/helioviewer/build.ts"
   },
   "dependencies": {

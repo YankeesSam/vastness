@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attitude } from "./attitude";
+import { attitude, measuredAttitude } from "./attitude";
 
 const turn = (e: ArrayLike<number>, v: number[]): number[] =>
   [0, 1, 2].map((r) => e[r]! * v[0]! + e[4 + r]! * v[1]! + e[8 + r]! * v[2]!);
@@ -38,5 +38,27 @@ describe("conventional attitude (T-096)", () => {
       expect(dot(turn(e, [1, 0, 0]), y)).toBeCloseTo(0, 12);
     }
     expect(attitude([0, 1, 0], [1, 0, 0], [0, 0, 0], [1, 0, 0], e)).toBe(false);
+  });
+});
+
+describe("measured attitude (T-106)", () => {
+  it("VN-EXT-011: the model turns by the C-kernel rotation and the fixed model-to-body turn, into scene axes", () => {
+    // Voyager: model +Y is the antenna boresight, body -Z; model -Z the science boom, body +Y
+    const f = new Float64Array(16);
+    expect(attitude([0, 1, 0], [0, 0, -1], [0, 0, -1], [0, 1, 0], f)).toBe(true);
+    const e = new Float64Array(16);
+    // body = ecliptic: the antenna points to ecliptic south, which is scene -y
+    measuredAttitude([1, 0, 0, 0], f, e);
+    const a = turn(e, [0, 1, 0]);
+    for (let k = 0; k < 3; k++) expect(a[k]).toBeCloseTo([0, -1, 0][k]!, 12);
+    // q = (cos 45, sin 45 x): C = Q2M(q) = [[1,0,0],[0,0,-1],[0,1,0]], so body -Z is C^T (0,0,-1) = ecliptic -y
+    const h = Math.SQRT1_2;
+    measuredAttitude([h, h, 0, 0], f, e);
+    const b = turn(e, [0, 1, 0]);
+    // ecliptic (0, -1, 0) is scene (0, 0, 1)
+    for (let k = 0; k < 3; k++) expect(b[k]).toBeCloseTo([0, 0, 1][k]!, 12);
+    // the science boom (model -Z, body +Y) is then ecliptic -z, scene -y
+    const s = turn(e, [0, 0, -1]);
+    for (let k = 0; k < 3; k++) expect(s[k]).toBeCloseTo([0, -1, 0][k]!, 12);
   });
 });

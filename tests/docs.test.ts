@@ -103,6 +103,7 @@ describe("data sources (T-024)", () => {
       "public/topo",
       "public/smallbodies",
       "public/models",
+      "public/attitude",
     ].flatMap(files);
     expect(all.length).toBeGreaterThan(0);
     expect(all.filter((f) => !listed(f))).toEqual([]);

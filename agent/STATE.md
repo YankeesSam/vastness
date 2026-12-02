@@ -1,16 +1,16 @@
 schema: 1
 project: vastness
-milestone: M7
-phase: 7
+milestone: M5
+phase: 5
 status: ready
-active_task_id: T-106
-active_task: "T-106 SPICE C-kernel attitude: CK reader, quaternion tracks, models turn by it"
+active_task_id: T-059
+active_task: "T-059 overlay engine for \"How vast is it?\": steps drive camera, time and layers; skip; keyboard"
 next_skill: vastness-execute
-session: 24
-updated: 2026-12-01T17:50:00-05:00
+session: 25
+updated: 2026-12-02T09:40:00-05:00
 branch: main
 last_commit: ac62c37
-push: ok
+push: pending
 git_owner: YankeesSam
 git_repo: vastness
 toolchain: "node 22 + npm 10 (floor node 20); Playwright Chromium (SwiftShader WebGL) for e2e"

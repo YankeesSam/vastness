@@ -5,6 +5,7 @@ import { parseUtc } from "../../core/time/scales";
 import { satelliteTracks, withSatellites, type SatellitesData } from "../../scene/satellites/satellites";
 import satellites from "../../../data/satellites.json";
 import { viewStore } from "../store/view";
+import type { AttitudeIndexFile } from "../../core/attitude/track";
 import { InfoPanel } from "./InfoPanel";
 
 const AU = 149_597_870.7;
@@ -129,6 +130,61 @@ describe("info panel", () => {
     const mission = await screen.findByRole("region", { name: "Mission" });
     expect(mission.textContent).toMatch(/Unclear \(as of \d{4}-\d{2}-\d{2}\)/);
     expect(mission.querySelector("[data-status-note]")?.textContent?.length).toBeGreaterThan(10);
+  });
+
+  it("VN-EXT-011: a spacecraft says whether its attitude is measured from C-kernels or conventional", async () => {
+    const index: AttitudeIndexFile = {
+      tolerance_deg: 0.1,
+      credit: "",
+      craft: {
+        "voyager-1": {
+          file: "voyager-1.bin",
+          ids: [-31],
+          body_frame: "VG1_SC_BUS",
+          turn: { primary: { model: [0, 1, 0], body: [0, 0, -1] }, secondary: { model: [0, 0, -1], body: [0, 1, 0] } },
+          runs: [
+            [-100, 100],
+            [200, 300],
+          ],
+          note: "Predicted after 1990.",
+        },
+      },
+    };
+    viewStore.getState().setTime(0);
+    render(
+      <InfoPanel
+        selection={-31}
+        units="km"
+        onUnits={() => {}}
+        ephemeris={Promise.resolve(fakeEphemeris())}
+        attitudeIndex={Promise.resolve(index)}
+      />,
+    );
+    const measured = await screen.findByText(/^Measured, from NASA\/JPL NAIF SPICE C-kernels \(drawn within 0\.1°\)/);
+    expect(measured.textContent).toContain("Predicted after 1990.");
+    cleanup();
+    viewStore.getState().setTime(150);
+    render(
+      <InfoPanel
+        selection={-31}
+        units="km"
+        onUnits={() => {}}
+        ephemeris={Promise.resolve(fakeEphemeris())}
+        attitudeIndex={Promise.resolve(index)}
+      />,
+    );
+    await screen.findByText("Conventional at this date: the C-kernels hold no attitude here");
+    cleanup();
+    render(
+      <InfoPanel
+        selection={-170}
+        units="km"
+        onUnits={() => {}}
+        ephemeris={Promise.resolve(fakeEphemeris())}
+        attitudeIndex={Promise.resolve(index)}
+      />,
+    );
+    await screen.findByText("Conventional, not measured (no public C-kernel used)");
   });
 
   it("VN-INF-003: a planet has no mission section", async () => {

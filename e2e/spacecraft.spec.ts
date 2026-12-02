@@ -47,6 +47,31 @@ test.describe("spacecraft model", () => {
     await expect(canvas).toHaveAttribute("data-real-models", "");
     expect(errors).toEqual([]);
   });
+
+  test("VN-EXT-011: Voyager 1 turns by its measured attitude from SPICE C-kernels; the info panel says so", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const attitude: string[] = [];
+    page.on("request", (r) => {
+      const m = r.url().match(/\/attitude\/(.+)$/);
+      if (m) attitude.push(m[1]!);
+    });
+    await page.goto("./?t=2026-01-01T00:00:00Z");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("searchbox", { name: "Search objects" });
+    await search.fill("voyager 1");
+    await search.press("Enter");
+    await expect(canvas).toHaveAttribute("data-real-models", "Voyager 1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-measured", "Voyager 1", { timeout: 20_000 });
+    await expect(page.locator("[data-attitude]")).toContainText("Measured, from NASA/JPL NAIF SPICE C-kernels");
+    expect(attitude.filter((f) => f.endsWith(".bin"))).toEqual(["voyager-1.bin"]);
+    await page.waitForTimeout(4500);
+    await page.screenshot({ path: test.info().outputPath("voyager-1-measured.png") });
+    expect(errors).toEqual([]);
+  });
 });
 
 // T-090 (VN-EPH-011): an orbiter past its stored span is drawn on an illustrative orbit, labelled as such.

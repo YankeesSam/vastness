@@ -76,7 +76,9 @@ export function About({ onClose }: { onClose: () => void }) {
         </p>
         <p>
           Spacecraft models from <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources</a> (NASA and its
-          contributors), reduced for this app; attitudes are conventional, not measured.
+          contributors), reduced for this app. Voyager 1 and 2 turn by their measured attitude from{" "}
+          <a href="https://naif.jpl.nasa.gov/">NASA/JPL NAIF</a> SPICE C-kernels (made at JPL from the Voyager SEDRs)
+          where these cover the date; otherwise, and for the other spacecraft, attitudes are conventional, not measured.
         </p>
         <p>
           Surface names from the <a href="https://planetarynames.wr.usgs.gov/">Gazetteer of Planetary Nomenclature</a>{" "}
