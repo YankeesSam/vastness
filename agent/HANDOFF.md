@@ -18,8 +18,8 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, testdata, .cache, dist
 tests: pass (vitest 641; e2e 84/84 with --workers=2; typecheck, prettier, check-deps, check-size 428 KB clean; ephem:check not run, no ephemeris change)
-commit: PENDING
-push: PENDING
+commit: db1f952
+push: ok
 notes:
   - D-011 (CI red on main 635d276): budget.spec VN-PRF-003 read the high tier at 32 draw calls before the last 3 trails arrived (scene settles at 35). Trails now sets data-trails-pending; settled() waits for 0. Stats probe also sets data-lines and data-points. Commit 64ba0d5.
   - T-059: src/app/tour (tour.ts engine, Tour.tsx panel, steps.ts). Skip and Esc restore time, rate, layers, scale, pulse, selection and the camera (currentCamera() in url-sync); Done keeps the last step's view. Arrow keys step only while focus is in the panel, so they still orbit the camera elsewhere.
