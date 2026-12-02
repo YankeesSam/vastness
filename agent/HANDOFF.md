@@ -20,8 +20,8 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist
 tests: pass (vitest 690; e2e 93/93 with --workers=2; typecheck, prettier, check-deps, check-size 434 KB clean; ephem:check not run, no ephemeris change)
-commit: pending
-push: pending
+commit: 97bb7b7
+push: ok
 notes:
   - T-082: docs/USER_GUIDE.md is the one source; the app imports it with ?raw into a lazy chunk and renders a small Markdown subset as elements (no HTML). Keep the guide's headings and layer names in step with the app: tests/docs.test.ts fails when a side panel section or layer is missing from it.
   - Menu items now move focus back to the Menu button before acting, so dialogs opened from the menu (guide, shortcuts, About) return focus there.
