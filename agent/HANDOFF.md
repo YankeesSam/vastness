@@ -27,5 +27,6 @@ notes:
   - T-079: data cache key is path?v=<16 hex of sha256> over every public/ file (about 2000), held in sw.js (97 KB raw).
   - T-081: preset cards live at p/<id>.html (crawlers see no fragments); regenerate images with `npm run build && node scripts/og-images.mjs`. Set VASTNESS_SITE_URL when T-080's domain lands.
   - Next: T-082 (P1) chosen over T-083 (P0 v1.0.0 release), which should come last in M8; T-080 needs-user (OI-2 domain and DNS). T-047 (needs-user) skipped.
+  - nightly c9f6500-nightly ok; web app LAN http://192.168.1.166:8770/ (200), localhost 200. CI for c9f6500 still running at handoff (first run with the D-012 fix and the service worker); check it first.
 open_defects_blocking: []
 optimizations_applied: []
