@@ -18,8 +18,8 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, testdata, .cache, dist
 tests: pass (vitest 630; e2e 83/83 with --workers=2; typecheck, prettier, check-deps, check-size 426 KB clean; ephem:check not run, no ephemeris change)
-commit: pending
-push: pending
+commit: 8a84c32
+push: ok
 notes:
   - T-106 wired Voyager 1 and 2 only (NAIF whole-mission "super" CKs, 17 and 31 MB). Other missions' public C-kernels are in data/attitude.json candidates with what stands in the way (size, spinners, despun sections); each needs its model-to-body turn checked like Voyager's.
   - Voyager model axes vs bus frame: dish +Y = bus -Z (HGA), RTG cylinders on model +Z = bus -Y, scan platform model -Z = bus +Y (PDS VG1HOST.CAT; model geometry inspected). A test confirms the antenna points at Earth (from Horizons) within 0.5 deg at 4 dates (measured 0.04 to 0.22).
