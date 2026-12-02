@@ -28,6 +28,6 @@ notes:
   - T-109: V1 cosmic-ray (CRS >130 MeV) daily means were too noisy to show the heliopause honestly, so the plots are field, LECP low-energy protons, speed and density. V1 plasma ends 1980 (instrument failed).
   - T-109: bins are UTC days; mapping them to TDB by a fixed 86400 s step put labels a day early after 23 leap seconds; fixed and tested.
   - New layer letter r (DSN) in the fragment; new runtime data public/dsn and public/insitu (loaded on demand, both in .prettierignore).
-  - NIGHTLY_LAN
+  - nightly 235133b-nightly ok (verified by hand, then by the fixed script, D-013); web app LAN http://192.168.1.166:8770/ (200), localhost 200.
 open_defects_blocking: []
 optimizations_applied: []

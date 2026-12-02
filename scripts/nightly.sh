@@ -23,10 +23,11 @@ short=${head:0:12}
 main=$(gh api 'repos/{owner}/{repo}/commits/main' --jq .sha) || stop "cannot read main on GitHub"
 [ "$head" = "$main" ] || stop "HEAD $short is not main on GitHub (${main:0:12}); push first"
 
-# The newest Nightly run for HEAD that has not been cancelled (a later push cancels earlier runs).
+# The newest Nightly run for HEAD that has not been cancelled (a later push cancels earlier runs). Matched on
+# headSha here: GitHub's head_sha filter (gh run list --commit) has returned no runs for a SHA that has them (D-013).
 run_for_head() {
-  gh run list --workflow nightly.yml --commit "$head" --limit 10 --json databaseId,conclusion \
-    --jq '[.[] | select(.conclusion != "cancelled")][0].databaseId // ""'
+  gh run list --workflow nightly.yml --limit 20 --json databaseId,conclusion,headSha \
+    --jq "[.[] | select(.headSha == \"$head\" and .conclusion != \"cancelled\")][0].databaseId // \"\""
 }
 
 run=""
