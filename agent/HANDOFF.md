@@ -26,4 +26,5 @@ notes:
   - Reference values: tools/spice/reference.py (spiceypy, CSPICE N0067) run by hand in a venv; not a dependency. Kernels cached in .cache/spice; `npm run attitude -- --offline` rebuilds byte-identically, `-- --check` verifies.
   - Gaps between C-kernel segments are not interpolated (NAIF's comment leaves that to the user): the model takes the conventional attitude there, and the info panel says so.
   - T-047 (needs-user) skipped - Settings > Actions > "Allow GitHub Actions to create pull requests".
+  - nightly 04feb4b-nightly ok; web app LAN http://192.168.1.166:8770/ (200) and http://localhost:8770/ (200).
   - Milestone set to M5 to match T-059, the first open P0 (M7 has only T-076 P1 left).
