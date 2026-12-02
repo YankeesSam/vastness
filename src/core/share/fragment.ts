@@ -88,14 +88,16 @@ const MAX_RATE = RATE_LADDER[RATE_LADDER.length - 1]!.rate;
 const sig = (x: number, digits: number): string => String(Number(x.toPrecision(digits)));
 const deg = (rad: number): string => String(Number((rad / DEG).toFixed(5)));
 
+/** The camera field's value: target, distance km (7 digits), azimuth and elevation in degrees. */
+export function encodeCamera(c: FragmentCamera): string {
+  return `${c.target},${sig(c.distanceKm, 7)},${deg(c.azimuth)},${deg(c.elevation)}`;
+}
+
 export function encodeFragment(v: ViewFragment): string {
   const parts = [`v=${FRAGMENT_VERSION}`, `t=${formatUtc(v.t, 3)}`, `r=${sig(v.rate, 12)}`];
   parts.push(`p=${v.paused ? 1 : 0}`);
   parts.push(`s=${v.selection ?? ""}`);
-  if (v.cam) {
-    const c = v.cam;
-    parts.push(`c=${c.target},${sig(c.distanceKm, 7)},${deg(c.azimuth)},${deg(c.elevation)}`);
-  }
+  if (v.cam) parts.push(`c=${encodeCamera(v.cam)}`);
   parts.push(
     `l=${LAYER_LETTERS.filter(([k]) => v.layers[k])
       .map(([, l]) => l)
