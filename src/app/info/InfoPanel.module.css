@@ -67,3 +67,42 @@
 .list a {
   color: var(--accent);
 }
+
+/* T-109: in-situ plots, one per measurement (small multiples on one hue, recessive frame). */
+.plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.2rem 0 0.1rem;
+  touch-action: none;
+}
+
+.plotFrame {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.plotLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.plotNow {
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.plotEvent {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.plotAxis {
+  fill: var(--muted);
+  font-size: 9px;
+}

@@ -1,0 +1,69 @@
+{
+  "source": "https://cdaweb.gsfc.nasa.gov/hapi",
+  "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data",
+  "spacecraft": [
+    {
+      "craft": -31,
+      "file": "voyager-1",
+      "dataset": "VOYAGER1_COHO1HR_MERGED_MAG_PLASMA",
+      "start": "1977-09-06",
+      "stop": "2025-06-30",
+      "bin_hours": 24,
+      "window_days": 1095,
+      "series": [
+        { "param": "ABS_B", "label": "Magnetic field strength", "units": "nT", "log": false },
+        {
+          "param": "protonFlux1_LECP",
+          "label": "Low-energy protons, 0.57 to 1.78 MeV (LECP)",
+          "units": "per cm² s sr MeV",
+          "log": true
+        },
+        { "param": "V", "label": "Solar wind speed", "units": "km/s", "log": false },
+        { "param": "protonDensity", "label": "Proton density", "units": "per cm³", "log": true }
+      ],
+      "events": [
+        { "date": "2004-12-16", "text": "Termination shock: the solar wind slows below the speed of sound" },
+        { "date": "2012-08-25", "text": "Heliopause: Voyager 1 enters interstellar space" }
+      ]
+    },
+    {
+      "craft": -32,
+      "file": "voyager-2",
+      "dataset": "VOYAGER2_COHO1HR_MERGED_MAG_PLASMA",
+      "start": "1977-08-21",
+      "stop": "2024-12-31",
+      "bin_hours": 24,
+      "window_days": 1095,
+      "series": [
+        { "param": "ABS_B", "label": "Magnetic field strength", "units": "nT", "log": false },
+        {
+          "param": "protonFlux1_LECP",
+          "label": "Low-energy protons, 0.52 to 1.45 MeV (LECP)",
+          "units": "per cm² s sr MeV",
+          "log": true
+        },
+        { "param": "V", "label": "Solar wind speed", "units": "km/s", "log": false },
+        { "param": "protonDensity", "label": "Proton density", "units": "per cm³", "log": true }
+      ],
+      "events": [
+        { "date": "2007-08-30", "text": "Termination shock: the solar wind slows below the speed of sound" },
+        { "date": "2018-11-05", "text": "Heliopause: Voyager 2 enters interstellar space" }
+      ]
+    },
+    {
+      "craft": -96,
+      "file": "parker-solar-probe",
+      "dataset": "PSP_COHO1HR_MERGED_MAG_PLASMA",
+      "start": "2018-08-13",
+      "stop": "2026-11-30",
+      "bin_hours": 6,
+      "window_days": 30,
+      "series": [
+        { "param": "B", "label": "Magnetic field strength", "units": "nT", "log": true },
+        { "param": "ProtonSpeed", "label": "Solar wind speed", "units": "km/s", "log": false },
+        { "param": "protonDensity", "label": "Proton density", "units": "per cm³", "log": true }
+      ],
+      "events": [{ "date": "2024-12-24", "text": "Closest approach: 6.1 million km from the Sun's surface" }]
+    }
+  ]
+}

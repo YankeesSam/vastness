@@ -92,7 +92,9 @@ export function About({ onClose }: { onClose: () => void }) {
         </p>
         <p>
           Deep Space Network activity from <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> (NASA/JPL-Caltech),
-          one snapshot taken when the app was built.
+          one snapshot taken when the app was built. Voyager and Parker Solar Probe measurements from NASA{" "}
+          <a href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a> (Space Physics Data Facility, NASA GSFC; COHOWeb merged
+          hourly data from the spacecraft instrument teams).
         </p>
         <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
           Close

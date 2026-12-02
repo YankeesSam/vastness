@@ -11,6 +11,7 @@ public/ephem/
 public/spaceweather/
 public/neo/
 public/dsn/
+public/insitu/
 public/sun/
 nightly/
 dist/
