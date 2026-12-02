@@ -49,7 +49,8 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { keys: ["Space"], does: "Play or pause time" },
   { keys: ["N"], does: "Jump to now, at real time" },
   { keys: ["F"], does: "Fly to and follow the selected object" },
-  { keys: ["Esc"], does: "Stop following; close a dialog; clear the search" },
+  { keys: ["Esc"], does: "Stop following; close a dialog or the tour; clear the search" },
+  { keys: ["←", "→"], does: "In the tour: previous or next step" },
   { keys: ["?"], does: "Show these shortcuts" },
 ];
 

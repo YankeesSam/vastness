@@ -1,8 +1,8 @@
-# Context (session 26, T-059)
+# Context (session 27, T-078)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/App.tsx
-- src/app/store/view.ts
-- src/app/keys
-- src/core/camera
+- index.html
+- vite.config.ts
+- e2e/smoke.spec.ts
+- docs/adr

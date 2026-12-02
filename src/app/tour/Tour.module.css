@@ -1,0 +1,53 @@
+/* VN-SCL-006: the tour panel sits at the bottom of the view, above the time bar, leaving the scene in sight. */
+.tour {
+  grid-area: main;
+  align-self: end;
+  justify-self: center;
+  z-index: 5;
+  width: min(30rem, calc(100% - 1.5rem));
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--fg);
+  pointer-events: auto;
+}
+
+.kicker {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.heading {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.body {
+  margin: 0 0 0.75rem;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.skip {
+  margin-right: auto;
+}
+
+.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}

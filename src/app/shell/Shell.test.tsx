@@ -291,4 +291,16 @@ describe("preferences across a reload", () => {
     expect(viewStore.getState().quality).toBe("low");
     expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ quality: "low" });
   });
+
+  it("VN-SCL-006: the top bar opens the How vast is it? tour, and Skip closes it", () => {
+    render(<App />);
+    const open = screen.getByRole("button", { name: "How vast is it?" });
+    fireEvent.click(open);
+    expect(open.getAttribute("aria-pressed")).toBe("true");
+    const tour = screen.getByRole("dialog", { name: /how vast is it/i });
+    expect(within(tour).getByText(/1 of \d/)).toBeTruthy();
+    fireEvent.click(within(tour).getByRole("button", { name: /skip/i }));
+    expect(screen.queryByRole("dialog", { name: /how vast is it/i })).toBeNull();
+    expect(open.getAttribute("aria-pressed")).toBe("false");
+  });
 });

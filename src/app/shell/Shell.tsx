@@ -31,6 +31,8 @@ import { testParams } from "../testparams";
 import styles from "./Shell.module.css";
 import { SelectionTimeline } from "../time/Timeline";
 import { TimeBar } from "../time/TimeBar";
+import { Tour } from "../tour/Tour";
+import { TOUR_STEPS } from "../tour/steps";
 
 // VN-UI-001: full-window 3D view under a top bar (search, time, scale mode, menu), a collapsible side panel
 // (object list, info panel) and a bottom time bar. Choosing an object selects it and flies the camera to it
@@ -93,6 +95,8 @@ export function Shell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  // VN-SCL-006: the "How vast is it?" tour
+  const [tourOpen, setTourOpen] = useState(false);
   const selection = useView((s) => s.selection);
   const spaceWeather = useView((s) => s.layers.spaceweather);
 
@@ -160,6 +164,11 @@ export function Shell() {
           onChoose={chooseObject}
         />
         <ScaleSelect className={styles.scale} />
+        {webgl2 && (
+          <button type="button" aria-pressed={tourOpen} onClick={() => setTourOpen(true)}>
+            How vast is it?
+          </button>
+        )}
         <Share />
         <div className={styles.menuWrap}>
           <button
@@ -299,6 +308,7 @@ export function Shell() {
         <SelectionTimeline />
       </TimeBar>
 
+      {tourOpen && <Tour steps={TOUR_STEPS} store={viewStore} onClose={() => setTourOpen(false)} />}
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}

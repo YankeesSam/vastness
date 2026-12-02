@@ -74,3 +74,8 @@ export function startUrlSync(store: StoreApi<ViewState>, win: UrlWindow, everyMs
     win.removeEventListener("hashchange", changed);
   };
 }
+
+/** The scene's camera now, or null before the scene is up (VN-SCL-006: the tour puts it back when skipped). */
+export function currentCamera(): FragmentCamera | null {
+  return cameraSource?.() ?? null;
+}

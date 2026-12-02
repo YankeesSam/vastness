@@ -1,13 +1,13 @@
 schema: 1
 project: vastness
-milestone: M5
-phase: 5
+milestone: M8
+phase: 8
 status: ready
-active_task_id: T-059
-active_task: "T-059 overlay engine for \"How vast is it?\": steps drive camera, time and layers; skip; keyboard"
+active_task_id: T-078
+active_task: "T-078 CSP meta tag and its e2e check"
 next_skill: vastness-execute
-session: 25
-updated: 2026-12-02T09:40:00-05:00
+session: 26
+updated: 2026-12-02T11:20:00-05:00
 branch: main
 last_commit: 8a84c32
 push: ok
