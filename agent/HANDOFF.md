@@ -1,7 +1,7 @@
 schema: 1
-from_session: 27
-to_session: 28
-completed: [D-012, T-078, T-079, T-081]
+from_session: 28
+to_session: 29
+completed: [T-088, T-110, T-109]
 failed: []
 next_task_id: T-082
 next_task: "T-082 user guide and Help menu"
@@ -13,20 +13,21 @@ read_next:
   - tests/docs.test.ts
   - docs/DATA_SOURCES.md
   - src/app/tour/Tour.tsx
+  - src/app/keys/HelpDialog.tsx
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
-  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, testdata, .cache, dist
-tests: pass (vitest 651; e2e 89/89 with --workers=2; typecheck, prettier, check-deps, check-size 428 KB clean; ephem:check not run, no ephemeris change)
-commit: 9c1b6f0
+  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist
+tests: pass (vitest 683; e2e 92/92 with --workers=2; typecheck, prettier, check-deps, check-size 433 KB clean; offline rebuild of public/dsn and public/insitu byte-identical; ephem:check not run, no ephemeris change)
+commit: 630cea4
 push: ok
 notes:
-  - D-012 was what turned CI red on 01d49a5 (perf GC test); now best of three attempts. Commit 3edb718.
-  - T-078: CSP is the strictest set (img/style/worker 'self' only) and passes all e2e; model textures decode via createImageBitmap(Blob), which CSP does not gate. Policy lives in src/core/share/csp.ts.
-  - T-079: sw.js built by the vastness-sw plugin with Vite's own esbuild (a hard Vite 7 dependency, not added to package.json). The SW does not run on the plain-http LAN address (not a secure context); localhost and Pages are fine.
-  - T-079: data cache key is path?v=<16 hex of sha256> over every public/ file (about 2000), held in sw.js (97 KB raw).
-  - T-081: preset cards live at p/<id>.html (crawlers see no fragments); regenerate images with `npm run build && node scripts/og-images.mjs`. Set VASTNESS_SITE_URL when T-080's domain lands.
-  - Next: T-082 (P1) chosen over T-083 (P0 v1.0.0 release), which should come last in M8; T-080 needs-user (OI-2 domain and DNS). T-047 (needs-user) skipped.
-  - nightly c9f6500-nightly ok; web app LAN http://192.168.1.166:8770/ (200), localhost 200. CI for c9f6500 still running at handoff (first run with the D-012 fix and the service worker); check it first.
+  - User asked for 3-6 tasks in one area; chose the M9 spacecraft-signal cluster (T-088, T-110, T-109) over the NOW T-082 (docs, different area). T-082 is NOW again.
+  - T-088: light-time solved both ways from Horizons positions (Earth centre for the antenna, <= 0.02 s); "Each leg in 10 s" is the scaled mode. Voyager 1 on 2026-01-01 23 h 33 m each way.
+  - T-110: DSN Now snapshot 2026-12-02T16:23Z (`npm run dsn -- --refresh` for a new one). DSN Now states no terms; credited NASA/JPL-Caltech (DATA_SOURCES row). Links drawn only within 1 h of the snapshot. Complexes use the IAU Earth rotation (<= 0.5 deg vs GMST, precession; tested).
+  - T-109: V1 cosmic-ray (CRS >130 MeV) daily means were too noisy to show the heliopause honestly, so the plots are field, LECP low-energy protons, speed and density. V1 plasma ends 1980 (instrument failed).
+  - T-109: bins are UTC days; mapping them to TDB by a fixed 86400 s step put labels a day early after 23 leap seconds; fixed and tested.
+  - New layer letter r (DSN) in the fragment; new runtime data public/dsn and public/insitu (loaded on demand, both in .prettierignore).
+  - NIGHTLY_LAN
 open_defects_blocking: []
 optimizations_applied: []
