@@ -13,6 +13,7 @@ import { About } from "../about/About";
 import { LoadingIndicator } from "../assets/LoadingIndicator";
 import { InfoPanel } from "../info/InfoPanel";
 import { SpaceWeatherPanel } from "../info/SpaceWeatherPanel";
+import { DsnPanel } from "../info/DsnPanel";
 import { PulseControl } from "../scale/PulseControl";
 import { ScaleBar } from "../scale/ScaleBar";
 import { SmallBodyNote } from "../scale/SmallBodyNote";
@@ -99,6 +100,7 @@ export function Shell() {
   const [tourOpen, setTourOpen] = useState(false);
   const selection = useView((s) => s.selection);
   const spaceWeather = useView((s) => s.layers.spaceweather);
+  const dsn = useView((s) => s.layers.dsn);
 
   // VN-ACC-001: app shortcuts (the camera's keys are in the scene's Controls).
   useShortcuts({
@@ -283,6 +285,12 @@ export function Shell() {
           <section aria-label="Space weather">
             <h2>Space weather</h2>
             <SpaceWeatherPanel />
+          </section>
+        )}
+        {dsn && (
+          <section aria-label="Deep Space Network">
+            <h2>Deep Space Network</h2>
+            <DsnPanel />
           </section>
         )}
         <section aria-label="Info">

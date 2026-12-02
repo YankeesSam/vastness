@@ -26,6 +26,7 @@ import { CalloutLabels, Callouts, createCalloutFrame } from "./callouts/Callouts
 import { Controls } from "./camera/Controls";
 import { LightPulse } from "./pulse/Pulse";
 import { CommandSignal } from "./signal/Signal";
+import { DsnLayer } from "./signal/Dsn";
 import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { Markers } from "./labels/Markers";
@@ -219,6 +220,7 @@ export function SceneView() {
           <Callouts frame={frame} screen={screen} callouts={callouts} />
           <LightPulse frame={frame} />
           <CommandSignal eph={eph} />
+          <DsnLayer frame={frame} />
           <ReadyMarker
             frame={frame}
             failed={failed}

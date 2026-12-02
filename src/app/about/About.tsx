@@ -90,6 +90,10 @@ export function About({ onClose }: { onClose: () => void }) {
           America, with the Naval Research Laboratory; SOHO is an ESA and NASA project); solar wind and Kp from NOAA
           SWPC. Sun images courtesy of NASA/SDO and the AIA, EVE, and HMI science teams, rendered by Helioviewer.org.
         </p>
+        <p>
+          Deep Space Network activity from <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> (NASA/JPL-Caltech),
+          one snapshot taken when the app was built.
+        </p>
         <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
           Close
         </button>

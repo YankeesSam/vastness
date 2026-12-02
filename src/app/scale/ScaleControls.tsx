@@ -57,6 +57,7 @@ const LAYERS: readonly [Layer, string][] = [
   ["moons", "Major moons"],
   ["names", "Surface names"],
   ["topography", "Topography (elevation colours)"],
+  ["dsn", "Deep Space Network (snapshot)"],
 ];
 
 /** VN-SCL-001, VN-SCN-003: each layer can be turned off. */

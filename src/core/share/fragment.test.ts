@@ -29,6 +29,7 @@ const view: ViewFragment = {
     names: false,
     topography: false,
     smallbodies: false,
+    dsn: false,
   },
 };
 
@@ -84,6 +85,7 @@ describe("view fragment", () => {
         names: false,
         topography: false,
         smallbodies: false,
+        dsn: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -106,6 +108,7 @@ describe("view fragment", () => {
       names: false,
       topography: false,
       smallbodies: false,
+      dsn: false,
     });
   });
 
@@ -113,6 +116,14 @@ describe("view fragment", () => {
     const all = Object.fromEntries(Object.keys(view.layers).map((k) => [k, true])) as typeof view.layers;
     expect(Object.keys(all).length).toBeGreaterThan(10);
     expect(decodeFragment(encodeFragment({ ...view, layers: all }), known).layers).toEqual(all);
+  });
+
+  it("VN-EXT-012: the Deep Space Network layer is r; links made before it open with it off", () => {
+    const on = { ...view, layers: { ...view.layers, dsn: true } };
+    const text = encodeFragment(on);
+    expect(text).toMatch(/&l=[a-z]*r/);
+    expect(decodeFragment(text, known).layers!.dsn).toBe(true);
+    expect(decodeFragment("v=1&l=bmowa", known).layers!.dsn).toBe(false);
   });
 
   it("VN-SCN-008: the dwarf planets layer is f; links made before it open with it off", () => {

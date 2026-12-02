@@ -10,6 +10,7 @@ testdata/
 public/ephem/
 public/spaceweather/
 public/neo/
+public/dsn/
 public/sun/
 nightly/
 dist/

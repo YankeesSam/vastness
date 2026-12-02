@@ -30,6 +30,7 @@ describe("test params (F5)", () => {
       names: false,
       topography: false,
       smallbodies: false,
+      dsn: false,
     });
   });
 
@@ -65,6 +66,7 @@ describe("test params (F5)", () => {
       names: false,
       topography: false,
       smallbodies: false,
+      dsn: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));
