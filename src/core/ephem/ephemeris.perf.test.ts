@@ -49,23 +49,31 @@ describe("runtime ephemeris performance (F3)", () => {
       e.state(ids[i & 3]!, t0 + i * STEP * 0.5, out);
       e.relativeState(301, t0 + i * STEP * 0.5, out);
     }
-    let gcs = 0;
-    const obs = new PerformanceObserver((list) => {
-      gcs += list.getEntries().length;
-    });
-    obs.observe({ entryTypes: ["gc"] });
-    await new Promise((r) => setTimeout(r, 20));
-    gcs = 0;
-    const before = process.memoryUsage().heapUsed;
-    for (let i = 0; i < 1_000_000; i++) {
-      e.state(ids[i & 3]!, t0 + i * STEP, out);
-      e.relativeState(301, t0 + i * STEP, out);
+    // A stray GC from the test runner's own work in this isolate (worker RPC, timers) can land inside the loop under
+    // load (D-012). Allocation by the evaluator would GC on every attempt, so the best of three attempts must be clean.
+    const attempts: { gcs: number; grown: number }[] = [];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let gcs = 0;
+      const obs = new PerformanceObserver((list) => {
+        gcs += list.getEntries().length;
+      });
+      obs.observe({ entryTypes: ["gc"] });
+      await new Promise((r) => setTimeout(r, 20));
+      gcs = 0;
+      const before = process.memoryUsage().heapUsed;
+      for (let i = 0; i < 1_000_000; i++) {
+        e.state(ids[i & 3]!, t0 + i * STEP, out);
+        e.relativeState(301, t0 + i * STEP, out);
+      }
+      const grown = process.memoryUsage().heapUsed - before;
+      await new Promise((r) => setTimeout(r, 20));
+      obs.disconnect();
+      attempts.push({ gcs, grown });
+      if (gcs === 0) break;
     }
-    const grown = process.memoryUsage().heapUsed - before;
-    await new Promise((r) => setTimeout(r, 20));
-    obs.disconnect();
-    expect(gcs).toBe(0);
+    const best = attempts.reduce((a, b) => (b.gcs < a.gcs ? b : a));
+    expect(best.gcs).toBe(0);
     // 2e6 evaluations boxing one number each would be 32 MB; the test runner itself allocates about 1 MB meanwhile.
-    expect(grown).toBeLessThan(4 * 1024 * 1024);
+    expect(best.grown).toBeLessThan(4 * 1024 * 1024);
   });
 });
