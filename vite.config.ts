@@ -1,5 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -81,6 +84,48 @@ function csp(): Plugin {
   };
 }
 
+// VN-WEB-003: the service worker (src/sw.ts), built here so it can carry the shell list (this build's bundle files,
+// index.html, the manifest and its icons) and the content hash of every published data file. Emitted as sw.js at
+// the base; a new build with any changed file yields a different sw.js, which browsers pick up as an update.
+const sha = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+
+function publicHashes(): Record<string, string> {
+  const dir = fileURLToPath(new URL("./public/", import.meta.url));
+  const out: Record<string, string> = {};
+  const files = readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((d) => d.isFile())
+    .map((d) => relative(dir, `${d.parentPath}/${d.name}`).split("\\").join("/"))
+    .sort();
+  for (const file of files) out[file] = sha(readFileSync(`${dir}${file}`));
+  return out;
+}
+
+function serviceWorker(): Plugin {
+  return {
+    name: "vastness-sw",
+    apply: "build",
+    async generateBundle(_options, bundle) {
+      const data = publicHashes();
+      const icons = Object.keys(data).filter((f) => f.startsWith("icons/"));
+      const shell = ["index.html", "manifest.webmanifest", ...icons, ...Object.keys(bundle).sort()];
+      for (const f of shell) delete data[f];
+      const version = sha(JSON.stringify({ data, shell }));
+      const source = readFileSync(new URL("./src/sw.ts", import.meta.url), "utf8");
+      // One self-contained script: the strategy module is inlined by esbuild's bundler.
+      const { build } = await import("esbuild");
+      const result = await build({
+        stdin: { contents: source, resolveDir: fileURLToPath(new URL("./src/", import.meta.url)), loader: "ts" },
+        bundle: true,
+        format: "iife",
+        minify: true,
+        write: false,
+        define: { __SW_CONFIG__: JSON.stringify({ data, shell, version }) },
+      });
+      this.emitFile({ type: "asset", fileName: "sw.js", source: result.outputFiles[0]!.text });
+    },
+  };
+}
+
 const info = buildInfo();
 
 // VN-GEN-001: a static build. Relative base for the LAN server and the nightly zip; the Pages workflow sets
@@ -88,7 +133,7 @@ const info = buildInfo();
 export default defineConfig({
   base: process.env.VASTNESS_BASE || "./",
   define: { __VASTNESS_BUILD__: JSON.stringify(info) },
-  plugins: [react(), csp(), legalFiles(), buildJson(info)],
+  plugins: [react(), csp(), legalFiles(), buildJson(info), serviceWorker()],
   worker: { format: "es" },
   // The real budget is scripts/check-size.mjs (1.5 MB compressed, VN-PRF-004); three.js alone is over Vite's
   // 500 kB raw default.
