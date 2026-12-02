@@ -1,0 +1,22 @@
+.guide {
+  max-width: 40rem;
+  line-height: 1.45;
+}
+
+.guide h3 {
+  margin-top: 1.25rem;
+}
+
+.guide ul {
+  padding-left: 1.25rem;
+}
+
+.guide kbd {
+  padding: 0 0.3em;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.guide a {
+  color: inherit;
+}

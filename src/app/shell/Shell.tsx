@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { PRESETS, presetCamera } from "../../core/camera/presets";
 import { TRAIL_RANGES_DAYS, TRAIL_WHOLE } from "../../core/trails/sample";
@@ -34,6 +34,9 @@ import { SelectionTimeline } from "../time/Timeline";
 import { TimeBar } from "../time/TimeBar";
 import { Tour } from "../tour/Tour";
 import { TOUR_STEPS } from "../tour/steps";
+
+// VN-DOC-004: the user guide loads only when opened
+const UserGuide = lazy(() => import("../help/UserGuide"));
 
 // VN-UI-001: full-window 3D view under a top bar (search, time, scale mode, menu), a collapsible side panel
 // (object list, info panel) and a bottom time bar. Choosing an object selects it and flies the camera to it
@@ -94,8 +97,10 @@ export function Shell() {
   const [panelOpen, setPanelOpen] = useState(() => !narrow());
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLButtonElement>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   // VN-SCL-006: the "How vast is it?" tour
   const [tourOpen, setTourOpen] = useState(false);
   const selection = useView((s) => s.selection);
@@ -128,6 +133,7 @@ export function Shell() {
   const update = (next: Prefs) => prefsStore.getState().update(next);
   const choose = (action: () => void) => () => {
     setMenuOpen(false);
+    menuRef.current?.focus(); // the item goes away with the menu; a dialog it opens returns focus here
     action();
   };
 
@@ -174,6 +180,7 @@ export function Shell() {
         <Share />
         <div className={styles.menuWrap}>
           <button
+            ref={menuRef}
             type="button"
             aria-label="Menu"
             aria-haspopup="menu"
@@ -216,6 +223,11 @@ export function Shell() {
               <li role="none">
                 <button type="button" role="menuitem" onClick={choose(() => prefsStore.getState().reset())}>
                   Reset preferences
+                </button>
+              </li>
+              <li role="none">
+                <button type="button" role="menuitem" onClick={choose(() => setGuideOpen(true))}>
+                  User guide
                 </button>
               </li>
               <li role="none">
@@ -320,6 +332,11 @@ export function Shell() {
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
+      {guideOpen && (
+        <Suspense fallback={null}>
+          <UserGuide onClose={() => setGuideOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

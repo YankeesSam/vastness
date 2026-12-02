@@ -3,11 +3,11 @@ project: vastness
 milestone: M8
 phase: 8
 status: ready
-active_task_id: T-082
-active_task: "T-082 user guide and Help menu"
+active_task_id: T-083
+active_task: "T-083 v1.0.0: tag, release notes, accuracy summary, licence final"
 next_skill: vastness-execute
-session: 28
-updated: 2026-12-02T14:30:00-05:00
+session: 29
+updated: 2026-12-02T15:30:00-05:00
 branch: main
 last_commit: 630cea4
 push: ok

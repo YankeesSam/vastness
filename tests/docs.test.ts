@@ -187,3 +187,39 @@ describe("Earth satellites ADR (T-091)", () => {
     expect(sources).toContain("Orbital elements from CelesTrak (celestrak.org)");
   });
 });
+
+describe("user guide (T-082)", () => {
+  const guide = existsSync(new URL("../docs/USER_GUIDE.md", import.meta.url)) ? read("docs/USER_GUIDE.md") : "";
+  const shell = read("src/app/shell/Shell.tsx");
+
+  it("VN-DOC-004: docs/USER_GUIDE.md exists, is titled and is short", () => {
+    expect(guide).toMatch(/^# Vastness user guide\n/);
+    const words = guide.split(/\s+/).filter(Boolean).length;
+    expect(words).toBeGreaterThan(300);
+    expect(words).toBeLessThan(1600); // "short": a few minutes' read
+  });
+
+  it("VN-DOC-004: the guide covers every side panel section and every layer the app offers", () => {
+    const sections = [...shell.matchAll(/<h2>([^<{]+)<\/h2>/g)].map((m) => m[1]!.trim());
+    expect(sections.length).toBeGreaterThanOrEqual(8);
+    for (const s of sections) expect(guide, s).toContain(s);
+    const layers = [...read("src/app/scale/ScaleControls.tsx").matchAll(/^\s+\["\w+", "([^"]+)"\],$/gm)].map(
+      (m) => m[1]!,
+    );
+    expect(layers.length).toBeGreaterThanOrEqual(10);
+    for (const l of layers) expect(guide, l).toContain(l);
+  });
+
+  it("VN-DOC-004: the guide explains time, scale, sharing and accuracy, and points to the data sources", () => {
+    for (const h of ["Moving around", "Time", "Scale", "Sharing a view", "How accurate it is", "Data and credits"])
+      expect(guide).toContain(`\n## ${h}\n`);
+    expect(guide).toContain("Horizons");
+    expect(guide).toContain("(DATA_SOURCES.md)");
+    expect(guide).toMatch(/`\?`/); // the shortcut list key
+  });
+
+  it("VN-DOC-004: the Help menu opens the guide, which the app loads from the same file", () => {
+    expect(shell).toMatch(/role="menuitem"[^>]*onClick=\{choose\(\(\) => setGuideOpen\(true\)\)\}>\s*User guide/);
+    expect(read("src/app/help/UserGuide.tsx")).toContain('"../../../docs/USER_GUIDE.md?raw"');
+  });
+});

@@ -1,33 +1,31 @@
 schema: 1
-from_session: 28
-to_session: 29
-completed: [T-088, T-110, T-109]
+from_session: 29
+to_session: 30
+completed: [T-082]
 failed: []
-next_task_id: T-082
-next_task: "T-082 user guide and Help menu"
+next_task_id: T-083
+next_task: "T-083 v1.0.0: tag, release notes, accuracy summary, licence final"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - src/app/shell/Shell.tsx
+  - docs/ROADMAP.md
+  - scripts/nightly.sh
+  - .github/workflows/nightly.yml
   - tests/docs.test.ts
-  - docs/DATA_SOURCES.md
-  - src/app/tour/Tour.tsx
-  - src/app/keys/HelpDialog.tsx
+  - NOTICE
+  - README.md
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist
-tests: pass (vitest 683; e2e 92/92 with --workers=2; typecheck, prettier, check-deps, check-size 433 KB clean; offline rebuild of public/dsn and public/insitu byte-identical; ephem:check not run, no ephemeris change)
-commit: 630cea4
-push: ok
+tests: pass (vitest 690; e2e 93/93 with --workers=2; typecheck, prettier, check-deps, check-size 434 KB clean; ephem:check not run, no ephemeris change)
+commit: pending
+push: pending
 notes:
-  - User asked for 3-6 tasks in one area; chose the M9 spacecraft-signal cluster (T-088, T-110, T-109) over the NOW T-082 (docs, different area). T-082 is NOW again.
-  - T-088: light-time solved both ways from Horizons positions (Earth centre for the antenna, <= 0.02 s); "Each leg in 10 s" is the scaled mode. Voyager 1 on 2026-01-01 23 h 33 m each way.
-  - T-110: DSN Now snapshot 2026-12-02T16:23Z (`npm run dsn -- --refresh` for a new one). DSN Now states no terms; credited NASA/JPL-Caltech (DATA_SOURCES row). Links drawn only within 1 h of the snapshot. Complexes use the IAU Earth rotation (<= 0.5 deg vs GMST, precession; tested).
-  - T-109: V1 cosmic-ray (CRS >130 MeV) daily means were too noisy to show the heliopause honestly, so the plots are field, LECP low-energy protons, speed and density. V1 plasma ends 1980 (instrument failed).
-  - T-109: bins are UTC days; mapping them to TDB by a fixed 86400 s step put labels a day early after 23 leap seconds; fixed and tested.
-  - New layer letter r (DSN) in the fragment; new runtime data public/dsn and public/insitu (loaded on demand, both in .prettierignore).
-  - nightly 235133b-nightly ok (verified by hand, then by the fixed script, D-013); web app LAN http://192.168.1.166:8770/ (200), localhost 200.
+  - T-082: docs/USER_GUIDE.md is the one source; the app imports it with ?raw into a lazy chunk and renders a small Markdown subset as elements (no HTML). Keep the guide's headings and layer names in step with the app: tests/docs.test.ts fails when a side panel section or layer is missing from it.
+  - Menu items now move focus back to the Menu button before acting, so dialogs opened from the menu (guide, shortcuts, About) return focus there.
+  - CI was red at session start (f7b23b9) from D-005: the reduced-motion cut to Mars took 1550 ms against 1.5 s on the runner. Low severity; the user had said to revisit it later. Recorded on D-005 and left unchanged (no tolerance change without the user).
+  - T-083: the M8 exit criteria also need a custom domain (T-080, needs-user OI-2). Ask the user before pushing a public v1.0.0 tag while T-080 is open.
 open_defects_blocking: []
 optimizations_applied: []

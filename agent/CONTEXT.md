@@ -1,8 +1,9 @@
-# CONTEXT (session 29: T-082)
+# CONTEXT (session 30: T-083)
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/shell/Shell.tsx
+- docs/ROADMAP.md
+- scripts/nightly.sh
+- .github/workflows/nightly.yml
 - tests/docs.test.ts
-- docs/DATA_SOURCES.md
-- src/app/tour/Tour.tsx
-- src/app/keys/HelpDialog.tsx
+- NOTICE
+- README.md

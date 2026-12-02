@@ -1,0 +1,77 @@
+# Vastness user guide
+
+Vastness shows the Sun, the planets, their major moons and the robotic explorers of deep space where they really are, at any moment from 1900 to 2100. Positions, distances and light-times come from NASA/JPL Horizons, the system mission navigators use. This guide takes a few minutes to read; press `?` at any time for the full list of keyboard shortcuts.
+
+## Moving around
+
+- **Orbit**: drag with the mouse or one finger, or use the arrow keys.
+- **Zoom**: scroll, pinch, or press `+` and `−` (`Page Up` and `Page Down` zoom faster). One step always changes the distance by the same ratio, so you can go from a spacecraft a few metres away to the whole system in a few seconds.
+- **Fly to an object**: choose it in the side panel's Objects list, or press `/`, type part of its name and press `Enter`. The camera flies there and then follows the object as time runs.
+- **Stop following**: press `Esc` or pan the view. `F` flies back to the selected object and follows it again.
+
+The ☰ button opens and closes the side panel; on a phone it opens as a sheet from the bottom. The ⋮ menu holds the theme, High contrast, Large text, Reset preferences, this guide, the keyboard shortcuts and About Vastness. With reduced motion set on your device, the camera cuts to an object instead of flying.
+
+## The side panel
+
+- **Views**: ready-made viewpoints: Whole system, Inner planets, Outer planets, Heliopause (Voyagers), Earth and Moon.
+- **Objects**: the Sun, planets and Moon from the Sun outwards, then spacecraft, moons, dwarf planets and comets. The search box in the top bar filters this list.
+- **Layers**: switch parts of the view on and off (listed below).
+- **Sky**: star brightness and the Sun's glow.
+- **Quality**: Auto picks a level for your device; choose low, medium or high yourself if the view is slow or you want more detail.
+- **Light pulse**: send a shell of light from the Sun or from Earth and watch it cross the system at its true speed. The read-out says how far it has gone; Voyager 1 is about a light-day away.
+- **Trails**: how far back and ahead spacecraft trails reach, up to their whole mission.
+- **Space weather** and **Deep Space Network**: appear when those layers are on.
+- **Info**: details of the selected object (see below).
+
+## Layers
+
+- **Bodies** and **Surface textures**: the planets and moons as spheres, plain or with maps of their surfaces.
+- **Markers** and **Labels**: dots and names that keep small things findable. Turn both off at true scale to see how empty space is.
+- **Orbits** and **Trails**: planetary orbits and the paths spacecraft actually flew.
+- **Distances to the Sun and Earth**: lines with distances from the selected object.
+- **Stars**: the bright stars, in their real directions.
+- **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown.
+- **Comets and their tails**, **Dwarf planets**, **Major moons**: more objects.
+- **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
+- **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
+- **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.
+
+## Time
+
+The time bar at the bottom shows the date and time, in UTC or your local time zone (choose in Time zone). Type or pick any moment in the date field from 1900 to 2100.
+
+- **Play and pause**: the play button or `Space`.
+- **Rate**: from 1 s/s (real time) up to 1 year/s, with Slower and Faster beside it; **Reverse** runs time backwards.
+- **Now**: the Now button or `N` jumps to the present and plays at real time.
+- **Timeline**: with an object selected, a strip shows when it has data and marks its launch, flybys and arrivals; click a mark to jump to it.
+
+A spacecraft is drawn only while Horizons has a trajectory for it. Before launch or after its mission ends, its info panel says why it is not shown.
+
+## Scale
+
+The Scale menu in the top bar has two modes.
+
+- **True scale**: every size and distance as it is. The planets are specks; markers and labels keep them findable.
+- **Exaggerated**: the Sun, planets and moons are drawn larger so you can see them side by side, and the Moon is drawn farther from Earth. A note under the view gives the factors. Distances between planets stay true.
+
+The scale bar in the corner shows a distance on screen. The "How vast is it?" button in the top bar starts a short tour of these distances; use `←` and `→` to step through it and `Esc` to leave.
+
+## The info panel
+
+Choose an object to see its read-outs: distance from the Sun and from Earth, light-time from Earth, speed around the Sun and relative to Earth, and its orbital elements. Distance units can be km, AU or miles. Spacecraft also show their agency, launch, status and, where a record exists, which way they point (attitude). For Voyager 1 and 2 and Parker Solar Probe, "Measured on board" plots what their instruments recorded, such as the magnetic field and particle counts.
+
+## Sharing a view
+
+**Share** copies a link that reopens this exact view: the time, rate, camera, selection, scale and layers. The view is kept in the part of the address after `#`, which your browser never sends to a server. Your theme, text size and quality are remembered on this device only.
+
+## How accurate it is
+
+Positions are not computed from simplified orbits. They are fitted to samples from NASA/JPL Horizons and checked against Horizons values the fit never saw: within 10 km for the planets and the Moon, within 50 km for spacecraft in cruise and within 2 km for those in low lunar orbit. The read-outs agree with Horizons within the same limits. Anything less exact says so: the asteroid and Kuiper belt sample is approximate, and a lunar orbiter past the end of its stored trajectory is drawn on an illustrative orbit, with no read-outs. Space weather and the Deep Space Network are snapshots taken when the app was built, not live feeds.
+
+## Without 3D graphics
+
+If your browser cannot show WebGL 2, Vastness shows a table of every object with its distances instead, with the same time controls and info panel.
+
+## Data and credits
+
+Ephemerides: NASA/JPL Solar System Dynamics, Horizons. Other data come from NASA, NOAA, ESA and other archives; every source, its terms and how it is used are in the [data sources](DATA_SOURCES.md) list. Vastness is free and open source under the Apache License 2.0.

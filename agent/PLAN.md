@@ -42,8 +42,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 ### M8 release 1.0
 
 - [ ] T-080 P0 @phase8 slice: custom domain on Pages with HTTPS and redirect; needs-user: OI-2 domain bought and DNS access  req: VN-WEB-004  files: docs/TESTBED.md, scripts/check-pages.sh  test: bash scripts/check-pages.sh
-- [ ] NOW T-082 P1 @phase8 slice: user guide and Help menu  req: VN-DOC-004  files: docs/USER_GUIDE.md, src/app/help/  test: tests/docs.test.ts
-- [ ] T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
+- [ ] NOW T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
 
 ### M9 expansion
 
@@ -65,6 +64,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-082 user guide (VN-DOC-004): docs/USER_GUIDE.md (1157 words: moving around, side panel, every layer, time, scale, info, sharing, accuracy, no-WebGL view, credits) shown in the app from the same file: src/app/help (guide.ts reads the Markdown subset into blocks rendered as elements, no HTML; relative links go to the repository docs; UserGuide lazy-loaded), "User guide" in the ⋮ menu; choosing a menu item now returns focus to the Menu button; tests/docs.test.ts checks the guide names every side panel section and layer; e2e/help.spec.ts; vitest 690, e2e 93/93; session 29
 - [x] T-109 CDAWeb HAPI (VN-EXT-013): tools/hapi (npm run hapi; choices in data/insitu.json; params in dataset order, 4-year requests, fill dropped, daily or 6-hour means to 3 figures) to public/insitu (Voyager 1 395 KB / 64 KB gz, Voyager 2 412 KB, Parker 175 KB; byte-identical offline rebuild); src/core/insitu (bins as UTC days, leap seconds kept out of the labels); InsituPanel "Measured on board": a single-hue plot per measurement around the time shown, value at now or under the pointer, events (termination shock, heliopause, Parker closest approach); e2e/insitu.spec.ts; vitest 683; session 28
 - [x] T-110 DSN Now (VN-EXT-012): tools/dsn (npm run dsn, two requests, small XML reader) to public/dsn/dsn.json (4 KB; 15 dishes, 13 links at 2026-12-02T16:23Z); src/core/dsn (WGS84 complexes turned with Earth by the IAU model, links shown within an hour of the snapshot); src/scene/signal/Dsn.tsx (complex points on Earth, lines to tracked spacecraft), layer r off by default, DsnPanel (dishes, rates, DSN round trip, Go to the snapshot, Send a command to a followed spacecraft, VN-EXT-004); vitest 670; session 28
 - [x] T-088 command light-time (VN-EXT-004): src/scene/signal (signal.ts solves the light-time equation both ways by fixed-point iteration from Horizons positions, Earth centre for the antenna; Signal.tsx faint path, bright leg and constant-size point at true positions), store `command`/`sendCommand`, SignalControl in the info panel (Send a command, Each leg in 10 s, True speed, Stop; countdown and round trip); Voyager 1 23 h 33 m each way on 2026-01-01; e2e/signal.spec.ts; vitest 661; session 28
