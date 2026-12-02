@@ -27,3 +27,4 @@ notes:
   - D-012 (new, low): the ephemeris perf GC test failed once in the full vitest run, passed alone 3/3 and on rerun.
   - Next is T-078, the first open P0 (M8). M5 has only T-060 (P1, needs-user review) left; M7 only T-076 (P1).
   - T-047 (needs-user) skipped - Settings > Actions > "Allow GitHub Actions to create pull requests".
+  - nightly 2940844-nightly ok; web app LAN http://192.168.1.166:8770/ (200) and http://localhost:8770/ (200). CI for 2940844 was still running at handoff; check it first next session (D-011 fix).
