@@ -1,0 +1,402 @@
+{
+  "credit": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+  "height": 1024,
+  "images": [
+    {
+      "bytes": 586169,
+      "date": "2010-04-01",
+      "file": "20100401.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "384b7e339962dabb516400408d4a032cf91053d32707e3a87234d9caa2075bfe",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 601185,
+      "date": "2010-10-01",
+      "file": "20101001.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "3958d8c78fa6d7d1c83f65ce6f289aac050fdb87ecb1d0f76b624caeacbff4c6",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 572743,
+      "date": "2011-04-01",
+      "file": "20110401.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "53ebda30c78d380c03cbfe8bd628ef74200e4c90b95fcbed64d0853f7c3fb432",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 594278,
+      "date": "2011-08-05",
+      "file": "20110805.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "058127ff2947bb1b03420d8febea7053ae08f2843d7881538d92af4b3ae5bb7a",
+      "why": "Kp 8 storm of 2011-08-05"
+    },
+    {
+      "bytes": 583349,
+      "date": "2011-10-01",
+      "file": "20111001.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "dc9a0ca1b43f70c47a61e7cb7ce2fec82aa625edfda7e608d91777ebac4a2960",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 575042,
+      "date": "2012-04-01",
+      "file": "20120401.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "0d45a43088ed6c489491631d5128a2fa66f4a61010bb3b9e45f0648a0bc646bc",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 595891,
+      "date": "2012-10-01",
+      "file": "20121001.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "7bb4e064e8d9efe7c6cf35f58f228ba62878ec9bbad2a99ad4352cdff065ed6a",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 581167,
+      "date": "2013-04-01",
+      "file": "20130401.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "a5e7da79a893049ef65e4901a14dd32024e18945623e2691bc3b4e7169dcbef6",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 593444,
+      "date": "2013-10-01",
+      "file": "20131001.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "c0a3718d36eef79d78cb732f995c55aaa2bc0edbaa8223fd333aaec84bfc3420",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 586155,
+      "date": "2014-04-01",
+      "file": "20140401.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "0153021a5af41f595f846c4862fb048d618beb023d090042e5d7a9abdfc3b13a",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 588708,
+      "date": "2014-10-01",
+      "file": "20141001.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "e7b636ecb210d4ef922d63c7eb1000f0f3d35d8823695e1e061128b202292227",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 574125,
+      "date": "2015-03-17",
+      "file": "20150317.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "d4a8ae9191874d74d53e4b9f3e6478725e9baf57663413fc98bded637dadff40",
+      "why": "Kp 8 storm of 2015-03-17"
+    },
+    {
+      "bytes": 567127,
+      "date": "2015-04-01",
+      "file": "20150401.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "99e6b96e0258f1ecdce092a76f821083a849c19f588f53cc42ebe94752850a28",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 563199,
+      "date": "2015-06-22",
+      "file": "20150622.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "01eb24cc60a06051c7fca5187f9634e378722201b062539e1a42d4ff2d6562a4",
+      "why": "Kp 8 storm of 2015-06-22"
+    },
+    {
+      "bytes": 552459,
+      "date": "2015-10-01",
+      "file": "20151001.jpg",
+      "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+      "sha256": "6615b8c79a4ca73c569707ed23a08acaedf326f90a7da951e63c1c529dc60937",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 573099,
+      "date": "2016-04-01",
+      "file": "20160401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "77cac78e2d544a91a27e38fda6592b5d3d8be2c81420ebef021c6cf73687c5c8",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 592492,
+      "date": "2016-10-01",
+      "file": "20161001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "19ee670131df9888d20e68e60fbacac184b1412b84f158d91131707249fd64a7",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 572491,
+      "date": "2017-04-01",
+      "file": "20170401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "2b295eb368c73a2a441e853f57079208cdd8fb75c8f457621b47851965dea914",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 606348,
+      "date": "2017-09-07",
+      "file": "20170907.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "95a5a72dfe2a46d75e16af48ea48146a07f4e3da9b004f4afdffe9c92f1311ef",
+      "why": "Kp 8 storm of 2017-09-07"
+    },
+    {
+      "bytes": 601456,
+      "date": "2017-09-08",
+      "file": "20170908.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "42208021ad83ed381d1cde2589cf221d705c7f26b9d842c5703b2dd1399e84f3",
+      "why": "Kp 8 storm of 2017-09-08"
+    },
+    {
+      "bytes": 576693,
+      "date": "2017-10-01",
+      "file": "20171001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "d9be6564a67b4c61c3a8218fc9632ce74f325703a74babdb2f6f5ae78bbc6cab",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 582069,
+      "date": "2018-04-01",
+      "file": "20180401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "4b3dbb5417c14d26766e9fbe1d5f4dd725f07373d349009f5870209275a70f13",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 682879,
+      "date": "2018-10-01",
+      "file": "20181001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "583a745e46918be43fd2b49b2d051a6cccdea4d03acb9ff41e6e0a1d1126a7b6",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 575043,
+      "date": "2019-04-01",
+      "file": "20190401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "3104703e94a00a3a33d3e9e933509d5a8d00b663f67d1b82e4999e7a1938e845",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 586184,
+      "date": "2019-10-01",
+      "file": "20191001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "8bbd487ecd38ca89c9abc9d9a4c6d50a173e63b600a17072ecd7bd2c368caf88",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 568416,
+      "date": "2020-04-01",
+      "file": "20200401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "e63c40368eea668054bfd66306bddeee4a8ae8b569307f903f59e348803379a9",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 576922,
+      "date": "2020-10-01",
+      "file": "20201001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "8bc2fdc74e769a0a29f4fb641d7c493e0dbec95304347d6187a5686977f7bf0d",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 558407,
+      "date": "2021-04-01",
+      "file": "20210401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "03fd927fcd58b67244617ddec9a9d55579a39bc019ab57d6403c9ffe7a637920",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 587472,
+      "date": "2021-10-01",
+      "file": "20211001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "fb3e0d7ccc896c1f14bc3311cf3d94e269053eecd63d7e1b9ac2b86b425fd6f6",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 559848,
+      "date": "2022-04-01",
+      "file": "20220401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "09ca48c0e256be0edc0a36a84336af703628dd4123126e3cbdefe9d7602d9040",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 579864,
+      "date": "2022-10-01",
+      "file": "20221001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "bfa92964c785bc4d223154e83cd3afd159cc49da03f5eeadcd5519364d8450f4",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 591226,
+      "date": "2023-03-23",
+      "file": "20230323.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "78757feedf8d1a202756daf3297d141e79d31390687368ca2edacf13abf74f59",
+      "why": "Kp 8 storm of 2023-03-23"
+    },
+    {
+      "bytes": 575068,
+      "date": "2023-04-01",
+      "file": "20230401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "01f5cdf9def2f544aa5d9e81229ee445c3d3a02dddfd5db616a52a094d42f17b",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 557877,
+      "date": "2023-04-23",
+      "file": "20230423.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "e3d30cdf76a05cc370c4d99f333cbe536ea857777ea1bf1cf117e65124c7813e",
+      "why": "Kp 8 storm of 2023-04-23"
+    },
+    {
+      "bytes": 574479,
+      "date": "2023-10-01",
+      "file": "20231001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "5ed7ed7e8d9844eaa03026d37d7a5bda7649d46cfd15e051424bbc4c464d6087",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 580853,
+      "date": "2024-03-24",
+      "file": "20240324.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "17c4c084946a88a2f99f357df67554abaf160b72016bf6ee200b2c66a02852ed",
+      "why": "Kp 8 storm of 2024-03-24"
+    },
+    {
+      "bytes": 577739,
+      "date": "2024-04-01",
+      "file": "20240401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "d6a14d48f37b4b212c1c69895a094c253268c741fc32c3772022fafe8ada84b8",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 542294,
+      "date": "2024-05-10",
+      "file": "20240510.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "5db606b7d8655841b1fda400e0c11cfb5347f2c760ab4c64b3516207cf8802e1",
+      "why": "Kp 9 storm of 2024-05-10"
+    },
+    {
+      "bytes": 583750,
+      "date": "2024-08-12",
+      "file": "20240812.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "e5919de95b8555963ec77e755c28dd885a1f23ac0e336021a205d507dc0e4805",
+      "why": "Kp 8 storm of 2024-08-12"
+    },
+    {
+      "bytes": 579355,
+      "date": "2024-10-01",
+      "file": "20241001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "5d9f734c06d55596f34a6fbc5b7e352641386fb9731609257c54663d991436f3",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 573633,
+      "date": "2024-10-10",
+      "file": "20241010.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "972d8cd2dcf4ff453b41f65ffe539a7dce28035031e1721fdfd89c16831d3f7e",
+      "why": "Kp 8.67 storm of 2024-10-10"
+    },
+    {
+      "bytes": 533082,
+      "date": "2025-01-01",
+      "file": "20250101.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "e26b9fa0f7278e4d892ccb413dd1b65200cb605f3bef0dfd808d98a8504dab84",
+      "why": "Kp 8 storm of 2025-01-01"
+    },
+    {
+      "bytes": 574448,
+      "date": "2025-04-01",
+      "file": "20250401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "6fd18c787540ed33ab1b5e0893c2ada92b30919051092ecd739a23535f8c516a",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 546747,
+      "date": "2025-06-01",
+      "file": "20250601.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "5569aa574eecbd05400f41a1403a2df21792f5bf104cf0b7760d06305ae7c90a",
+      "why": "Kp 8 storm of 2025-06-01"
+    },
+    {
+      "bytes": 583559,
+      "date": "2025-10-01",
+      "file": "20251001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "2ba370ae3e8a2b1565e1583b5acecb41c7c2821ed0b3571774fcd228c79cfab2",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 229071,
+      "date": "2025-11-12",
+      "file": "20251112.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "aa9c9d1b0a4e8df568ee793e6540a7dc81a8d4ba1d41ec1686f66318f580e888",
+      "why": "Kp 8.67 storm of 2025-11-12"
+    },
+    {
+      "bytes": 540148,
+      "date": "2026-01-19",
+      "file": "20260119.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "24f95612b443d47d455f17708afdd67a8e30648fca8d58e4bfc798a1df3de5e7",
+      "why": "Kp 8.67 storm of 2026-01-19"
+    },
+    {
+      "bytes": 584024,
+      "date": "2026-04-01",
+      "file": "20260401.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "0fe29b5e10ca16536affa5c7e9ef19c514c663837c18f24fa027282ef7a235da",
+      "why": "half-yearly series"
+    },
+    {
+      "bytes": 598642,
+      "date": "2026-10-01",
+      "file": "20261001.jpg",
+      "layer": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+      "sha256": "7df499f252714b37984b0954dfa0585afa50d30ecbc472730909591d802107b1",
+      "why": "half-yearly series"
+    }
+  ],
+  "projection": "equirectangular (EPSG:4326 plate carree), 180 W at the left edge, north up",
+  "retrieved": "2026-12-03",
+  "source": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi (WMS 1.3.0 GetMap, EPSG:4326, \"best\" imagery)",
+  "width": 2048
+}

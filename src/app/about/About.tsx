@@ -91,6 +91,12 @@ export function About({ onClose }: { onClose: () => void }) {
           SWPC. Sun images courtesy of NASA/SDO and the AIA, EVE, and HMI science teams, rendered by Helioviewer.org.
         </p>
         <p>
+          Daily true-colour Earth (VIIRS on Suomi NPP, MODIS on Terra) from{" "}
+          <a href="https://www.earthdata.nasa.gov/data/tools/gibs">NASA GIBS</a>, on a set of shipped days: We
+          acknowledge the use of imagery provided by services from NASA&apos;s Global Imagery Browse Services (GIBS),
+          part of NASA&apos;s Earth Science Data and Information System (ESDIS).
+        </p>
+        <p>
           Deep Space Network activity from <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> (NASA/JPL-Caltech),
           one snapshot taken when the app was built. Voyager and Parker Solar Probe measurements from NASA{" "}
           <a href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a> (Space Physics Data Facility, NASA GSFC; COHOWeb merged

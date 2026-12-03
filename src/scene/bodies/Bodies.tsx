@@ -20,6 +20,7 @@ import { PRIORITY } from "../Scene";
 import { colourOf } from "../colours";
 import { BodyTextures, radiusPx, TOPOGRAPHY, wantTexture } from "./materials";
 import { bodyMeshMatrix } from "./orient";
+import { dailyUniforms, EARTH_DAY_FILES, EARTH_DAYS, earthDayAt, withDailyBlend } from "./daily";
 import { ringLookup, shadowedLambert, shadowUniforms } from "./shadow";
 import { DRAWN_BODIES, SCENE_OBJECTS } from "./positions";
 
@@ -92,18 +93,23 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
   // T-111: topographic maps, the same way; only one of a body's two maps is held once the wanted one is in
   const topo = useMemo(() => new BodyTextures(edge, () => invalidate(), TOPOGRAPHY), [edge, invalidate]);
   useEffect(() => () => topo.dispose(), [topo]);
+  // T-118 (VN-EXT-016): Earth's GIBS day nearest the time shown, one held at a time, over the base map
+  const days = useMemo(() => new BodyTextures(edge, () => invalidate(), EARTH_DAY_FILES), [edge, invalidate]);
+  useEffect(() => () => days.dispose(), [days]);
+  const day = useRef(-1);
+  const daily = useMemo(() => dailyUniforms(), []);
   const white = useMemo(() => new Color("#ffffff"), []);
   // VN-SCN-010: per body the shadow uniforms its material reads (the Sun's disc is not shadowed)
   const shadows = useMemo(() => DRAWN_BODIES.map(() => shadowUniforms()), []);
-  const materials = useMemo(
-    () =>
-      DRAWN_BODIES.map((b, i) =>
-        b.horizonsId === 10
-          ? new MeshBasicMaterial({ color: SUN_DISC, toneMapped: false })
-          : shadowedLambert(shadows[i]!, colourOf(b.horizonsId)),
-      ),
-    [shadows],
-  );
+  const materials = useMemo(() => {
+    const ms = DRAWN_BODIES.map((b, i) =>
+      b.horizonsId === 10
+        ? new MeshBasicMaterial({ color: SUN_DISC, toneMapped: false })
+        : shadowedLambert(shadows[i]!, colourOf(b.horizonsId)),
+    );
+    withDailyBlend(ms[EARTH] as MeshLambertMaterial, daily);
+    return ms;
+  }, [shadows, daily]);
   const ringLook = useMemo(() => ringLookup(), []);
   useEffect(
     () => () => {
@@ -134,10 +140,21 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
       const relief = st.layers.topography && TOPOGRAPHY.has(id);
       topo.want(id, m.visible && relief && wantTexture(px, topo.get(id) !== null));
       const held = maps.get(id) !== null;
-      maps.want(id, m.visible && st.layers.textures && !(relief && topo.get(id)) && wantTexture(px, held));
+      const wantMap = m.visible && st.layers.textures && !(relief && topo.get(id));
+      maps.want(id, wantMap && wantTexture(px, held));
+      let dayMap = null;
+      if (i === EARTH) {
+        const d = wantMap ? earthDayAt(st.t) : -1;
+        if (d !== day.current) days.want(day.current, false);
+        day.current = d;
+        days.want(d, d >= 0 && maps.get(id) !== null && wantTexture(px, days.get(d) !== null));
+        dayMap = maps.get(id) ? days.get(d) : null;
+        daily.dailyOn.value = dayMap ? 1 : 0;
+        daily.dailyBase.value = dayMap ? maps.get(id) : null;
+      }
       const mat = m.material;
       if (mat instanceof MeshLambertMaterial) {
-        const map = (relief ? topo.get(id) : null) ?? (st.layers.textures ? maps.get(id) : null);
+        const map = (relief ? topo.get(id) : null) ?? (st.layers.textures ? (dayMap ?? maps.get(id)) : null);
         if (mat.map !== map) {
           mat.map = map;
           mat.color.copy(map ? white : plain[i]!);
@@ -189,6 +206,8 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
     if (canvas.dataset.surfaces !== held) canvas.dataset.surfaces = held;
     const reliefs = topo.held().join(",");
     if (canvas.dataset.topography !== reliefs) canvas.dataset.topography = reliefs;
+    const shown = daily.dailyOn.value ? EARTH_DAYS[day.current]!.date : "";
+    if (canvas.dataset.earthDay !== shown) canvas.dataset.earthDay = shown;
   }, PRIORITY.objects);
 
   return (

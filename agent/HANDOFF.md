@@ -1,30 +1,33 @@
 schema: 1
-from_session: 33
-to_session: 34
-completed: [T-128, T-124]
+from_session: 34
+to_session: 35
+completed: [T-118]
 failed: []
-next_task_id: T-118
-next_task: "T-118 NASA GIBS daily true-colour Earth (build-time sparse series, nearest-date texture, terms and credit)"
+next_task_id: T-119
+next_task: "T-119 NASA EPIC full-disc Earth sparse series in Earth's info panel (VN-EXT-017)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
   - docs/DATA_SOURCES.md
-  - src/scene/bodies/Bodies.tsx
-  - data/textures.json
-  - tools/textures/
+  - tools/gibs/parse.ts
+  - tools/gibs/build.ts
+  - src/scene/bodies/daily.ts
+  - src/app/info/InfoPanel.tsx
+  - tools/net/polite.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
-  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
-tests: pass (vitest 700; e2e local 109/109; typecheck, prettier clean)
-commit: cee31c1
+  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
+tests: "pass (vitest 705; e2e 107/107 with --workers=1; under 4 workers one [timed] camera spec failed per run, a different one each time: load flakiness; typecheck, prettier clean; gibs --check 49 images 0 problems)"
+commit: pending
 push: pending
 notes:
-  - Batch of the two open user-reported UI defects: D-018 (T-128) and D-015 (T-124).
-  - D-018 root cause: Shell.module.css .shell is pointer-events: none; About.module.css .backdrop (shared by About, HelpDialog, UserGuide) inherited it, so Close/backdrop clicks hit the canvas; Escape worked. Any new overlay inside .shell must set pointer-events: auto.
-  - T-124: catalog radius_km now allowed on comets (schema); 7 comets have published radii (DATA_SOURCES row "Vastness (this project)"); SmallBodies draws comet nuclei when the comets layer is on or the comet is selected or targeted; Tails.tsx adds coma sprites (data-comet-comae lists them). testparams ?cam= accepts any catalog ID.
-  - Next P1 order after T-118: T-119..T-123; P2 T-125..T-127 were ahead in the list but are P2.
+  - T-118 pattern for T-119: tools/gibs mirrors tools/helioviewer (select dates from donki.json storms + regular series, PoliteClient binary get cached in .cache/<src>, manifest in data/<src>.json with SHA-256, --check, budgets).
+  - GIBS gives JPEG, not webp (plan said webp); no webp encoder in deps, JPEG kept as served (~570 KB each, 28.0 MB total, cap 32 MB).
+  - No-data (black) pixels in a day image are filled from the base map by withDailyBlend in Earth's material; Earth holds the base map and one day image (two 2k maps) while drawn large.
+  - Daily imagery has no layer switch of its own: it follows "Surface textures". canvas data-earth-day names the day shown.
+  - Terra stopped observing 2026-12-01 (Earthdata banner); MODIS is only used before 2015-11-24 here.
   - WebKit still skipped locally (user, once: `sudo npx playwright install-deps webkit`).
 open_defects_blocking: []
 optimizations_applied: []

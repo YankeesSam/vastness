@@ -3,14 +3,14 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-118
-active_task: "T-118 NASA GIBS daily true-colour Earth textures (VN-EXT-016)"
+active_task_id: T-119
+active_task: "T-119 NASA EPIC full-disc Earth sparse series in Earth's info panel (VN-EXT-017)"
 next_skill: vastness-start
-session: 33
-updated: 2026-12-03T00:40:00-05:00
+session: 34
+updated: 2026-12-02T23:40:00-05:00
 branch: main
 last_commit: cee31c1
-push: ok
+push: pending
 git_owner: YankeesSam
 git_repo: vastness
 toolchain: "node 22 + npm 10 (floor node 20); Playwright Chromium (SwiftShader WebGL) for e2e, Firefox and WebKit matrix (T-076)"

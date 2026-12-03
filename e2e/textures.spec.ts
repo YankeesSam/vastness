@@ -54,3 +54,19 @@ test("VN-SCN-006, T-111: the Topography layer drapes elevation colours on Mars w
   await expect(canvas).toHaveAttribute("data-names", /Mons|Planitia|Terra|Vallis|Valles/, { timeout: 15_000 });
   await page.screenshot({ path: test.info().outputPath("mars-topography.png") });
 });
+
+test("VN-EXT-016, T-118: Earth shows the GIBS true-colour day nearest the time, and the base map far from any", async ({
+  page,
+}) => {
+  await page.goto("./?t=2024-05-10T20:00:00Z&cam=399,3e4,180,10&still=1&layers=bodies,textures");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-earth-day", "2024-05-10", { timeout: 20_000 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: test.info().outputPath("earth-gibs-2024-05-10.png") });
+
+  await page.goto("./?t=2000-01-01T12:00:00Z&cam=399,3e4,180,10&still=1&layers=bodies,textures");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-surfaces", /(^|,)399(,|$)/, { timeout: 15_000 });
+  await expect(canvas).toHaveAttribute("data-earth-day", "");
+});
