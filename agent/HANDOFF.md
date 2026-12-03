@@ -27,6 +27,7 @@ notes:
   - GIBS gives JPEG, not webp (plan said webp); no webp encoder in deps, JPEG kept as served (~570 KB each, 28.0 MB total, cap 32 MB).
   - No-data (black) pixels in a day image are filled from the base map by withDailyBlend in Earth's material; Earth holds the base map and one day image (two 2k maps) while drawn large.
   - Daily imagery has no layer switch of its own: it follows "Surface textures". canvas data-earth-day names the day shown.
+  - D-019: the 2025-11-12 SNPP day is half empty (outage); NOAA-20 fallback logged, not done.
   - Terra stopped observing 2026-12-01 (Earthdata banner); MODIS is only used before 2015-11-24 here.
   - WebKit still skipped locally (user, once: `sudo npx playwright install-deps webkit`).
 open_defects_blocking: []
