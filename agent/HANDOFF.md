@@ -18,7 +18,7 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
 tests: pass (vitest 698 on rerun; e2e 98/98 incl. 5 Firefox; typecheck, prettier clean)
-commit: 9a8766f
+commit: 6fcb451
 push: ok
 notes:
   - Inbox: W-018..W-023 (session 32 chat, GIBS..NASA images) already filed as T-118..T-123 / VN-EXT-016..021; W-024..W-027 filed: D-015/T-124 (comets), VN-EXT-022/T-125 (storm look), VN-EXT-023/T-126 (moon textures, topography), VN-EXT-024/T-127 (shape models); REQUIREMENTS rev I.
