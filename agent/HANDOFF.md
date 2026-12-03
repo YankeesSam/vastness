@@ -20,8 +20,8 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
 tests: "pass (vitest 716 incl. 4 new; e2e 112/113 with --workers=1, the one failure [timed] camera VN-CAM-006, D-005 as before; typecheck, prettier clean; swpc --offline rebuild byte-identical)"
-commit: pending
-push: pending
+commit: 54fdf28
+push: ok
 notes:
   - T-120: OVATION is fetched as the 4th SWPC request in npm run swpc (budget 4) and written to public/spaceweather/ovation.json; rows whose max is under AURORA_MIN (5 percent, src/core/spaceweather/types.ts) are dropped and droppedMax recorded.
   - AURORA_MIN lives in types.ts because tools run under node strip-types, which needs explicit .ts imports; aurora.ts imports cme without an extension.
