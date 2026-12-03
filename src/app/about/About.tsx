@@ -97,6 +97,10 @@ export function About({ onClose }: { onClose: () => void }) {
           part of NASA&apos;s Earth Science Data and Information System (ESDIS).
         </p>
         <p>
+          Full-disc Earth images in Earth&apos;s panel from NASA&apos;s <a href="https://epic.gsfc.nasa.gov/">EPIC</a>{" "}
+          camera on NOAA&apos;s DSCOVR spacecraft, courtesy of the NASA EPIC Team.
+        </p>
+        <p>
           Deep Space Network activity from <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> (NASA/JPL-Caltech),
           one snapshot taken when the app was built. Voyager and Parker Solar Probe measurements from NASA{" "}
           <a href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a> (Space Physics Data Facility, NASA GSFC; COHOWeb merged

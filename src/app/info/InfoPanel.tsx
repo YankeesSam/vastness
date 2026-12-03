@@ -26,6 +26,7 @@ import { viewStore } from "../store/view";
 import styles from "./InfoPanel.module.css";
 import { SignalControl } from "./SignalControl";
 import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
+import { EpicImage } from "./EpicImage";
 
 // VN-INF-001, VN-INF-002, VN-INF-004: the info panel for the selected body: name and type, distances from the Sun
 // and Earth with light-time, heliocentric speed and speed relative to Earth, at the current simulation time.
@@ -307,6 +308,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex 
               : "No position at this time."}
         </p>
       )}
+      {isEarth && <EpicImage />}
       {elements(selection, age)}
       {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
         <SignalControl craft={selection} name={name} eph={eph} />

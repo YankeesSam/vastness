@@ -42,7 +42,8 @@
     "hapi": "node --experimental-strip-types --no-warnings tools/hapi/build.ts",
     "attitude": "node --experimental-strip-types --no-warnings tools/spice/build.ts",
     "sun": "node --experimental-strip-types --no-warnings tools/helioviewer/build.ts",
-    "gibs": "node --experimental-strip-types --no-warnings tools/gibs/build.ts"
+    "gibs": "node --experimental-strip-types --no-warnings tools/gibs/build.ts",
+    "epic": "node --experimental-strip-types --no-warnings tools/epic/build.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

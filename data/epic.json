@@ -1,0 +1,1388 @@
+{
+  "credit": "Earth images from NASA's EPIC camera on NOAA's DSCOVR spacecraft, courtesy of the NASA EPIC Team.",
+  "images": [
+    {
+      "bytes": 41622,
+      "file": "20150613120251.jpg",
+      "image": "epic_1b_20150613120251",
+      "lat": 26.235352,
+      "lon": 1.82373,
+      "sha256": "6b05a6ead055bf1424cd0ec4a61b1926527c4f250773d8c12e9a5f0dc6f2892c",
+      "time": "2015-06-13T12:02:51Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39055,
+      "file": "20150622140224.jpg",
+      "image": "epic_1b_20150622140224",
+      "lat": 24.016113,
+      "lon": -23.422852,
+      "sha256": "2ed69dee8d7ca25f8da105c72ca619d3d81180b895add5b7079064263dae60c5",
+      "time": "2015-06-22T13:57:36Z",
+      "why": "Kp 8 storm of 2015-06-22"
+    },
+    {
+      "bytes": 38404,
+      "file": "20150630110803.jpg",
+      "image": "epic_1b_20150630110803",
+      "lat": 21.320801,
+      "lon": 22.63916,
+      "sha256": "85ba3fe346fc5d8183aafcaf6384470f7099c5ecc6a7313984345f80135196a9",
+      "time": "2015-06-30T11:01:34Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33411,
+      "file": "20150802153401.jpg",
+      "image": "epic_1b_20150802153401",
+      "lat": 9.250488,
+      "lon": -45,
+      "sha256": "1d03572fff173b2c1de027279fd14504a2b38dcb1a5893d0e3d5a0a77f44a374",
+      "time": "2015-08-02T15:29:12Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32892,
+      "file": "20150901111227.jpg",
+      "image": "epic_1b_20150901111227",
+      "lat": 3.33252,
+      "lon": 10.554199,
+      "sha256": "104074055ca999059eca832ceda3529537f7668b8f6d2d7bbf6a741546928107",
+      "time": "2015-09-01T11:07:38Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35123,
+      "file": "20151001123631.jpg",
+      "image": "epic_1b_20151001123631",
+      "lat": 0.52002,
+      "lon": -19.372559,
+      "sha256": "0418e0da078182a72bf87ce87d3e2125aa8eebee16a9b13cbf0028e9cf29ff29",
+      "time": "2015-10-01T12:31:42Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38981,
+      "file": "20151101125411.jpg",
+      "image": "epic_1b_20151101125411",
+      "lat": -5.625,
+      "lon": -24.455566,
+      "sha256": "4cf40ef2e0ccead8c3cf8931874f89c772080acaf7f2304b4614ef02692691b5",
+      "time": "2015-11-01T12:49:22Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 41368,
+      "file": "20151201111530.jpg",
+      "image": "epic_1b_20151201111530",
+      "lat": -16.677246,
+      "lon": 10.085449,
+      "sha256": "4cc9121251cb242960b1cc4691eaf78de6e9bef9ef836c1694f713201407ca65",
+      "time": "2015-12-01T11:10:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38119,
+      "file": "20160101114333.jpg",
+      "image": "epic_1b_20160101114333",
+      "lat": -23.774414,
+      "lon": 15.864258,
+      "sha256": "bc461710e0d0a1702ee9a6e4a4619d2f01dc2615fb7aae51488798f02e76a718",
+      "time": "2016-01-01T11:38:44Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34010,
+      "file": "20160201125411.jpg",
+      "image": "epic_1b_20160201125411",
+      "lat": -21.306152,
+      "lon": -1.223145,
+      "sha256": "f329791df6db1695b7b6fd94d9271017b3d424bd8ab27874639e5323dac6512e",
+      "time": "2016-02-01T12:49:22Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34510,
+      "file": "20160301124450.jpg",
+      "image": "epic_1b_20160301124450",
+      "lat": -12.751465,
+      "lon": -8.649902,
+      "sha256": "a620e3763d03a476832a075444f725fc841113b92904e3493df51a98bade904c",
+      "time": "2016-03-01T12:40:02Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35725,
+      "file": "20160401115251.jpg",
+      "image": "epic_1b_20160401115251",
+      "lat": 2.131348,
+      "lon": -7.03125,
+      "sha256": "7bb7294a0c993a9c7e769757746d0435b481b00f4e90060a06f10716e22578d2",
+      "time": "2016-04-01T11:48:02Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38233,
+      "file": "20160501123634.jpg",
+      "image": "epic_1b_20160501123634",
+      "lat": 19.064941,
+      "lon": -18.947754,
+      "sha256": "82bc4d8fe4081c6c46a2eed51569725303a6e827c544bdf9e7f4a501fbd37204",
+      "time": "2016-05-01T12:31:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38221,
+      "file": "20160601122716.jpg",
+      "image": "epic_1b_20160601122716",
+      "lat": 26.630859,
+      "lon": -3.186035,
+      "sha256": "c1d3804bef17c517caea84f6d814140cc59056513f0dfcb73f3d151eac5e3b98",
+      "time": "2016-06-01T12:22:28Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35497,
+      "file": "20160630114030.jpg",
+      "image": "epic_1b_20160630114030",
+      "lat": 19.489746,
+      "lon": 16.21582,
+      "sha256": "7db3e554317c423999cd30286f10daef8fc96a5f177cc73988d9a79b12e8c0ea",
+      "time": "2016-06-30T11:35:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32734,
+      "file": "20160801121755.jpg",
+      "image": "epic_1b_20160801121755",
+      "lat": 9.968262,
+      "lon": 0.60791,
+      "sha256": "3f1f2c1c85104eaa34ad9cb71a4064c582bab336470b25ebba556e4f60eb32c0",
+      "time": "2016-08-01T12:13:07Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32734,
+      "file": "20160831122718.jpg",
+      "image": "epic_1b_20160831122718",
+      "lat": 5.969238,
+      "lon": -12.092285,
+      "sha256": "0f7a9e3eb6d6d6ce687a360be3c4bf5211654674c9b0c341e118c9b96d5ea4a9",
+      "time": "2016-08-31T12:22:29Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34886,
+      "file": "20161001114335.jpg",
+      "image": "epic_1b_20161001114335",
+      "lat": 2.585449,
+      "lon": -6.760254,
+      "sha256": "bcbb7ded10c6c8b3e6a15fef21f2bf046dd065b7862e5ccf542f0cedf6773776",
+      "time": "2016-10-01T11:38:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40206,
+      "file": "20161101124452.jpg",
+      "image": "epic_1b_20161101124452",
+      "lat": -6.591797,
+      "lon": -17.62207,
+      "sha256": "5e83f0e272809f52ff5a520fff9b55f9cf9bbc78209718d0b7b05ce36e5ab053",
+      "time": "2016-11-01T12:40:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40426,
+      "file": "20161201113412.jpg",
+      "image": "epic_1b_20161201113412",
+      "lat": -19.123535,
+      "lon": 11.11084,
+      "sha256": "5f44fc2687ce988159dccddd6201f606ba9e5fe34f338b8455a91c625af6c019",
+      "time": "2016-12-01T11:29:23Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35637,
+      "file": "20170101112452.jpg",
+      "image": "epic_1b_20170101112452",
+      "lat": -25.539551,
+      "lon": 21.057129,
+      "sha256": "30ad23d351fd862a6528ce9bc3fa436ab517dbfceceefe63c2aa3be81d59392d",
+      "time": "2017-01-01T11:20:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34379,
+      "file": "20170201111531.jpg",
+      "image": "epic_1b_20170201111531",
+      "lat": -22.712402,
+      "lon": 19.196777,
+      "sha256": "3ba15686fb45aa5dfa808726f164280c973be65b4b2b82d021af5338097b43dd",
+      "time": "2017-02-01T11:10:42Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34749,
+      "file": "20170301111531.jpg",
+      "image": "epic_1b_20170301111531",
+      "lat": -13.308105,
+      "lon": 9.484863,
+      "sha256": "410a15832a7006b32b273a9d9f6a6e81bf35e703ba742aeae89e56c7b3fae49d",
+      "time": "2017-03-01T11:10:42Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35335,
+      "file": "20170401114334.jpg",
+      "image": "epic_1b_20170401114334",
+      "lat": 3.845215,
+      "lon": -4.943848,
+      "sha256": "69f4ccfaec8226da9e11c82b18e46a25b2e3822d5f38178f7451fd769b371968",
+      "time": "2017-04-01T11:38:45Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39906,
+      "file": "20170501121757.jpg",
+      "image": "epic_1b_20170501121757",
+      "lat": 21.225586,
+      "lon": -9.074707,
+      "sha256": "f54d6cfeffa412eecd3c20f6701c7339d9a6b79929467096c07affd0ef2c2172",
+      "time": "2017-05-01T12:13:08Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 37212,
+      "file": "20170601114032.jpg",
+      "image": "epic_1b_20170601114032",
+      "lat": 25.759277,
+      "lon": 13.366699,
+      "sha256": "f69168d6b039085645c16551bafc12fc128b5f2c0ba544eab5958d14b1bedd9f",
+      "time": "2017-06-01T11:35:43Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33260,
+      "file": "20170701114951.jpg",
+      "image": "epic_1b_20170701114951",
+      "lat": 18.22998,
+      "lon": 12.79541,
+      "sha256": "b3b3f1caf800237853db4395633299ed5d3ac72b90cd431b0b74ca7ff6eb2825",
+      "time": "2017-07-01T11:45:02Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33664,
+      "file": "20170801120835.jpg",
+      "image": "epic_1b_20170801120835",
+      "lat": 11.052246,
+      "lon": -1.340332,
+      "sha256": "770e4af032bd6ee34291f9ea3641a656c596efb3548e3afdb4a393823418f4e9",
+      "time": "2017-08-01T12:03:47Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33428,
+      "file": "20170901115913.jpg",
+      "image": "epic_1b_20170901115913",
+      "lat": 7.558594,
+      "lon": -8.481445,
+      "sha256": "bb0c04214786910c4ed7e26a7854b7834e0d5729165963a6b049fc409c00a4e5",
+      "time": "2017-09-01T11:54:24Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34751,
+      "file": "20170914113412.jpg",
+      "image": "epic_1b_20170914113412",
+      "lat": 6.152344,
+      "lon": -4.108887,
+      "sha256": "bb6ebf4cb1fa024267384fcb7a84dc0047a3c6e367ad9718ddf9bf7f81be0854",
+      "time": "2017-09-14T11:29:23Z",
+      "why": "Kp 8 storm of 2017-09-07"
+    },
+    {
+      "bytes": 37071,
+      "file": "20171001112453.jpg",
+      "image": "epic_1b_20171001112453",
+      "lat": 2.966309,
+      "lon": -0.74707,
+      "sha256": "bc2a8eec387477e9f6a434a9036beba5b2418002a63bde6cdf4d2246ae1bee04",
+      "time": "2017-10-01T11:20:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40063,
+      "file": "20171101111530.jpg",
+      "image": "epic_1b_20171101111530",
+      "lat": -8.063965,
+      "lon": 9.975586,
+      "sha256": "d7e4aee748195079e6606af6a68b04d26755f7443e8ed72834fff878f0dc06fc",
+      "time": "2017-11-01T11:10:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38451,
+      "file": "20171201115254.jpg",
+      "image": "epic_1b_20171201115254",
+      "lat": -20.280762,
+      "lon": 9.624023,
+      "sha256": "2a6a1704cec6844a2d2c2db763177f2dc91435f5c512e911bfc7fc85358ad9a2",
+      "time": "2017-12-01T11:48:06Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34486,
+      "file": "20180101125412.jpg",
+      "image": "epic_1b_20180101125412",
+      "lat": -26.462402,
+      "lon": -4.123535,
+      "sha256": "e29d460affb91ea7e08c10d50f6369acc53938adb32392cfa7e6cc0fcf7d3acc",
+      "time": "2018-01-01T12:49:23Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34472,
+      "file": "20180201113408.jpg",
+      "image": "epic_1b_20180201113408",
+      "lat": -24.23584,
+      "lon": 9.272461,
+      "sha256": "1f7ad386241b71dd68cc56378e9787224be5064c118dc1a69999c54dd88bf0b0",
+      "time": "2018-02-01T11:29:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36550,
+      "file": "20180301113408.jpg",
+      "image": "epic_1b_20180301113408",
+      "lat": -13.967285,
+      "lon": 1.984863,
+      "sha256": "353153c578635444a5f9efa6fa86f8be1fd64fec15db16c6569668701354d71a",
+      "time": "2018-03-01T11:29:19Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39550,
+      "file": "20180401112450.jpg",
+      "image": "epic_1b_20180401112450",
+      "lat": 5.544434,
+      "lon": 1.750488,
+      "sha256": "42bb808b5ac405881e7155115269779a35c00a6a237c6e1f34069484b07095ae",
+      "time": "2018-04-01T11:20:01Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39427,
+      "file": "20180501120835.jpg",
+      "image": "epic_1b_20180501120835",
+      "lat": 22.770996,
+      "lon": -1.311035,
+      "sha256": "6e7e89ab409f87cd3f1ce31bdd7fbabd3cfa8c052f20ae2d8325d4312b05e92f",
+      "time": "2018-05-01T12:03:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35559,
+      "file": "20180601130442.jpg",
+      "image": "epic_1b_20180601130442",
+      "lat": 24.98291,
+      "lon": -6.086426,
+      "sha256": "84f45daf739d26d566bf5d66a88d37bcc19aa4dce3d0f8830d79b0b35ec68cb4",
+      "time": "2018-06-01T12:59:54Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32580,
+      "file": "20180701123640.jpg",
+      "image": "epic_1b_20180701123640",
+      "lat": 18.193359,
+      "lon": -2.592773,
+      "sha256": "ada2f2354bee5cb4e473beb11ecf00a545e3d83cb48a69212d70abe199dfce5a",
+      "time": "2018-07-01T12:31:51Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33283,
+      "file": "20180731120835.jpg",
+      "image": "epic_1b_20180731120835",
+      "lat": 12.487793,
+      "lon": -5.939941,
+      "sha256": "14e4e120150b7330cb29f60bd349af9aa7f97ce9379638b707cedf4d9676b4c6",
+      "time": "2018-07-31T12:03:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35261,
+      "file": "20180901114952.jpg",
+      "image": "epic_1b_20180901114952",
+      "lat": 8.876953,
+      "lon": -7.954102,
+      "sha256": "98f4540e8c90916d0b05f62d089b8c12ff3f6ae90f11a68f138e4fab01fd0317",
+      "time": "2018-09-01T11:45:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39324,
+      "file": "20181001125415.jpg",
+      "image": "epic_1b_20181001125415",
+      "lat": 2.512207,
+      "lon": -19.782715,
+      "sha256": "ff501d4b1325f5f95fa540a7ae0970760a65f184754ee74df4acb1804f56f561",
+      "time": "2018-10-01T12:49:27Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39871,
+      "file": "20181101113411.jpg",
+      "image": "epic_1b_20181101113411",
+      "lat": -9.70459,
+      "lon": 10.012207,
+      "sha256": "c331ffff2435dd064f901c73eaabff52ef88620aba43a0caab08e45618d798d3",
+      "time": "2018-11-01T11:29:23Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36693,
+      "file": "20181201114333.jpg",
+      "image": "epic_1b_20181201114333",
+      "lat": -21.005859,
+      "lon": 12.172852,
+      "sha256": "3bc89358658f36ee94f6b0ebe8331329023da8169755fcf10794b9f3d0bf1684",
+      "time": "2018-12-01T11:38:45Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34667,
+      "file": "20190101124450.jpg",
+      "image": "epic_1b_20190101124450",
+      "lat": -27.301025,
+      "lon": -6.569824,
+      "sha256": "9af6019868e0d0b01ab4245cde62f805505beb84dda34c9bda94872487af6132",
+      "time": "2019-01-01T12:40:02Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34391,
+      "file": "20190201115254.jpg",
+      "image": "epic_1b_20190201115254",
+      "lat": -25.180664,
+      "lon": -0.087891,
+      "sha256": "4f2e2c7a11e29fee5da18ffcb8762d7774af1f2e7278d60a63adec5feb68f8d6",
+      "time": "2019-02-01T11:48:05Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 37436,
+      "file": "20190301115257.jpg",
+      "image": "epic_1b_20190301115257",
+      "lat": -13.623047,
+      "lon": -3.625488,
+      "sha256": "de3191e27ff9a8e0773fbad8509c36e1311af04fe8a5f252cdcc7e993f62b2f1",
+      "time": "2019-03-01T11:48:08Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40317,
+      "file": "20190401125412.jpg",
+      "image": "epic_1b_20190401125412",
+      "lat": 7.954102,
+      "lon": -16.45752,
+      "sha256": "aa71d7b24a1133984f0664cfb3bc00bd61d914c2fe9b17fe011f72b3f76ca6da",
+      "time": "2019-04-01T12:49:23Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 37243,
+      "file": "20190501120835.jpg",
+      "image": "epic_1b_20190501120835",
+      "lat": 23.459473,
+      "lon": 3.303223,
+      "sha256": "60ddcf6d6017b840233c36b41884391b3c68e995e48a4c400c0dbf3387740944",
+      "time": "2019-05-01T12:03:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34318,
+      "file": "20190601114030.jpg",
+      "image": "epic_1b_20190601114030",
+      "lat": 24.221191,
+      "lon": 13.981934,
+      "sha256": "b1b073e47eab7a057e4d7b7611dcd33924a63efaf50188ccd8f3bc3e4d1dee1e",
+      "time": "2019-06-01T11:35:42Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32852,
+      "file": "20190627120836.jpg",
+      "image": "epic_1b_20190627120836",
+      "lat": 19.248047,
+      "lon": 1.054688,
+      "sha256": "0354c21bc799f6d2943558b657e60f3d515520d0dbc0eee3f9a9f66c3d97b7dc",
+      "time": "2019-06-27T12:03:47Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38676,
+      "file": "20200301125412.jpg",
+      "image": "epic_1b_20200301125412",
+      "lat": -11.564941,
+      "lon": -16.73584,
+      "sha256": "1f5f64418e36713dde425b9412b906c772e1df94d50ed783a49ad83d747258a7",
+      "time": "2020-03-01T12:49:23Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39033,
+      "file": "20200401125411.jpg",
+      "image": "epic_1b_20200401125411",
+      "lat": 11.154785,
+      "lon": -11.037598,
+      "sha256": "b45b9fccf76c6b9b62ad54f9c285e9e9e8056276906828c56d4224d5e96463a5",
+      "time": "2020-04-01T12:49:22Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35539,
+      "file": "20200501122714.jpg",
+      "image": "epic_1b_20200501122714",
+      "lat": 23.811035,
+      "lon": 1.35498,
+      "sha256": "a19d64568db0be2251d8e49a302e5ccc9734d1c0e7ad181b2960071a5808e612",
+      "time": "2020-05-01T12:22:25Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33391,
+      "file": "20200601114950.jpg",
+      "image": "epic_1b_20200601114950",
+      "lat": 23.510742,
+      "lon": 8.481445,
+      "sha256": "05ec0fd99107953d06121f2b4c71c33e5b3c5b8aad0fbc87d30948d0f80a9058",
+      "time": "2020-06-01T11:45:01Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32904,
+      "file": "20200701121752.jpg",
+      "image": "epic_1b_20200701121752",
+      "lat": 18.544922,
+      "lon": -7.558594,
+      "sha256": "31c4956a106efe930c577a4fdeaee26a0d45414914ed70e07f04a5665eba758d",
+      "time": "2020-07-01T12:13:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34740,
+      "file": "20200801114029.jpg",
+      "image": "epic_1b_20200801114029",
+      "lat": 14.106445,
+      "lon": -5.053711,
+      "sha256": "70657b08fcd7d01a3eaabcf1bf460a86e6d84548dced9efbe31b95127ea099f8",
+      "time": "2020-08-01T11:35:40Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39597,
+      "file": "20200901123639.jpg",
+      "image": "epic_1b_20200901123639",
+      "lat": 8.701172,
+      "lon": -15.249023,
+      "sha256": "b364d5ef96cbbd5b4d2c31a47099c93038278bbc3bd56b3ab437fa11304b8eec",
+      "time": "2020-09-01T12:31:50Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38781,
+      "file": "20201001124449.jpg",
+      "image": "epic_1b_20201001124449",
+      "lat": -0.871582,
+      "lon": -6.994629,
+      "sha256": "7e7a47d1f664454b6b47be4a7527fcf2c3ee0184d186d6735739f468db3a59ff",
+      "time": "2020-10-01T12:40:00Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36285,
+      "file": "20201101130329.jpg",
+      "image": "epic_1b_20201101130329",
+      "lat": -12.348633,
+      "lon": -7.954102,
+      "sha256": "af2b6400385742c30e6a0af413d696750e3763e529633fef64aa2f4637e4f67e",
+      "time": "2020-11-01T12:58:40Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35028,
+      "file": "20201201112447.jpg",
+      "image": "epic_1b_20201201112447",
+      "lat": -22.192383,
+      "lon": 10.788574,
+      "sha256": "0691cedbd46b681a7e7a46d91152620ecff3a654134a35c55e8f1949fe1bed4b",
+      "time": "2020-12-01T11:19:58Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34931,
+      "file": "20210101111526.jpg",
+      "image": "epic_1b_20210101111526",
+      "lat": -28.601074,
+      "lon": 5.500488,
+      "sha256": "151dbe908d024f3f389c6dae2584d8f0d1fe3c1facdc7acac7cbc3d44163a9a3",
+      "time": "2021-01-01T11:10:37Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36314,
+      "file": "20210201114331.jpg",
+      "image": "epic_1b_20210201114331",
+      "lat": -24.836426,
+      "lon": -1.486816,
+      "sha256": "59b8ecdec1945380ae1e7b20c22e5a33904be5c581037749128b227c26f621ab",
+      "time": "2021-02-01T11:38:42Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40452,
+      "file": "20210301114329.jpg",
+      "image": "epic_1b_20210301114329",
+      "lat": -8.371582,
+      "lon": 4.064941,
+      "sha256": "33dda1e6e95ff3c7277d4f040b1f538f00e7f88e5f459bdcf5c8fe6e0e496359",
+      "time": "2021-03-01T11:38:40Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38362,
+      "file": "20210401124447.jpg",
+      "image": "epic_1b_20210401124447",
+      "lat": 13.447266,
+      "lon": -5.20752,
+      "sha256": "b3e4712797a03f3c5bff7480bd72686c663b262a449333ef1fa805191faca680",
+      "time": "2021-04-01T12:39:58Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35865,
+      "file": "20210501114028.jpg",
+      "image": "epic_1b_20210501114028",
+      "lat": 22.324219,
+      "lon": 12.436523,
+      "sha256": "9941b406fd649809477d0ecaf55d7094798e299cd6250e00ae98905e983915ef",
+      "time": "2021-05-01T11:35:39Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33442,
+      "file": "20210601123635.jpg",
+      "image": "epic_1b_20210601123635",
+      "lat": 20.998535,
+      "lon": -7.82959,
+      "sha256": "50a4ee9800d1434e81eedb5eb73f7d75811523b9b4c5f6a3b718982d001e74b5",
+      "time": "2021-06-01T12:31:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32338,
+      "file": "20210701120832.jpg",
+      "image": "epic_1b_20210701120832",
+      "lat": 17.585449,
+      "lon": -9.616699,
+      "sha256": "d9881975e2e2c28634dafda91ceaad09f2b282095819c5e1a6d5f8e142d7d7e7",
+      "time": "2021-07-01T12:03:43Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35874,
+      "file": "20210801115913.jpg",
+      "image": "epic_1b_20210801115913",
+      "lat": 13.806152,
+      "lon": -9.060059,
+      "sha256": "e9c323d9969d165dd44a04439b79ddebc07a4ba636741e753a6f380514628f37",
+      "time": "2021-08-01T11:54:25Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39588,
+      "file": "20210901121753.jpg",
+      "image": "epic_1b_20210901121753",
+      "lat": 6.130371,
+      "lon": -4.438477,
+      "sha256": "bf2c1ba4dcc6b787060f4c0adcebf4797c88bc33673715bec43b4a7bee2a1679",
+      "time": "2021-09-01T12:13:05Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36746,
+      "file": "20211001111528.jpg",
+      "image": "epic_1b_20211001111528",
+      "lat": -2.592773,
+      "lon": 19.423828,
+      "sha256": "dc40de4aed31de429d655de08e6fae49acf52062af2ad7739d98c435869ff334",
+      "time": "2021-10-01T11:10:39Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33743,
+      "file": "20211101114329.jpg",
+      "image": "epic_1b_20211101114329",
+      "lat": -10.898438,
+      "lon": 9.667969,
+      "sha256": "1f4cd042eb2f5da8b9cf9a0dbd192065c57fca376ebd298cd386516e35fc0816",
+      "time": "2021-11-01T11:38:40Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34406,
+      "file": "20211201125408.jpg",
+      "image": "epic_1b_20211201125408",
+      "lat": -19.742432,
+      "lon": -17.907715,
+      "sha256": "ce8fc038405117a73a1490443548429ce69a4719c97e3c4ca6cbba4383dc2003",
+      "time": "2021-12-01T12:49:18Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35851,
+      "file": "20220101113407.jpg",
+      "image": "epic_1b_20220101113407",
+      "lat": -27.861328,
+      "lon": -3.55957,
+      "sha256": "1da19982a54fcfb3032ed59369b8f8385abaabc8a8c2bb54b8f2befc7da1f63a",
+      "time": "2022-01-01T11:29:19Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38743,
+      "file": "20220201112447.jpg",
+      "image": "epic_1b_20220201112447",
+      "lat": -25.041504,
+      "lon": 6.97998,
+      "sha256": "5416ae31332fe08b94261aabfe4257bff171b6c798b3c2f7bdba0ae06d938ff6",
+      "time": "2022-02-01T11:19:58Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40827,
+      "file": "20220301112448.jpg",
+      "image": "epic_1b_20220301112448",
+      "lat": -7.141113,
+      "lon": 16.105957,
+      "sha256": "2cc84acda627c82c1c605d42f0719b48155d86caf7f57f2654c9ec37d8e17ca5",
+      "time": "2022-03-01T11:19:59Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34166,
+      "file": "20220401111525.jpg",
+      "image": "epic_1b_20220401111525",
+      "lat": 13.615723,
+      "lon": 19.899902,
+      "sha256": "1b70d6f0eaaef6abc23caf55b88e75a4e78e608f4d2fd0eb4cea59e84405404c",
+      "time": "2022-04-01T11:10:37Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32840,
+      "file": "20220501115910.jpg",
+      "image": "epic_1b_20220501115910",
+      "lat": 22.712402,
+      "lon": 3.33252,
+      "sha256": "01c56ad752ba38b3956e4eac03c6d6ba20e5725d42aef08a307d139b37f2b5ff",
+      "time": "2022-05-01T11:54:21Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32575,
+      "file": "20220601121752.jpg",
+      "image": "epic_1b_20220601121752",
+      "lat": 22.770996,
+      "lon": -9.938965,
+      "sha256": "ba74fa930020aaf2de4356e3c1d8d954bccdf1d6b63bcc8ae51d32f88b000d2b",
+      "time": "2022-06-01T12:13:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34939,
+      "file": "20220701122712.jpg",
+      "image": "epic_1b_20220701122712",
+      "lat": 18.896484,
+      "lon": -16.918945,
+      "sha256": "7d5004f3c78d0b457bf89372626b2def92e65e21dadda0b8e75e3ebee1a44b44",
+      "time": "2022-07-01T12:22:24Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39284,
+      "file": "20220801114948.jpg",
+      "image": "epic_1b_20220801114948",
+      "lat": 12.854004,
+      "lon": -2.8125,
+      "sha256": "e7cbc88fa036cf1b400b3aedfaa4703c05e02dab0ca0e5541f9ae260f3926c87",
+      "time": "2022-08-01T11:44:59Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39321,
+      "file": "20220901120829.jpg",
+      "image": "epic_1b_20220901120829",
+      "lat": 4.812012,
+      "lon": 3.208008,
+      "sha256": "ad809771634fa537464c4e2e73d01f31c58b660964c3b8db7fe776741cd079cc",
+      "time": "2022-09-01T12:03:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34407,
+      "file": "20221001113408.jpg",
+      "image": "epic_1b_20221001113408",
+      "lat": -2.424316,
+      "lon": 15.637207,
+      "sha256": "f912a0b0c117754dc217554c6cd0cb46f8b10af92ad677c46f1982156e03b0b0",
+      "time": "2022-10-01T11:29:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33289,
+      "file": "20221101112448.jpg",
+      "image": "epic_1b_20221101112448",
+      "lat": -9.645996,
+      "lon": 10.678711,
+      "sha256": "06d2f6778269578dcfe9fada5c4d7c9efaca08f5f622fee25ec6a3de4a922c7d",
+      "time": "2022-11-01T11:19:59Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35699,
+      "file": "20221201124447.jpg",
+      "image": "epic_1b_20221201124447",
+      "lat": -19.123535,
+      "lon": -20.002441,
+      "sha256": "47da82b890a342ac214bcf404a6fc910993483429a1f0f40dd4371ef5c668544",
+      "time": "2022-12-01T12:39:58Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 37693,
+      "file": "20230101115251.jpg",
+      "image": "epic_1b_20230101115251",
+      "lat": -28.439941,
+      "lon": -8.181152,
+      "sha256": "27829e53532eb4c0b2fae9379e20a7dc4d37134ef422aa268c914779c3d764a5",
+      "time": "2023-01-01T11:48:02Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 41405,
+      "file": "20230201125408.jpg",
+      "image": "epic_1b_20230201125408",
+      "lat": -23.57666,
+      "lon": -9.799805,
+      "sha256": "643c2af40d22254f4008fd14475cd3e1b8d9e135dca2398ae5b43324bb84d5e2",
+      "time": "2023-02-01T12:49:19Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38346,
+      "file": "20230301125408.jpg",
+      "image": "epic_1b_20230301125408",
+      "lat": -4.702148,
+      "lon": -2.351074,
+      "sha256": "f30a3cdc854d820f6e64160fbc6515a64ea9404fe91725ce45c5fab84931826f",
+      "time": "2023-03-01T12:49:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36166,
+      "file": "20230323124447.jpg",
+      "image": "epic_1b_20230323124447",
+      "lat": 9.228516,
+      "lon": -1.867676,
+      "sha256": "84cdbccea8029508fe336852fdec28a9dc4318938e1b26c07fe498f02427471b",
+      "time": "2023-03-23T12:39:59Z",
+      "why": "Kp 8 storm of 2023-03-23"
+    },
+    {
+      "bytes": 33835,
+      "file": "20230401113410.jpg",
+      "image": "epic_1b_20230401113410",
+      "lat": 13.498535,
+      "lon": 13.92334,
+      "sha256": "22281331ff1e08e0bdde2068ccf6da44580f9ab0f310f8a84842c0fed645aea8",
+      "time": "2023-04-01T11:29:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33375,
+      "file": "20230423115250.jpg",
+      "image": "epic_1b_20230423115250",
+      "lat": 20.075684,
+      "lon": 2.717285,
+      "sha256": "90a5860f63142167c8b1bb3e90bba7331c710ab7eade3dc37d7717b4a221ae7c",
+      "time": "2023-04-23T11:48:01Z",
+      "why": "Kp 8 storm of 2023-04-23"
+    },
+    {
+      "bytes": 32769,
+      "file": "20230501114949.jpg",
+      "image": "epic_1b_20230501114949",
+      "lat": 21.313477,
+      "lon": 0.966797,
+      "sha256": "db28b985ee0e6c6c771314f3f9e1432b2b54f59a9336568e9fb76e9b49ff7fe7",
+      "time": "2023-05-01T11:45:00Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34643,
+      "file": "20230601120830.jpg",
+      "image": "epic_1b_20230601120830",
+      "lat": 21.708984,
+      "lon": -11.403809,
+      "sha256": "61f88225c868befb19f0abe401fe2036a7eac5746d3ab30bb1ddabdd93bec202",
+      "time": "2023-06-01T12:03:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36180,
+      "file": "20230701114028.jpg",
+      "image": "epic_1b_20230701114028",
+      "lat": 18.156738,
+      "lon": -4.211426,
+      "sha256": "af8a2dece80b8f77e1a1d6e442ffaaab1955236a46a938a48b4fe6088c3d1a26",
+      "time": "2023-07-01T11:35:39Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38468,
+      "file": "20230801123635.jpg",
+      "image": "epic_1b_20230801123635",
+      "lat": 11.608887,
+      "lon": -9.104004,
+      "sha256": "afb0e0a2744c13fdf5d9053259ef5c415e03c5440f72e14c8821b1101efd0b8e",
+      "time": "2023-08-01T12:31:46Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36254,
+      "file": "20230901122714.jpg",
+      "image": "epic_1b_20230901122714",
+      "lat": 4.438477,
+      "lon": 1.779785,
+      "sha256": "7f765817cd5dfff00f129d62f7c5fdc885d7d81d730e0aba05ccda9ffe8162b6",
+      "time": "2023-09-01T12:22:25Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33911,
+      "file": "20231001115252.jpg",
+      "image": "epic_1b_20231001115252",
+      "lat": -1.010742,
+      "lon": 9.052734,
+      "sha256": "beabdd53445d55ccf94593e50f17720065ccf260c167234959c790429a746c42",
+      "time": "2023-10-01T11:48:04Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35152,
+      "file": "20231101020527.jpg",
+      "image": "epic_1b_20231101020527",
+      "lat": -7.866211,
+      "lon": 145.722656,
+      "sha256": "0281e59c0a09c097297fd574387d63fedb1d5ba8ad7baa61f9fb5e4c732036a7",
+      "time": "2023-11-01T02:01:05Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35672,
+      "file": "20231201111526.jpg",
+      "image": "epic_1b_20231201111526",
+      "lat": -18.88916,
+      "lon": -1.135254,
+      "sha256": "b7b940caf6c94dbefdbd0f74476ad664a5848b98b3daa613e0d420e6875389e0",
+      "time": "2023-12-01T11:10:38Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38767,
+      "file": "20240101114329.jpg",
+      "image": "epic_1b_20240101114329",
+      "lat": -29.143066,
+      "lon": -3.288574,
+      "sha256": "590c64db313b7971f7e13a37b5ce0050d2b6f0ee09ee2447d3543a877ee822a2",
+      "time": "2024-01-01T11:38:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40085,
+      "file": "20240201124447.jpg",
+      "image": "epic_1b_20240201124447",
+      "lat": -21.789551,
+      "lon": -2.20459,
+      "sha256": "68a18b70c8cbdd0a450dd1bdc3551ee17e7a3132f4f9a73fe731c87e43f0983a",
+      "time": "2024-02-01T12:39:58Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36860,
+      "file": "20240301111526.jpg",
+      "image": "epic_1b_20240301111526",
+      "lat": -2.878418,
+      "lon": 23.15918,
+      "sha256": "1dcb2f79b4fc9bda639d6a9df7f45e256b5d12a3f25a7edc6ffb04ce54eecfa4",
+      "time": "2024-03-01T11:10:38Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35280,
+      "file": "20240324115252.jpg",
+      "image": "epic_1b_20240324115252",
+      "lat": 9.660645,
+      "lon": 8.225098,
+      "sha256": "1186c4bdd3fe327bc83f379b8a75b5dc4cfe1a01129f44e734c63c08df4ee6de",
+      "time": "2024-03-24T11:48:03Z",
+      "why": "Kp 8 storm of 2024-03-24"
+    },
+    {
+      "bytes": 33881,
+      "file": "20240401114330.jpg",
+      "image": "epic_1b_20240401114330",
+      "lat": 12.65625,
+      "lon": 7.514648,
+      "sha256": "1cd9c9a2d756795bef9f1281de42a5050a10086047e522a0d30ef7e8b389a64b",
+      "time": "2024-04-01T11:38:42Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32414,
+      "file": "20240501121752.jpg",
+      "image": "epic_1b_20240501121752",
+      "lat": 19.562988,
+      "lon": -11.433105,
+      "sha256": "30ff4e8f41a83a1948c1cd0a9a4a6301b4e8ada738c7ea9ee32b549e31d35023",
+      "time": "2024-05-01T12:13:04Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32797,
+      "file": "20240510111526.jpg",
+      "image": "epic_1b_20240510111526",
+      "lat": 20.522461,
+      "lon": 2.241211,
+      "sha256": "7967c959afd632e55a2cb1f1f434ccc083cb0289dc221f9f7dddc5ca183e57ca",
+      "time": "2024-05-10T11:10:38Z",
+      "why": "Kp 9 storm of 2024-05-10"
+    },
+    {
+      "bytes": 34925,
+      "file": "20240601114028.jpg",
+      "image": "epic_1b_20240601114028",
+      "lat": 20.632324,
+      "lon": -6.218262,
+      "sha256": "a070888365ca758dba5727de46da92af5bb56981d1eb6818dfcde865086d8754",
+      "time": "2024-06-01T11:35:39Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 37141,
+      "file": "20240701125517.jpg",
+      "image": "epic_1b_20240701125517",
+      "lat": 17.248535,
+      "lon": -19.072266,
+      "sha256": "df06d5bfae753fdb6dde8c6847306d4fccb0dedccb8c295cf474b559e6b1e593",
+      "time": "2024-07-01T12:50:29Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 37451,
+      "file": "20240801120830.jpg",
+      "image": "epic_1b_20240801120830",
+      "lat": 10.583496,
+      "lon": 3.33252,
+      "sha256": "dafa8f73dde73b50a75e8be82ff9698f314b4ad233edfe0bbe8ce9ff97e1681d",
+      "time": "2024-08-01T12:03:41Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36300,
+      "file": "20240812114949.jpg",
+      "image": "epic_1b_20240812114949",
+      "lat": 8.093262,
+      "lon": 10.861816,
+      "sha256": "8914dbd103c09b21d0a2ac1a96511489e624114a543af3dfedd94c79fba8051c",
+      "time": "2024-08-12T11:45:00Z",
+      "why": "Kp 8 storm of 2024-08-12"
+    },
+    {
+      "bytes": 35438,
+      "file": "20240901115912.jpg",
+      "image": "epic_1b_20240901115912",
+      "lat": 4.87793,
+      "lon": 9.645996,
+      "sha256": "b8ebca5428455a8f121964dfb64e6477127b989eb31e5a13189c28de866cde6e",
+      "time": "2024-09-01T11:54:23Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32493,
+      "file": "20241001112448.jpg",
+      "image": "epic_1b_20241001112448",
+      "lat": 0.651855,
+      "lon": 12.312012,
+      "sha256": "3386630204cc8f2a6886a6b76f55f2d2f08e9f5f141cd0e852f76fb4b0b26c6a",
+      "time": "2024-10-01T11:19:59Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32941,
+      "file": "20241010124449.jpg",
+      "image": "epic_1b_20241010124449",
+      "lat": -1.091309,
+      "lon": -10.671387,
+      "sha256": "8d99890c712711b082a342f81b6c76473654f5fda04c05c384b954c4718be207",
+      "time": "2024-10-10T12:40:00Z",
+      "why": "Kp 8.67 storm of 2024-10-10"
+    },
+    {
+      "bytes": 33985,
+      "file": "20241101111527.jpg",
+      "image": "epic_1b_20241101111527",
+      "lat": -6.97998,
+      "lon": 3.435059,
+      "sha256": "7cebcf1fa88cbded2d1b790cf93c373d54e74f908ab88b8d23d8a780c804b428",
+      "time": "2024-11-01T11:10:38Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36890,
+      "file": "20241201115252.jpg",
+      "image": "epic_1b_20241201115252",
+      "lat": -19.907227,
+      "lon": -11.293945,
+      "sha256": "808a0d4246ea0e3c7c6acad695eeee7b195d2f2b653b2247c9c631659f9cb852",
+      "time": "2024-12-01T11:48:03Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 39986,
+      "file": "20250101125407.jpg",
+      "image": "epic_1b_20250101125407",
+      "lat": -29.575195,
+      "lon": -14.655762,
+      "sha256": "493c35084bee9a6d19362ef223cc09b6fb4167e6cd61f4bbc29a4148ee043b62",
+      "time": "2025-01-01T12:49:19Z",
+      "why": "Kp 8 storm of 2025-01-01"
+    },
+    {
+      "bytes": 38006,
+      "file": "20250201113408.jpg",
+      "image": "epic_1b_20250201113408",
+      "lat": -19.138184,
+      "lon": 20.126953,
+      "sha256": "13614ce8b88935c71cfce9734b2f4cb3fb78e3b4e548ef49cbc3e2aa2a5cb410",
+      "time": "2025-02-01T11:29:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34621,
+      "file": "20250301113409.jpg",
+      "image": "epic_1b_20250301113409",
+      "lat": -2.585449,
+      "lon": 17.570801,
+      "sha256": "57c10d0c5130d14c869396bcc74db6660c8dc87a57b998f6cf353b10918178a6",
+      "time": "2025-03-01T11:29:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33082,
+      "file": "20250401112448.jpg",
+      "image": "epic_1b_20250401112448",
+      "lat": 11.022949,
+      "lon": 8.049316,
+      "sha256": "ebe6bf0dd4fe23c3abb6de17b7f519766bbb4e1d2780b93ff0a992733b2ac2b1",
+      "time": "2025-04-01T11:19:59Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34944,
+      "file": "20250501120831.jpg",
+      "image": "epic_1b_20250501120831",
+      "lat": 18.024902,
+      "lon": -12.473145,
+      "sha256": "e20d333f9bf90311c383f97dd69307511533ac0770562e5a04fd27ea05dcd986",
+      "time": "2025-05-01T12:03:43Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36892,
+      "file": "20250601115910.jpg",
+      "image": "epic_1b_20250601115910",
+      "lat": 20.039062,
+      "lon": -9.404297,
+      "sha256": "7aa9afbddb8e1e961a8bceb2e32f791b85a52be061dab8b9167413c713a645a1",
+      "time": "2025-06-01T11:54:21Z",
+      "why": "Kp 8 storm of 2025-06-01"
+    },
+    {
+      "bytes": 38741,
+      "file": "20250701123635.jpg",
+      "image": "epic_1b_20250701123635",
+      "lat": 16.479492,
+      "lon": -8.481445,
+      "sha256": "59e64073262b9d932d7acc4da92c622e49052aa70fc9ce9ff899f6a5a57aab91",
+      "time": "2025-07-01T12:31:45Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35228,
+      "file": "20251101113409.jpg",
+      "image": "epic_1b_20251101113409",
+      "lat": -6.152344,
+      "lon": -4.680176,
+      "sha256": "7a4a762be79182b8ce2db7c8330248beb9079c69cda61d769182fd01d938a5bf",
+      "time": "2025-11-01T11:29:20Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36759,
+      "file": "20251112125407.jpg",
+      "image": "epic_1b_20251112125407",
+      "lat": -11.022949,
+      "lon": -27.150879,
+      "sha256": "6b7adce1c17b7e47ca7a17021d6af1fe3f886bdc6c7a3defe7f038df0b53f604",
+      "time": "2025-11-12T12:49:19Z",
+      "why": "Kp 8.67 storm of 2025-11-12"
+    },
+    {
+      "bytes": 39594,
+      "file": "20251201114328.jpg",
+      "image": "epic_1b_20251201114328",
+      "lat": -20.874023,
+      "lon": -8.173828,
+      "sha256": "6697c8d870aaec4b8cf7d8ee67bc2a9c48449694a6e245eba18f075f2d8bec5d",
+      "time": "2025-12-01T11:38:40Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 40344,
+      "file": "20260101124445.jpg",
+      "image": "epic_1b_20260101124445",
+      "lat": -29.443359,
+      "lon": -6.437988,
+      "sha256": "6a6154eee788566ba8ca40289422eb92f86e9fe6cfac729d4b519d9dbfa74e62",
+      "time": "2026-01-01T12:39:57Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38437,
+      "file": "20260119114328.jpg",
+      "image": "epic_1b_20260119114328",
+      "lat": -24.250488,
+      "lon": 18.010254,
+      "sha256": "f4c35d63f8120f96fd137bf871d391c6a96417c38c0e1d4176472e1c43c6d409",
+      "time": "2026-01-19T11:38:39Z",
+      "why": "Kp 8.67 storm of 2026-01-19"
+    },
+    {
+      "bytes": 36515,
+      "file": "20260201115248.jpg",
+      "image": "epic_1b_20260201115248",
+      "lat": -17.62207,
+      "lon": 17.709961,
+      "sha256": "38416504de5936c11683548ef56f1ee57a05918d03b23348bd94221c61da300c",
+      "time": "2026-02-01T11:47:59Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34835,
+      "file": "20260301115250.jpg",
+      "image": "epic_1b_20260301115250",
+      "lat": -2.988281,
+      "lon": 10.766602,
+      "sha256": "26a7f335fe0f6ca6b40537b1e9917ec212eeadbadca9c21af536d3892fbf834e",
+      "time": "2026-03-01T11:48:01Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 34321,
+      "file": "20260401125407.jpg",
+      "image": "epic_1b_20260401125407",
+      "lat": 9.060059,
+      "lon": -18.596191,
+      "sha256": "43a508ad311cf39139d0dc6f3a346fd4afb4aa8c3214b2b7cd9ac61627dfa97d",
+      "time": "2026-04-01T12:49:19Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 35179,
+      "file": "20260501122713.jpg",
+      "image": "epic_1b_20260501122713",
+      "lat": 16.435547,
+      "lon": -19.819336,
+      "sha256": "abfb8dfaa025a04b1fbea26fee5742f34fa21148506c035ed890ad75533ebcab",
+      "time": "2026-05-01T12:22:24Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38834,
+      "file": "20260601114948.jpg",
+      "image": "epic_1b_20260601114948",
+      "lat": 19.592285,
+      "lon": -4.782715,
+      "sha256": "deceb76e6eea28b047eba17ffbeb356ff1c4bb4e1e9987f8dbd4ce48e9d79968",
+      "time": "2026-06-01T11:45:00Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 38779,
+      "file": "20260701121753.jpg",
+      "image": "epic_1b_20260701121753",
+      "lat": 16.07666,
+      "lon": 1.325684,
+      "sha256": "93385fce5fcc7872033408f4187032e516f416d6cb221882ea02c32ddb012f6a",
+      "time": "2026-07-01T12:13:05Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 33445,
+      "file": "20260801114027.jpg",
+      "image": "epic_1b_20260801114027",
+      "lat": 10.466309,
+      "lon": 16.179199,
+      "sha256": "5bd6e57dcfcde5cf351461d46b89f5bafaaa9a4e5ddce70e69f7870583636b70",
+      "time": "2026-08-01T11:35:38Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32867,
+      "file": "20260901123634.jpg",
+      "image": "epic_1b_20260901123634",
+      "lat": 7.873535,
+      "lon": -3.552246,
+      "sha256": "4915b69cf33a45a39f56045974a93ab93313bc82f75c472b27f3aaf10c19f764",
+      "time": "2026-09-01T12:31:45Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 32992,
+      "file": "20261001124446.jpg",
+      "image": "epic_1b_20261001124446",
+      "lat": 4.54834,
+      "lon": -16.281738,
+      "sha256": "c1973610c9fe6d1ffed70e72d2b5b4ca107d22d2074b6af17068260ac122aad5",
+      "time": "2026-10-01T12:39:57Z",
+      "why": "monthly series"
+    },
+    {
+      "bytes": 36638,
+      "file": "20261101115250.jpg",
+      "image": "epic_1b_20261101115250",
+      "lat": -5.866699,
+      "lon": -11.293945,
+      "sha256": "e81751a92e4e9e505f7c3787b223f7633ad8fce1217e29a84a96efe6da3b275a",
+      "time": "2026-11-01T11:48:01Z",
+      "why": "monthly series"
+    }
+  ],
+  "retrieved": "2026-12-03",
+  "size": 512,
+  "source": "https://epic.gsfc.nasa.gov/api/natural (day lists) and https://epic.gsfc.nasa.gov/archive/natural (2048x2048 JPEG, natural colour), shrunk to 512x512"
+}

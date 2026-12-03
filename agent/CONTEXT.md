@@ -1,8 +1,8 @@
-agent/STATE.md
-agent/PLAN.md
-docs/DATA_SOURCES.md
-tools/gibs/parse.ts
-tools/gibs/build.ts
-src/scene/bodies/daily.ts
-src/app/info/InfoPanel.tsx
-tools/net/polite.ts
+- agent/STATE.md
+- agent/PLAN.md
+- tools/swpc/parse.ts
+- tools/swpc/build.ts
+- src/scene/bodies/daily.ts
+- src/scene/bodies/Bodies.tsx
+- src/scene/spaceweather/Storms.tsx
+- docs/DATA_SOURCES.md

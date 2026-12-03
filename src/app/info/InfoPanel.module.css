@@ -106,3 +106,19 @@
   fill: var(--muted);
   font-size: 9px;
 }
+
+.epic {
+  margin: 0 0 0.75rem;
+}
+
+.epic img {
+  display: block;
+  width: 100%;
+  max-width: 256px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

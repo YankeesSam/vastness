@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-119
-active_task: "T-119 NASA EPIC full-disc Earth sparse series in Earth's info panel (VN-EXT-017)"
+active_task_id: T-120
+active_task: "T-120 SWPC OVATION aurora ovals on the rotating Earth (VN-EXT-018)"
 next_skill: vastness-start
-session: 34
-updated: 2026-12-02T23:40:00-05:00
+session: 35
+updated: 2026-12-03T00:40:00-05:00
 branch: main
 last_commit: a043a7e
 push: ok
