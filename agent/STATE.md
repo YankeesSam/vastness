@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-124
-active_task: "T-124 fix D-015: comets drawn as a body (nucleus and coma)"
+active_task_id: T-128
+active_task: "T-128 fix D-018: menu dialogs cannot be closed"
 next_skill: vastness-start
 session: 32
-updated: 2026-12-02T22:20:00-05:00
+updated: 2026-12-02T23:10:00-05:00
 branch: main
 last_commit: 3dcca0b
 push: ok

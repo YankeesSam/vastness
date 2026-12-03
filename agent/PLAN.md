@@ -7,10 +7,11 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] NOW T-124 P1 @phase9 slice: fix D-015: comets drawn as a body: a small nucleus (true radius where Horizons or the literature gives one, else a stated nominal) plus a coma glow sized by activity (src/core/comets/tail.ts), so a focused comet shows something at its position  req: VN-EXT-015  files: src/scene/comets/, src/core/comets/, e2e/comets.spec.ts  test: e2e/comets.spec.ts
+- [ ] NOW T-128 P0 @phase9 slice: fix D-018: menu dialogs (About and the rest) close by Close, Escape and backdrop; e2e opens and closes each menu dialog  req: VN-UI-001  files: src/app/shell/Shell.tsx, src/app/about/, e2e/help.spec.ts  test: e2e/help.spec.ts
 
 ## Next
 
+- [ ] T-124 P1 @phase9 slice: fix D-015: comets drawn as a body: a small nucleus (true radius where Horizons or the literature gives one, else a stated nominal) plus a coma glow sized by activity (src/core/comets/tail.ts), so a focused comet shows something at its position  req: VN-EXT-015  files: src/scene/comets/, src/core/comets/, e2e/comets.spec.ts  test: e2e/comets.spec.ts
 - [ ] T-125 P2 @phase9 slice: (user W-024) storms beyond cones: CME shell as a lit particle cloud with a bright front, flare flash at its source, faint Parker-spiral solar wind particles at the SWPC speed; measure draw calls on every tier  req: VN-EXT-022  files: src/scene/spaceweather/, src/core/spaceweather/  test: e2e/spaceweather.spec.ts
 - [ ] T-126 P2 @phase9 slice: (user W-026) large-moon textures (Galilean, Titan, Triton, Enceladus, Rhea, Iapetus, ...) from USGS/NASA global mosaics via tools/textures with SHA-256 and credits, topography from tools/topo where a global DEM exists (Ganymede, Titan partial: say which)  req: VN-EXT-023  files: tools/textures/, tools/topo/, data/textures.json, public/textures/, docs/DATA_SOURCES.md  test: tests/assets.test.ts
 - [ ] T-127 P2 @phase9 slice: (user W-027) shape models for Phobos and Deimos first (PDS SBN Gaskell or Ernst models, decimated to a vertex budget, glTF), oriented by the IAU model; then other small moons and comet nuclei (67P, Tempel 1, Wild 2, Halley) where published  req: VN-EXT-024  files: tools/shapes/, public/shapes/, src/scene/bodies/, docs/DATA_SOURCES.md  test: tools/shapes/parse.test.ts

@@ -40,3 +40,4 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-021 → VN-EXT-019, T-121 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): JPL Sentry (impact risk), Scout (unconfirmed new NEOs), Fireball (atmospheric impacts plotted on Earth)
 - [x] W-022 → VN-EXT-020, T-122 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): Gaia (ESA archive) stars with distances for a 3D neighbourhood beyond the bright stars, as a cut-down set
 - [x] W-023 → VN-EXT-021, T-123 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): NASA Image and Video Library mission images in the info panel
+- [x] W-028 → D-018, T-128 kind:defect any of the menu options (About Vastness etc) is not closeable after it opens; have to refresh the page (session 32 chat)

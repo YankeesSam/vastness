@@ -3,21 +3,21 @@ from_session: 32
 to_session: 33
 completed: [T-076]
 failed: []
-next_task_id: T-124
-next_task: "T-124 fix D-015: comets drawn as a body (nucleus and coma) so a focused comet shows something"
+next_task_id: T-128
+next_task: "T-128 fix D-018: menu dialogs (About etc.) cannot be closed (sev high, user W-028); then T-124 comets"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
   - agent/DEFECTS.md
-  - src/scene/comets/Tails.tsx
-  - src/core/comets/tail.ts
-  - e2e/comets.spec.ts
+  - src/app/shell/Shell.tsx
+  - src/app/about/About.tsx
+  - e2e/help.spec.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
-tests: pass (vitest 698 on rerun; e2e 98/98 incl. 5 Firefox; typecheck, prettier clean)
+tests: pass (vitest 698; e2e local 98/98; CI 6f9875a green, 103 incl. Firefox 5 and WebKit 5; typecheck, prettier clean)
 commit: 3dcca0b
 push: ok
 notes:
