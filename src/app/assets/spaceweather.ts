@@ -1,9 +1,10 @@
 import { buildSpaceWeather, type CdawFile, type SpaceWeather } from "../../core/spaceweather/model";
-import type { DonkiFile, SolarWindFile } from "../../core/spaceweather/types";
+import type { DonkiFile, OvationFile, SolarWindFile } from "../../core/spaceweather/types";
 import { loadAsset } from "./loader";
 
-// T-101, T-102 (VN-EXT-005..007): the space weather files, fetched from our own origin the first time the layer is
-// turned on (never at start). DONKI is required; CDAW and SWPC are added when present.
+// T-101, T-102, T-120 (VN-EXT-005..007, VN-EXT-018): the space weather files, fetched from our own origin the first time the layer is
+// turned on (never at start). DONKI is required; CDAW, SWPC and OVATION are
+// added when present.
 
 let pending: Promise<SpaceWeather> | null = null;
 
@@ -15,7 +16,8 @@ export function loadSpaceWeather(): Promise<SpaceWeather> {
     json<DonkiFile>("spaceweather/donki.json"),
     optional<CdawFile>("spaceweather/cdaw.json"),
     optional<SolarWindFile>("spaceweather/swpc.json"),
-  ]).then(([d, c, s]) => buildSpaceWeather(d, c, s));
+    optional<OvationFile>("spaceweather/ovation.json"),
+  ]).then(([d, c, s, o]) => buildSpaceWeather(d, c, s, o));
   pending.catch(() => {
     pending = null; // a later toggle tries again
   });

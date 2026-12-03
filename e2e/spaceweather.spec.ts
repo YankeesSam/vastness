@@ -69,3 +69,19 @@ test("VN-EXT-009: from far away the image is not fetched", async ({ page }) => {
   await expect(page.locator("canvas")).toHaveAttribute("data-sun-image", "");
   expect(asked).toEqual([]);
 });
+
+test("VN-EXT-018: the OVATION aurora ovals on Earth within the span SWPC served, and not outside it", async ({
+  page,
+}) => {
+  // public/spaceweather/ovation.json: observed 2026-12-03T13:00Z, forecast 2026-12-03T14:14Z
+  await page.goto(`./?t=2026-12-03T13:30:00Z&cam=399,3e4,0,70&still=1&layers=bodies,textures,spaceweather`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-aurora", "2026-12-03T14:14Z", { timeout: 10_000 });
+  await expect(canvas).toHaveAttribute("data-surfaces", /399/, { timeout: 15_000 });
+  await page.screenshot({ path: "test-results/aurora.png" });
+  await page.goto(`./?t=${GANNON}&cam=399,3e4,0,70&still=1&layers=bodies,spaceweather`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-space-weather", /,/, { timeout: 10_000 });
+  await expect(canvas).not.toHaveAttribute("data-aurora", /./);
+});

@@ -121,3 +121,27 @@ export interface SolarWindFile {
   /** Planetary Kp, 3-hourly: [start of the interval, Kp]. */
   kp: Array<[string, number]>;
 }
+
+/**
+ * T-120 (VN-EXT-018): one NOAA SWPC OVATION aurora map as written to public/spaceweather/ovation.json. SWPC serves a
+ * single map: the chance of visible aurora (percent) on a 1 degree geographic grid, from the solar wind observed at
+ * L1 (`observed`) for the time that wind reaches Earth (`forecast`). The span shown is observed..forecast.
+ */
+export interface OvationFile {
+  source: string;
+  credit: string;
+  retrieved: string;
+  observed: string;
+  forecast: string;
+  /** Which latitude rows are kept (rows below the shown minimum everywhere are dropped). */
+  rule: string;
+  /** The largest value in the dropped rows (below the shown minimum by the rule). */
+  droppedMax: number;
+  /** Geographic latitudes of the kept rows, ascending, whole degrees. */
+  lats: number[];
+  /** Per kept latitude 360 values, east longitude 0..359, percent chance of aurora. */
+  rows: number[][];
+}
+
+/** Aurora chances (percent) below this are not drawn: OVATION's 1-2 percent floor covers the whole globe. */
+export const AURORA_MIN = 5;

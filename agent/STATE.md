@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-120
-active_task: "T-120 SWPC OVATION aurora ovals on the rotating Earth (VN-EXT-018)"
+active_task_id: T-121
+active_task: "T-121 JPL Sentry, Scout and Fireball at build time (VN-EXT-019)"
 next_skill: vastness-start
-session: 35
-updated: 2026-12-03T00:40:00-05:00
+session: 36
+updated: 2026-12-03T08:40:00-05:00
 branch: main
 last_commit: 433ca03
 push: ok

@@ -1,8 +1,8 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/swpc/parse.ts
-- tools/swpc/build.ts
-- src/scene/bodies/daily.ts
-- src/scene/bodies/Bodies.tsx
-- src/scene/spaceweather/Storms.tsx
+- tools/neo/parse.ts
+- tools/neo/build.ts
+- tools/neo/parse.test.ts
+- src/scene/spaceweather/Aurora.tsx
+- src/scene/SceneView.tsx
 - docs/DATA_SOURCES.md

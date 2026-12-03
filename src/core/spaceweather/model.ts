@@ -3,7 +3,8 @@
 // CMEs are in flight, which flares are lit, which arrivals are near, the Kp of the storm under way, the L1 wind.
 
 import { cmeTimes, inFlight, tdbFromIso, type InFlight } from "./cme";
-import type { Cme, DonkiFile, Flare, GeoStorm, Shock, SolarWindFile, SolarWindHour } from "./types";
+import { auroraOf, type Aurora } from "./aurora";
+import type { Cme, DonkiFile, Flare, GeoStorm, OvationFile, Shock, SolarWindFile, SolarWindHour } from "./types";
 
 /** The CDAW values the app uses (public/spaceweather/cdaw.json `matches`). */
 export interface CdawValues {
@@ -50,6 +51,8 @@ export interface SpaceWeather {
   wind: Array<SolarWindHour & { t0: number }>;
   windSpan: { start: string | null; end: string | null };
   kp: Array<{ t: number; iso: string; kp: number }>;
+  /** T-120 (VN-EXT-018): the OVATION aurora map, when shipped. */
+  aurora: Aurora | null;
   credits: string[];
   retrieved: { donki: string; cdaw: string | null; swpc: string | null };
   rules: { analysis: string; enlil: string; cdaw: string | null };
@@ -58,7 +61,12 @@ export interface SpaceWeather {
 
 const byT = <T extends { t: number }>(a: T, b: T): number => a.t - b.t;
 
-export function buildSpaceWeather(donki: DonkiFile, cdaw: CdawFile | null, swpc: SolarWindFile | null): SpaceWeather {
+export function buildSpaceWeather(
+  donki: DonkiFile,
+  cdaw: CdawFile | null,
+  swpc: SolarWindFile | null,
+  ovation: OvationFile | null = null,
+): SpaceWeather {
   const mass = new Map((cdaw?.matches ?? []).map((m) => [m.id, m]));
   const cmes = donki.cmes.map((c) => ({ ...c, cdaw: mass.get(c.id) ?? null }));
   const times = cmes.map(cmeTimes);
@@ -119,7 +127,8 @@ export function buildSpaceWeather(donki: DonkiFile, cdaw: CdawFile | null, swpc:
     wind: (swpc?.hours ?? []).map((h) => ({ ...h, t0: tdbFromIso(h.t) })),
     windSpan: swpc?.span ?? { start: null, end: null },
     kp: (swpc?.kp ?? []).map(([iso, kp]) => ({ t: tdbFromIso(iso), iso, kp })),
-    credits: [donki.credit, cdaw?.credit, swpc?.credit].filter((c): c is string => !!c),
+    aurora: auroraOf(ovation),
+    credits: [donki.credit, cdaw?.credit, swpc?.credit, ovation?.credit].filter((c): c is string => !!c),
     retrieved: { donki: donki.retrieved, cdaw: cdaw?.retrieved ?? null, swpc: swpc?.retrieved ?? null },
     rules: { ...donki.rules, cdaw: cdaw?.rule ?? null },
     flareNote: donki.flareNote,
