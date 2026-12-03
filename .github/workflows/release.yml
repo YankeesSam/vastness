@@ -1,0 +1,44 @@
+# Publishes a release for a version tag (T-083, VN-GEN-007, VN-EPH-008). Pushing vX.Y.Z builds that commit with
+# scripts/nightly-build.sh in release mode (npm ci, check-deps, typecheck, tests, build; ACCURACY.md from
+# `npm run ephem:check`, which fails the run if any object is over tolerance) and creates the GitHub release with
+# the CHANGELOG.md section and the accuracy summary as its notes (scripts/release-notes.mjs). The nightly
+# pre-release is untouched.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VASTNESS_RELEASE: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build, test and package
+        run: bash scripts/nightly-build.sh release
+
+      - name: Release notes
+        run: node scripts/release-notes.mjs "$VASTNESS_RELEASE" release/ACCURACY.md > "$RUNNER_TEMP/notes.md"
+
+      - name: Create the release
+        run: |
+          gh release create "$VASTNESS_RELEASE" release/* --verify-tag --latest \
+            --title "Vastness $VASTNESS_RELEASE" --notes-file "$RUNNER_TEMP/notes.md"

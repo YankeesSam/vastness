@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M8
 phase: 8
-status: ready
+status: running
 active_task_id: T-083
 active_task: "T-083 v1.0.0: tag, release notes, accuracy summary attached, licence final"
 next_skill: vastness-execute
-session: 30
-updated: 2026-12-02T20:10:00-05:00
+session: 31
+updated: 2026-12-02T21:00:00-05:00
 branch: main
 last_commit: 981d9b4
 push: ok

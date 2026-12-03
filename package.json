@@ -1,7 +1,7 @@
 {
   "name": "vastness",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "The solar system and its spacecraft in the browser, positioned from NASA/JPL Horizons data",
   "license": "Apache-2.0",

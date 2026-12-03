@@ -75,6 +75,7 @@ describe("nightly build (T-008)", () => {
     const dir = `vastness-${ver}-docs/`;
     for (const f of [
       "README.md",
+      "CHANGELOG.md",
       "LICENSE",
       "NOTICE",
       "build.json",
@@ -87,5 +88,48 @@ describe("nightly build (T-008)", () => {
 
   it("VN-GEN-010: two builds of the same commit are byte-identical", () => {
     expect(readFileSync(join(outB, "SHA256SUMS"), "utf8")).toBe(readFileSync(join(outA, "SHA256SUMS"), "utf8"));
+  });
+});
+
+// T-083: release mode (VASTNESS_RELEASE) in this file so its build never runs beside the nightly builds above
+// (both write dist/).
+describe("release build (T-083)", () => {
+  const out = join(tmp, "release");
+  let files: string[] = [];
+  beforeAll(() => {
+    execFileSync("bash", ["scripts/nightly-build.sh", out], {
+      cwd: root,
+      encoding: "utf8",
+      env: { ...process.env, VASTNESS_NIGHTLY_FAST: "1", VASTNESS_RELEASE: "v1.0.0" },
+    });
+    files = readdirSync(out).sort();
+  }, 180_000);
+
+  it("VN-EPH-008: the version is the tag and ACCURACY.md is attached and summed", () => {
+    expect((JSON.parse(readFileSync(join(out, "build.json"), "utf8")) as { version: string }).version).toBe("v1.0.0");
+    expect(files).toEqual(
+      [
+        "ACCURACY.md",
+        "SHA256SUMS",
+        "THIRD_PARTY_NOTICES.txt",
+        "build.json",
+        "vastness-v1.0.0-docs.zip",
+        "vastness-v1.0.0-web.zip",
+      ].sort(),
+    );
+    const acc = readFileSync(join(out, "ACCURACY.md"), "utf8");
+    expect(acc).toMatch(/^# Vastness v1\.0\.0 accuracy/);
+    expect(acc).toContain("| Object | ID | Samples |");
+    expect(readFileSync(join(out, "SHA256SUMS"), "utf8")).toContain("ACCURACY.md");
+  });
+
+  it("VN-GEN-007: a release version must look like vMAJOR.MINOR.PATCH", () => {
+    expect(() =>
+      execFileSync("bash", ["scripts/nightly-build.sh", join(tmp, "bad")], {
+        cwd: root,
+        stdio: "pipe",
+        env: { ...process.env, VASTNESS_NIGHTLY_FAST: "1", VASTNESS_RELEASE: "1.0" },
+      }),
+    ).toThrow();
   });
 });

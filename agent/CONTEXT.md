@@ -1,8 +1,10 @@
-# CONTEXT (session 31: T-083)
-- agent/STATE.md
-- agent/PLAN.md
-- docs/ROADMAP.md
-- CHANGELOG.md
+# CONTEXT (T-083)
+
+- scripts/nightly-build.sh
 - scripts/nightly.sh
 - .github/workflows/nightly.yml
-- docs/TESTBED.md
+- tests/nightly-build.test.ts
+- tools/ephem/check.ts
+- NOTICE
+- package.json
+- CHANGELOG.md (new)
