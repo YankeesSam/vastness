@@ -42,7 +42,9 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
       - name: e2e
         if: hashFiles('playwright.config.ts') != ''
-        run: npm run e2e
+        # Headless Firefox has no GL surface without a display and offers no WebGL (the app falls back to VN-ACC-004);
+        # a virtual X display gives it Mesa's software GL (T-076). Chromium and WebKit are unaffected.
+        run: xvfb-run -a npm run e2e
       - name: Playwright report
         if: failure() && hashFiles('playwright.config.ts') != ''
         uses: actions/upload-artifact@v7

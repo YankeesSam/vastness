@@ -18,6 +18,7 @@ const TIMED = /(perf|camera)\.spec\.ts/;
 // Chromium, whose SwiftShader is the reference renderer (F4). CI installs both with their system libraries. Locally,
 // WebKit needs libraries a plain WSL or desktop install may lack (`sudo npx playwright install-deps webkit`), so
 // it joins only when they are present; VASTNESS_BROWSERS=chromium,firefox,webkit names the set explicitly.
+// Firefox needs a display for WebGL: CI runs e2e under xvfb-run (D-016).
 const MATRIX = /(smoke|info|no-webgl)\.spec\.ts/;
 function webkitRunnable(): boolean {
   if (process.platform !== "linux") return true;
