@@ -27,6 +27,10 @@ if [ -f "$root/package.json" ]; then
     done
     pw_rev="$(cd "$root" && node -e 'const p=require("@playwright/test").chromium.executablePath();const m=/chromium-(\d+)/.exec(p);process.stdout.write(require("fs").existsSync(p)&&m?m[1]:"")' 2>/dev/null || true)"
     if [ -n "$pw_rev" ]; then ok playwright "chromium $pw_rev installed"; else warn playwright "no browsers (O-007, e2e only): npx playwright install chromium"; fi
+    # T-076: the browser matrix (playwright.config.ts) adds Firefox, and WebKit when its system libraries are present
+    pw_more="$(cd "$root" && node -e 'const pw=require("@playwright/test");const fs=require("fs");process.stdout.write(["firefox","webkit"].filter(b=>!fs.existsSync(pw[b].executablePath())).join(" "))' 2>/dev/null || true)"
+    if [ -z "$pw_more" ]; then ok matrix "firefox and webkit installed"; else warn matrix "missing $pw_more (e2e matrix): npx playwright install $pw_more"; fi
+    if [ "$(uname)" = Linux ] && ! ldconfig -p 2>/dev/null | grep -q libgtk-4.so.1; then warn webkit "system libraries missing, WebKit skipped locally: sudo npx playwright install-deps webkit"; fi
   else
     fail deps "node_modules missing: npm ci"
   fi

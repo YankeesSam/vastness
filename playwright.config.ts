@@ -1,4 +1,5 @@
-import { defineConfig, devices } from "@playwright/test";
+import { execSync } from "node:child_process";
+import { defineConfig, devices, type Project } from "@playwright/test";
 
 // F4 (docs/TESTBED.md): headless Chromium rendering WebGL through SwiftShader, DPR 1, a fixed viewport, against
 // the production build served by `vite preview` (T-005).
@@ -11,6 +12,30 @@ const browser = {
   launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] },
 };
 const TIMED = /(perf|camera)\.spec\.ts/;
+
+// T-076 (VN-GEN-011): the browser matrix. Firefox and WebKit run the specs that prove the app works there (shell over
+// WebGL 2, choosing an object and its read-outs, the no-WebGL fallback); the full suite, budgets and baselines stay on
+// Chromium, whose SwiftShader is the reference renderer (F4). CI installs both with their system libraries. Locally,
+// WebKit needs libraries a plain WSL or desktop install may lack (`sudo npx playwright install-deps webkit`), so
+// it joins only when they are present; VASTNESS_BROWSERS=chromium,firefox,webkit names the set explicitly.
+const MATRIX = /(smoke|info|no-webgl)\.spec\.ts/;
+function webkitRunnable(): boolean {
+  if (process.platform !== "linux") return true;
+  try {
+    return execSync("ldconfig -p", { encoding: "utf8" }).includes("libgtk-4.so.1");
+  } catch {
+    return false;
+  }
+}
+const browsers = process.env.VASTNESS_BROWSERS
+  ? process.env.VASTNESS_BROWSERS.split(",").map((b) => b.trim())
+  : ["chromium", "firefox", ...(process.env.CI || webkitRunnable() ? ["webkit"] : [])];
+const matrix: Project[] = [
+  { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1280, height: 800 } } },
+  { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1280, height: 800 } } },
+]
+  .filter((p) => browsers.includes(p.name))
+  .map((p) => ({ ...p, testMatch: MATRIX, testIgnore: TIMED }));
 
 export default defineConfig({
   testDir: "e2e",
@@ -41,6 +66,7 @@ export default defineConfig({
       fullyParallel: false,
       workers: 1,
     },
+    ...matrix,
   ],
   webServer: {
     command: `npm run build && npx vite preview --host 127.0.0.1 --port ${port} --strictPort`,

@@ -30,7 +30,13 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-015 → VN-EXT-008..011, T-103..T-106 in Next kind:feature yes to USGS place names, Helioviewer real Sun, Minor Planet Center asteroid belt (kept optimized), SPICE spacecraft attitude (session 18 chat)
 - [x] W-016 → VN-EXT-012..015, T-107..T-110 in M9 kind:feature confirmed later milestone additions: Deep Space Network Now, NASA CDAWeb / HAPI, Exoplanet Archive, comets
 - [x] W-017 → PLAN Later "Revisit" (P2 notes) kind:note revisit later: NASA GIBS, NASA EPIC, SWPC aurora oval, JPL Sentry, Scout and Fireball, Gaia, NASA Image and Video Library, Launch Library 2
-- [ ] kind:feature better look for CMEs, flares and solar wind: right now they are just cones (session 31 chat)
-- [ ] kind:defect comets show as null images (session 31 chat)
-- [ ] kind:feature large moons in higher resolution with proper topography (session 31 chat)
-- [ ] kind:feature non-spherical moons (e.g. Phobos) drawn with their real shape, not spheres (session 31 chat)
+- [x] W-024 → VN-EXT-022, T-125 kind:feature better look for CMEs, flares and solar wind: right now they are just cones (session 31 chat)
+- [x] W-025 → D-015, T-124 kind:defect comets show as null images (session 31 chat)
+- [x] W-026 → VN-EXT-023, T-126 kind:feature large moons in higher resolution with proper topography (session 31 chat)
+- [x] W-027 → VN-EXT-024, T-127 kind:feature non-spherical moons (e.g. Phobos) drawn with their real shape, not spheres (session 31 chat)
+- [x] W-018 → VN-EXT-016, T-118 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): NASA GIBS (Worldview) daily Earth imagery, real clouds for the date shown
+- [x] W-019 → VN-EXT-017, T-119 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): NASA EPIC (DSCOVR) full-disc Earth images for the info panel
+- [x] W-020 → VN-EXT-018, T-120 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): NOAA SWPC OVATION aurora oval over the poles during storms (with T-102)
+- [x] W-021 → VN-EXT-019, T-121 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): JPL Sentry (impact risk), Scout (unconfirmed new NEOs), Fireball (atmospheric impacts plotted on Earth)
+- [x] W-022 → VN-EXT-020, T-122 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): Gaia (ESA archive) stars with distances for a 3D neighbourhood beyond the bright stars, as a cut-down set
+- [x] W-023 → VN-EXT-021, T-123 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): NASA Image and Video Library mission images in the info panel

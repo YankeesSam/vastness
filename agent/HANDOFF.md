@@ -1,29 +1,30 @@
 schema: 1
-from_session: 31
-to_session: 32
-completed: [T-083]
+from_session: 32
+to_session: 33
+completed: [T-076]
 failed: []
-next_task_id: T-076
-next_task: "T-076 browser matrix: Playwright Firefox and WebKit projects (tentative: the inbox has 4 new items first)"
-next_skill: vastness-start
+next_task_id: T-124
+next_task: "T-124 fix D-015: comets drawn as a body (nucleus and coma) so a focused comet shows something"
+next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - agent/WORKINGLIST.md
-  - playwright.config.ts
-  - docs/TESTBED.md
+  - agent/DEFECTS.md
+  - src/scene/comets/Tails.tsx
+  - src/core/comets/tail.ts
+  - e2e/comets.spec.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
-tests: pass (vitest 698; typecheck, prettier clean; ephem:check all 61 pass; no src change, e2e not rerun)
-commit: f67031d
-push: ok
+tests: pass (vitest 698 on rerun; e2e 98/98 incl. 5 Firefox; typecheck, prettier clean)
+commit: pending
+push: pending
 notes:
-  - v1.0.0 released: https://github.com/YankeesSam/vastness/releases/tag/v1.0.0 (Latest, not pre-release), tag at f67031d; assets ACCURACY.md, build.json, SHA256SUMS (checked), THIRD_PARTY_NOTICES.txt, web and docs zips; notes = CHANGELOG 1.0.0 section + accuracy summary + table. The user approved the tag in session 31.
-  - First release run (tag at df48ec9) failed: the job-level VASTNESS_RELEASE leaked into the nightly-build test; fixed in f67031d, tag moved there before any release existed.
-  - Next release: add a CHANGELOG section `## [X.Y.Z] - date`, bump package.json (and the lock), push tag vX.Y.Z; release.yml does the rest.
-  - Inbox has 4 new user items (session 31): CME/flare/solar wind look beyond cones, comets show null images (defect), higher-res moon topography, non-spherical moons (Phobos) with real shapes. Process them first; the comet defect may outrank T-076.
-  - D-014: elements.test.ts allocation check flaked once under full-suite load (D-012 pattern).
+  - Inbox: W-018..W-023 (session 32 chat, GIBS..NASA images) already filed as T-118..T-123 / VN-EXT-016..021; W-024..W-027 filed: D-015/T-124 (comets), VN-EXT-022/T-125 (storm look), VN-EXT-023/T-126 (moon textures, topography), VN-EXT-024/T-127 (shape models); REQUIREMENTS rev I.
+  - D-015 reproduced in the dev build: focused Tsuchinshan-ATLAS (2024-10-10) and Halley show label, trail and tail lines only; nothing at the position.
+  - WebKit is skipped locally: WSL lacks its system libraries. User, once: `sudo npx playwright install-deps webkit` (then the config adds it automatically). CI installs it --with-deps; first CI run of the matrix is this push.
+  - The first full `npm test` had 1 failure (name not captured, the dev server and Firefox were running); the rerun was 698/698. Likely D-014/D-012 load flake.
+  - M7 is done; milestone M9.
 open_defects_blocking: []
 optimizations_applied: []

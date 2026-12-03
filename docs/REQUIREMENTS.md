@@ -1,6 +1,6 @@
 # Vastness requirements
 
-Document VN-SRS-001, revision D (draft), 2026-11-26.
+Document VN-SRS-001, revision I (draft), 2026-12-02.
 Requirement IDs are stable. A retired requirement is struck through and kept; its ID is never reused.
 
 | Rev | Date | Change |
@@ -8,6 +8,8 @@ Requirement IDs are stable. A retired requirement is struck through and kept; it
 | A | 2026-11-26 | Initial baseline, from the Vastness Project Design Document v1.0 (2026-11-26) and the seeding chat; hosted on GitHub (user's choice in the seeding chat) |
 | B | 2026-11-26 | Lunar orbiters stored as orbital elements, measured before choosing full mission or window (seeding chat): VN-EPH-003 adds a 2 km tolerance, VN-EPH-009 reworded, new VN-EPH-011, OI-6 reworded |
 | C | 2026-11-26 | Open items answered through WORKINGLIST (W-001..W-009): OI-1 Apache-2.0 (VN-GEN-007), OI-3 GitHub Pages, OI-4 list is a minimum plus JWST (VN-CAT-002) and Earth satellites (new VN-CAT-007, VN-DAT-009), OI-5 default kept, OI-7 build time plus a manual refresh run (VN-DAT-006), OI-8 NASA public domain and CC BY with credit, OI-9 reference machine recorded (VN-PRF-001), OI-10 order confirmed |
+| I | 2026-12-02 | User (session 31 chat, W-024, W-026, W-027): VN-EXT-022 space weather look beyond cones, VN-EXT-023 large moons textured with topography, VN-EXT-024 irregular moons from shape models |
+| H | 2026-12-02 | User (session 32, W-018..W-023): W-017 revisit items confirmed for M9: VN-EXT-016 GIBS daily Earth imagery, VN-EXT-017 EPIC full-disc Earth, VN-EXT-018 OVATION aurora oval, VN-EXT-019 Sentry, Scout and Fireball, VN-EXT-020 Gaia neighbourhood, VN-EXT-021 NASA Image and Video Library; M9 prioritized |
 | G | 2026-11-27 | User (session 18, W-015..W-017): VN-EXT-008 place names, VN-EXT-009 real Sun, VN-EXT-010 asteroid belt (optimized), VN-EXT-011 SPICE attitude (in Next); VN-EXT-012 DSN Now, VN-EXT-013 HAPI, VN-EXT-014 exoplanet hosts, VN-EXT-015 comets (M9); other sources noted to revisit |
 | F | 2026-11-27 | User (session 18, W-014): space weather as storms: VN-EXT-001 widened to DONKI's archive, VN-EXT-005 storm visual, VN-EXT-006 CDAW mass and energy, VN-EXT-007 NOAA SWPC solar wind; ordered after rotation, textures and shadows |
 | E | 2026-11-27 | User (session 18, W-011..W-013): VN-SCN-009 body orientation and spin (IAU rotation models), VN-SCN-010 eclipse shadows; textures with topographic maps and spacecraft models pulled forward |
@@ -199,6 +201,15 @@ Out of scope (non-goals)
 - **VN-EXT-013** (T, M9) In-situ spacecraft measurements through NASA CDAWeb's HAPI service (for example Voyager plasma and magnetic field at the heliopause crossings, Parker Solar Probe solar wind), fetched at build time for chosen datasets and shown as time series in the info panel.
 - **VN-EXT-014** (T, M9) Known exoplanet host stars from the NASA Exoplanet Archive (TAP), marked in the star field with their planets listed (period, radius or mass, discovery year and method).
 - **VN-EXT-015** (T, M9) Comets from Horizons through the pipeline like other bodies, with tails (ion tail away from the Sun, dust tail curved along the orbit) scaled by distance from the Sun.
+- **VN-EXT-016** (T, M9) Daily Earth imagery from NASA GIBS (Worldview, true colour with real clouds), fetched at build time for the dates the app ships (a sparse regular series plus the storm dates of VN-EXT-005) and drawn on the Earth for the nearest shipped date; the base texture elsewhere.
+- **VN-EXT-017** (T, M9) Full-disc Earth images from NASA EPIC (DSCOVR at L1), fetched at build time for a sparse series, shown in Earth's info panel with their capture time and the nearest image to the simulation time.
+- **VN-EXT-018** (T, M9) Aurora ovals over both poles from the NOAA SWPC OVATION model, fetched at build time with the SWPC solar wind (VN-EXT-007), drawn on the rotating Earth when the shown time is within the served span.
+- **VN-EXT-019** (T, M9) Impact hazard and impacts from JPL SSD/CNEOS: Sentry objects (impact probability, Palermo and Torino scale) and Scout unconfirmed new near-Earth objects listed and drawn where orbits allow, and Fireball atmospheric impacts plotted on Earth by latitude, longitude and energy; all fetched at build time.
+- **VN-EXT-020** (T, M9) A 3D stellar neighbourhood from the ESA Gaia archive: a cut-down set of stars with good parallaxes (magnitude and distance limited, size measured before choosing), placed at their distances beyond the bright-star catalogue, for views outside the solar system.
+- **VN-EXT-021** (T, M9) Mission images from the NASA Image and Video Library in a spacecraft's info panel: a few chosen images per catalogue entry, fetched and resized at build time, each with its NASA ID, title and credit.
+- **VN-EXT-022** (T, M9) Space weather that reads as weather, not geometry (VN-EXT-005): a CME as a lit, turbulent shell or particle cloud with a bright leading edge and a fainter flux-rope body that thins as it expands; a flare as a brief brightening on the Sun at its source; the ambient solar wind as faint particles streaming outward along the Parker spiral at the measured speed where known (VN-EXT-007); all within the render budgets of the quality tier (VN-PRF-003).
+- **VN-EXT-023** (T, M9) The large moons (Io, Europa, Ganymede, Callisto, Titan, Triton and the other moons with global maps) textured from public mission mosaics (Galileo, Voyager, Cassini, New Horizons from USGS or NASA, credited) at 2k, 4k on the high tier, with colour-coded topography where a global elevation model exists (VN-SCN-006), and oriented by the IAU model (VN-SCN-009).
+- **VN-EXT-024** (T, M9) Irregular bodies (Phobos, Deimos and the other small moons, and asteroids and comet nuclei with published models) drawn with their measured shapes from public shape models (PDS Small Bodies Node or NASA 3D Resources, credited), at true size and oriented by the IAU model; a sphere of the mean radius only where no shape is published.
 - **VN-EXT-004** (T, M9) Light-time animation of a command to and the reply from a selected spacecraft, at true speed or scaled.
 
 ## 5. Reference objects

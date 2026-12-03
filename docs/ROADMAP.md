@@ -101,3 +101,5 @@ Mapping to the design document's phases: Phase 1 MVP = M0..M3 (the design's "sim
   - Dwarf planets and major moons; ended missions by catalog alone (VN-SCN-008, VN-EXT-003).
   - Space weather and close approaches from build-time data (VN-EXT-001, 002).
   - Command light-time animation (VN-EXT-004).
+  - Earth from GIBS and EPIC, aurora ovals, impact hazard and fireballs, the Gaia neighbourhood and mission images, all from build-time data (VN-EXT-016..021).
+  - Space weather as particles and flows, textured large moons with topography, irregular moons and nuclei from shape models (VN-EXT-022..024).

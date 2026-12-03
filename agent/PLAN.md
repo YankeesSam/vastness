@@ -7,9 +7,23 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
+- [ ] NOW T-124 P1 @phase9 slice: fix D-015: comets drawn as a body: a small nucleus (true radius where Horizons or the literature gives one, else a stated nominal) plus a coma glow sized by activity (src/core/comets/tail.ts), so a focused comet shows something at its position  req: VN-EXT-015  files: src/scene/comets/, src/core/comets/, e2e/comets.spec.ts  test: e2e/comets.spec.ts
 
 ## Next
 
+- [ ] T-125 P2 @phase9 slice: (user W-024) storms beyond cones: CME shell as a lit particle cloud with a bright front, flare flash at its source, faint Parker-spiral solar wind particles at the SWPC speed; measure draw calls on every tier  req: VN-EXT-022  files: src/scene/spaceweather/, src/core/spaceweather/  test: e2e/spaceweather.spec.ts
+- [ ] T-126 P2 @phase9 slice: (user W-026) large-moon textures (Galilean, Titan, Triton, Enceladus, Rhea, Iapetus, ...) from USGS/NASA global mosaics via tools/textures with SHA-256 and credits, topography from tools/topo where a global DEM exists (Ganymede, Titan partial: say which)  req: VN-EXT-023  files: tools/textures/, tools/topo/, data/textures.json, public/textures/, docs/DATA_SOURCES.md  test: tests/assets.test.ts
+- [ ] T-127 P2 @phase9 slice: (user W-027) shape models for Phobos and Deimos first (PDS SBN Gaskell or Ernst models, decimated to a vertex budget, glTF), oriented by the IAU model; then other small moons and comet nuclei (67P, Tempel 1, Wild 2, Halley) where published  req: VN-EXT-024  files: tools/shapes/, public/shapes/, src/scene/bodies/, docs/DATA_SOURCES.md  test: tools/shapes/parse.test.ts
+- [ ] T-118 P1 @phase9 slice: NASA GIBS daily true-colour Earth (WMS/WMTS, MODIS or VIIRS CorrectedReflectance) at build time for a sparse series plus storm dates; equirectangular 2k webp per date; Earth texture switches to the nearest shipped date; read GIBS terms and credit  req: VN-EXT-016  files: tools/gibs/, public/earth/gibs/, src/scene/bodies/, docs/DATA_SOURCES.md  test: tools/gibs/parse.test.ts
+- [ ] T-119 P1 @phase9 slice: NASA EPIC (epic.gsfc.nasa.gov API, natural colour) sparse series at build time, resized; Earth's info panel shows the image nearest the simulation time with its capture time  req: VN-EXT-017  files: tools/epic/, public/earth/epic/, src/app/info/, docs/DATA_SOURCES.md  test: tools/epic/parse.test.ts
+- [ ] T-120 P1 @phase9 slice: SWPC OVATION aurora (ovation_aurora_latest.json) alongside tools/swpc; north and south ovals drawn on the rotating Earth within the served span  req: VN-EXT-018  files: tools/swpc/, public/spaceweather/, src/scene/spaceweather/  test: tools/swpc/ovation.test.ts
+- [ ] T-121 P1 @phase9 slice: JPL Sentry, Scout and Fireball APIs at build time; Sentry and Scout listed (Scout orbits drawn only where given), fireballs as markers on Earth sized by energy; terms and credit  req: VN-EXT-019  files: tools/neo/, public/neo/, src/scene/neo/, docs/DATA_SOURCES.md  test: tools/neo/parse.test.ts
+- [ ] T-122 P1 @phase9 slice: Gaia DR3 cut-down neighbourhood (ADQL on the ESA archive, parallax_over_error and magnitude limits; measure sizes first), positions in ecliptic J2000 at their distances, shown when the camera leaves the solar system  req: VN-EXT-020  files: tools/gaia/, public/stars/gaia.bin, src/scene/stars/, docs/DATA_SOURCES.md  test: tools/gaia/parse.test.ts
+- [ ] T-123 P1 @phase9 slice: NASA Image and Video Library (images-api.nasa.gov) a few chosen NASA IDs per catalogue spacecraft, resized at build time, shown in the info panel with title and credit  req: VN-EXT-021  files: tools/nasaimages/, data/images.json, public/images/, src/app/info/, docs/DATA_SOURCES.md  test: tools/nasaimages/parse.test.ts
+- [ ] T-115 P2 @phase9 slice: (user, session 28) Pioneer 10 and 11 in "Measured on board": CDAWeb PIONEER10_COHO1HR_MERGED_MAG_PLASMA and PIONEER11_COHO1HR_MERGED_MAG_PLASMA (same form as the Voyagers; check their parameters with /info), daily means, events (Jupiter and Saturn flybys)  req: VN-EXT-013  files: data/insitu.json, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
+- [ ] T-116 P2 @phase9 slice: (user, session 28) Cassini and New Horizons in "Measured on board" from CDAWeb: CASSINI_MAG_1MIN_MAGNETIC_FIELD (field only; bin to keep the file near 400 KB, finer within the Saturn years if the size allows) and a New Horizons PEPSSI particle series (22 datasets: pick one documented channel and say which); measure file sizes before choosing bins  req: VN-EXT-013  files: data/insitu.json, tools/hapi/, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
+- [ ] T-117 P2 @phase9 slice: (user, session 28) in-situ from two more HAPI servers, so tools/hapi takes a server per entry: NASA PDS PPI (https://pds-ppi.igpp.ucla.edu/hapi, HAPI 3.1; Galileo MAG cruise and Jupiter, urn:nasa:pds:galileo-mag-*) and CDPP AMDA (https://amda.irap.omp.eu/service/hapi, HAPI 2.0; Juno FGM juno-fgm-cruise60 and juno-fgm-orb60, Rosetta MAG ros-magib-*); vector parameters (size [3]) read as their magnitude where the server gives none; read and record each server's terms and credit lines before adding a row (AMDA credits CDPP and the data provider, e.g. PDS); both servers answered /catalog, /info and /data on 2026-12-02  req: VN-EXT-013  files: data/insitu.json, tools/hapi/, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
+- [ ] T-108 P2 @phase9 slice: NASA Exoplanet Archive (TAP, pscomppars) host stars cross-matched to the star catalogue, marked in the star field, planets listed in the info panel  req: VN-EXT-014  files: tools/exoplanets/, public/exoplanets.json, src/scene/stars/  test: tools/exoplanets/parse.test.ts
 - [ ] T-047 P1 @phase3 slice: `ephem:refresh` and a scheduled workflow (also `workflow_dispatch` for a manual refresh, OI-7) that reports moved objects and opens a pull request; needs-user: Settings > Actions > "Allow GitHub Actions to create pull requests"  req: VN-DAT-006  files: tools/ephem/refresh.ts, .github/workflows/refresh.yml  test: tools/ephem/refresh.test.ts
 
 ## Later
@@ -37,7 +51,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M7 accessibility, mobile and performance
 
-- [ ] NOW T-076 P1 @phase7 slice: browser matrix: Playwright Firefox and WebKit projects  req: VN-GEN-011  files: playwright.config.ts  test: npm run e2e
+(done, session 32: browser matrix T-076)
 
 ### M8 release 1.0
 
@@ -45,24 +59,16 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M9 expansion
 
-- [ ] T-115 P2 @phase9 slice: (user, session 28) Pioneer 10 and 11 in "Measured on board": CDAWeb PIONEER10_COHO1HR_MERGED_MAG_PLASMA and PIONEER11_COHO1HR_MERGED_MAG_PLASMA (same form as the Voyagers; check their parameters with /info), daily means, events (Jupiter and Saturn flybys)  req: VN-EXT-013  files: data/insitu.json, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
-- [ ] T-116 P2 @phase9 slice: (user, session 28) Cassini and New Horizons in "Measured on board" from CDAWeb: CASSINI_MAG_1MIN_MAGNETIC_FIELD (field only; bin to keep the file near 400 KB, finer within the Saturn years if the size allows) and a New Horizons PEPSSI particle series (22 datasets: pick one documented channel and say which); measure file sizes before choosing bins  req: VN-EXT-013  files: data/insitu.json, tools/hapi/, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
-- [ ] T-117 P2 @phase9 slice: (user, session 28) in-situ from two more HAPI servers, so tools/hapi takes a server per entry: NASA PDS PPI (https://pds-ppi.igpp.ucla.edu/hapi, HAPI 3.1; Galileo MAG cruise and Jupiter, urn:nasa:pds:galileo-mag-*) and CDPP AMDA (https://amda.irap.omp.eu/service/hapi, HAPI 2.0; Juno FGM juno-fgm-cruise60 and juno-fgm-orb60, Rosetta MAG ros-magib-*); vector parameters (size [3]) read as their magnitude where the server gives none; read and record each server's terms and credit lines before adding a row (AMDA credits CDPP and the data provider, e.g. PDS); both servers answered /catalog, /info and /data on 2026-12-02  req: VN-EXT-013  files: data/insitu.json, tools/hapi/, public/insitu/, docs/DATA_SOURCES.md  test: tools/hapi/parse.test.ts
-- [ ] T-108 P2 @phase9 slice: NASA Exoplanet Archive (TAP, pscomppars) host stars cross-matched to the star catalogue, marked in the star field, planets listed in the info panel  req: VN-EXT-014  files: tools/exoplanets/, public/exoplanets.json, src/scene/stars/  test: tools/exoplanets/parse.test.ts
+(prioritized, session 32: open M9 tasks moved to Next)
 
 ### Revisit (user W-017, not yet planned)
 
 - [ ] P2 note: in-situ data not found in any HAPI server (checked 2026-12-02: CDAWeb, PDS PPI, AMDA): JUICE (AMDA has only planned trajectories and raw RADEM housekeeping), Lucy, Psyche, Europa Clipper, LRO, CAPSTONE, OSIRIS-APEX, JWST; recheck as archives add them (JUICE, Europa Clipper)
 
-- [ ] P2 note: NASA GIBS (Worldview) daily Earth imagery, real clouds for the date shown
-- [ ] P2 note: NASA EPIC (DSCOVR) full-disc Earth images for the info panel
-- [ ] P2 note: NOAA SWPC OVATION aurora oval over the poles during storms (with T-102)
-- [ ] P2 note: JPL Sentry (impact risk), Scout (unconfirmed new NEOs), Fireball (atmospheric impacts plotted on Earth)
-- [ ] P2 note: Gaia (ESA archive) stars with distances for a 3D neighbourhood beyond the bright stars, as a cut-down set
-- [ ] P2 note: NASA Image and Video Library mission images in the info panel
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-076 browser matrix (VN-GEN-011): playwright.config.ts projects firefox and webkit run smoke, info and no-webgl specs (full suite stays on Chromium/SwiftShader); WebKit locally only when libgtk-4 is present (VASTNESS_BROWSERS overrides); CI installs all three --with-deps; check-env reports the matrix; Firefox 5/5 incl. WebGL 2; e2e 98/98, vitest 698; session 32
 - [x] T-083 v1.0.0 (VN-GEN-007, VN-EPH-008): CHANGELOG.md, package.json 1.0.0, .github/workflows/release.yml on v* tags builds with nightly-build.sh in release mode (VASTNESS_RELEASE: no -nightly suffix, ACCURACY.md from ephem:check, CHANGELOG in the docs zip), scripts/release-notes.mjs (CHANGELOG section + accuracy summary + table); https://github.com/YankeesSam/vastness/releases/tag/v1.0.0 at f67031d, Latest, sums checked; all 61 objects pass, closest Callisto 5.880 of 10 km; vitest 698; session 31
 - [x] T-080 custom domain (VN-WEB-004): https://vastness.page/ live on GitHub Pages (custom domain set through the API, domain verified at account level, Let's Encrypt certificate approved, HTTPS enforced); Pages builds with base /; SITE_URL (share cards) is https://vastness.page/; scripts/check-pages.sh probes the domain and checks yankeessam.github.io/vastness/, www and http each 301 to it; DNS at Cloudflare as DNS only (4 A, 4 AAAA, www CNAME, verification TXT); vitest 691, og e2e; session 30
 - [x] T-082 user guide (VN-DOC-004): docs/USER_GUIDE.md (1157 words: moving around, side panel, every layer, time, scale, info, sharing, accuracy, no-WebGL view, credits) shown in the app from the same file: src/app/help (guide.ts reads the Markdown subset into blocks rendered as elements, no HTML; relative links go to the repository docs; UserGuide lazy-loaded), "User guide" in the ⋮ menu; choosing a menu item now returns focus to the Menu button; tests/docs.test.ts checks the guide names every side panel section and layer; e2e/help.spec.ts; vitest 690, e2e 93/93; session 29

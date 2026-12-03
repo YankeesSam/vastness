@@ -37,9 +37,9 @@ jobs:
         run: npm run build
       - name: Load budget
         run: npm run check-size
-      - name: Playwright Chromium
+      - name: Playwright browsers (Chromium, Firefox, WebKit; T-076, VN-GEN-011)
         if: hashFiles('playwright.config.ts') != ''
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: e2e
         if: hashFiles('playwright.config.ts') != ''
         run: npm run e2e
