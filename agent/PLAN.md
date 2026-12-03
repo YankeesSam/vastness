@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] NOW T-128 P0 @phase9 slice: fix D-018: menu dialogs (About and the rest) close by Close, Escape and backdrop; e2e opens and closes each menu dialog  req: VN-UI-001  files: src/app/shell/Shell.tsx, src/app/about/, e2e/help.spec.ts  test: e2e/help.spec.ts
+- [x] T-128 P0 @phase9 slice: fix D-018: menu dialogs (About and the rest) close by Close, Escape and backdrop; e2e opens and closes each menu dialog  req: VN-UI-001  files: src/app/shell/Shell.tsx, src/app/about/, e2e/help.spec.ts  test: e2e/help.spec.ts
 
 ## Next
 

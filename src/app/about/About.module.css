@@ -5,6 +5,9 @@
   place-items: center;
   background: var(--backdrop);
   z-index: 10;
+  /* the shell is pointer-events: none so the view takes the clicks; without this the Close button and the backdrop
+     never get a click and the dialog cannot be closed (D-018) */
+  pointer-events: auto;
 }
 
 .dialog {
