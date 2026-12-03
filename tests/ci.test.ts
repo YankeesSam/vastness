@@ -14,7 +14,7 @@ describe("CI workflow (T-006)", () => {
     expect(ci).toContain("node-version: 22");
   });
 
-  it("VN-WEB-001: runs every local check in order, then e2e in Playwright Chromium", () => {
+  it("VN-WEB-001, VN-GEN-011: runs every local check in order, then e2e in Chromium, Firefox and WebKit", () => {
     const steps = [
       "npm ci",
       "npm run check-deps",
@@ -23,8 +23,8 @@ describe("CI workflow (T-006)", () => {
       "npm test",
       "npm run build",
       "npm run check-size",
-      "npx playwright install --with-deps chromium",
-      "npm run e2e",
+      "npx playwright install --with-deps chromium firefox webkit",
+      "xvfb-run -a npm run e2e", // D-016: headless Firefox needs a display for WebGL
     ];
     const at = steps.map((s) => ci.indexOf(`run: ${s}`));
     for (const [i, s] of steps.entries()) expect(at[i], s).toBeGreaterThan(-1);
