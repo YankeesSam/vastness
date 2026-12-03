@@ -19,8 +19,8 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
 tests: "pass (vitest 739 incl. 12 new; e2e first run 106 passed 2 failed (names lost to a filtered log; likely D-005-style timing), full rerun all passed; typecheck, prettier clean; gaia --offline rebuild byte-identical)"
-commit: pending
-push: pending
+commit: c0110a4
+push: ok
 notes:
   - T-122: npm run gaia makes one ADQL request to the ESA Gaia TAP sync service (cached in .cache/gaia) and writes public/stars/gaia.bin (579 KB, 28,957 stars within 50 pc, parallax_over_error > 10, G < 15). Measured first: 372k within 100 pc, 48.8k within 50 pc.
   - Temperatures: GSP-Phot teff where given (45 percent), else the median of stars in the same 0.1 BP-RP bin; 474 without a colour are drawn white.
