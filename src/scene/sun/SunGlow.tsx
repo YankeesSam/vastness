@@ -13,6 +13,9 @@ import { PRIORITY } from "../Scene";
 // it through the logarithmic depth test; the Sun's own sphere hides the part behind it). Its size and brightness come
 // from the sky settings; the radius and profile from src/core/sky/glow.ts (the profile below is glowProfile).
 
+/** Farthest the glow quad is drawn from the camera, km (the old camera limit, where it still drew right). */
+const GLOW_MAX_KM = 1e11;
+
 const vertex = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_vertex>
@@ -86,9 +89,13 @@ export function SunGlow({ frame }: { frame: BodyFrame }) {
     if (!on) return;
     toCamera(frame.world, rig.cam, rel, 3 * SUN);
     const d = Math.hypot(rel[0]!, rel[1]!, rel[2]!);
-    mesh.position.set(rel[0]!, rel[1]!, rel[2]!);
+    // T-122: past GLOW_MAX_KM (the camera reaches 65 pc for the Gaia neighbourhood) a quad that far off interpolates
+    // its corners wrongly and shows as a wedge; it is drawn on the same line of sight at GLOW_MAX_KM, scaled by the
+    // same factor, so it covers the same pixels.
+    const k = d > GLOW_MAX_KM ? GLOW_MAX_KM / d : 1;
+    mesh.position.set(rel[0]! * k, rel[1]! * k, rel[2]! * k);
     mesh.quaternion.copy(camera.quaternion);
-    mesh.scale.setScalar(glowRadiusKm(frame.radius[SUN]!, d, FOV_RAD, size.height, st.sky.glowSize));
+    mesh.scale.setScalar(k * glowRadiusKm(frame.radius[SUN]!, d, FOV_RAD, size.height, st.sky.glowSize));
     mesh.material.uniforms.brightness!.value = st.sky.glow;
   }, PRIORITY.objects);
 

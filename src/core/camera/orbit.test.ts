@@ -27,12 +27,13 @@ describe("camera orbit", () => {
     }
   });
 
-  it("VN-CAM-001: zoom clamps to 1.05 x the radius and to 1e11 km", () => {
+  it("VN-CAM-001: zoom clamps to 1.05 x the radius and to 2e15 km (VN-EXT-020: out to the Gaia neighbourhood)", () => {
     const s = createOrbit(7000);
     zoom(s, -100, minDistanceFor(6371));
     expect(s.distance).toBeCloseTo(6371 * 1.05, 9);
     zoom(s, 1000, minDistanceFor(6371));
     expect(s.distance).toBe(MAX_DISTANCE_KM);
+    expect(MAX_DISTANCE_KM).toBe(2e15);
     expect(minDistanceFor(0)).toBe(1e-3);
   });
 

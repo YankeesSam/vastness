@@ -56,8 +56,12 @@ export function About({ onClose }: { onClose: () => void }) {
           Institute of Technology). Vastness is not affiliated with or endorsed by NASA or JPL.
         </p>
         <p>
-          Stars from the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren), via NASA HEASARC.
-          Saturn&apos;s rings from the NASA NSSDCA Saturnian Rings Fact Sheet.
+          Stars from the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren), via NASA HEASARC. The
+          stellar neighbourhood uses data from the European Space Agency (ESA) mission{" "}
+          <a href="https://www.cosmos.esa.int/gaia">Gaia</a> (DR3), processed by the Gaia Data Processing and Analysis
+          Consortium (DPAC); funding for the DPAC has been provided by national institutions, in particular the
+          institutions participating in the Gaia Multilateral Agreement. Saturn&apos;s rings from the NASA NSSDCA
+          Saturnian Rings Fact Sheet.
         </p>
         <p>
           Planet textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>{" "}

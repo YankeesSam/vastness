@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AU_KM } from "../core/constants";
+import { MAX_DISTANCE_KM } from "../core/camera/orbit";
+import { PC_KM } from "../core/sky/gaia";
 import { clipPlanes, FAR_KM, MIN_NEAR_KM, toCamera } from "./origin";
 
 const f32 = (a: ArrayLike<number>) => [Math.fround(a[0]!), Math.fround(a[1]!), Math.fround(a[2]!)];
@@ -30,7 +32,9 @@ describe("floating origin", () => {
   it("VN-CAM-004: near and far adapt to the focus distance", () => {
     expect(clipPlanes(1)).toEqual({ near: MIN_NEAR_KM, far: FAR_KM });
     expect(clipPlanes(1e8).near).toBeCloseTo(100, 9);
-    expect(clipPlanes(1e8).far).toBe(1e12);
+    expect(clipPlanes(1e8).far).toBe(FAR_KM);
+    // VN-EXT-020: a star 50 pc from the Sun on the far side from a camera at the farthest distance stays inside.
+    expect(FAR_KM).toBeGreaterThan(MAX_DISTANCE_KM + 50 * PC_KM);
     // VN-CAM-004: a craft 1 km away and the Sun 150 million km away fit in the same frustum.
     const p = clipPlanes(1);
     expect(p.near).toBeLessThan(1);

@@ -111,7 +111,15 @@ export function colourFromBv(bv: number, out: Float32Array | Float64Array, offse
     out[offset] = out[offset + 1] = out[offset + 2] = 1;
     return;
   }
-  const t = temperatureFromBv(bv);
+  colourFromTemperature(temperatureFromBv(bv), out, offset);
+}
+
+/** Star colour (sRGB 0..1) from an effective temperature, K, on the blackbody table; NaN gives white. */
+export function colourFromTemperature(t: number, out: Float32Array | Float64Array, offset = 0): void {
+  if (!Number.isFinite(t)) {
+    out[offset] = out[offset + 1] = out[offset + 2] = 1;
+    return;
+  }
   let i = 0;
   while (i < BLACKBODY.length - 2 && BLACKBODY[i + 1]![0] < t) i++;
   const a = BLACKBODY[i]!;

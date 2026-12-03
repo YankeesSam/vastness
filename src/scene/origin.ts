@@ -4,8 +4,8 @@
 
 /** Smallest near plane, km (1 m). */
 export const MIN_NEAR_KM = 1e-3;
-/** Far plane, km (about 6700 AU; the log depth buffer keeps the ratio usable). */
-export const FAR_KM = 1e12;
+/** Far plane, km (about 320 pc: past the farthest camera, 65 pc, plus the 50 pc Gaia neighbourhood, VN-EXT-020; the log depth buffer keeps the ratio usable). */
+export const FAR_KM = 1e16;
 /** Near plane as a fraction of the distance to the focus. */
 export const NEAR_RATIO = 1e-6;
 
@@ -30,7 +30,7 @@ export interface ClipPlanes {
   far: number;
 }
 
-/** VN-CAM-004: near = max(1 m, d x 1e-6), far = 1e12 km, from the distance d (km) to the focus. */
+/** VN-CAM-004: near = max(1 m, d x 1e-6), far = FAR_KM, from the distance d (km) to the focus. */
 export function clipPlanes(focusDistanceKm: number, out: ClipPlanes = { near: 0, far: 0 }): ClipPlanes {
   const near = focusDistanceKm * NEAR_RATIO;
   out.near = near > MIN_NEAR_KM ? near : MIN_NEAR_KM;

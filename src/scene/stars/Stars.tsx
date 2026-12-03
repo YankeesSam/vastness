@@ -5,6 +5,9 @@ import { loadAsset } from "../../app/assets/loader";
 import { useView, viewStore } from "../../app/store/view";
 import { QUALITY } from "../../core/quality";
 import { sceneFromEcliptic } from "../../core/frames";
+import type { BodyFrame } from "../bodies/Bodies";
+import { useRig } from "../rig";
+import { cameraFade } from "./Gaia";
 import { colourFromBv, decodeStars, STAR_STRIDE, starAlpha, starSizePx, type StarSet } from "../../core/sky/stars";
 
 // VN-SCN-007: the background stars (public/stars.bin, the Bright Star Catalogue to V 6.5 in the ecliptic J2000
@@ -12,6 +15,7 @@ import { colourFromBv, decodeStars, STAR_STRIDE, starAlpha, starSizePx, type Sta
 // origin) and only the camera's rotation moves them. Drawn first (opaque pass) with no depth test or write, so
 // everything else covers them. Point size and opacity per star come from src/core/sky/stars.ts; the dim setting scales the opacity.
 // Loaded after the first frame (VN-PRF-004); the canvas carries data-stars with the count once they are in.
+// Outside the solar system they fade out as the Gaia neighbourhood fades in (VN-EXT-020, Gaia.tsx).
 
 /** Distance the star sphere is drawn at, km: inside the far plane (1e12 km). */
 const SKY_RADIUS_KM = 1e11;
@@ -93,7 +97,9 @@ function starPoints(set: StarSet, pixelRatio: number, magLimit: number): Points<
   return p;
 }
 
-export function Stars() {
+export function Stars({ frame }: { frame: BodyFrame }) {
+  const rig = useRig();
+  const rel = useMemo(() => new Float64Array(3), []);
   const canvas = useThree((s) => s.gl.domElement);
   const dpr = useThree((s) => s.viewport.dpr);
   const [set, setSet] = useState<StarSet | null>(null);
@@ -126,8 +132,10 @@ export function Stars() {
   useFrame(() => {
     if (!points) return;
     const st = viewStore.getState();
-    points.visible = st.layers.stars && st.sky.stars > 0;
-    points.material.uniforms.dim!.value = st.sky.stars;
+    // VN-EXT-020: outside the solar system the Gaia neighbourhood (Gaia.tsx) takes over from the sky at infinity.
+    const dim = st.sky.stars * (1 - cameraFade(frame, rig.cam, rel));
+    points.visible = st.layers.stars && dim > 0;
+    points.material.uniforms.dim!.value = dim;
   });
 
   return points ? <primitive object={points} /> : null;

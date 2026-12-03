@@ -37,6 +37,7 @@ import { SpacecraftModels } from "./spacecraft/Model";
 import { SmallBodies, wantMoons } from "./bodies/Small";
 import { SaturnRings } from "./bodies/Rings";
 import { Stars } from "./stars/Stars";
+import { GaiaStars } from "./stars/Gaia";
 import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
 import { AuroraOvals } from "./spaceweather/Aurora";
@@ -202,7 +203,8 @@ export function SceneView() {
           <BodyStates eph={eph} frame={frame} />
           <Controls frame={frame} />
           <OriginCamera />
-          <Stars />
+          <Stars frame={frame} />
+          <GaiaStars frame={frame} />
           <Bodies frame={frame} />
           <SmallBodies frame={frame} />
           <SaturnRings frame={frame} />

@@ -1,8 +1,7 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/neo/hazard.ts
 - tools/net/polite.ts
-- src/scene/stars/
-- src/scene/neo/Hazard.tsx
-- src/scene/SceneView.tsx
+- tools/epic/
+- src/app/info/
+- data/catalog.json
 - docs/DATA_SOURCES.md
