@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: running
-active_task_id: T-128
-active_task: "T-128 fix D-018: menu dialogs cannot be closed"
+status: ready
+active_task_id: T-118
+active_task: "T-118 NASA GIBS daily true-colour Earth textures (VN-EXT-016)"
 next_skill: vastness-start
 session: 33
-updated: 2026-12-02T23:30:00-05:00
+updated: 2026-12-03T00:40:00-05:00
 branch: main
-last_commit: 3dcca0b
+last_commit: cee31c1
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
