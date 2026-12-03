@@ -20,7 +20,7 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
 tests: "pass (vitest 727 incl. 11 new; e2e 114/114 with --workers=1 incl. new hazard.spec.ts; typecheck, prettier clean; neo --offline rebuild byte-identical)"
-commit: COMMIT_SHA
+commit: 013ef0d
 push: ok
 notes:
   - T-121: npm run neo now also writes public/neo/hazard.json (166 KB): Sentry top 100 of 2265 by ps_cum (data/neo.json sentry_max), 71 Scout objects each with one sampled orbit (scout.api orbits=1 n-orbits=1; sample 0 is not a nominal orbit, panel says so), 888 of 1074 fireballs with a location.
