@@ -134,7 +134,7 @@ function socialPreview(): Plugin {
 const info = buildInfo();
 
 // VN-GEN-001: a static build. Relative base for the LAN server and the nightly zip; the Pages workflow sets
-// VASTNESS_BASE=/vastness/ (T-007).
+// VASTNESS_BASE=/ for the custom domain (T-007, T-080).
 export default defineConfig({
   base: process.env.VASTNESS_BASE || "./",
   define: { __VASTNESS_BUILD__: JSON.stringify(info) },

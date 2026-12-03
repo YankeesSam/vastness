@@ -6,12 +6,12 @@ import { expect, test } from "@playwright/test";
 test.describe("social preview", () => {
   test("VN-WEB-005: app page card, and p/inner.html opens the app at the inner planets", async ({ page, request }) => {
     const index = await (await request.get("./")).text();
-    expect(index).toContain('<meta property="og:image" content="https://yankeessam.github.io/vastness/og/system.png"');
+    expect(index).toContain('<meta property="og:image" content="https://vastness.page/og/system.png"');
     expect(index).toContain('<meta name="twitter:card" content="summary_large_image"');
 
     const preset = await (await request.get("p/inner.html")).text();
     expect(preset).toContain('<meta property="og:title" content="Inner planets - Vastness"');
-    expect(preset).toContain('<meta property="og:image" content="https://yankeessam.github.io/vastness/og/inner.png"');
+    expect(preset).toContain('<meta property="og:image" content="https://vastness.page/og/inner.png"');
     expect((await request.get("og/inner.png")).headers()["content-type"]).toContain("image/png");
 
     await page.goto("p/inner.html");

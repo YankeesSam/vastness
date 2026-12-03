@@ -7,8 +7,8 @@ import { FRAGMENT_VERSION, encodeCamera } from "./fragment";
 // scripts/og-images.mjs) that sends the visitor on into the app at that view. Crawlers run no script and never see
 // a fragment, so a preset can only have its own card through a page of its own. Card URLs must be absolute.
 
-/** Where the site is published (the Pages address until the custom domain, VN-WEB-004); VASTNESS_SITE_URL overrides. */
-export const SITE_URL = "https://yankeessam.github.io/vastness/";
+/** Where the site is published (the custom domain on GitHub Pages, VN-WEB-004); VASTNESS_SITE_URL overrides. */
+export const SITE_URL = "https://vastness.page/";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;

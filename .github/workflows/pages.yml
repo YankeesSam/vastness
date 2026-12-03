@@ -1,6 +1,7 @@
-# GitHub Pages (T-007, VN-WEB-001, OI-3): deploys main to https://yankeessam.github.io/vastness/ after the CI
-# workflow passed on it, or on demand. Pages source is "GitHub Actions" (repository settings). The app is
-# built with the /vastness/ base; scripts/check-pages.sh probes the site and its build.json commit.
+# GitHub Pages (T-007, VN-WEB-001, OI-3): deploys main to https://vastness.page/ after the CI workflow passed on it,
+# or on demand. Pages source is "GitHub Actions" with the custom domain vastness.page and HTTPS enforced (repository
+# settings, T-080, VN-WEB-004); GitHub redirects yankeessam.github.io/vastness/ and www.vastness.page to it. The app
+# is built with the root base; scripts/check-pages.sh probes the site, its build.json commit and the redirects.
 name: Pages
 
 on:
@@ -36,7 +37,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Build
         env:
-          VASTNESS_BASE: /vastness/
+          VASTNESS_BASE: /
         run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -28,7 +28,7 @@ describe("social preview (T-081)", () => {
     expect(meta(html, "og:description")).toMatch(/Horizons/);
     expect(meta(html, "twitter:card")).toBe("summary_large_image");
     expect(meta(html, "twitter:image")).toBe(`${site}og/system.png`);
-    expect(SITE_URL).toBe("https://yankeessam.github.io/vastness/");
+    expect(SITE_URL).toBe("https://vastness.page/"); // VN-WEB-004
   });
 
   it("VN-WEB-005: each preset has a page with its own card that opens the app at that preset", () => {
