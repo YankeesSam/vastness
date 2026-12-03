@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { defineConfig, devices, type Project } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 
 // F4 (docs/TESTBED.md): headless Chromium rendering WebGL through SwiftShader, DPR 1, a fixed viewport, against
 // the production build served by `vite preview` (T-005).
@@ -31,7 +31,7 @@ function webkitRunnable(): boolean {
 const browsers = process.env.VASTNESS_BROWSERS
   ? process.env.VASTNESS_BROWSERS.split(",").map((b) => b.trim())
   : ["chromium", "firefox", ...(process.env.CI || webkitRunnable() ? ["webkit"] : [])];
-const matrix: Project[] = [
+const matrix = [
   { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1280, height: 800 } } },
   { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1280, height: 800 } } },
 ]
@@ -63,7 +63,8 @@ export default defineConfig({
       name: "timed",
       use: browser,
       testMatch: TIMED,
-      dependencies: ["chromium"],
+      // after the browser matrix too, or Firefox and WebKit would be rendering while these specs time (D-017)
+      dependencies: ["chromium", ...matrix.map((p) => p.name)],
       fullyParallel: false,
       workers: 1,
     },
