@@ -41,8 +41,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M8 release 1.0
 
-- [ ] NOW T-080 P0 @phase8 slice: custom domain on Pages with HTTPS and redirect; domain vastness.page bought by the user 2026-12-02 (OI-2 closed): registrar Cloudflare, nameservers leonidas/rose.ns.cloudflare.com, WHOIS redacted, expires 2027-12-02 (auto-renew is the user's); the user adds the DNS records in the Cloudflare dashboard as DNS only (grey cloud, not proxied) so GitHub can issue the certificate; give them the exact records; needs-user: the records entered  req: VN-WEB-004  files: docs/TESTBED.md, scripts/check-pages.sh  test: bash scripts/check-pages.sh
-- [ ] T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
+- [ ] NOW T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
 
 ### M9 expansion
 
@@ -64,6 +63,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-080 custom domain (VN-WEB-004): https://vastness.page/ live on GitHub Pages (custom domain set through the API, domain verified at account level, Let's Encrypt certificate approved, HTTPS enforced); Pages builds with base /; SITE_URL (share cards) is https://vastness.page/; scripts/check-pages.sh probes the domain and checks yankeessam.github.io/vastness/, www and http each 301 to it; DNS at Cloudflare as DNS only (4 A, 4 AAAA, www CNAME, verification TXT); vitest 691, og e2e; session 30
 - [x] T-082 user guide (VN-DOC-004): docs/USER_GUIDE.md (1157 words: moving around, side panel, every layer, time, scale, info, sharing, accuracy, no-WebGL view, credits) shown in the app from the same file: src/app/help (guide.ts reads the Markdown subset into blocks rendered as elements, no HTML; relative links go to the repository docs; UserGuide lazy-loaded), "User guide" in the ⋮ menu; choosing a menu item now returns focus to the Menu button; tests/docs.test.ts checks the guide names every side panel section and layer; e2e/help.spec.ts; vitest 690, e2e 93/93; session 29
 - [x] T-109 CDAWeb HAPI (VN-EXT-013): tools/hapi (npm run hapi; choices in data/insitu.json; params in dataset order, 4-year requests, fill dropped, daily or 6-hour means to 3 figures) to public/insitu (Voyager 1 395 KB / 64 KB gz, Voyager 2 412 KB, Parker 175 KB; byte-identical offline rebuild); src/core/insitu (bins as UTC days, leap seconds kept out of the labels); InsituPanel "Measured on board": a single-hue plot per measurement around the time shown, value at now or under the pointer, events (termination shock, heliopause, Parker closest approach); e2e/insitu.spec.ts; vitest 683; session 28
 - [x] T-110 DSN Now (VN-EXT-012): tools/dsn (npm run dsn, two requests, small XML reader) to public/dsn/dsn.json (4 KB; 15 dishes, 13 links at 2026-12-02T16:23Z); src/core/dsn (WGS84 complexes turned with Earth by the IAU model, links shown within an hour of the snapshot); src/scene/signal/Dsn.tsx (complex points on Earth, lines to tracked spacecraft), layer r off by default, DsnPanel (dishes, rates, DSN round trip, Go to the snapshot, Send a command to a followed spacecraft, VN-EXT-004); vitest 670; session 28

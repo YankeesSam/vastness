@@ -1,31 +1,31 @@
 schema: 1
-from_session: 29
-to_session: 30
-completed: [T-082]
+from_session: 30
+to_session: 31
+completed: [T-080]
 failed: []
-next_task_id: T-080
-next_task: "T-080 custom domain vastness.page on Pages with HTTPS and redirect"
+next_task_id: T-083
+next_task: "T-083 v1.0.0: tag, release notes, accuracy summary attached, licence final"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
+  - docs/ROADMAP.md
+  - CHANGELOG.md (does not exist yet; T-083 creates it)
+  - scripts/nightly.sh
+  - .github/workflows/nightly.yml
   - docs/TESTBED.md
-  - scripts/check-pages.sh
-  - .github/workflows/pages.yml
-  - vite.config.ts
-  - src/core/share/og.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist
-tests: pass (vitest 690; e2e 93/93 with --workers=2; typecheck, prettier, check-deps, check-size 434 KB clean; ephem:check not run, no ephemeris change)
-commit: 97bb7b7
+tests: pass (vitest 691; e2e og.spec 1/1, full e2e not rerun (no src/app or src/scene change); typecheck, prettier clean; live smoke at https://vastness.page/ scene ready, no errors)
+commit: 981d9b4
 push: ok
 notes:
-  - T-082: docs/USER_GUIDE.md is the one source; the app imports it with ?raw into a lazy chunk and renders a small Markdown subset as elements (no HTML). Keep the guide's headings and layer names in step with the app: tests/docs.test.ts fails when a side panel section or layer is missing from it.
-  - Menu items now move focus back to the Menu button before acting, so dialogs opened from the menu (guide, shortcuts, About) return focus there.
-  - CI was red at session start (f7b23b9) from D-005: the reduced-motion cut to Mars took 1550 ms against 1.5 s on the runner. Low severity; the user had said to revisit it later. Recorded on D-005 and left unchanged (no tolerance change without the user).
-  - User bought vastness.page at Cloudflare (2026-12-02, WHOIS redacted, checked by RDAP), so T-080 is NOW, ahead of T-083 (v1.0.0 waits for the M8 exit criteria, which include the domain). Records must be DNS only (grey cloud).
-  - nightly ac7fcdc-nightly ok; LAN http://192.168.1.166:8770/ (200).
+  - T-080: https://vastness.page/ is live. Pages custom domain was set with `gh api -X PUT repos/YankeesSam/vastness/pages -f cname=vastness.page` (Actions deploys ignore a CNAME file, so none is committed); cert approved, https_enforced true. yankeessam.github.io/vastness/<path>, www and http all 301 to https://vastness.page/<path>.
+  - Cloudflare DNS records are DNS only (grey cloud) on purpose: proxying breaks GitHub's certificate issuance and adds a second cache in front of build.json and sw.js. The user knows why.
+  - Service worker: navigations are network-first, so returning visitors on the old github.io origin follow the 301; no worker change.
+  - check-pages.sh COMMIT expects the 12-character short sha (git rev-parse --short=12); with no argument it uses HEAD.
+  - T-083 tags v1.0.0 and publishes a release; confirm with the user before pushing the tag.
 open_defects_blocking: []
 optimizations_applied: []

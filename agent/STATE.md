@@ -3,13 +3,13 @@ project: vastness
 milestone: M8
 phase: 8
 status: ready
-active_task_id: T-080
-active_task: "T-080 custom domain vastness.page on Pages with HTTPS and redirect"
+active_task_id: T-083
+active_task: "T-083 v1.0.0: tag, release notes, accuracy summary attached, licence final"
 next_skill: vastness-execute
-session: 29
-updated: 2026-12-02T16:30:00-05:00
+session: 30
+updated: 2026-12-02T20:10:00-05:00
 branch: main
-last_commit: 97bb7b7
+last_commit: 981d9b4
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
