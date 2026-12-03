@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { buildNeo, cadUrl, parseCad, parseSbdb, sbdbUrl, type NeoConfig } from "./parse.ts";
+import {
+  buildHazard,
+  fireballUrl,
+  parseFireballs,
+  parseScout,
+  parseScoutOrbit,
+  parseSentry,
+  scoutOrbitUrl,
+  scoutUrl,
+  sentryUrl,
+} from "./hazard.ts";
 
 // Shapes as the CNEOS close-approach API (cad.api, version 1.5) and the SBDB API (sbdb.api, version 1.3) return them:
 // every CAD value a string, in the order `fields` names; SBDB elements as { name, value, units } with string values.
@@ -160,5 +171,178 @@ describe("CNEOS close approaches (T-087)", () => {
     expect(f.credit).toMatch(/CNEOS/);
     expect(JSON.stringify(buildNeo(rows, orbits, CONFIG, "2026-11-20"))).toBe(JSON.stringify(f));
     expect(() => buildNeo(rows, new Map(), CONFIG, "2026-11-20")).toThrow(/no SBDB orbit for 99942/);
+  });
+});
+
+// Shapes as JPL's Sentry (sentry.api 2.0), Scout (scout.api 1.3) and Fireball (fireball.api 1.2) APIs return them:
+// Sentry and Scout rows as objects of strings (some Scout numbers as integers), Fireball rows as arrays in `fields`
+// order, null where not reported.
+const SENTRY = {
+  signature: { source: "NASA/JPL Sentry Data API", version: "2.0" },
+  count: 3,
+  data: [
+    { des: "2011 TO", fullname: "(2011 TO)", h: "26.32", diameter: "0.018", ip: "2.952e-06", ps_cum: "-6.15",
+      ps_max: "-6.15", ts_max: "0", n_imp: 1, range: "2064-2064", last_obs: "2013-01-12", last_obs_jd: "2456304.5",
+      v_inf: "8.55", id: "bK11T00O" },
+    { des: "29075", fullname: "29075 (1950 DA)", h: "17.9", diameter: "1.3", ip: "3.8e-04", ps_cum: "-0.98",
+      ps_max: "-0.98", ts_max: null, n_imp: 1, range: "2880-2880", last_obs: "2021-03-02", last_obs_jd: "2459275.5",
+      v_inf: "14.1", id: "a0029075" },
+    { des: "2008 JL3", fullname: "(2008 JL3)", h: "25.3", diameter: "0.029", ip: "1.6e-04", ps_cum: "-2.34",
+      ps_max: "-2.34", ts_max: "0", n_imp: 2, range: "2027-2122", last_obs: "2008-05-09", last_obs_jd: "2454595.5",
+      v_inf: "NaN", id: "bK08J03L" },
+  ],
+}; // prettier-ignore
+
+const scoutRow = (name: string, over: Record<string, unknown> = {}) => ({
+  objectName: name, neoScore: 100, phaScore: 0, geocentricScore: 0, ieoScore: 0, neo1kmScore: 0, tisserandScore: 0,
+  rating: 0, caDist: "7.7", vInf: "7.6", moid: "0.02", H: "25.7", Vmag: "19.3", nObs: 50, arc: "41.94",
+  unc: "0.01", uncP1: "0.04", lastRun: "2026-12-03 21:48", tEphem: "2026-12-03 22:00", ra: "02:38", dec: "-11",
+  elong: "136", rate: "19.8", rmsN: "0.71", ...over,
+}); // prettier-ignore
+
+const SCOUT = {
+  signature: { source: "NASA/JPL Scout API", version: "1.3" },
+  count: "2",
+  data: [scoutRow("P21xYz", { caDist: null, vInf: null, rating: null }), scoutRow("6M14621")],
+};
+
+const SCOUT_ORBIT = {
+  ...scoutRow("6M14621"),
+  signature: SCOUT.signature,
+  orbits: {
+    count: 1,
+    fields: ["idx", "epoch", "ec", "qr", "tp", "om", "w", "inc", "H", "dca", "tca", "moid", "vinf", "geoEcc", "impFlag"],
+    data: [
+      [0, "2461377.50000", "6.035108725339050e-01", "9.994392972954546e-01", "2461385.470739625",
+        "2.324669490903528e+02", "2.069041128385500e+02", "1.927604470452850e+00", "2.566000000000000e+01",
+        "1.988000000000000e-02", "2.461381896130000e+06", "1.987600000000000e-02", "7.585000000000000e+00",
+        "1.000000000000000e+99", 0],
+    ],
+  },
+}; // prettier-ignore
+
+const FIREBALL = {
+  signature: { source: "NASA/JPL Fireball Data API", version: "1.2" },
+  count: "3",
+  fields: ["date", "energy", "impact-e", "lat", "lat-dir", "lon", "lon-dir", "alt", "vel"],
+  data: [
+    ["2026-10-04 03:14:45", "5.4", "0.18", "41.8", "S", "173.1", "W", "26.9", "13.8"],
+    ["2013-02-15 03:20:33", "3750", "440", "54.8", "N", "61.1", "E", "23.3", "18.6"],
+    ["2009-01-01 00:00:00", "2.2", "0.079", null, null, null, null, null, null],
+  ],
+};
+
+describe("Sentry, Scout and fireballs (T-121)", () => {
+  it("VN-EXT-019: asks the Sentry, Scout and Fireball APIs for their summaries, and Scout for one sampled orbit", () => {
+    expect(sentryUrl()).toBe("https://ssd-api.jpl.nasa.gov/sentry.api");
+    expect(fireballUrl()).toBe("https://ssd-api.jpl.nasa.gov/fireball.api");
+    expect(scoutUrl()).toBe("https://ssd-api.jpl.nasa.gov/scout.api");
+    const u = new URL(scoutOrbitUrl("6M14621"));
+    expect(u.origin + u.pathname).toBe("https://ssd-api.jpl.nasa.gov/scout.api");
+    expect(Object.fromEntries(u.searchParams)).toEqual({ tdes: "6M14621", orbits: "1", "n-orbits": "1" });
+  });
+
+  it("VN-EXT-019: Sentry objects with impact probability, Palermo and Torino scale, highest Palermo first", () => {
+    const s = parseSentry(SENTRY);
+    expect(s.map((o) => o.des)).toEqual(["29075", "2008 JL3", "2011 TO"]);
+    expect(s[2]).toEqual({
+      des: "2011 TO",
+      fullname: "(2011 TO)",
+      h: 26.32,
+      diameter_km: 0.018,
+      ip: 2.952e-6,
+      ps_cum: -6.15,
+      ps_max: -6.15,
+      ts_max: 0,
+      n_imp: 1,
+      range: "2064-2064",
+      last_obs: "2013-01-12",
+      v_inf_km_s: 8.55,
+    });
+    expect(s[0]!.ts_max).toBeNull();
+    expect(s[1]!.v_inf_km_s).toBeNull(); // Sentry's "NaN": not computed (2006 RH120)
+    expect(() => parseSentry({ signature: SENTRY.signature, error: "bad request" })).toThrow(/Sentry: bad request/);
+  });
+
+  it("VN-EXT-019: Scout objects with their scores, nulls kept, in name order; a sampled orbit where Scout gives one", () => {
+    const s = parseScout(SCOUT);
+    expect(s.map((o) => o.name)).toEqual(["6M14621", "P21xYz"]);
+    expect(s[0]).toEqual({
+      name: "6M14621",
+      neo_score: 100,
+      pha_score: 0,
+      geocentric_score: 0,
+      ieo_score: 0,
+      rating: 0,
+      ca_dist_ld: 7.7,
+      v_inf_km_s: 7.6,
+      moid_au: 0.02,
+      h: 25.7,
+      vmag: 19.3,
+      n_obs: 50,
+      arc_h: 41.94,
+      unc_arcmin: 0.01,
+      unc_p1_arcmin: 0.04,
+      last_run: "2026-12-03 21:48",
+      orbit: null,
+    });
+    expect(s[1]).toMatchObject({ ca_dist_ld: null, v_inf_km_s: null, rating: null });
+    expect(parseScoutOrbit(SCOUT_ORBIT)).toEqual({
+      epoch_jd_tdb: 2461377.5,
+      e: 0.603510872533905,
+      q_au: 0.9994392972954546,
+      tp_jd_tdb: 2461385.470739625,
+      i_deg: 1.92760447045285,
+      node_deg: 232.4669490903528,
+      peri_deg: 206.90411283855,
+    });
+    expect(parseScoutOrbit({ ...SCOUT_ORBIT, orbits: null })).toBeNull();
+    expect(parseScout({ signature: SCOUT.signature, count: "0", data: [] })).toEqual([]);
+  });
+
+  it("VN-EXT-019: fireballs with a location, signed latitude and east longitude, energies in J and kt, newest first", () => {
+    const f = parseFireballs(FIREBALL);
+    expect(f.total).toBe(3);
+    expect(f.unlocated).toBe(1);
+    expect(f.events).toEqual([
+      {
+        date: "2026-10-04T03:14:45Z",
+        energy_j: 5.4e10,
+        impact_kt: 0.18,
+        lat: -41.8,
+        lon: -173.1,
+        alt_km: 26.9,
+        vel_km_s: 13.8,
+      },
+      {
+        date: "2013-02-15T03:20:33Z",
+        energy_j: 3.75e13,
+        impact_kt: 440,
+        lat: 54.8,
+        lon: 61.1,
+        alt_km: 23.3,
+        vel_km_s: 18.6,
+      },
+    ]);
+    expect(() => parseFireballs({ ...FIREBALL, fields: ["date"] })).toThrow(/no "energy" field/);
+  });
+
+  it("VN-EXT-019, VN-GEN-010: the hazard file keeps the top Sentry objects, names its sources and credit, deterministic", () => {
+    const scout = parseScout(SCOUT).map((o) =>
+      o.name === "6M14621" ? { ...o, orbit: parseScoutOrbit(SCOUT_ORBIT) } : o,
+    );
+    const h = buildHazard(parseSentry(SENTRY), scout, parseFireballs(FIREBALL), 2, "2026-12-03");
+    expect(h.sentry).toMatchObject({ total: 3, kept: 2 });
+    expect(h.sentry.objects.map((o) => o.des)).toEqual(["29075", "2008 JL3"]);
+    expect(h.scout.objects[0]!.orbit!.e).toBeCloseTo(0.6035, 4);
+    expect(h.fireballs).toMatchObject({ total: 3, unlocated: 1 });
+    expect(h.retrieved).toBe("2026-12-03");
+    expect(h.credit).toMatch(/CNEOS/);
+    expect(h.credit).toMatch(/Sentry/);
+    expect(h.credit).toMatch(/Scout/);
+    expect(h.source).toMatch(/fireball\.api/);
+    expect(JSON.stringify(buildHazard(parseSentry(SENTRY), scout, parseFireballs(FIREBALL), 2, "2026-12-03"))).toBe(
+      JSON.stringify(h),
+    );
   });
 });

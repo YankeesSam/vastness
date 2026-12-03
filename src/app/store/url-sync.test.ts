@@ -60,6 +60,7 @@ describe("url sync", () => {
           topography: false,
           smallbodies: false,
           dsn: false,
+          hazard: false,
         },
       }),
     );
@@ -90,6 +91,7 @@ describe("url sync", () => {
       topography: false,
       smallbodies: false,
       dsn: false,
+      hazard: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

@@ -14,6 +14,7 @@ import { LoadingIndicator } from "../assets/LoadingIndicator";
 import { InfoPanel } from "../info/InfoPanel";
 import { SpaceWeatherPanel } from "../info/SpaceWeatherPanel";
 import { DsnPanel } from "../info/DsnPanel";
+import { HazardPanel } from "../info/HazardPanel";
 import { PulseControl } from "../scale/PulseControl";
 import { ScaleBar } from "../scale/ScaleBar";
 import { SmallBodyNote } from "../scale/SmallBodyNote";
@@ -106,6 +107,7 @@ export function Shell() {
   const selection = useView((s) => s.selection);
   const spaceWeather = useView((s) => s.layers.spaceweather);
   const dsn = useView((s) => s.layers.dsn);
+  const hazard = useView((s) => s.layers.hazard);
 
   // VN-ACC-001: app shortcuts (the camera's keys are in the scene's Controls).
   useShortcuts({
@@ -303,6 +305,12 @@ export function Shell() {
           <section aria-label="Deep Space Network">
             <h2>Deep Space Network</h2>
             <DsnPanel />
+          </section>
+        )}
+        {hazard && (
+          <section aria-label="Impact hazard">
+            <h2>Impact hazard</h2>
+            <HazardPanel />
           </section>
         )}
         <section aria-label="Info">

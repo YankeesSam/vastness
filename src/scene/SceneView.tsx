@@ -27,6 +27,7 @@ import { Controls } from "./camera/Controls";
 import { LightPulse } from "./pulse/Pulse";
 import { CommandSignal } from "./signal/Signal";
 import { DsnLayer } from "./signal/Dsn";
+import { HazardLayer } from "./neo/Hazard";
 import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { Markers } from "./labels/Markers";
@@ -223,6 +224,7 @@ export function SceneView() {
           <LightPulse frame={frame} />
           <CommandSignal eph={eph} />
           <DsnLayer frame={frame} />
+          <HazardLayer frame={frame} />
           <ReadyMarker
             frame={frame}
             failed={failed}

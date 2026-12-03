@@ -106,6 +106,11 @@ export function About({ onClose }: { onClose: () => void }) {
           <a href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a> (Space Physics Data Facility, NASA GSFC; COHOWeb merged
           hourly data from the spacecraft instrument teams).
         </p>
+        <p>
+          Impact risk, new near-Earth objects and fireballs from NASA/JPL&apos;s Center for Near Earth Object Studies (
+          <a href="https://cneos.jpl.nasa.gov/">CNEOS</a>): Sentry, Scout and the fireball reports, fetched when the app
+          was built.
+        </p>
         <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
           Close
         </button>

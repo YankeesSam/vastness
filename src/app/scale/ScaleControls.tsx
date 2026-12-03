@@ -58,6 +58,7 @@ const LAYERS: readonly [Layer, string][] = [
   ["names", "Surface names"],
   ["topography", "Topography (elevation colours)"],
   ["dsn", "Deep Space Network (snapshot)"],
+  ["hazard", "Impact hazard (Sentry, Scout, fireballs)"],
 ];
 
 /** VN-SCL-001, VN-SCN-003: each layer can be turned off. */

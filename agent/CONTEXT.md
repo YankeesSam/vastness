@@ -1,8 +1,8 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/neo/parse.ts
-- tools/neo/build.ts
-- tools/neo/parse.test.ts
-- src/scene/spaceweather/Aurora.tsx
+- tools/neo/hazard.ts
+- tools/net/polite.ts
+- src/scene/stars/
+- src/scene/neo/Hazard.tsx
 - src/scene/SceneView.tsx
 - docs/DATA_SOURCES.md

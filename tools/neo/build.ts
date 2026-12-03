@@ -1,5 +1,6 @@
 // T-087 (VN-EXT-002): fetches the CNEOS close approaches over the window in data/neo.json and each object's SBDB
-// orbit, and writes public/neo/close-approaches.json. Run by hand or by the refresh job:
+// orbit, and writes public/neo/close-approaches.json. T-121 (VN-EXT-019): then Sentry, Scout (one sampled orbit per
+// object) and the fireball reports, written to public/neo/hazard.json. Run by hand or by the refresh job:
 //   node --experimental-strip-types --no-warnings tools/neo/build.ts [--offline]
 // Serially, 1 s apart, cached in .cache/neo (tools/net/polite.ts), so a rebuild on the same cache is byte-identical.
 
@@ -7,12 +8,23 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { recordsJson } from "../net/json.ts";
 import { PoliteClient } from "../net/polite.ts";
+import {
+  buildHazard,
+  fireballUrl,
+  parseFireballs,
+  parseScout,
+  parseScoutOrbit,
+  parseSentry,
+  scoutOrbitUrl,
+  scoutUrl,
+  sentryUrl,
+} from "./hazard.ts";
 import { buildNeo, cadUrl, parseCad, parseSbdb, sbdbUrl, type NeoConfig, type SbdbOrbit } from "./parse.ts";
 
 async function main(): Promise<void> {
   const root = new URL("../../", import.meta.url);
   const path = (p: string): string => fileURLToPath(new URL(p, root));
-  const cfg = JSON.parse(readFileSync(path("data/neo.json"), "utf8")) as NeoConfig;
+  const cfg = JSON.parse(readFileSync(path("data/neo.json"), "utf8")) as NeoConfig & { sentry_max: number };
   const offline = process.argv.includes("--offline");
   const client = new PoliteClient({ cacheDir: path(".cache/neo"), name: "SSD API", offline, budget: 400 });
   const retrieved: string[] = [];
@@ -35,7 +47,30 @@ async function main(): Promise<void> {
   const out = recordsJson(file as unknown as Record<string, unknown>);
   writeFileSync(path("public/neo/close-approaches.json"), out);
   console.log(
-    `\nneo: ${file.approaches.length} close approaches within ${cfg.dist_max_au} au, ${file.window.start}..${file.window.end}; ${out.length} bytes; ${client.requests} requests, ${client.cacheHits} cached`,
+    `\nneo: ${file.approaches.length} close approaches within ${cfg.dist_max_au} au, ${file.window.start}..${file.window.end}; ${out.length} bytes`,
+  );
+
+  const hz: string[] = [];
+  const got = async (url: string): Promise<unknown> => {
+    const r = await client.get(url);
+    hz.push(r.retrieved.slice(0, 10));
+    return JSON.parse(r.body);
+  };
+  const sentry = parseSentry(await got(sentryUrl()));
+  const fireballs = parseFireballs(await got(fireballUrl()));
+  const scout = parseScout(await got(scoutUrl()));
+  for (const o of scout) {
+    try {
+      o.orbit = parseScoutOrbit(await got(scoutOrbitUrl(o.name)));
+    } catch (e) {
+      throw new Error(`Scout ${o.name}: ${(e as Error).message}`);
+    }
+  }
+  const hazard = buildHazard(sentry, scout, fireballs, cfg.sentry_max, hz.sort().at(-1) ?? cfg.build_date);
+  const hout = recordsJson(hazard as unknown as Record<string, unknown>);
+  writeFileSync(path("public/neo/hazard.json"), hout);
+  console.log(
+    `hazard: Sentry ${hazard.sentry.kept} of ${hazard.sentry.total}; Scout ${scout.length} (${scout.filter((o) => o.orbit).length} with an orbit); fireballs ${fireballs.events.length} located of ${fireballs.total}; ${hout.length} bytes; ${client.requests} requests, ${client.cacheHits} cached`,
   );
 }
 

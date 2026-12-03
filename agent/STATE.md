@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-121
-active_task: "T-121 JPL Sentry, Scout and Fireball at build time (VN-EXT-019)"
+active_task_id: T-122
+active_task: "T-122 Gaia DR3 cut-down neighbourhood (VN-EXT-020)"
 next_skill: vastness-start
-session: 36
-updated: 2026-12-03T08:40:00-05:00
+session: 37
+updated: 2026-12-03T17:30:00-05:00
 branch: main
 last_commit: 54fdf28
 push: ok

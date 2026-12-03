@@ -73,6 +73,7 @@ describe("view store", () => {
       topography: false,
       smallbodies: false,
       dsn: false,
+      hazard: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);

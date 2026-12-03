@@ -20,7 +20,7 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 - **Quality**: Auto picks a level for your device; choose low, medium or high yourself if the view is slow or you want more detail.
 - **Light pulse**: send a shell of light from the Sun or from Earth and watch it cross the system at its true speed. The read-out says how far it has gone; Voyager 1 is about a light-day away.
 - **Trails**: how far back and ahead spacecraft trails reach, up to their whole mission.
-- **Space weather** and **Deep Space Network**: appear when those layers are on.
+- **Space weather**, **Deep Space Network** and **Impact hazard**: appear when those layers are on.
 - **Info**: details of the selected object (see below).
 
 ## Layers
@@ -35,6 +35,7 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 - **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
 - **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.
+- **Impact hazard (Sentry, Scout, fireballs)**: fireballs reported since 1988 as dots on Earth, larger for more energy; for each unconfirmed new object on Scout's list, one of the many orbits that fit its few observations; and in the panel, the objects with the highest impact risk on Sentry's list and Scout's new objects.
 
 ## Time
 
@@ -66,7 +67,7 @@ Choose an object to see its read-outs: distance from the Sun and from Earth, lig
 
 ## How accurate it is
 
-Positions are not computed from simplified orbits. They are fitted to samples from NASA/JPL Horizons and checked against Horizons values the fit never saw: within 10 km for the planets and the Moon, within 50 km for spacecraft in cruise and within 2 km for those in low lunar orbit. The read-outs agree with Horizons within the same limits. Anything less exact says so: the asteroid and Kuiper belt sample is approximate, and a lunar orbiter past the end of its stored trajectory is drawn on an illustrative orbit, with no read-outs. Space weather and the Deep Space Network are snapshots taken when the app was built, not live feeds.
+Positions are not computed from simplified orbits. They are fitted to samples from NASA/JPL Horizons and checked against Horizons values the fit never saw: within 10 km for the planets and the Moon, within 50 km for spacecraft in cruise and within 2 km for those in low lunar orbit. The read-outs agree with Horizons within the same limits. Anything less exact says so: the asteroid and Kuiper belt sample is approximate, and a lunar orbiter past the end of its stored trajectory is drawn on an illustrative orbit, with no read-outs. Space weather, the Deep Space Network and the impact hazard lists are snapshots taken when the app was built, not live feeds.
 
 ## Without 3D graphics
 
