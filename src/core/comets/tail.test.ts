@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { AU_KM, BODIES } from "../constants";
-import { DUST_BETA, SOLAR_WIND_KM_S, TAIL_OFF_AU, activity, dustTail, ionTailDirection } from "./tail";
+import {
+  COMA_KM_AT_1AU,
+  DUST_BETA,
+  SOLAR_WIND_KM_S,
+  TAIL_OFF_AU,
+  activity,
+  comaRadiusKm,
+  dustTail,
+  ionTailDirection,
+} from "./tail";
 
 const MU = BODIES[10].gmKm3S2;
 const unit = (v: ArrayLike<number>) => {
@@ -68,5 +77,16 @@ describe("comet tails (T-107, VN-EXT-015)", () => {
       expect(out[3 * k + 1]).toBeGreaterThan(0);
       expect(out[3 * k + 2]).toBeCloseTo(0, 6);
     }
+  });
+
+  it("VN-EXT-015 (T-124, D-015): the coma is sized by activity, about 1e5 km across at 1 au, none when inactive", () => {
+    expect(comaRadiusKm(1)).toBeCloseTo(COMA_KM_AT_1AU, 6);
+    expect(COMA_KM_AT_1AU).toBeGreaterThanOrEqual(1e4); // observed comae are 1e4..1e6 km
+    expect(COMA_KM_AT_1AU).toBeLessThanOrEqual(1e6);
+    expect(comaRadiusKm(0.5)).toBeGreaterThan(comaRadiusKm(1));
+    expect(comaRadiusKm(2)).toBeLessThan(comaRadiusKm(1));
+    expect(comaRadiusKm(TAIL_OFF_AU)).toBe(0);
+    expect(comaRadiusKm(35)).toBe(0); // Halley near aphelion
+    expect(comaRadiusKm(0.05)).toBe(comaRadiusKm(0.2)); // capped close to the Sun
   });
 });

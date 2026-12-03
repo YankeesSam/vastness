@@ -41,6 +41,10 @@ describe("test params (F5)", () => {
     expect(parseTestParams("?cam=12345,1e6,0,0")).toEqual({}); // not a drawn body
   });
 
+  it("T-124: the camera may target a catalog object that is not a body or moon (a comet)", () => {
+    expect(parseTestParams("?cam=1003913,200,0,20").cam?.target).toBe(1003913); // Tsuchinshan-ATLAS
+  });
+
   it("VN-SCN-004: applying fixes the time, pauses for still views, aims the target and sets the layers", () => {
     const store = createViewStore({ t: 0 });
     const seq = store.getState().targetSeq;

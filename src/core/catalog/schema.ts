@@ -70,7 +70,10 @@ export interface CatalogObject {
   colour: string;
   /** Marker and label priority: higher wins declutter and pick ties. */
   priority: number;
-  /** Dwarf planets (T-084) and the moons other than Earth's (T-114, IAU WGCCRE 2015): mean radius, km. */
+  /**
+   * Dwarf planets (T-084) and the moons other than Earth's (T-114, IAU WGCCRE 2015): mean radius, km. Comets (T-124,
+   * optional): the nucleus's published mean or effective radius (docs/DATA_SOURCES.md).
+   */
   radius_km?: number;
 }
 
@@ -210,8 +213,10 @@ export function validateCatalog(json: unknown): Catalog {
       });
     if (typeof o.colour !== "string" || !COLOUR.test(o.colour)) bad("colour must be #rrggbb (lower case)");
     const sized = o.type === "dwarf" || (o.type === "moon" && o.parent !== 399); // the Moon's is in the body table
-    if (o.radius_km !== undefined && (!sized || !(typeof o.radius_km === "number" && o.radius_km > 0))) {
-      bad("radius_km must be a positive number, on a dwarf planet or a planet's moon");
+    // T-124 (D-015): a comet may carry its nucleus's published mean radius
+    const mayHave = sized || o.type === "comet";
+    if (o.radius_km !== undefined && (!mayHave || !(typeof o.radius_km === "number" && o.radius_km > 0))) {
+      bad("radius_km must be a positive number, on a dwarf planet, a planet's moon or a comet");
     }
     if (sized && o.radius_km === undefined)
       bad(o.type === "dwarf" ? "a dwarf planet needs radius_km" : "a moon needs radius_km");

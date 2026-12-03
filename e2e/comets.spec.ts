@@ -24,3 +24,26 @@ test("VN-EXT-015: with the layer on, an active comet near the Sun has tails and 
   await expect(canvas).toHaveAttribute("data-comet-tails", /^[1-8]$/, { timeout: 15_000 });
   await expect(canvas).toHaveAttribute("data-labels", /Tsuchinshan-ATLAS/, { timeout: 15_000 });
 });
+
+// D-015 (T-124): a focused comet shows a body at its position: a nucleus sphere (published radius where known), and
+// near the Sun a coma glow; Halley far out has its nucleus but no coma.
+test("VN-EXT-015: close to Tsuchinshan-ATLAS its nucleus and coma are drawn", async ({ page }) => {
+  await page.goto(`./?t=${ATLAS}&still=1&cam=1003913,20,0,20&layers=bodies,markers,labels,trails,comets`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-small-bodies", /Tsuchinshan-ATLAS/, { timeout: 15_000 });
+  await page.screenshot({ path: test.info().outputPath("atlas-nucleus.png") });
+  // From farther out the coma glow surrounds it.
+  await page.goto(`./?t=${ATLAS}&still=1&cam=1003913,4e5,0,20&layers=bodies,markers,labels,trails,comets`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-comet-comae", /Tsuchinshan-ATLAS/, { timeout: 15_000 });
+  await page.screenshot({ path: test.info().outputPath("atlas-coma.png") });
+});
+
+test("VN-EXT-015: Halley beyond Neptune's orbit has a nucleus but no coma", async ({ page }) => {
+  await page.goto(`./?t=${ATLAS}&still=1&cam=1000036,40,0,20&layers=bodies,markers,labels,trails,comets`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-small-bodies", /Halley/, { timeout: 15_000 });
+  await expect(canvas).not.toHaveAttribute("data-comet-comae", /Halley/);
+});

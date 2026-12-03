@@ -138,14 +138,16 @@ describe("catalog schema", () => {
     expect(check(planet)).toThrow(/only spacecraft have events/);
   });
 
-  it("T-107, T-084: comets and dwarf planets go around the Sun; a dwarf planet carries its radius, nothing else does", () => {
+  it("T-107, T-084: comets and dwarf planets go around the Sun; a dwarf planet carries its radius, a comet may carry its nucleus's (T-124)", () => {
     const comet = { ...sun, id: 1000036, name: "Halley", type: "comet", parent: 10 };
     const dwarf = { ...sun, id: 20000001, name: "Ceres", type: "dwarf", parent: 10, radius_km: 469.7 };
     expect(check(comet, dwarf)).not.toThrow();
     expect(check({ ...comet, parent: 599 })).toThrow(/a comet's parent is the Sun/);
     expect(check({ ...dwarf, radius_km: undefined })).toThrow(/a dwarf planet needs radius_km/);
     expect(check({ ...dwarf, radius_km: -1 })).toThrow(/radius_km must be a positive number/);
-    expect(check({ ...comet, radius_km: 5 })).toThrow(/radius_km must be a positive number, on a dwarf planet/);
+    expect(check({ ...comet, radius_km: 5.5 })).not.toThrow(); // D-015: a published nucleus radius
+    expect(check({ ...comet, radius_km: 0 })).toThrow(/radius_km must be a positive number/);
+    expect(check({ ...sun, radius_km: 5 })).toThrow(/radius_km must be a positive number, on a dwarf planet/);
     // T-114: a planet's moon carries its radius (the Moon's is in the body table)
     const mars = { ...sun, id: 499, name: "Mars", type: "planet", parent: 10 };
     const moon = { ...sun, id: 401, name: "Phobos", type: "moon", parent: 499, radius_km: 11.08 };

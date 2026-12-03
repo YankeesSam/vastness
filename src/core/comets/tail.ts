@@ -69,5 +69,19 @@ export function dustTail(
   }
 }
 
+/** Coma radius at 1 au (activity 1), km: observed comae are 1e4 to 1e6 km across. */
+export const COMA_KM_AT_1AU = 5e4;
+/** Activity is capped here for the coma (reached at 0.5 au). */
+export const COMA_ACTIVITY_CAP = 4;
+
+/**
+ * T-124 (D-015): the drawn coma radius at `rAu`, km: grows as the square root of activity (the gas spreads over an
+ * area that grows with production), capped inside 0.5 au, zero where the comet is inactive. Illustrative.
+ */
+export function comaRadiusKm(rAu: number): number {
+  const a = Math.min(activity(rAu), COMA_ACTIVITY_CAP);
+  return a > 0 ? COMA_KM_AT_1AU * Math.sqrt(a) : 0;
+}
+
 /** Heliocentric distance of `r` (km) in au. */
 export const distanceAu = (r: ArrayLike<number>): number => Math.hypot(r[0]!, r[1]!, r[2]!) / AU_KM;

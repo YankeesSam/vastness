@@ -15,7 +15,11 @@ import { DRAWN_BODIES, objectIndex, SCALE_TABLE, SCENE_OBJECTS } from "./positio
 
 // T-114 (VN-SCN-008): the major moons and dwarf planets as plain lit spheres with true mean radii (moons enlarged in
 // exaggerated scale, VN-SCL-002). One shared geometry; a sphere is drawn only once it is bigger than a pixel, so the
-// many small bodies cost no draw calls until the camera is near (VN-PRF-002).
+// many small bodies cost no draw calls until the camera is near (VN-PRF-002). T-124 (D-015): comet nuclei too, with the
+// comets layer or when picked, in a dark grey (nuclei reflect about 4 percent of sunlight), at their published radius or
+// the nominal COMET_RADIUS_KM.
+
+const NUCLEUS_COLOUR = "#6b6560";
 
 /** A sphere smaller than this radius on screen, px, is left to its marker. */
 const MIN_RADIUS_PX = 0.7;
@@ -57,8 +61,9 @@ export function SmallBodies({ frame }: { frame: BodyFrame }) {
   const items = useMemo(() => {
     const geometry = new SphereGeometry(1, 48, 24);
     return SCENE_OBJECTS.flatMap((o, i) => {
-      if (o.kind !== "moon" && o.kind !== "dwarf") return [];
-      const material = new MeshLambertMaterial({ color: CATALOG_BY_ID.get(o.id)?.colour ?? "#ffffff" });
+      if (o.kind !== "moon" && o.kind !== "dwarf" && o.kind !== "comet") return [];
+      const colour = o.kind === "comet" ? NUCLEUS_COLOUR : (CATALOG_BY_ID.get(o.id)?.colour ?? "#ffffff");
+      const material = new MeshLambertMaterial({ color: colour });
       const mesh = new Mesh(geometry, material);
       mesh.name = o.name;
       mesh.visible = false;
@@ -80,7 +85,8 @@ export function SmallBodies({ frame }: { frame: BodyFrame }) {
     let drawn = "";
     let moons = 0;
     for (const x of items) {
-      const layer = x.o.kind === "moon" || st.layers.dwarfs || st.selection === x.o.id;
+      const picked = st.selection === x.o.id || st.target === x.o.id;
+      const layer = x.o.kind === "moon" || (x.o.kind === "dwarf" ? st.layers.dwarfs : st.layers.comets) || picked;
       if (x.o.kind === "moon") moons += frame.ok[x.i]!;
       let on = st.layers.bodies && layer && frame.ok[x.i] === 1;
       if (on) {

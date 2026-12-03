@@ -1,5 +1,6 @@
 import type { StoreApi } from "zustand/vanilla";
 import { BODIES } from "../core/constants";
+import { CATALOG_BY_ID } from "./catalog";
 import { isMoon } from "../core/moons";
 import { parseUtc } from "../core/time/scales";
 import type { Layer, ViewState } from "./store/view";
@@ -64,7 +65,13 @@ export function parseTestParams(search: string): TestParams {
     }
   }
   const cam = q.get("cam")?.split(",").map(Number);
-  if (cam && cam.length === 4 && cam.every(Number.isFinite) && (cam[0]! in BODIES || isMoon(cam[0]!)) && cam[1]! > 0) {
+  if (
+    cam &&
+    cam.length === 4 &&
+    cam.every(Number.isFinite) &&
+    (cam[0]! in BODIES || isMoon(cam[0]!) || CATALOG_BY_ID.has(cam[0]!)) &&
+    cam[1]! > 0
+  ) {
     out.cam = { target: cam[0]!, distanceKm: cam[1]!, azimuth: cam[2]! * DEG, elevation: cam[3]! * DEG };
   }
   if (q.get("still") === "1") out.still = true;

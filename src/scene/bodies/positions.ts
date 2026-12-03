@@ -21,7 +21,7 @@ export const SCALE_TABLE = scaleTable(DRAWN_BODIES.map((b) => b.horizonsId as Bo
 /** A spacecraft's nominal size for the camera (closest approach, framing), km, where no published model gives it. */
 export const SPACECRAFT_RADIUS_KM = 0.005;
 
-/** A comet nucleus's nominal radius for the camera, km (nuclei are about 1 to 30 km). */
+/** A comet nucleus's nominal radius, km, where the catalog gives no published one (nuclei are about 1 to 30 km). */
 export const COMET_RADIUS_KM = 5;
 
 export interface SceneObject {
@@ -49,7 +49,7 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
     .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km!, kind: "moon" as const })),
   ...CATALOG.objects
     .filter((o) => o.type === "comet")
-    .map((o) => ({ id: o.id, name: o.name, radiusKm: COMET_RADIUS_KM, kind: "comet" as const })),
+    .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km ?? COMET_RADIUS_KM, kind: "comet" as const })),
   ...CATALOG.objects
     .filter((o) => o.type === "satellite")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: SPACECRAFT_RADIUS_KM, kind: "satellite" as const })),

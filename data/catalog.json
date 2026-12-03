@@ -782,7 +782,8 @@
         }
       ],
       "colour": "#bfe3ff",
-      "priority": 50
+      "priority": 50,
+      "radius_km": 5.5
     },
     {
       "id": 1000025,
@@ -803,7 +804,8 @@
         }
       ],
       "colour": "#cfe8ff",
-      "priority": 45
+      "priority": 45,
+      "radius_km": 2.4
     },
     {
       "id": 1000093,
@@ -824,7 +826,8 @@
         }
       ],
       "colour": "#d6ecff",
-      "priority": 45
+      "priority": 45,
+      "radius_km": 2.83
     },
     {
       "id": 1000068,
@@ -866,7 +869,8 @@
         }
       ],
       "colour": "#d0f5ec",
-      "priority": 50
+      "priority": 50,
+      "radius_km": 1.65
     },
     {
       "id": 1000107,
@@ -887,7 +891,8 @@
         }
       ],
       "colour": "#e0eeff",
-      "priority": 45
+      "priority": 45,
+      "radius_km": 1.98
     },
     {
       "id": 1000132,
@@ -908,7 +913,8 @@
         }
       ],
       "colour": "#fff0c8",
-      "priority": 50
+      "priority": 50,
+      "radius_km": 30
     },
     {
       "id": 1003667,
@@ -929,7 +935,8 @@
         }
       ],
       "colour": "#ffe6c0",
-      "priority": 45
+      "priority": 45,
+      "radius_km": 2.5
     },
     {
       "id": 1003913,
