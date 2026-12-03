@@ -1,9 +1,8 @@
-# CONTEXT (session 30: T-083)
+# CONTEXT (session 30: T-080)
 - agent/STATE.md
 - agent/PLAN.md
-- docs/ROADMAP.md
-- scripts/nightly.sh
-- .github/workflows/nightly.yml
-- tests/docs.test.ts
-- NOTICE
-- README.md
+- docs/TESTBED.md
+- scripts/check-pages.sh
+- .github/workflows/pages.yml
+- vite.config.ts
+- src/core/share/og.ts

@@ -41,8 +41,8 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M8 release 1.0
 
-- [ ] T-080 P0 @phase8 slice: custom domain on Pages with HTTPS and redirect; needs-user: OI-2 domain bought and DNS access  req: VN-WEB-004  files: docs/TESTBED.md, scripts/check-pages.sh  test: bash scripts/check-pages.sh
-- [ ] NOW T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
+- [ ] NOW T-080 P0 @phase8 slice: custom domain on Pages with HTTPS and redirect; domain vastness.page bought by the user 2026-12-02 (OI-2 closed): registrar Cloudflare, nameservers leonidas/rose.ns.cloudflare.com, WHOIS redacted, expires 2027-12-02 (auto-renew is the user's); the user adds the DNS records in the Cloudflare dashboard as DNS only (grey cloud, not proxied) so GitHub can issue the certificate; give them the exact records; needs-user: the records entered  req: VN-WEB-004  files: docs/TESTBED.md, scripts/check-pages.sh  test: bash scripts/check-pages.sh
+- [ ] T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
 
 ### M9 expansion
 
