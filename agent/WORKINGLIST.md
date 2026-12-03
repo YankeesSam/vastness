@@ -30,3 +30,7 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-015 → VN-EXT-008..011, T-103..T-106 in Next kind:feature yes to USGS place names, Helioviewer real Sun, Minor Planet Center asteroid belt (kept optimized), SPICE spacecraft attitude (session 18 chat)
 - [x] W-016 → VN-EXT-012..015, T-107..T-110 in M9 kind:feature confirmed later milestone additions: Deep Space Network Now, NASA CDAWeb / HAPI, Exoplanet Archive, comets
 - [x] W-017 → PLAN Later "Revisit" (P2 notes) kind:note revisit later: NASA GIBS, NASA EPIC, SWPC aurora oval, JPL Sentry, Scout and Fireball, Gaia, NASA Image and Video Library, Launch Library 2
+- [ ] kind:feature better look for CMEs, flares and solar wind: right now they are just cones (session 31 chat)
+- [ ] kind:defect comets show as null images (session 31 chat)
+- [ ] kind:feature large moons in higher resolution with proper topography (session 31 chat)
+- [ ] kind:feature non-spherical moons (e.g. Phobos) drawn with their real shape, not spheres (session 31 chat)

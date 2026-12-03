@@ -13,7 +13,8 @@ const outA = join(tmp, "a");
 const outB = join(tmp, "b");
 const sh = (cmd: string, args: string[], env: Record<string, string> = {}): string =>
   execFileSync(cmd, args, { cwd: root, encoding: "utf8", env: { ...process.env, ...env } });
-const build = (out: string): string => sh("bash", ["scripts/nightly-build.sh", out], { VASTNESS_NIGHTLY_FAST: "1" });
+const build = (out: string): string =>
+  sh("bash", ["scripts/nightly-build.sh", out], { VASTNESS_NIGHTLY_FAST: "1", VASTNESS_RELEASE: "" });
 const zipList = (zip: string): string[] =>
   sh("unzip", ["-Z1", zip])
     .split("\n")
