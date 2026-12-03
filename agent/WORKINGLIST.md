@@ -41,3 +41,6 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-022 → VN-EXT-020, T-122 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): Gaia (ESA archive) stars with distances for a 3D neighbourhood beyond the bright stars, as a cut-down set
 - [x] W-023 → VN-EXT-021, T-123 in M9 kind:feature confirmed from W-017 revisit list (session 32 chat): NASA Image and Video Library mission images in the info panel
 - [x] W-028 → D-018, T-128 kind:defect any of the menu options (About Vastness etc) is not closeable after it opens; have to refresh the page (session 32 chat)
+- [ ] kind:feature zooming out, show the heliosphere (termination shock, heliopause, bow-shock region) and the Oort cloud as shells at their estimated sizes, so their scale reads against the planets and the Voyagers (session 38 chat)
+- [ ] kind:feature neighbouring stars named and labelled in the Gaia neighbourhood (Proxima and Alpha Centauri, Barnard's Star, Sirius, ...), with their distances (session 38 chat)
+- [ ] kind:feature the closest known black hole (Gaia BH1, about 480 pc / 1,560 ly) marked when zoomed far out; it lies past the current 65 pc camera limit, so the limit or scale would need to widen (session 38 chat)
