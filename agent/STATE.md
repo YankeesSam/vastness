@@ -1,15 +1,15 @@
 schema: 1
 project: vastness
-milestone: M8
-phase: 8
-status: running
-active_task_id: T-083
-active_task: "T-083 v1.0.0: tag, release notes, accuracy summary attached, licence final"
-next_skill: vastness-execute
+milestone: M7
+phase: 7
+status: ready
+active_task_id: T-076
+active_task: "T-076 browser matrix: Playwright Firefox and WebKit projects"
+next_skill: vastness-start
 session: 31
-updated: 2026-12-02T21:00:00-05:00
+updated: 2026-12-02T21:40:00-05:00
 branch: main
-last_commit: 981d9b4
+last_commit: f67031d
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

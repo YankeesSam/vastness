@@ -37,11 +37,11 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M7 accessibility, mobile and performance
 
-- [ ] T-076 P1 @phase7 slice: browser matrix: Playwright Firefox and WebKit projects  req: VN-GEN-011  files: playwright.config.ts  test: npm run e2e
+- [ ] NOW T-076 P1 @phase7 slice: browser matrix: Playwright Firefox and WebKit projects  req: VN-GEN-011  files: playwright.config.ts  test: npm run e2e
 
 ### M8 release 1.0
 
-- [ ] NOW T-083 P0 @phase8 slice: v1.0.0: tag, release notes, accuracy summary attached, licence final  req: VN-GEN-007, VN-EPH-008  files: CHANGELOG.md  test: bash scripts/nightly.sh
+(done, session 31: v1.0.0 released)
 
 ### M9 expansion
 
@@ -63,6 +63,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-083 v1.0.0 (VN-GEN-007, VN-EPH-008): CHANGELOG.md, package.json 1.0.0, .github/workflows/release.yml on v* tags builds with nightly-build.sh in release mode (VASTNESS_RELEASE: no -nightly suffix, ACCURACY.md from ephem:check, CHANGELOG in the docs zip), scripts/release-notes.mjs (CHANGELOG section + accuracy summary + table); https://github.com/YankeesSam/vastness/releases/tag/v1.0.0 at f67031d, Latest, sums checked; all 61 objects pass, closest Callisto 5.880 of 10 km; vitest 698; session 31
 - [x] T-080 custom domain (VN-WEB-004): https://vastness.page/ live on GitHub Pages (custom domain set through the API, domain verified at account level, Let's Encrypt certificate approved, HTTPS enforced); Pages builds with base /; SITE_URL (share cards) is https://vastness.page/; scripts/check-pages.sh probes the domain and checks yankeessam.github.io/vastness/, www and http each 301 to it; DNS at Cloudflare as DNS only (4 A, 4 AAAA, www CNAME, verification TXT); vitest 691, og e2e; session 30
 - [x] T-082 user guide (VN-DOC-004): docs/USER_GUIDE.md (1157 words: moving around, side panel, every layer, time, scale, info, sharing, accuracy, no-WebGL view, credits) shown in the app from the same file: src/app/help (guide.ts reads the Markdown subset into blocks rendered as elements, no HTML; relative links go to the repository docs; UserGuide lazy-loaded), "User guide" in the ⋮ menu; choosing a menu item now returns focus to the Menu button; tests/docs.test.ts checks the guide names every side panel section and layer; e2e/help.spec.ts; vitest 690, e2e 93/93; session 29
 - [x] T-109 CDAWeb HAPI (VN-EXT-013): tools/hapi (npm run hapi; choices in data/insitu.json; params in dataset order, 4-year requests, fill dropped, daily or 6-hour means to 3 figures) to public/insitu (Voyager 1 395 KB / 64 KB gz, Voyager 2 412 KB, Parker 175 KB; byte-identical offline rebuild); src/core/insitu (bins as UTC days, leap seconds kept out of the labels); InsituPanel "Measured on board": a single-hue plot per measurement around the time shown, value at now or under the pointer, events (termination shock, heliopause, Parker closest approach); e2e/insitu.spec.ts; vitest 683; session 28

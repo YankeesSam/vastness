@@ -1,31 +1,29 @@
 schema: 1
-from_session: 30
-to_session: 31
-completed: [T-080]
+from_session: 31
+to_session: 32
+completed: [T-083]
 failed: []
-next_task_id: T-083
-next_task: "T-083 v1.0.0: tag, release notes, accuracy summary attached, licence final"
-next_skill: vastness-execute
+next_task_id: T-076
+next_task: "T-076 browser matrix: Playwright Firefox and WebKit projects (tentative: the inbox has 4 new items first)"
+next_skill: vastness-start
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - docs/ROADMAP.md
-  - CHANGELOG.md (does not exist yet; T-083 creates it)
-  - scripts/nightly.sh
-  - .github/workflows/nightly.yml
+  - agent/WORKINGLIST.md
+  - playwright.config.ts
   - docs/TESTBED.md
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
-  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist
-tests: pass (vitest 691; e2e og.spec 1/1, full e2e not rerun (no src/app or src/scene change); typecheck, prettier clean; live smoke at https://vastness.page/ scene ready, no errors)
-commit: 981d9b4
+  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/stars.bin, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
+tests: pass (vitest 698; typecheck, prettier clean; ephem:check all 61 pass; no src change, e2e not rerun)
+commit: f67031d
 push: ok
 notes:
-  - T-080: https://vastness.page/ is live. Pages custom domain was set with `gh api -X PUT repos/YankeesSam/vastness/pages -f cname=vastness.page` (Actions deploys ignore a CNAME file, so none is committed); cert approved, https_enforced true. yankeessam.github.io/vastness/<path>, www and http all 301 to https://vastness.page/<path>.
-  - Cloudflare DNS records are DNS only (grey cloud) on purpose: proxying breaks GitHub's certificate issuance and adds a second cache in front of build.json and sw.js. The user knows why.
-  - Service worker: navigations are network-first, so returning visitors on the old github.io origin follow the 301; no worker change.
-  - check-pages.sh COMMIT expects the 12-character short sha (git rev-parse --short=12); with no argument it uses HEAD.
-  - T-083 tags v1.0.0 and publishes a release; confirm with the user before pushing the tag.
+  - v1.0.0 released: https://github.com/YankeesSam/vastness/releases/tag/v1.0.0 (Latest, not pre-release), tag at f67031d; assets ACCURACY.md, build.json, SHA256SUMS (checked), THIRD_PARTY_NOTICES.txt, web and docs zips; notes = CHANGELOG 1.0.0 section + accuracy summary + table. The user approved the tag in session 31.
+  - First release run (tag at df48ec9) failed: the job-level VASTNESS_RELEASE leaked into the nightly-build test; fixed in f67031d, tag moved there before any release existed.
+  - Next release: add a CHANGELOG section `## [X.Y.Z] - date`, bump package.json (and the lock), push tag vX.Y.Z; release.yml does the rest.
+  - Inbox has 4 new user items (session 31): CME/flare/solar wind look beyond cones, comets show null images (defect), higher-res moon topography, non-spherical moons (Phobos) with real shapes. Process them first; the comet defect may outrank T-076.
+  - D-014: elements.test.ts allocation check flaked once under full-suite load (D-012 pattern).
 open_defects_blocking: []
 optimizations_applied: []

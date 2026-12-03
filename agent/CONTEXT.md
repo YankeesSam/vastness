@@ -1,10 +1,7 @@
-# CONTEXT (T-083)
+# CONTEXT
 
-- scripts/nightly-build.sh
-- scripts/nightly.sh
-- .github/workflows/nightly.yml
-- tests/nightly-build.test.ts
-- tools/ephem/check.ts
-- NOTICE
-- package.json
-- CHANGELOG.md (new)
+- agent/STATE.md
+- agent/PLAN.md
+- agent/WORKINGLIST.md
+- playwright.config.ts
+- docs/TESTBED.md
