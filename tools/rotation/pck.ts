@@ -35,10 +35,12 @@ export function parseKernel(text: string): Map<string, number[]> {
     .slice(1)
     .map((s) => s.split(/\\begintext/)[0]!)
     .join("\n");
-  const re = /([A-Z0-9_]+)\s*=\s*\(([^)]*)\)/g;
+  // A list in parentheses, or one bare value (pck00011 writes BODY4_MAX_PHASE_DEGREE = 2; D-021).
+  const re = /([A-Z0-9_]+)\s*=\s*(?:\(([^)]*)\)|([^\s(]+))/g;
   for (let m = re.exec(data); m; m = re.exec(data)) {
-    if (m[2]!.includes("'")) continue; // strings
-    const v = m[2]!
+    const list = m[2] ?? m[3]!;
+    if (list.includes("'")) continue; // strings
+    const v = list
       .trim()
       .split(/[\s,]+/)
       .filter(Boolean)

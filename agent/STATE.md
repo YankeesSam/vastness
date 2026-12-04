@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: ready
+status: running
 active_task_id: T-137
 active_task: "T-137 settle D-021: Phobos, Deimos and four small moons against Horizons' sub-observer points (VN-SCN-009)"
 next_skill: vastness-start
-session: 41
-updated: 2026-12-03T23:30:00-05:00
+session: 42
+updated: 2026-12-03T23:45:00-05:00
 branch: main
 last_commit: 9af9f14
 push: ok

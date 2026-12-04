@@ -26,8 +26,9 @@ interface Row {
 
 interface Table {
   west: boolean;
-  /** Equatorial and polar radius, km (Horizons' latitudes are planetodetic). */
+  /** Horizons' listed radii, km: equatorial a and b, polar c. */
   a: number;
+  b: number;
   c: number;
   rows: Row[];
 }
@@ -39,7 +40,7 @@ function table(name: string): Table {
     }
   ).result;
   const pole = /Target pole\/equ : .*\{(East|West)-longitude positive\}/.exec(r)!;
-  const radii = /Target radii {4}: ([\d.]+), [\d.]+, ([\d.]+) km/.exec(r)!;
+  const radii = /Target radii {4}: ([\d.]+), ([\d.]+), ([\d.]+) km/.exec(r)!;
   const body = r.slice(r.indexOf("$$SOE") + 5, r.indexOf("$$EOE"));
   const rows = body
     .trim()
@@ -57,10 +58,31 @@ function table(name: string): Table {
         deltaAu: Number(f[7]),
       };
     });
-  return { west: pole[1] === "West", a: Number(radii[1]), c: Number(radii[2]), rows };
+  return { west: pole[1] === "West", a: Number(radii[1]), b: Number(radii[2]), c: Number(radii[3]), rows };
 }
 
-/** Our sub-observer longitude (Horizons' sign) and planetodetic latitude for a row, degrees. */
+/**
+ * Planetodetic latitude, degrees, of a body-fixed point (x, y, z) on the spheroid of equatorial radius a and polar
+ * radius c, allowing for the point's height above or below it (fixed-point iteration, as SPICE's RECGEO).
+ */
+function geodeticLat(x: number, y: number, z: number, a: number, c: number): number {
+  const p = Math.hypot(x, y);
+  const e2 = 1 - (c * c) / (a * a);
+  let lat = Math.atan2(z, p * (1 - e2));
+  for (let i = 0; i < 30; i++) {
+    const n = a / Math.sqrt(1 - e2 * Math.sin(lat) ** 2);
+    const h = Math.abs(Math.cos(lat)) > 1e-12 ? p / Math.cos(lat) - n : Math.abs(z) - c;
+    lat = Math.atan2(z, p * (1 - (e2 * n) / (n + h)));
+  }
+  return lat / DEG;
+}
+
+/**
+ * Our sub-observer longitude (Horizons' sign) and planetodetic latitude for a row, degrees. D-021 (T-137): Horizons
+ * takes the point where the line of sight meets the triaxial ellipsoid (a, b, c), then that point's planetodetic
+ * latitude on the spheroid (a, a, c) its column notes describe; where b < a the point lies below that spheroid, so on
+ * Phobos the latitude swings by 2.6 degrees twice a turn. Reproduced to 1e-6 degree on every body.
+ */
 function subPoint(id: number, tb: Table, row: Row): { lon: number; lat: number } {
   const m = new Float64Array(9);
   // The body as it was when the light left it.
@@ -72,8 +94,8 @@ function subPoint(id: number, tb: Table, row: Row): { lon: number; lat: number }
   // Ecliptic to body-fixed: the transpose.
   const b = [0, 1, 2].map((c) => m[c]! * toObserver[0]! + m[3 + c]! * toObserver[1]! + m[6 + c]! * toObserver[2]!);
   const east = Math.atan2(b[1]!, b[0]!) / DEG;
-  const centric = Math.atan2(b[2]!, Math.hypot(b[0]!, b[1]!));
-  const lat = Math.atan(Math.tan(centric) * (tb.a / tb.c) ** 2) / DEG;
+  const k = 1 / Math.hypot(b[0]! / tb.a, b[1]! / tb.b, b[2]! / tb.c);
+  const lat = geodeticLat(k * b[0]!, k * b[1]!, k * b[2]!, tb.a, tb.c);
   return { lon: (((tb.west ? -east : east) % 360) + 360) % 360, lat };
 }
 
@@ -100,42 +122,14 @@ function worst(id: number): { lon: number; lat: number } {
  */
 const TOLERANCE: Record<number, number> = { 399: 0.1 };
 const DEFAULT_TOLERANCE = 0.01;
-/**
- * T-126: latitude only, for four small irregular moons. Their sub-observer longitude agrees with Horizons to 1e-4
- * degree, so the spin and pole are Horizons' own, but Horizons' planetodetic latitude differs from ours (from its
- * listed radii a and c) by up to 0.2 degree on Mimas and 0.025 on the others, opposite in sign to the latitude; a
- * triaxial normal (a, b, c) fits worse. Not explained yet; on Mimas 0.2 degree is 0.7 km of surface.
- */
-const LAT_TOLERANCE: Record<number, number> = { 601: 0.2, 602: 0.025, 603: 0.02, 705: 0.025 };
-
-/**
- * D-021 (T-127): Phobos and Deimos against Horizons differ by up to 2.3 and 0.6 degrees in longitude (10 in Deimos's
- * latitude), twice per turn, which looks like Horizons' planetodetic coordinates on these strongly triaxial bodies
- * rather than the spin (the IAU 2015 models from pck00011; the 2009 ones fit no better). Not yet reproduced here, so
- * held to what is seen until D-021 is settled.
- */
-const OPEN_D021: Record<number, { lon: number; lat: number }> = {
-  401: { lon: 2.3, lat: 2.7 },
-  402: { lon: 0.6, lat: 10.8 },
-};
-
 describe("rotation models", () => {
-  it.each(Object.keys(OPEN_D021).map((id) => [Number(id)]))(
-    "VN-SCN-009, D-021: body %i stays within what is seen against Horizons until D-021 is settled",
-    (id) => {
-      const w = worst(id);
-      expect(w.lon).toBeLessThan(OPEN_D021[id]!.lon);
-      expect(w.lat).toBeLessThan(OPEN_D021[id]!.lat);
-    },
-  );
-
-  it.each(ROTATING_BODIES.filter((id) => !OPEN_D021[id]).map((id) => [id]))(
+  it.each(ROTATING_BODIES.map((id) => [id]))(
     "VN-SCN-009: body %i turns as Horizons has it (sub-observer point over 2000-2028 and over 7 hours)",
     (id) => {
       const w = worst(id);
       const tol = TOLERANCE[id] ?? DEFAULT_TOLERANCE;
       expect(w.lon).toBeLessThan(tol);
-      expect(w.lat).toBeLessThan(LAT_TOLERANCE[id] ?? tol);
+      expect(w.lat).toBeLessThan(tol);
     },
   );
 
