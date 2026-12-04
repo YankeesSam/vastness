@@ -26,7 +26,7 @@ push: ok
 notes:
   - Batch session (user asked for 3-6 related tasks, the Sun and space weather): T-160, T-145, T-125, one commit each.
   - T-160 (D-031): the Sun image is a sphere at 1.002 r whose shader maps each point into the image taken from Earth's direction at the image time, carried by the IAU Sun rotation; far side plain; the corona beyond the limb is no longer drawn. Canvas data-sun-face. VN-EXT-009 reworded (revision R).
-  - T-145: SDO/HMI continuum (Helioviewer source 18) for the same 80 dates, hmi-*.png; both views 8.7 MB of the 9 MB budget (MAX_TOTAL_BYTES), so T-162 must not add images there. Panel radio "Extreme ultraviolet / Visible light" (store sunView, not in the URL).
+  - T-145: SDO/HMI continuum (Helioviewer source 18) for the same 80 dates, hmi-*.png; both views 8.7 MB; MAX_TOTAL_BYTES raised 9 -> 24 MB at the user's word (it was an arbitrary guard, not a requirement). Panel radio "Extreme ultraviolet / Visible light" (store sunView, not in the URL).
   - T-125: CME clouds are one point draw and the wind another; Gannon storm 20 draws at high tier. The Gannon visual baseline still passed, no snapshot update.
   - T-162: the NOAA warehouse answers on FTP only (https hung): tools/net needs an FTP path. SILSO is CC BY-NC; NOAA's DSD files carry the SESC sunspot number.
 open_defects_blocking: []

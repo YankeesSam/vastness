@@ -22,9 +22,13 @@ export const VIEWS: Record<SunView, { layer: string; sourceId: number; prefix: s
 };
 export const SERIES_FROM = "2010-07-01";
 export const STORM_KP = 8;
-/** Download budget: per image and for all of them (one loads at a time, only when the Sun is drawn large). */
+/**
+ * Size guards, per image and for all of them. Not a requirement: users load one image at a time, only when the Sun
+ * is drawn large, so the initial download (VN-PRF-004) is untouched; the total only keeps the repository and the
+ * Pages site (about 1 GB each) in check. Raised from 9 MB to 24 MB in session 51 (user) for both views and more dates.
+ */
 export const MAX_IMAGE_BYTES = 120_000;
-export const MAX_TOTAL_BYTES = 9_000_000;
+export const MAX_TOTAL_BYTES = 24_000_000;
 
 export interface SunImage {
   file: string;
