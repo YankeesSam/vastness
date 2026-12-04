@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openLayers } from "./layers";
 import { presetCamera, PRESETS } from "../src/core/camera/presets";
 
 // T-066 (VN-SCN-005, VN-SCN-006, VN-SCN-007): visual regression baselines at a fixed time, in SwiftShader, for the
@@ -81,16 +82,16 @@ test.describe("visual baselines", () => {
     ).toMatchSnapshot("gannon-storm-2024.png", { maxDiffPixelRatio: 0.002 });
   });
 
-  test("VN-SCN-007: the stars layer can be turned off from the side panel", async ({ page }) => {
+  test("VN-SCN-007: the stars layer can be turned off from the Layers popover", async ({ page }) => {
     await page.goto(`./?t=${T}&cam=10,1.2e7,0,15&still=1&layers=bodies,stars`);
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-stars", STAR_COUNT, { timeout: 20_000 });
-    const box = page.getByRole("region", { name: "Layers" }).getByRole("checkbox", { name: "Stars" });
+    const box = (await openLayers(page)).getByRole("checkbox", { name: "Stars" });
     await expect(box).toBeChecked();
     await box.uncheck();
     await expect(box).not.toBeChecked();
     await expect(
-      page.getByRole("region", { name: "Sky" }).getByRole("slider", { name: "Star brightness" }),
+      (await openLayers(page, "Sky and quality")).getByRole("slider", { name: "Star brightness" }),
     ).toBeVisible();
   });
 });

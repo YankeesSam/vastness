@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-055 (VN-SCL-001, VN-SCL-002, VN-SCL-003): switching between true and exaggerated scale in the real scene.
 
@@ -73,7 +74,7 @@ test.describe("scale modes", () => {
     await expect(canvas).toHaveAttribute("data-scale-amount", "1.00");
     await expect(page.getByRole("combobox", { name: "Scale mode" })).toHaveValue("exaggerated");
     await expect(canvas).toHaveAttribute("data-labels", /Earth/);
-    const layers = page.getByRole("region", { name: "Layers" });
+    const layers = await openLayers(page);
     await layers.getByRole("checkbox", { name: "Markers" }).uncheck();
     await layers.getByRole("checkbox", { name: "Labels" }).uncheck();
     await expect(canvas).toHaveAttribute("data-labels", "");

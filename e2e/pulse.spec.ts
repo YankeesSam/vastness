@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-058 (VN-SCL-007): the light-speed pulse in the real scene.
 
@@ -8,7 +9,7 @@ test.describe("light-speed pulse", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-pulse", "");
-    const region = page.getByRole("region", { name: "Light pulse" });
+    const region = (await openLayers(page, "Sky and quality")).getByRole("region", { name: "Light pulse" });
     await region.getByRole("button", { name: "From the Sun" }).click();
     // paused: the pulse has not left yet (radius 0 draws nothing)
     await expect(canvas).toHaveAttribute("data-pulse", "");

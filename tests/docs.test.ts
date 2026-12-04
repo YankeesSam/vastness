@@ -204,12 +204,17 @@ describe("user guide (T-082)", () => {
   it("VN-DOC-004: the guide covers every side panel section and every layer the app offers", () => {
     // the side panel's sections and, since T-151, the inspector's tabs
     const tabs = [...read("src/app/inspector/Inspector.tsx").matchAll(/<section aria-label="([^"]+)">/g)];
-    const sections = [...shell.matchAll(/<Section title="([^"]+)">/g), ...tabs].map((m) => m[1]!.trim());
-    expect(sections.length).toBeGreaterThanOrEqual(11);
+    // and, since T-152, the Layers popover's sections and groups
+    const popover = read("src/app/shell/LayersButton.tsx") + read("src/app/scale/ScaleControls.tsx");
+    const sections = [
+      ...shell.matchAll(/<Section title="([^"]+)">/g),
+      ...tabs,
+      ...popover.matchAll(/<Section title="([^"]+)">/g),
+      ...popover.matchAll(/^\s+\["(\w+)", \[/gm),
+    ].map((m) => m[1]!.trim());
+    expect(sections.length).toBeGreaterThanOrEqual(13);
     for (const s of sections) expect(guide, s).toContain(s);
-    const layers = [...read("src/app/scale/ScaleControls.tsx").matchAll(/^\s+\["\w+", "([^"]+)"\],$/gm)].map(
-      (m) => m[1]!,
-    );
+    const layers = [...read("src/app/scale/ScaleControls.tsx").matchAll(/^\s+\w+: "([^"]+)",$/gm)].map((m) => m[1]!);
     expect(layers.length).toBeGreaterThanOrEqual(10);
     for (const l of layers) expect(guide, l).toContain(l);
   });

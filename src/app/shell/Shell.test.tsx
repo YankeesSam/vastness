@@ -17,6 +17,15 @@ vi.mock("../device", () => ({
 }));
 
 beforeEach(() => localStorage.clear());
+
+/** T-152: opens the Layers popover at a tab ("Layers" or "Sky and quality"). */
+function openLayers(tab: "Layers" | "Sky and quality" = "Layers"): HTMLElement {
+  if (!screen.queryByRole("dialog", { name: "Layers" }))
+    fireEvent.click(screen.getByRole("button", { name: "Layers" }));
+  const dialog = screen.getByRole("dialog", { name: "Layers" });
+  fireEvent.click(within(dialog).getByRole("tab", { name: tab }));
+  return dialog;
+}
 afterEach(() => cleanup());
 
 describe("app shell", () => {
@@ -156,7 +165,7 @@ describe("app shell", () => {
     fireEvent.change(select, { target: { value: "true" } });
     expect(screen.queryByRole("note")).toBeNull();
     // VN-SCL-001: markers and labels can be turned off so the emptiness shows
-    const layers = screen.getByRole("region", { name: "Layers" });
+    const layers = openLayers();
     for (const name of ["Markers", "Labels"]) {
       const box = within(layers).getByRole("checkbox", { name });
       expect((box as HTMLInputElement).checked).toBe(true);
@@ -171,6 +180,7 @@ describe("app shell", () => {
 
   it("VN-SCL-007: the light pulse starts now, says how far it has gone, and stops", () => {
     render(<App />);
+    openLayers("Sky and quality");
     const region = screen.getByRole("region", { name: "Light pulse" });
     act(() => viewStore.getState().setPaused(true));
     const t0 = viewStore.getState().t;
@@ -356,6 +366,54 @@ describe("inspector (T-151)", () => {
   });
 });
 
+describe("layers popover (T-152)", () => {
+  it("VN-UI-003, VN-SCL-001: a Layers button opens a dialog: layer switches in four groups, then sky and quality", () => {
+    render(<App />);
+    const side = screen.getByRole("complementary", { name: /side panel/i });
+    for (const gone of ["Layers", "Sky", "Quality", "Light pulse", "Trails"])
+      expect(within(side).queryByRole("region", { name: gone })).toBeNull();
+    const button = screen.getByRole("button", { name: "Layers" });
+    expect(button.closest("header")).toBeTruthy();
+    const dialog = openLayers();
+    const groups = within(dialog)
+      .getAllByRole("group")
+      .map((g) => g.querySelector("legend")?.textContent);
+    expect(groups).toEqual(["Draw", "Objects", "Surfaces", "Data"]);
+    const inGroup = (g: string) =>
+      within(within(dialog).getByRole("group", { name: g }))
+        .getAllByRole("checkbox")
+        .map((c) => c.closest("label")?.textContent?.trim());
+    expect(inGroup("Draw")).toContain("Orbits");
+    expect(inGroup("Objects")).toContain("Dwarf planets");
+    expect(inGroup("Surfaces")).toContain("Surface names");
+    expect(inGroup("Data")).toContain("Heliosphere and Oort cloud");
+    // the trail range sits with the trails switch
+    expect(
+      within(within(dialog).getByRole("group", { name: "Draw" })).getByRole("combobox", { name: "Trail range" }),
+    ).toBeTruthy();
+    // every layer is in exactly one group
+    const all = within(dialog).getAllByRole("checkbox").length;
+    expect(all).toBe(Object.keys(viewStore.getState().layers).length);
+
+    openLayers("Sky and quality");
+    const slider = within(dialog).getByRole("slider", { name: "Star brightness" });
+    // sliders show their value
+    expect(slider.closest("label")?.querySelector("output")?.textContent).toBe(String(viewStore.getState().sky.stars));
+    expect(within(dialog).getByRole("combobox", { name: "Quality" })).toBeTruthy();
+    expect(within(dialog).getByRole("region", { name: "Light pulse" })).toBeTruthy();
+  });
+
+  it("VN-UI-003: a layer switched in the popover changes the view store; the URL layer state is unchanged in form", () => {
+    render(<App />);
+    const dialog = openLayers();
+    const box = within(dialog).getByRole("checkbox", { name: "Dwarf planets" }) as HTMLInputElement;
+    const was = box.checked;
+    fireEvent.click(box);
+    expect(viewStore.getState().layers.dwarfs).toBe(!was);
+    act(() => viewStore.getState().setLayer("dwarfs", was));
+  });
+});
+
 describe("search (T-156, D-028)", () => {
   it("VN-CAT-003: each query change scrolls the object list into view", () => {
     const scroll = vi.fn();
@@ -415,6 +473,7 @@ describe("preferences across a reload", () => {
   it("VN-GEN-008, VN-UI-003: time zone and sky settings are remembered and Reset clears them", () => {
     const first = render(<App />);
     fireEvent.change(screen.getByRole("combobox", { name: "Time zone" }), { target: { value: "local" } });
+    openLayers("Sky and quality");
     fireEvent.change(screen.getByRole("slider", { name: /star brightness/i }), { target: { value: "0.3" } });
     expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ zone: "local", sky: { stars: 0.3 } });
     first.unmount();
@@ -432,6 +491,7 @@ describe("preferences across a reload", () => {
 
   it("VN-PRF-003, VN-UI-003: quality is auto (the device's tier) until a tier is chosen, and the choice is kept", () => {
     render(<App />);
+    openLayers("Sky and quality");
     const q = screen.getByRole("combobox", { name: "Quality" });
     expect(q).toHaveProperty("value", "auto");
     expect(within(q).getByRole("option", { name: "Auto (High)" })).toBeTruthy();

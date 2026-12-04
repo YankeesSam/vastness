@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-062 (VN-SCN-006, VN-PRF-002) and T-098 (VN-SCN-009): surface maps load only for bodies drawn large, turned by
 // their rotation models; with the layer off, bodies stay plain spheres.
@@ -32,7 +33,7 @@ test.describe("surface textures", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-surfaces", /499/, { timeout: 15_000 });
     await page.screenshot({ path: test.info().outputPath("mars-textured.png") });
-    const layers = page.getByRole("region", { name: "Layers" });
+    const layers = await openLayers(page);
     await layers.getByRole("checkbox", { name: "Surface textures" }).uncheck();
     await expect(canvas).toHaveAttribute("data-surfaces", "");
   });
@@ -45,7 +46,7 @@ test("VN-SCN-006, T-111: the Topography layer drapes elevation colours on Mars w
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-surfaces", /499/, { timeout: 20_000 });
   await expect(canvas).toHaveAttribute("data-topography", "");
-  const layers = page.getByRole("region", { name: "Layers" });
+  const layers = await openLayers(page);
   await layers.getByRole("checkbox", { name: /^Topography/ }).check();
   await expect(canvas).toHaveAttribute("data-topography", "499", { timeout: 15_000 });
   await expect(canvas).not.toHaveAttribute("data-surfaces", /499/);

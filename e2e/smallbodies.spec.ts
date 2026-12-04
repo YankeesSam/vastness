@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-105 (VN-EXT-010, VN-PRF-002): the small-body cloud: off by default and not downloaded; on, one draw call more, the
 // tier's count, and a note that it is not Horizons data.
@@ -20,10 +21,7 @@ test("VN-EXT-010, VN-PRF-002: the asteroid belt is one draw call, labelled, and 
   expect(got).toEqual([]);
   const calls = async () => Number(await canvas.getAttribute("data-draw-calls"));
   const before = await calls();
-  await page
-    .getByRole("region", { name: "Layers" })
-    .getByRole("checkbox", { name: /Asteroids/ })
-    .check();
+  await (await openLayers(page)).getByRole("checkbox", { name: /Asteroids/ }).check();
   await expect(canvas).toHaveAttribute("data-small-body-count", "50000", { timeout: 20_000 });
   await expect.poll(calls).toBe(before + 1);
   await expect(page.getByRole("note", { name: "Small bodies" })).toContainText("not Horizons positions");

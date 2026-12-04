@@ -16,15 +16,18 @@ export function SkyControls({ className }: { className?: string | undefined }) {
       {SLIDERS.map((s) => (
         <li key={s.key}>
           <label>
-            {s.label}{" "}
+            <span>{s.label}</span>{" "}
             <input
               type="range"
+              aria-label={s.label}
               min={s.min}
               max={s.max}
               step={s.step}
               value={sky[s.key]}
               onChange={(e) => viewStore.getState().setSky({ [s.key]: Number(e.target.value) })}
-            />
+            />{" "}
+            {/* T-152: the value beside its slider */}
+            <output>{sky[s.key]}</output>
           </label>
         </li>
       ))}

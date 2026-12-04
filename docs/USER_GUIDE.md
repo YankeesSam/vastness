@@ -17,11 +17,12 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 
 - **Views**: ready-made viewpoints: Whole system, Inner planets, Outer planets, Heliopause (Voyagers), Earth and Moon.
 - **Objects**: the Sun, planets and Moon from the Sun outwards, then spacecraft, moons, dwarf planets and comets. The search box in the top bar filters this list.
-- **Layers**: switch parts of the view on and off (listed below).
+
+The **Layers** button in the top bar opens two tabs. **Layers** switches parts of the view on and off (listed below), grouped as Draw, Objects, Surfaces and Data; under Trails, how far back and ahead spacecraft trails reach. **Sky and quality** holds:
+
 - **Sky**: star brightness and the Sun's glow.
 - **Quality**: Auto picks a level for your device; choose low, medium or high yourself if the view is slow or you want more detail.
 - **Light pulse**: send a shell of light from the Sun or from Earth and watch it cross the system at its true speed. The read-out says how far it has gone; Voyager 1 is about a light-day away.
-- **Trails**: how far back and ahead spacecraft trails reach, up to their whole mission.
 
 ## Layers
 

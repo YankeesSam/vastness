@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-069 (VN-ACC-003): the DOM interface meets WCAG 2.2 AA (axe-core) in every theme and with large text.
 
@@ -27,6 +28,18 @@ test.describe("accessibility", () => {
   }) => {
     await page.getByRole("button", { name: "Mars", exact: true }).click();
     await audit(page);
+  });
+
+  test("VN-ACC-003, VN-UI-003: the Layers popover passes axe on both tabs, and Escape returns to its button", async ({
+    page,
+  }) => {
+    await openLayers(page);
+    await audit(page);
+    await openLayers(page, "Sky and quality");
+    await audit(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Layers" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Layers", exact: true })).toBeFocused();
   });
 
   test("VN-ACC-003: light and high-contrast themes and large text also pass axe", async ({ page }) => {

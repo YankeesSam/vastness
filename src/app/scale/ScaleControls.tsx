@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { CLASS_FACTOR, MAJOR_MOON_FACTOR, type ScaleMode } from "../../core/scale/mapping";
 import { DRAWN_BODIES, SCALE_TABLE } from "../../scene/bodies/positions";
 import type { Layer } from "../store/view";
@@ -41,45 +42,70 @@ export function ScaleNote({ className }: { className?: string | undefined }) {
   );
 }
 
-const LAYERS: readonly [Layer, string][] = [
-  ["bodies", "Bodies"],
-  ["textures", "Surface textures"],
-  ["markers", "Markers"],
-  ["labels", "Labels"],
-  ["orbits", "Orbits"],
-  ["trails", "Trails"],
-  ["callouts", "Distances to the Sun and Earth"],
-  ["stars", "Stars"],
-  ["spaceweather", "Space weather (CMEs, flares, solar wind)"],
-  ["comets", "Comets and their tails"],
-  ["dwarfs", "Dwarf planets"],
-  ["smallbodies", "Asteroids and Kuiper belt (approximate)"],
-  ["moons", "Major moons"],
-  ["names", "Surface names"],
-  ["topography", "Topography (elevation colours)"],
-  ["dsn", "Deep Space Network (snapshot)"],
-  ["hazard", "Impact hazard (Sentry, Scout, fireballs)"],
-  ["heliosphere", "Heliosphere and Oort cloud"],
-  ["exoplanets", "Exoplanet hosts"],
+const NAMES: Record<Layer, string> = {
+  bodies: "Bodies",
+  textures: "Surface textures",
+  markers: "Markers",
+  labels: "Labels",
+  orbits: "Orbits",
+  trails: "Trails",
+  callouts: "Distances to the Sun and Earth",
+  stars: "Stars",
+  spaceweather: "Space weather (CMEs, flares, solar wind)",
+  comets: "Comets and their tails",
+  dwarfs: "Dwarf planets",
+  smallbodies: "Asteroids and Kuiper belt (approximate)",
+  moons: "Major moons",
+  names: "Surface names",
+  topography: "Topography (elevation colours)",
+  dsn: "Deep Space Network (snapshot)",
+  hazard: "Impact hazard (Sentry, Scout, fireballs)",
+  heliosphere: "Heliosphere and Oort cloud",
+  exoplanets: "Exoplanet hosts",
+};
+
+/** VN-UI-003 (T-152): the layers in the groups the Layers popover shows them in; each layer in exactly one. */
+export const LAYER_GROUPS: readonly (readonly [string, readonly Layer[]])[] = [
+  ["Draw", ["bodies", "textures", "markers", "labels", "orbits", "trails", "callouts", "stars"]],
+  ["Objects", ["moons", "dwarfs", "comets", "smallbodies", "exoplanets"]],
+  ["Surfaces", ["topography", "names"]],
+  ["Data", ["spaceweather", "dsn", "hazard", "heliosphere"]],
 ];
 
-/** VN-SCL-001, VN-SCN-003: each layer can be turned off. */
-export function LayerSwitches({ className }: { className?: string | undefined }) {
+/**
+ * VN-SCL-001, VN-SCN-003: each layer can be turned off; grouped in fieldsets (T-152). `after` puts extra controls
+ * under a layer's switch (the trail range under Trails).
+ */
+export function LayerGroups({
+  className,
+  after,
+}: {
+  className?: string | undefined;
+  after?: Partial<Record<Layer, ReactNode>> | undefined;
+}) {
   const layers = useView((s) => s.layers);
   return (
-    <ul className={className}>
-      {LAYERS.map(([layer, name]) => (
-        <li key={layer}>
-          <label>
-            <input
-              type="checkbox"
-              checked={layers[layer]}
-              onChange={(e) => viewStore.getState().setLayer(layer, e.target.checked)}
-            />{" "}
-            {name}
-          </label>
-        </li>
+    <>
+      {LAYER_GROUPS.map(([legend, group]) => (
+        <fieldset key={legend} className={className}>
+          <legend>{legend}</legend>
+          <ul>
+            {group.map((layer) => (
+              <li key={layer}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={layers[layer]}
+                    onChange={(e) => viewStore.getState().setLayer(layer, e.target.checked)}
+                  />
+                  <span>{NAMES[layer]}</span>
+                </label>
+                {after?.[layer]}
+              </li>
+            ))}
+          </ul>
+        </fieldset>
       ))}
-    </ul>
+    </>
   );
 }

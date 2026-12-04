@@ -1,7 +1,6 @@
 import { lazy, type RefObject, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { PRESETS, presetCamera } from "../../core/camera/presets";
-import { TRAIL_RANGES_DAYS, TRAIL_WHOLE } from "../../core/trails/sample";
 import { DRAWN_BODIES } from "../../scene/bodies/positions";
 import { CATALOG } from "../catalog";
 import { OBJECT_LIST_ID, OBJECT_SEARCH_ID, ObjectList, ObjectSearch } from "../objects/ObjectList";
@@ -13,17 +12,15 @@ import { About } from "../about/About";
 import { LoadingIndicator } from "../assets/LoadingIndicator";
 import { Inspector } from "../inspector/Inspector";
 import { setViewInsets } from "../../scene/camera/insets";
-import { PulseControl } from "../scale/PulseControl";
 import { ScaleBar } from "../scale/ScaleBar";
 import { SmallBodyNote } from "../scale/SmallBodyNote";
 import { TopoLegend } from "../scale/TopoLegend";
-import { LayerSwitches, ScaleNote, ScaleSelect } from "../scale/ScaleControls";
+import { ScaleNote, ScaleSelect } from "../scale/ScaleControls";
+import { LayersButton } from "./LayersButton";
 import { Share } from "../share/Share";
-import { SkyControls } from "../sky/SkyControls";
 import { chooseTier } from "../../core/quality";
 import { getDevice } from "../device";
 import { Fallback } from "../fallback/Fallback";
-import { QualitySelect } from "../settings/QualitySelect";
 import { bindQualityPrefs, bindSkyPrefs, createPrefsStore, type Prefs } from "../settings/prefs";
 import { StatsOverlay } from "../stats/StatsOverlay";
 import { useView, viewStore } from "../store/view";
@@ -50,34 +47,10 @@ const FALLBACK_OBJECTS = [
   ...CATALOG.objects.filter((o) => !(OBJECT_ORDER as readonly number[]).includes(o.id)),
 ];
 
-const rangeLabel = (d: number): string =>
-  d === TRAIL_WHOLE ? "Whole coverage" : d >= 365 ? `${d / 365} year${d === 365 ? "" : "s"}` : `${d} days`;
-
 /** VN-CAT-003, VN-CAM-002: choosing an object selects it and flies the camera there. */
 function chooseObject(id: number): void {
   viewStore.getState().select(id);
   viewStore.getState().setTarget(id);
-}
-
-/** VN-CAT-004: how far back and ahead spacecraft trails reach. */
-function TrailRangeSelect() {
-  const days = useView((s) => s.trailDays);
-  return (
-    <label>
-      Back and ahead{" "}
-      <select
-        aria-label="Trail range"
-        value={String(days)}
-        onChange={(e) => viewStore.getState().setTrailDays(Number(e.target.value))}
-      >
-        {TRAIL_RANGES_DAYS.map((d) => (
-          <option key={d} value={String(d)}>
-            {rangeLabel(d)}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
 }
 
 /** VN-PRF-005: the width under which panels become bottom sheets. */
@@ -249,6 +222,11 @@ export function Shell() {
           onChoose={chooseObject}
         />
         <ScaleSelect className={styles.scale} />
+        <LayersButton
+          quality={prefs.quality}
+          autoTier={autoTier}
+          onQuality={(quality) => update({ ...prefs, quality })}
+        />
         {webgl2 && (
           <button type="button" aria-pressed={tourOpen} onClick={() => setTourOpen(true)}>
             How vast is it?
@@ -342,25 +320,6 @@ export function Shell() {
             selection={selection}
             onChoose={chooseObject}
           />
-        </Section>
-        <Section title="Layers">
-          <LayerSwitches className={styles.objects} />
-        </Section>
-        <Section title="Sky">
-          <SkyControls className={styles.objects} />
-        </Section>
-        <Section title="Quality">
-          <QualitySelect
-            value={prefs.quality}
-            autoTier={autoTier}
-            onChange={(quality) => update({ ...prefs, quality })}
-          />
-        </Section>
-        <Section title="Light pulse">
-          <PulseControl />
-        </Section>
-        <Section title="Trails">
-          <TrailRangeSelect />
         </Section>
       </aside>
 

@@ -9,14 +9,14 @@ test("VN-SCL-006: the tour steps by keyboard and Escape puts the view back", asy
   await page.getByRole("button", { name: "How vast is it?" }).click();
   const tour = page.getByRole("dialog", { name: /how vast is it/i });
   await expect(tour).toContainText("1 of 8");
-  const pulse = page.getByRole("region", { name: "Light pulse" });
-  await expect(pulse.getByRole("button", { name: "Stop" })).toBeVisible();
+  // the tour starts a light pulse from the Sun (its controls are in the Layers popover since T-152)
+  await expect(canvas).not.toHaveAttribute("data-pulse", "");
   await expect(tour.getByRole("button", { name: "Next" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(tour).toContainText("2 of 8");
   await page.keyboard.press("Escape");
   await expect(tour).toHaveCount(0);
-  await expect(pulse.getByRole("button", { name: "Stop" })).toHaveCount(0);
+  await expect(canvas).toHaveAttribute("data-pulse", "");
 });
 
 // T-143 (VN-SCL-006, VN-EXT-026): on out past the heliopause and the Oort cloud to Proxima Centauri, with the

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-057 (VN-SCL-005): distance callouts from the selection to the Sun and Earth in the real scene.
 
@@ -21,10 +22,7 @@ test.describe("distance callouts", () => {
     await expect(labels.getByText(/^Sun: /)).toBeVisible();
     await expect(labels.getByText(/^Earth: /)).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("callouts-mars.png") });
-    await page
-      .getByRole("region", { name: "Layers" })
-      .getByRole("checkbox", { name: /Distances/ })
-      .uncheck();
+    await (await openLayers(page)).getByRole("checkbox", { name: /Distances/ }).uncheck();
     await expect(canvas).toHaveAttribute("data-callouts", "");
     await expect(labels.getByText(/^Sun: /)).toBeHidden();
   });
