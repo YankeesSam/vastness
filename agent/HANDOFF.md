@@ -19,7 +19,7 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, testdata, .cache, dist, nightly, release
 tests: "pass (vitest 760 incl. 5 new, all pass; 1 unhandled worker RPC timeout also at HEAD before this session, D-020; e2e full run 110 passed 1 failed (share VN-WEB-002 data-scene-ready timeout under load, D-008), passes alone; typecheck, prettier clean)"
-commit: COMMIT
+commit: 902c51b
 push: ok
 notes:
   - User asked for 3-6 related tasks: the in-situ trio T-115 (Pioneer 10, 11), T-116 (Cassini, New Horizons), T-117 (more HAPI servers). T-123 stays NOW.
