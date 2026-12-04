@@ -22,3 +22,53 @@
   min-width: 6.5rem;
   color: var(--muted);
 }
+
+/* T-154 (VN-PRF-005): the phone layout, two rows */
+.compact {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.timeWrap {
+  min-width: 0;
+}
+
+.timeButton {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.compact .label {
+  min-width: 0;
+}
+
+.compact .controls {
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+}
+
+.compact .controls select {
+  min-width: 0;
+  flex: 1 1 5rem;
+}
+
+.compact .state {
+  min-width: 0;
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}

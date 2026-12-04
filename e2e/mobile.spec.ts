@@ -145,6 +145,109 @@ test("VN-PRF-005: a tap on Earth selects it", async ({ page }) => {
   // T-151: the inspector is the sheet's first content
   const inspector = page.locator("#side-panel").getByRole("complementary", { name: "Inspector" });
   await expect(inspector.getByRole("heading", { name: "Earth" })).toBeVisible();
-  const first = await page.locator("#side-panel > *").first().getAttribute("aria-label");
+  // T-154: after the sheet's drag handle
+  const first = await page.locator("#side-panel > :not(button)").first().getAttribute("aria-label");
   expect(first).toBe("Inspector");
+});
+
+// T-154 (VN-PRF-005, VN-UI-001): the phone layout. One-row top bar, two-row time bar, a bottom sheet with snap points.
+
+/** Every rect inside the 390 px wide viewport (the fixed shell hides document scrollWidth, D-026). */
+async function inside(page: Page, names: string[], scope = page.locator("body")) {
+  for (const name of names) {
+    const b = (await scope.getByRole("button", { name, exact: true }).boundingBox())!;
+    expect(b, name).not.toBeNull();
+    expect(b.x, name).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width, name).toBeLessThanOrEqual(390);
+  }
+}
+
+test("T-154 VN-PRF-005: the bars take under 20% of the screen; the search icon opens the search", async ({ page }) => {
+  await open(page);
+  const top = (await page.locator("header").boundingBox())!;
+  const bottom = (await page.locator("footer").boundingBox())!;
+  expect(top.height + bottom.height).toBeLessThan(0.2 * 844);
+  expect(top.height).toBeLessThan(56); // one row
+  await inside(page, ["Side panel", "Search", "Layers", "Menu"], page.locator("header"));
+  const box = page.getByRole("combobox", { name: "Search objects" });
+  await expect(box).toBeHidden();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(box).toBeFocused();
+  await box.fill("mars");
+  await box.press("Enter");
+  await expect(page.locator("canvas")).toHaveAttribute("data-follow", "499", { timeout: 8000 });
+  await expect(box).toBeHidden(); // closed after the choice
+  // Tour and Share live in ⋮
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("menu", { name: "Menu" });
+  await expect(menu.getByRole("menuitem", { name: "How vast is it?" })).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Share" })).toBeVisible();
+});
+
+test("T-154 VN-PRF-005: the time bar's two rows: the time opens a picker with Now beside it; playback and rate", async ({
+  page,
+}) => {
+  await open(page);
+  const bar = page.locator("footer");
+  const time = bar.getByRole("button", { name: /^Change time/ });
+  await time.click();
+  const picker = page.getByRole("dialog", { name: "Date and time" });
+  await expect(picker.getByLabel("Date and time")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(picker).toHaveCount(0);
+  const rows = new Set<number>();
+  for (const name of ["Reverse", "Slower", "Play", "Faster", "Now"]) {
+    const b = (await bar.getByRole("button", { name, exact: true }).boundingBox())!;
+    rows.add(Math.round(b.y / 10));
+  }
+  rows.add(Math.round((await time.boundingBox())!.y / 10));
+  expect(rows.size).toBe(2);
+});
+
+test("T-154 (D-026) VN-PRF-005, VN-ACC-003: with large text Now, every playback control and the scale bar are on screen", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("vastness.prefs", JSON.stringify({ welcomed: true, largeText: true })),
+  );
+  await open(page);
+  await expect(page.locator("html")).toHaveAttribute("data-text", "large");
+  await inside(page, ["Reverse", "Slower", "Play", "Faster", "Now"], page.locator("footer"));
+  const rate = (await page.getByRole("combobox", { name: "Rate" }).boundingBox())!;
+  expect(rate.x + rate.width).toBeLessThanOrEqual(390);
+  const scale = (await page.getByRole("figure", { name: "Scale" }).boundingBox())!;
+  expect(scale.x).toBeGreaterThanOrEqual(0);
+  expect(scale.x + scale.width).toBeLessThanOrEqual(390);
+  await inside(page, ["Side panel", "Search", "Layers", "Menu"], page.locator("header"));
+});
+
+test("T-154 VN-PRF-005: the sheet has a drag handle with peek, half and full snaps, and drops to peek after a choice", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("button", { name: "Side panel" }).click();
+  const panel = page.locator("#side-panel");
+  await expect(panel).toHaveAttribute("data-snap", "half");
+  const handle = panel.getByRole("button", { name: "Sheet size" });
+  await handle.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(panel).toHaveAttribute("data-snap", "full");
+  const full = (await panel.boundingBox())!.height;
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect(panel).toHaveAttribute("data-snap", "peek");
+  expect((await panel.boundingBox())!.height).toBeLessThan(full / 3);
+  // a drag up from peek ends at full
+  const h = (await handle.boundingBox())!;
+  const cdp = await page.context().newCDPSession(page);
+  const x = h.x + h.width / 2;
+  await gesture(cdp, [{ x, y: h.y + h.height / 2 }], [{ x, y: 120 }], 10);
+  await expect(panel).toHaveAttribute("data-snap", "full");
+  // choosing an object drops it to peek, so the target shows above it
+  await panel.getByRole("button", { name: "Mars", exact: true }).click();
+  await expect(panel).toHaveAttribute("data-snap", "peek");
+  await expect(page.locator("canvas")).toHaveAttribute("data-follow", "499", { timeout: 8000 });
+  const sheetTop = (await panel.boundingBox())!.y;
+  const [, sy] = ((await page.locator("canvas").getAttribute("data-view-shift")) ?? "0,0").split(",").map(Number);
+  expect(844 / 2 + sy!).toBeLessThan(sheetTop); // the target is centred above the sheet
 });

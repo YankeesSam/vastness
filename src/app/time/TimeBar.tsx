@@ -3,6 +3,7 @@ import { useStore } from "zustand";
 import type { StoreApi } from "zustand/vanilla";
 import { PLANET_COVERAGE, rateIndex, rateLabel, RATE_LADDER } from "../../core/time/clock";
 import { viewStore, type ViewState } from "../store/view";
+import { Popover } from "../ui/Popover";
 import styles from "./TimeBar.module.css";
 import { browserOffset, formatTimeLabel, inputValue, tdbFromInput, type OffsetFn, type Zone } from "./zone";
 
@@ -22,6 +23,11 @@ export interface TimeBarProps {
   /** UTC or local display, when the caller keeps it (a preference, VN-GEN-008); otherwise the bar keeps its own. */
   zone?: Zone;
   onZone?: (zone: Zone) => void;
+  /**
+   * T-154 (VN-PRF-005): the phone layout in two rows: the time (a button opening the timeline, the picker and the
+   * zone) with Now beside it; then playback and rate.
+   */
+  compact?: boolean | undefined;
 }
 
 /** T-153 (VN-ACC-001): the skip link's target. */
@@ -34,6 +40,7 @@ export function TimeBar({
   children,
   zone: zoneProp,
   onZone,
+  compact = false,
 }: TimeBarProps) {
   const [ownZone, setOwnZone] = useState<Zone>("utc");
   const zone = zoneProp ?? ownZone;
@@ -55,12 +62,8 @@ export function TimeBar({
   };
 
   const index = rateIndex(rate);
-  return (
-    <footer id={TIME_BAR_ID} tabIndex={-1} className={`${className ?? ""} ${styles.bar}`} aria-label="Time">
-      {children}
-      <time dateTime={utc + "Z"} className={styles.label}>
-        {label}
-      </time>
+  const picker = (
+    <>
       <input
         type="datetime-local"
         step="1"
@@ -80,39 +83,79 @@ export function TimeBar({
         <option value="utc">UTC</option>
         <option value="local">Local</option>
       </select>
-      <div className={styles.controls} role="group" aria-label="Playback">
-        <button type="button" aria-label="Reverse" aria-pressed={rate < 0} onClick={actions.reverse}>
-          ⇄
-        </button>
-        <button type="button" aria-label="Slower" onClick={actions.slower}>
-          «
-        </button>
-        <button type="button" aria-label={paused ? "Play" : "Pause"} onClick={actions.togglePlay}>
-          {paused ? "▶" : "❚❚"}
-        </button>
-        <button type="button" aria-label="Faster" onClick={actions.faster}>
-          »
-        </button>
-        <select
-          aria-label="Rate"
-          value={String(index)}
-          onChange={(e) => {
-            const rung = RATE_LADDER[Number(e.target.value)];
-            if (rung) actions.setRate(rate < 0 ? -rung.rate : rung.rate);
-          }}
-        >
-          {index < 0 && <option value="-1">{rateLabel(rate)}</option>}
-          {RATE_LADDER.map((r, i) => (
-            <option key={r.name} value={String(i)}>
-              {rate < 0 ? `−${r.name}` : r.name}
-            </option>
-          ))}
-        </select>
-        <span className={styles.state}>{paused ? "Paused" : rateLabel(rate)}</span>
-        <button type="button" onClick={() => actions.now()}>
-          Now
-        </button>
-      </div>
+    </>
+  );
+  const now = (
+    <button type="button" onClick={() => actions.now()}>
+      Now
+    </button>
+  );
+  const playback = (
+    <div className={styles.controls} role="group" aria-label="Playback">
+      <button type="button" aria-label="Reverse" aria-pressed={rate < 0} onClick={actions.reverse}>
+        ⇄
+      </button>
+      <button type="button" aria-label="Slower" onClick={actions.slower}>
+        «
+      </button>
+      <button type="button" aria-label={paused ? "Play" : "Pause"} onClick={actions.togglePlay}>
+        {paused ? "▶" : "❚❚"}
+      </button>
+      <button type="button" aria-label="Faster" onClick={actions.faster}>
+        »
+      </button>
+      <select
+        aria-label="Rate"
+        value={String(index)}
+        onChange={(e) => {
+          const rung = RATE_LADDER[Number(e.target.value)];
+          if (rung) actions.setRate(rate < 0 ? -rung.rate : rung.rate);
+        }}
+      >
+        {index < 0 && <option value="-1">{rateLabel(rate)}</option>}
+        {RATE_LADDER.map((r, i) => (
+          <option key={r.name} value={String(i)}>
+            {rate < 0 ? `−${r.name}` : r.name}
+          </option>
+        ))}
+      </select>
+      <span className={styles.state}>{paused ? "Paused" : rateLabel(rate)}</span>
+      {!compact && now}
+    </div>
+  );
+  const time = (
+    <time dateTime={utc + "Z"} className={styles.label}>
+      {label}
+    </time>
+  );
+  const footer = `${className ?? ""} ${styles.bar} ${compact ? styles.compact : ""}`;
+  if (compact)
+    return (
+      <footer id={TIME_BAR_ID} tabIndex={-1} className={footer} aria-label="Time">
+        <div className={styles.row}>
+          <Popover
+            label="Date and time"
+            button={time}
+            buttonLabel={`Change time, ${label}`}
+            className={styles.timeWrap}
+            buttonClassName={styles.timeButton}
+          >
+            <div className={styles.picker}>
+              {children}
+              {picker}
+            </div>
+          </Popover>
+          {now}
+        </div>
+        {playback}
+      </footer>
+    );
+  return (
+    <footer id={TIME_BAR_ID} tabIndex={-1} className={footer} aria-label="Time">
+      {children}
+      {time}
+      {picker}
+      {playback}
     </footer>
   );
 }

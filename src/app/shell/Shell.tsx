@@ -17,7 +17,7 @@ import { SmallBodyNote } from "../scale/SmallBodyNote";
 import { TopoLegend } from "../scale/TopoLegend";
 import { ScaleNote, ScaleSelect } from "../scale/ScaleControls";
 import { LayersButton } from "./LayersButton";
-import { Share } from "../share/Share";
+import { Share, ShareResult, useShare } from "../share/Share";
 import { chooseTier } from "../../core/quality";
 import { getDevice } from "../device";
 import { Fallback } from "../fallback/Fallback";
@@ -123,6 +123,89 @@ function useViewInsets(refs: {
   });
 }
 
+/** T-154 (VN-PRF-005): the bottom sheet's heights on a phone. */
+export type Snap = "peek" | "half" | "full";
+const SNAPS: readonly Snap[] = ["peek", "half", "full"];
+
+/**
+ * The sheet's drag handle: a drag resizes the sheet and snaps it to the nearest of peek, half and full on release;
+ * a tap steps up (full wraps to peek); Arrow Up and Down step by keyboard.
+ */
+function SheetHandle({
+  sheet,
+  snap,
+  onSnap,
+}: {
+  sheet: RefObject<HTMLElement | null>;
+  snap: Snap;
+  onSnap(s: Snap): void;
+}) {
+  const drag = useRef<{ id: number; y: number; h: number; moved: boolean } | null>(null);
+  const step = (d: number) => {
+    const i = SNAPS.indexOf(snap) + d;
+    if (i >= 0 && i < SNAPS.length) onSnap(SNAPS[i]!);
+  };
+  return (
+    <button
+      type="button"
+      className={styles.handle}
+      aria-label="Sheet size"
+      aria-description="Drag, or Arrow Up and Down"
+      data-snap={snap}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          e.stopPropagation();
+          step(e.key === "ArrowUp" ? 1 : -1);
+        }
+      }}
+      onClick={() => {
+        if (drag.current?.moved) return;
+        onSnap(SNAPS[(SNAPS.indexOf(snap) + 1) % SNAPS.length]!);
+      }}
+      onPointerDown={(e) => {
+        const el = sheet.current;
+        if (!el) return;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        drag.current = { id: e.pointerId, y: e.clientY, h: el.getBoundingClientRect().height, moved: false };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        const el = sheet.current;
+        if (!d || d.id !== e.pointerId || !el) return;
+        if (Math.abs(e.clientY - d.y) > 4) d.moved = true;
+        if (d.moved) el.style.height = `${Math.max(48, d.h - (e.clientY - d.y))}px`;
+      }}
+      onPointerUp={(e) => {
+        const d = drag.current;
+        const el = sheet.current;
+        if (!d || d.id !== e.pointerId || !el) return;
+        if (d.moved) {
+          // the heights the three snaps would give, measured from the area the sheet sits in
+          const h = el.getBoundingClientRect().height;
+          const area = el.parentElement?.querySelector<HTMLElement>(":scope > header")?.getBoundingClientRect();
+          const footer = el.parentElement?.querySelector<HTMLElement>(":scope > footer")?.getBoundingClientRect();
+          const room = (footer?.top ?? innerHeight) - (area?.bottom ?? 0);
+          const heights = [PEEK_PX(), room / 2, room];
+          let best = 0;
+          for (let i = 1; i < heights.length; i++)
+            if (Math.abs(heights[i]! - h) < Math.abs(heights[best]! - h)) best = i;
+          el.style.height = "";
+          onSnap(SNAPS[best]!);
+        }
+        setTimeout(() => (drag.current = null));
+      }}
+      onPointerCancel={() => {
+        if (sheet.current) sheet.current.style.height = "";
+        drag.current = null;
+      }}
+    />
+  );
+}
+
+/** The peek height in px: 8rem at the root font size. */
+const PEEK_PX = (): number => 8 * parseFloat(getComputedStyle(document.documentElement).fontSize || "16");
+
 export function Shell() {
   // VN-GEN-008: preferences in localStorage, read once per page load; the sky settings follow them both ways
   const [prefsStore] = useState(createPrefsStore);
@@ -135,6 +218,9 @@ export function Shell() {
   const [webgl2] = useState(() => getDevice().webgl2);
   // VN-PRF-005: on a narrow screen the panel is a bottom sheet, closed at first so the view shows
   const [panelOpen, setPanelOpen] = useState(() => !narrow());
+  // T-154 (VN-PRF-005): on a phone the sheet snaps to peek, half or full height, and the search opens from an icon
+  const [snap, setSnap] = useState<Snap>("half");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [aboutOpen, setAboutOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -160,6 +246,10 @@ export function Shell() {
   // VN-ACC-001: app shortcuts (the camera's keys are in the scene's Controls).
   useShortcuts({
     search: () => {
+      if (narrow()) {
+        setSearchOpen(true);
+        return;
+      }
       setPanelOpen(true);
       document.getElementById(OBJECT_SEARCH_ID)?.focus();
     },
@@ -171,6 +261,20 @@ export function Shell() {
     },
     help: () => setHelpOpen(true),
   });
+
+  // T-154: the search opened from its icon takes the focus
+  useEffect(() => {
+    if (searchOpen) document.getElementById(OBJECT_SEARCH_ID)?.focus();
+  }, [searchOpen]);
+  const shareApi = useShare();
+  /** VN-CAT-003: choosing selects and flies to; on a phone the sheet drops to peek so the target shows (T-154). */
+  const choose = (id: number) => {
+    chooseObject(id);
+    if (narrow()) {
+      setSnap("peek");
+      setSearchOpen(false);
+    }
+  };
 
   useEffect(() => {
     document.documentElement.dataset.theme = prefs.theme;
@@ -224,38 +328,88 @@ export function Shell() {
           aria-label="Side panel"
           aria-expanded={panelOpen}
           aria-controls="side-panel"
-          onClick={() => setPanelOpen((o) => !o)}
+          onClick={() => {
+            if (!panelOpen) setSnap("half");
+            setPanelOpen((o) => !o);
+          }}
         >
           ☰
         </button>
         <span className={styles.title}>Vastness</span>
         <LoadingIndicator />
-        <ObjectSearch
-          className={styles.search}
-          objects={CATALOG.objects}
-          order={OBJECT_ORDER}
-          query={query}
-          onQuery={(q) => {
-            setQuery(q);
-            if (q !== "") setPanelOpen(true);
-          }}
-          onChoose={chooseObject}
-        />
+        {isNarrow && !searchOpen && (
+          <button type="button" aria-label="Search" className={styles.searchIcon} onClick={() => setSearchOpen(true)}>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M12.6 12.6 17 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
+        {(!isNarrow || searchOpen) && (
+          <div
+            className={isNarrow ? styles.searchOverlay : styles.search}
+            onBlur={(e) => {
+              if (isNarrow && query === "" && !e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false);
+            }}
+          >
+            <ObjectSearch
+              objects={CATALOG.objects}
+              order={OBJECT_ORDER}
+              query={query}
+              onQuery={(q) => {
+                setQuery(q);
+                if (q !== "" && !isNarrow) setPanelOpen(true);
+              }}
+              onChoose={choose}
+            />
+            {isNarrow && (
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => {
+                  setQuery("");
+                  setSearchOpen(false);
+                }}
+              >
+                ✕
+              </button>
+            )}
+          </div>
+        )}
         <ScaleSelect className={styles.scale} />
         <LayersButton
           quality={prefs.quality}
           autoTier={autoTier}
           onQuality={(quality) => update({ ...prefs, quality })}
         />
-        {webgl2 && (
+        {webgl2 && !isNarrow && (
           <button type="button" aria-pressed={tourOpen} onClick={() => setTourOpen(true)}>
             How vast is it?
           </button>
         )}
-        <Share />
+        {!isNarrow && <Share />}
+        {isNarrow && (
+          <span className={styles.shareNote}>
+            <ShareResult state={shareApi.state} reset={shareApi.reset} />
+          </span>
+        )}
         <MenuButton label="Menu" icon="⋮" className={styles.menuWrap} menuClassName={styles.menu}>
           {(api) => (
             <>
+              {isNarrow && webgl2 && (
+                <li role="none">
+                  <button type="button" role="menuitem" onClick={api.choose(() => setTourOpen(true))}>
+                    How vast is it?
+                  </button>
+                </li>
+              )}
+              {isNarrow && (
+                <li role="none">
+                  <button type="button" role="menuitem" onClick={api.choose(() => void shareApi.share())}>
+                    Share
+                  </button>
+                </li>
+              )}
               <li role="none">
                 <button
                   type="button"
@@ -318,7 +472,15 @@ export function Shell() {
         </div>
       )}
 
-      <aside ref={sideRef} id="side-panel" className={styles.side} aria-label="Side panel" hidden={!panelOpen}>
+      <aside
+        ref={sideRef}
+        id="side-panel"
+        className={styles.side}
+        aria-label="Side panel"
+        hidden={!panelOpen}
+        data-snap={isNarrow ? snap : undefined}
+      >
+        {isNarrow && <SheetHandle sheet={sideRef} snap={snap} onSnap={setSnap} />}
         {isNarrow && inspectorOpen && inspector}
         <Section title="Views">
           <ul className={styles.objects}>
@@ -338,7 +500,7 @@ export function Shell() {
             order={OBJECT_ORDER}
             query={query}
             selection={selection}
-            onChoose={chooseObject}
+            onChoose={choose}
             all={CATALOG_BY_ID}
             openGroups={prefs.openGroups}
             onOpenGroups={(openGroups) => update({ ...prefs, openGroups })}
@@ -355,7 +517,12 @@ export function Shell() {
         </div>
       )}
 
-      <TimeBar className={styles.bottom} zone={prefs.zone} onZone={(zone) => update({ ...prefs, zone })}>
+      <TimeBar
+        className={styles.bottom}
+        zone={prefs.zone}
+        onZone={(zone) => update({ ...prefs, zone })}
+        compact={isNarrow}
+      >
         <SelectionTimeline />
       </TimeBar>
 

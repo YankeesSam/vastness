@@ -21,10 +21,11 @@ export interface ShareProps {
 
 const clipboardCopy = (text: string) => navigator.clipboard.writeText(text);
 
-export function Share({ store = viewStore, copy = clipboardCopy, href = () => location.href }: ShareProps) {
-  const [state, setState] = useState<{ kind: "idle" } | { kind: "copied" } | { kind: "manual"; url: string }>({
-    kind: "idle",
-  });
+type ShareState = { kind: "idle" } | { kind: "copied" } | { kind: "manual"; url: string };
+
+/** T-154: the share action and its outcome, for the Share button or a menu item (⋮ on a phone). */
+export function useShare({ store = viewStore, copy = clipboardCopy, href = () => location.href }: ShareProps = {}) {
+  const [state, setState] = useState<ShareState>({ kind: "idle" });
 
   useEffect(() => {
     if (state.kind !== "copied") return;
@@ -41,12 +42,13 @@ export function Share({ store = viewStore, copy = clipboardCopy, href = () => lo
       setState({ kind: "manual", url });
     }
   };
+  return { state, share, reset: () => setState({ kind: "idle" }) };
+}
 
+/** "Link copied", or the link to copy by hand. */
+export function ShareResult({ state, reset }: Pick<ReturnType<typeof useShare>, "state" | "reset">) {
   return (
-    <div className={styles.share}>
-      <button type="button" onClick={() => void share()}>
-        Share
-      </button>
+    <>
       <span role="status" className={styles.status}>
         {state.kind === "copied" ? "Link copied" : ""}
       </span>
@@ -58,9 +60,21 @@ export function Share({ store = viewStore, copy = clipboardCopy, href = () => lo
           value={state.url}
           autoFocus
           onFocus={(e) => e.currentTarget.select()}
-          onBlur={() => setState({ kind: "idle" })}
+          onBlur={reset}
         />
       )}
+    </>
+  );
+}
+
+export function Share(props: ShareProps) {
+  const { state, share, reset } = useShare(props);
+  return (
+    <div className={styles.share}>
+      <button type="button" onClick={() => void share()}>
+        Share
+      </button>
+      <ShareResult state={state} reset={reset} />
     </div>
   );
 }

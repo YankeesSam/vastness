@@ -41,8 +41,13 @@
 }
 
 .search {
+  display: flex;
   flex: 0 1 18rem;
   margin-left: auto;
+}
+
+.search > * {
+  flex: 1 1 auto;
 }
 
 .scale {
@@ -184,25 +189,51 @@
 
 /* VN-PRF-005: under 768 px the side panel is a bottom sheet over the view, above the time bar; the bars wrap */
 @media (max-width: 767.98px) {
+  /* T-154: one row; the search opens over it from its icon; Tour and Share are in ⋮ */
   .top {
-    flex-wrap: wrap;
-    gap: 0.4rem 0.6rem;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .searchIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .searchOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg);
+  }
+
+  .searchOverlay > :first-child {
+    flex: 1 1 auto;
+  }
+
+  .shareNote {
+    position: absolute;
+    top: 100%;
+    right: var(--space-2);
   }
 
   /* in the sheet, the inspector comes first and is divided from the rest */
   .side > aside {
     margin: 0 calc(-1 * var(--space-3)) var(--space-3);
     border-bottom: 1px solid var(--border);
-  }
-
-  .search {
-    order: 10;
-    flex: 1 1 100%;
-    margin-left: 0;
-  }
-
-  .scale {
-    margin-left: auto;
   }
 
   /* the select's own name stays (aria-label); the visible word goes to keep one row */
@@ -216,7 +247,8 @@
     z-index: 2;
     width: auto;
     box-sizing: border-box;
-    max-height: 55vh;
+    height: 50%;
+    padding-top: 0;
     border-right: 0;
     border-top: 1px solid var(--border);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -227,6 +259,53 @@
   .bottom {
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  /* T-154: the sheet's snaps, in the area between the bars */
+  .side[data-snap="peek"] {
+    height: 8rem;
+  }
+
+  .side[data-snap="half"] {
+    height: 50%;
+  }
+
+  .side[data-snap="full"] {
+    height: 100%;
+  }
+
+  .handle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    width: calc(100% + 2 * var(--space-3));
+    height: 1.75rem;
+    margin: 0 calc(-1 * var(--space-3));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--bg);
+    cursor: ns-resize;
+    touch-action: none;
+  }
+
+  .handle::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.3rem;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: var(--muted);
+  }
+}
+
+/* T-154: on the narrowest phones the name gives its room to the controls (the welcome card and About name it) */
+@media (max-width: 419.98px) {
+  .title {
+    display: none;
   }
 }
 
