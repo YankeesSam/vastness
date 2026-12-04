@@ -1,10 +1,10 @@
-# Context (session 51, T-160)
+# Context (session 52, T-162)
 
 - agent/STATE.md
 - agent/PLAN.md
+- tools/net/polite.ts
+- tools/helioviewer/select.ts
 - src/scene/sun/SunImage.tsx
-- src/core/rotation.ts
-- data/sun.json
-- tools/helioviewer/
-- e2e/sun.spec.ts
-- .claude/skills/vastness-scene/SKILL.md
+- src/core/spaceweather/sunimage.ts
+- src/app/info/SpaceWeatherPanel.tsx
+- .claude/skills/vastness-ephemeris/SKILL.md

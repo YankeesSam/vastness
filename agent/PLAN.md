@@ -8,7 +8,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] NOW T-162 P2 @phase9 slice: (split from T-145) the rest of VN-EXT-033: where no HMI image is near the date shown (before 2010-07, or far from the quarterly series), NOAA SWPC solar region summaries (SRS: position, area, spot count; check the archive's reach and terms) drawn as spots on the limb-darkened disc; the daily sunspot number (SILSO is CC BY-NC 4.0: check it fits Apache-2.0 distribution, else NOAA's) in the space weather panel, each with its source and date  req: VN-EXT-033  files: tools/swpc/, data/, src/scene/sun/, src/app/info/SpaceWeatherPanel.tsx, docs/DATA_SOURCES.md  test: tools/swpc/*.test.ts, e2e/spaceweather.spec.ts
+- [ ] NOW T-162 P2 @phase9 slice: (split from T-145) the rest of VN-EXT-033: where no HMI image is near the date shown (before 2010-07, or far from the quarterly series), NOAA SWPC solar region summaries (SRS: position, area, spot count; check the archive's reach and terms) drawn as spots on the limb-darkened disc; (checked 2026-12-04: ftp://ftp.swpc.noaa.gov/pub/warehouse/YYYY/YYYY_SRS.tar.gz, about 66 kB a year, and pub/indices/old_indices/YYYY_DSD.txt from 1994 with the SESC sunspot number, US government work; the https mirror did not answer, so tools/net needs an FTP path, e.g. curl as a child process, kept polite and cached); the daily sunspot number (SILSO is CC BY-NC 4.0: check it fits Apache-2.0 distribution, else NOAA's) in the space weather panel, each with its source and date  req: VN-EXT-033  files: tools/swpc/, data/, src/scene/sun/, src/app/info/SpaceWeatherPanel.tsx, docs/DATA_SOURCES.md  test: tools/swpc/*.test.ts, e2e/spaceweather.spec.ts
 
 ## Next
 

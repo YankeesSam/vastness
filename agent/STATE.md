@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: running
+status: ready
 active_task_id: T-162
 active_task: "T-162 SWPC solar regions on the disc and the daily sunspot number (VN-EXT-033, split from T-145)"
 next_skill: vastness-execute
 session: 51
-updated: 2026-12-04T19:30:00-05:00
+updated: 2026-12-04T16:30:00-05:00
 branch: main
-last_commit: d58c6cb
+last_commit: e705222
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
