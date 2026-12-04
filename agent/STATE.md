@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: running
+status: ready
 active_task_id: T-160
 active_task: "T-160 the Sun image on the Sun's sphere, not a camera-facing disc (fix D-031, VN-EXT-009)"
 next_skill: vastness-execute
 session: 50
-updated: 2026-12-04T15:00:00-05:00
+updated: 2026-12-04T19:30:00-05:00
 branch: main
-last_commit: 512cf7c
+last_commit: 650c278
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

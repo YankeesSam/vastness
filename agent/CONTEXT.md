@@ -1,10 +1,10 @@
-# Context (session 50, T-153)
+# Context (session 51, T-160)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/objects/ObjectList.tsx
-- src/app/objects/search.ts
-- src/app/objects/ObjectList.module.css
-- src/app/ui/Disclosure.tsx
-- src/app/shell/Shell.tsx
-- e2e/keyboard.spec.ts
+- src/scene/sun/SunImage.tsx
+- src/core/rotation.ts
+- data/sun.json
+- tools/helioviewer/
+- e2e/sun.spec.ts
+- .claude/skills/vastness-scene/SKILL.md
