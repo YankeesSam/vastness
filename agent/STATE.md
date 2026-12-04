@@ -3,8 +3,8 @@ project: vastness
 milestone: M9
 phase: 9
 status: running
-active_task_id: T-125
-active_task: "T-125 storms beyond cones: CME particle clouds, flare flashes, Parker-spiral solar wind (VN-EXT-022)"
+active_task_id: T-162
+active_task: "T-162 SWPC solar regions on the disc and the daily sunspot number (VN-EXT-033, split from T-145)"
 next_skill: vastness-execute
 session: 51
 updated: 2026-12-04T19:30:00-05:00

@@ -39,6 +39,8 @@ Render budgets (T-073, e2e/budget.spec.ts). Reference scene: `?t=2026-01-01T00:0
 
 Quality tiers (T-072, src/core/quality.ts): low (pixel ratio 1, 1k textures, 513-point trails, stars to V 5), medium (1.5, 2k, 1025, V 6), high (2, 4k, 2049, V 6.5). Auto picks high on a desktop with at least 4 cores, 8 GB and an 8k texture limit (this machine and the CI runner), low on small GPUs, 2 cores or a phone with 4 GB or 4 cores, medium otherwise. The setting (side panel, Quality) is saved in the preferences.
 
+Space weather particles (T-125, VN-EXT-022): all CME clouds are one additive point draw (150 / 300 / 600 points per CME on low / medium / high, at most 24 CMEs) and the solar wind another (1,500 / 3,000 / 6,000 parcels); the Gannon storm at 4 AU wide (e2e/spaceweather.spec.ts, high tier) drew 20 calls in all (session 51), where its 24 CME shells had been 24 calls.
+
 Oort cloud model comets (T-134, VN-EXT-028): one additive point draw call, 3,000 / 8,000 / 20,000 points on low / medium / high; at 3.2 pc (e2e/heliosphere.spec.ts, high tier) the whole view drew 22 calls (session 45).
 
 ## Reference machine (VN-PRF-001, OI-9)

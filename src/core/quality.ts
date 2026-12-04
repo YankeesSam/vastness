@@ -22,10 +22,22 @@ export interface QualitySettings {
   smallBodies: number;
   /** Oort cloud model comets drawn when the heliosphere layer shows them (VN-EXT-028). */
   oortComets: number;
+  /** T-125 (VN-EXT-022): particles per CME cloud, and solar wind parcels, when the space weather layer is on. */
+  cmeParticles: number;
+  windParcels: number;
 }
 
 export const QUALITY: Record<QualityTier, QualitySettings> = {
-  low: { maxPixelRatio: 1, textureSize: 1024, trailPoints: 513, starMagLimit: 5, smallBodies: 5000, oortComets: 3000 },
+  low: {
+    maxPixelRatio: 1,
+    textureSize: 1024,
+    trailPoints: 513,
+    starMagLimit: 5,
+    smallBodies: 5000,
+    oortComets: 3000,
+    cmeParticles: 150,
+    windParcels: 1500,
+  },
   medium: {
     maxPixelRatio: 1.5,
     textureSize: 2048,
@@ -33,6 +45,8 @@ export const QUALITY: Record<QualityTier, QualitySettings> = {
     starMagLimit: 6,
     smallBodies: 20_000,
     oortComets: 8000,
+    cmeParticles: 300,
+    windParcels: 3000,
   },
   high: {
     maxPixelRatio: 2,
@@ -41,6 +55,8 @@ export const QUALITY: Record<QualityTier, QualitySettings> = {
     starMagLimit: 6.5,
     smallBodies: 50_000,
     oortComets: 20_000,
+    cmeParticles: 600,
+    windParcels: 6000,
   },
 };
 

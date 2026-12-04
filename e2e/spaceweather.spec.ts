@@ -37,6 +37,27 @@ test("VN-EXT-005, VN-EXT-006: the Gannon storm: CMEs in flight with mass from CD
   await expect(panel.getByTestId("no-wind")).toContainText("NOAA SWPC");
 });
 
+test("VN-EXT-022: CME clouds, the Parker-spiral wind at a typical speed, one draw each, within the budget", async ({
+  page,
+}) => {
+  await page.goto(`./?t=${GANNON}&cam=10,4e8,0,60&still=1&layers=bodies,markers,spaceweather`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-space-weather", /^([3-9]|1\d|2[0-4]),/, { timeout: 10_000 });
+  // May 2024 has no SWPC measurement in the build: the wind is drawn at the typical 400 km/s and says so
+  await expect(canvas).toHaveAttribute("data-solar-wind", "400,typical");
+  await expect(page.getByTestId("no-wind")).toContainText("400 km/s");
+  await page.screenshot({ path: test.info().outputPath("storm-clouds.png") });
+  const draws = Number(await canvas.getAttribute("data-draw-calls"));
+  console.log("gannon storm draws:", draws, await canvas.getAttribute("data-quality"));
+  // VN-PRF-002: 24 CME shells were 24 draws; the clouds and the wind are one each
+  expect(draws).toBeLessThanOrEqual(64);
+  // within SWPC's measured day, the wind runs at the L1 speed
+  await page.goto(`./?t=2026-11-27T02:30:00Z&cam=10,4e8,0,60&still=1&layers=bodies,spaceweather`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-solar-wind", /^28\d,L1$/, { timeout: 10_000 });
+});
+
 test("VN-EXT-005: the storm's measured shock and observed Kp 9 the next day", async ({ page }) => {
   await page.goto(`./?t=2024-05-11T01:00:00Z&still=1&layers=bodies,spaceweather`);
   await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });

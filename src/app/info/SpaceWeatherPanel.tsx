@@ -3,6 +3,7 @@ import { AU_KM } from "../../core/constants";
 import { isSafeUrl } from "../../core/catalog/schema";
 import { READOUT_INTERVAL_MS } from "../../core/readouts";
 import { speedClass } from "../../core/spaceweather/cme";
+import { DEFAULT_WIND_KMS } from "../../core/spaceweather/particles";
 import {
   arrivalsNear,
   cmesInFlight,
@@ -201,7 +202,8 @@ export function SpaceWeatherPanel() {
       ) : (
         <p className={styles.note} data-testid="no-wind">
           No measurement at this time: the build holds NOAA SWPC's measurements from{" "}
-          {sw.windSpan.start ? `${minute(sw.windSpan.start)} to ${minute(sw.windSpan.end!)}` : "no span"} only.
+          {sw.windSpan.start ? `${minute(sw.windSpan.start)} to ${minute(sw.windSpan.end!)}` : "no span"} only. The wind
+          in the view streams out at a typical {DEFAULT_WIND_KMS} km/s instead.
         </p>
       )}
       <details>

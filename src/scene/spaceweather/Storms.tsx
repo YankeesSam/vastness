@@ -5,15 +5,13 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
-  DoubleSide,
   Group,
   Mesh,
   PlaneGeometry,
-  Quaternion,
+  Points,
   RingGeometry,
   ShaderMaterial,
   MeshBasicMaterial,
-  Vector3,
 } from "three";
 import { ensureSpaceWeather, spaceWeatherCache } from "../../app/assets/spaceweather";
 import { CATALOG } from "../../app/catalog";
@@ -21,8 +19,18 @@ import { viewStore, useView } from "../../app/store/view";
 import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { sceneFromEcliptic } from "../../core/frames";
 import { bodyToEcliptic } from "../../core/rotation";
-import { heeqDirection, shellOpacity, speedClass } from "../../core/spaceweather/cme";
-import { arrivalsNear, cmesInFlight, flaresLit } from "../../core/spaceweather/model";
+import { AU_KM } from "../../core/constants";
+import { QUALITY } from "../../core/quality";
+import { heeqDirection, shellOpacity, speedClass, START_RADII, SUN_RADIUS_KM } from "../../core/spaceweather/cme";
+import { arrivalsNear, cmesInFlight, flaresLit, windAt } from "../../core/spaceweather/model";
+import {
+  cmeCloud,
+  DEFAULT_WIND_KMS,
+  flareGlow,
+  windParcels,
+  writeCme,
+  writeWind,
+} from "../../core/spaceweather/particles";
 import { parseSourceLocation } from "../../core/spaceweather/types";
 import type { InFlight } from "../../core/spaceweather/cme";
 import type { BodyFrame } from "../bodies/Bodies";
@@ -31,15 +39,29 @@ import { toCamera } from "../origin";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
 
-// T-101 (VN-EXT-005): space weather in the scene. Each CME in flight is a shell: a spherical cap at its front
-// distance on a faint cone from the Sun, along its DONKI direction (Stonyhurst latitude and longitude, turned into
+// T-101 (VN-EXT-005), T-125 (VN-EXT-022): space weather in the scene. Each CME in flight is a cloud of particles
+// (src/core/spaceweather/particles.ts): a bright, ragged leading edge at its front distance and a fainter flux-rope
+// body behind it, within its cone from the Sun, along its DONKI direction (Stonyhurst latitude and longitude, turned into
 // the scene with the IAU solar pole and the Sun-Earth line, src/core/spaceweather/cme.ts) at its half-angle,
-// coloured by speed class, its opacity from the CDAW mass (a default when unknown). Flares light at their source on
-// the Sun; predicted (amber) and measured (red) arrivals ring Earth and the spacecraft DONKI names. All meshes come
+// coloured by speed class, its brightness from the CDAW mass (a default when unknown); all clouds are one point draw.
+// The ambient solar wind streams out along the Parker spiral at the L1 speed where SWPC measured it (a typical 400
+// km/s otherwise). Flares brighten and fade at their source on the Sun; predicted (amber) and measured (red) arrivals ring Earth and the spacecraft DONKI names. All meshes come
 // from fixed pools made once; per frame only positions, scales and uniforms change. The layer is off by default
 // and its data is fetched the first time it is turned on.
 
 const MAX_SHELLS = 24;
+const CME_SEED = 20240510;
+const WIND_SEED = 1958;
+const WIND_STREAMS = 36;
+/** The wind is drawn out to here (past Mars; CMEs are followed to 2 AU too). */
+const WIND_REACH_AU = 2;
+const CME_POINT_PX = 3;
+/** Points do not overlap like a surface: the clouds are drawn brighter than the old shells to read as well. */
+const CME_GAIN = 2.5;
+const WIND_POINT_PX = 1.5;
+const WIND_ALPHA = 0.35;
+const WIND_RGB = [0.55, 0.7, 1] as const;
+const FLARE_RGB = new Color(1, 0.95, 0.75);
 const MAX_FLARES = 8;
 const MAX_RINGS = 12;
 const SUN = 0;
@@ -49,76 +71,57 @@ const FOV = (VERTICAL_FOV_DEG * Math.PI) / 180;
 /** DONKI place names to scene object indices (catalog names; "Earth" and the planets included). */
 const PLACES = new Map(CATALOG.objects.map((o) => [o.name.toLowerCase(), objectIndex(o.id)]));
 
-const shellVertex = /* glsl */ `
+// T-125 (VN-EXT-022): CME clouds and the solar wind as additive points, km from the Sun's centre (the Points sits
+// at the Sun's camera-relative place); each point's colour comes premultiplied by its brightness.
+const pointVertex = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_vertex>
-uniform float halfAngle;
-attribute vec3 param; // u (0..1 along the cap or the flank), phi, part (0 cap, 1 flank)
-varying float vU;
-varying float vPart;
-varying float vRim;
+attribute float glow;
+attribute vec3 tint;
+uniform float size;
+varying vec3 vC;
 void main() {
-  float phi = param.y;
-  vec3 p;
-  if (param.z < 0.5) {
-    float th = param.x * halfAngle;
-    p = vec3(sin(th) * cos(phi), cos(th), sin(th) * sin(phi));
-  } else {
-    p = param.x * vec3(sin(halfAngle) * cos(phi), cos(halfAngle), sin(halfAngle) * sin(phi));
-  }
-  vU = param.x;
-  vPart = param.z;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  // the cap's normal is radial; the flank's is perpendicular to its generator, near enough the radial too
-  vec3 n = normalize(normalMatrix * p);
-  vRim = 1.0 - abs(dot(n, normalize(-mv.xyz)));
-  gl_Position = projectionMatrix * mv;
+  vC = tint * glow;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  gl_PointSize = size;
   #include <logdepthbuf_vertex>
 }
 `;
 
-const shellFragment = /* glsl */ `
+const pointFragment = /* glsl */ `
 #include <logdepthbuf_pars_fragment>
-uniform vec3 color;
 uniform float opacity;
-varying float vU;
-varying float vPart;
-varying float vRim;
+varying vec3 vC;
 void main() {
   #include <logdepthbuf_fragment>
-  // the cap brightest toward its rim (a shell seen edge-on), the flank a faint wake fading toward the Sun
-  float a = vPart < 0.5 ? opacity * (0.35 + 0.65 * vU * vU) : opacity * 0.06 * vU;
-  // a shell is brightest seen edge-on and faint face-on (limb brightening), so being inside a storm does not wash out the view
-  a *= 0.35 + 0.65 * vRim * vRim;
-  gl_FragColor = vec4(color * a, a);
+  float a = opacity * (1.0 - smoothstep(0.15, 0.5, length(gl_PointCoord - 0.5)));
+  gl_FragColor = vec4(vC * a, a * max(vC.r, max(vC.g, vC.b)));
   #include <colorspace_fragment>
 }
 `;
 
-/** The unit shell's parameters: a cap grid and a flank grid around the +y axis. */
-function shellGeometry(): BufferGeometry {
-  const NU = 12;
-  const NP = 48;
-  const params: number[] = [];
-  const index: number[] = [];
-  for (let part = 0; part < 2; part++) {
-    const base = params.length / 3;
-    for (let i = 0; i <= NU; i++)
-      for (let j = 0; j <= NP; j++) params.push(part === 0 ? i / NU : i / NU, (j / NP) * 2 * Math.PI, part);
-    for (let i = 0; i < NU; i++)
-      for (let j = 0; j < NP; j++) {
-        const a = base + i * (NP + 1) + j;
-        const b = a + NP + 1;
-        index.push(a, b, a + 1, b, b + 1, a + 1);
-      }
-  }
+function pointCloud(n: number, name: string): Points<BufferGeometry, ShaderMaterial> {
   const g = new BufferGeometry();
-  const p = new Float32Array(params);
-  g.setAttribute("param", new BufferAttribute(p, 3));
-  // three needs a position attribute for bounds; the shader builds the real one
-  g.setAttribute("position", new BufferAttribute(new Float32Array(p.length), 3));
-  g.setIndex(index);
-  return g;
+  g.setAttribute("position", new BufferAttribute(new Float32Array(3 * n), 3));
+  g.setAttribute("glow", new BufferAttribute(new Float32Array(n), 1));
+  g.setAttribute("tint", new BufferAttribute(new Float32Array(3 * n), 3));
+  g.setDrawRange(0, 0);
+  const p = new Points(
+    g,
+    new ShaderMaterial({
+      vertexShader: pointVertex,
+      fragmentShader: pointFragment,
+      uniforms: { size: { value: 2 }, opacity: { value: 1 } },
+      transparent: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+    }),
+  );
+  p.name = name;
+  p.frustumCulled = false;
+  p.renderOrder = 8;
+  p.visible = false;
+  return p;
 }
 
 const glowFragment = /* glsl */ `
@@ -147,37 +150,29 @@ void main() {
 
 interface Pools {
   group: Group;
-  shells: Mesh<BufferGeometry, ShaderMaterial>[];
+  /** All CME clouds in one draw (T-125): MAX_SHELLS slots of `perCme` points. */
+  clouds: Points<BufferGeometry, ShaderMaterial>;
+  cloudParams: Float32Array;
+  perCme: number;
+  wind: Points<BufferGeometry, ShaderMaterial>;
+  windParams: Float32Array;
   flares: Mesh<PlaneGeometry, ShaderMaterial>[];
   rings: Mesh<RingGeometry, MeshBasicMaterial>[];
   dispose(): void;
 }
 
-function makePools(): Pools {
+function makePools(perCme: number, windCount: number): Pools {
   const group = new Group();
   group.name = "space-weather";
   group.visible = false;
-  const geometry = shellGeometry();
-  const shells = Array.from({ length: MAX_SHELLS }, (_, i) => {
-    const m = new Mesh(
-      geometry,
-      new ShaderMaterial({
-        vertexShader: shellVertex,
-        fragmentShader: shellFragment,
-        uniforms: { halfAngle: { value: 0.5 }, color: { value: new Color() }, opacity: { value: 0.5 } },
-        transparent: true,
-        depthWrite: false,
-        side: DoubleSide,
-        blending: AdditiveBlending,
-      }),
-    );
-    m.name = `cme-${i}`;
-    m.frustumCulled = false;
-    m.renderOrder = 8;
-    m.visible = false;
-    group.add(m);
-    return m;
-  });
+  const clouds = pointCloud(MAX_SHELLS * perCme, "cme-clouds");
+  group.add(clouds);
+  const wind = pointCloud(windCount, "solar-wind");
+  wind.renderOrder = 7;
+  const tint = wind.geometry.getAttribute("tint") as BufferAttribute;
+  for (let i = 0; i < windCount; i++) tint.setXYZ(i, WIND_RGB[0], WIND_RGB[1], WIND_RGB[2]);
+  wind.geometry.setDrawRange(0, windCount);
+  group.add(wind);
   const plane = new PlaneGeometry(2, 2);
   const flares = Array.from({ length: MAX_FLARES }, () => {
     const m = new Mesh(
@@ -213,14 +208,21 @@ function makePools(): Pools {
   });
   return {
     group,
-    shells,
+    clouds,
+    cloudParams: cmeCloud(perCme, CME_SEED),
+    perCme,
+    wind,
+    windParams: windParcels(windCount, WIND_STREAMS, WIND_SEED),
     flares,
     rings,
     dispose() {
-      geometry.dispose();
+      for (const p of [clouds, wind]) {
+        p.geometry.dispose();
+        p.material.dispose();
+      }
       plane.dispose();
       ring.dispose();
-      for (const m of [...shells, ...flares, ...rings]) m.material.dispose();
+      for (const m of [...flares, ...rings]) m.material.dispose();
     },
   };
 }
@@ -233,9 +235,14 @@ export function Storms({ frame }: { frame: BodyFrame }) {
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const canvas = useThree((s) => s.gl.domElement);
+  const gl = useThree((s) => s.gl);
   const on = useView((s) => s.layers.spaceweather);
   const [, setLoaded] = useState(false);
-  const pools = useMemo(makePools, []);
+  const quality = useView((s) => QUALITY[s.quality]);
+  const pools = useMemo(
+    () => makePools(quality.cmeParticles, quality.windParcels),
+    [quality.cmeParticles, quality.windParcels],
+  );
   useEffect(() => () => pools.dispose(), [pools]);
   useEffect(() => {
     if (!on || spaceWeatherCache.current) return;
@@ -257,9 +264,6 @@ export function Storms({ frame }: { frame: BodyFrame }) {
       earth: new Float64Array(3),
       dir: new Float64Array(3),
       rel: new Float64Array(3),
-      v: new Vector3(),
-      up: new Vector3(0, 1, 0),
-      q: new Quaternion(),
     }),
     [],
   );
@@ -270,6 +274,7 @@ export function Storms({ frame }: { frame: BodyFrame }) {
     const visible = st.layers.spaceweather && sw !== null && frame.ok[SUN] === 1 && frame.ok[EARTH] === 1;
     pools.group.visible = visible;
     const shown = { cmes: 0, flares: 0, arrivals: 0 };
+    let windTag = "";
     if (visible) {
       // the HEEQ axes at this time: the IAU solar pole and the Sun-Earth line, in the scene frame
       bodyToEcliptic(10, st.t, s.m);
@@ -285,30 +290,68 @@ export function Storms({ frame }: { frame: BodyFrame }) {
       const pxKm = (d: number) => (2 * d * Math.tan(FOV / 2)) / Math.max(1, size.height);
 
       cmesInFlight(sw, st.t, s.list);
-      // the newest first when there are more than the pool holds
+      // the newest first when there are more than the pool holds; all clouds in one draw
       const first = Math.max(0, s.list.length - MAX_SHELLS);
-      for (let i = 0; i < MAX_SHELLS; i++) {
-        const mesh = pools.shells[i]!;
-        const f = s.list[first + i];
-        if (!f) {
-          mesh.visible = false;
-          continue;
-        }
+      const cpos = pools.clouds.geometry.getAttribute("position") as BufferAttribute;
+      const cglow = pools.clouds.geometry.getAttribute("glow") as BufferAttribute;
+      const ctint = pools.clouds.geometry.getAttribute("tint") as BufferAttribute;
+      const per = pools.perCme;
+      // turbulence advances with simulation time, so a still frame is repeatable
+      const phase = (st.t / 7200) % (2 * Math.PI * 1000);
+      let o = 0;
+      for (let i = first; i < s.list.length; i++) {
+        const f = s.list[i]!;
         const c = sw.cmes[f.index]!;
         heeqDirection(c.lat, c.lon, s.pole, s.earth, s.dir);
-        s.v.set(s.dir[0]!, s.dir[1]!, s.dir[2]!);
-        s.q.setFromUnitVectors(s.up, s.v);
-        mesh.position.set(sunX, sunY, sunZ);
-        mesh.quaternion.copy(s.q);
-        mesh.scale.setScalar(f.rKm);
-        const u = mesh.material.uniforms;
-        u.halfAngle!.value = Math.min(89, Math.max(2, c.halfAngle)) * (Math.PI / 180);
+        const from = o;
+        o = writeCme(
+          pools.cloudParams,
+          per,
+          s.dir,
+          Math.min(89, Math.max(2, c.halfAngle)) * (Math.PI / 180),
+          f.rKm,
+          shellOpacity(c.cdaw?.mass ?? null, f.rKm),
+          phase + f.index,
+          f.index * 2.399963,
+          cpos.array as Float32Array,
+          cglow.array as Float32Array,
+          o,
+        );
         const rgb = speedClass(c.speed, c.type).rgb;
-        (u.color!.value as Color).setRGB(rgb[0], rgb[1], rgb[2]);
-        u.opacity!.value = shellOpacity(c.cdaw?.mass ?? null, f.rKm);
-        mesh.visible = true;
+        for (let k = from; k < o; k++) ctint.setXYZ(k, rgb[0], rgb[1], rgb[2]);
         shown.cmes++;
       }
+      pools.clouds.geometry.setDrawRange(0, o);
+      pools.clouds.visible = o > 0;
+      if (o > 0) {
+        cpos.needsUpdate = true;
+        cglow.needsUpdate = true;
+        ctint.needsUpdate = true;
+        pools.clouds.position.set(sunX, sunY, sunZ);
+        pools.clouds.material.uniforms.size!.value = CME_POINT_PX * gl.getPixelRatio();
+        pools.clouds.material.uniforms.opacity!.value = CME_GAIN;
+      }
+
+      // the ambient solar wind at the L1 speed when measured, else a typical slow wind
+      const w = windAt(sw, st.t);
+      const speed = w?.speed ?? DEFAULT_WIND_KMS;
+      writeWind(
+        pools.windParams,
+        pools.windParams.length / 3,
+        st.t,
+        speed,
+        START_RADII * SUN_RADIUS_KM,
+        WIND_REACH_AU * AU_KM,
+        (pools.wind.geometry.getAttribute("position") as BufferAttribute).array as Float32Array,
+        (pools.wind.geometry.getAttribute("glow") as BufferAttribute).array as Float32Array,
+      );
+      pools.wind.geometry.getAttribute("position").needsUpdate = true;
+      pools.wind.geometry.getAttribute("glow").needsUpdate = true;
+      pools.wind.position.set(sunX, sunY, sunZ);
+      pools.wind.material.uniforms.size!.value = WIND_POINT_PX * gl.getPixelRatio();
+      pools.wind.material.uniforms.opacity!.value = WIND_ALPHA;
+      pools.wind.visible = true;
+      windTag = `${Math.round(speed)},${w?.speed != null ? "L1" : "typical"}`;
 
       const lit = flaresLit(sw, st.t);
       const sunR = frame.radius[SUN]!;
@@ -326,9 +369,12 @@ export function Storms({ frame }: { frame: BodyFrame }) {
         const z = sunZ + s.dir[2]! * sunR * 1.01;
         mesh.position.set(x, y, z);
         mesh.quaternion.copy(camera.quaternion);
-        mesh.scale.setScalar(Math.max(0.12 * sunR, 6 * pxKm(Math.hypot(x, y, z))));
-        mesh.visible = true;
-        shown.flares++;
+        // T-125: a brief brightening, its light curve from the begin time and the GOES class
+        const g = flareGlow(fl!.class, st.t - fl!.t);
+        (mesh.material.uniforms.color!.value as Color).copy(FLARE_RGB).multiplyScalar(g);
+        mesh.scale.setScalar(Math.max(0.12 * sunR, 6 * pxKm(Math.hypot(x, y, z))) * (0.5 + g));
+        mesh.visible = g > 0.01;
+        if (mesh.visible) shown.flares++;
       }
 
       const near = arrivalsNear(sw, st.t);
@@ -353,6 +399,8 @@ export function Storms({ frame }: { frame: BodyFrame }) {
     // For e2e specs: what the layer draws now.
     const tag = visible ? `${shown.cmes},${shown.flares},${shown.arrivals}` : "";
     if (canvas.dataset.spaceWeather !== tag) canvas.dataset.spaceWeather = tag;
+    if (!visible) windTag = "";
+    if (canvas.dataset.solarWind !== windTag) canvas.dataset.solarWind = windTag;
   }, PRIORITY.objects);
 
   return <primitive object={pools.group} />;
