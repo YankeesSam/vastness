@@ -23,6 +23,7 @@ tests: "pass (vitest 844/844; e2e 124/125 then 121/121 twice after fixing keyboa
 commit: 65dd84d
 push: ok
 notes:
+  - Nightly green at 51ccd7c (v1.0.0-48-g51ccd7c-nightly). Web app served at http://192.168.1.166:8770/ (200) from 51ccd7c.
   - D-024 (new, low): perf first render 3.6 s once under full-suite load, 1.6 s in two reruns.
   - keyboard.spec VN-ACC-001 now presses Tab as many times as the page has focusable elements (the side panel gained 160 hosts).
   - User asked for a batch of 3-6 related tasks: did the "toward the stars" batch T-134 (Oort cloud comets), T-143 (tour to Proxima/Alpha Centauri, uses T-134), T-108 (exoplanet hosts).
