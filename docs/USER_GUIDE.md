@@ -2,7 +2,7 @@
 
 Vastness shows the Sun, the planets, their major moons and the robotic explorers of deep space where they really are, at any moment from 1900 to 2100. Positions, distances and light-times come from NASA/JPL Horizons, the system mission navigators use. This guide takes a few minutes to read; press `?` at any time for the full list of keyboard shortcuts.
 
-On your first visit a welcome card offers the "How vast is it?" tour; close it or take the tour and it will not come back (Reset preferences in the ⋮ menu shows it again).
+A welcome card on your first visit offers the "How vast is it?" tour.
 
 ## Moving around
 
@@ -11,7 +11,7 @@ On your first visit a welcome card offers the "How vast is it?" tour; close it o
 - **Fly to an object**: choose it in the side panel's Objects list, or press `/`, type part of its name and press `Enter`. The camera flies there and then follows the object as time runs.
 - **Stop following**: press `Esc` or pan the view. `F` flies back to the selected object and follows it again.
 
-The ☰ button opens and closes the side panel; on a phone it opens as a sheet from the bottom. The ⋮ menu (open it with `Enter` or `↓`, move with the arrow keys, close with `Esc`) holds the theme, High contrast, Large text, Reset preferences, this guide, the keyboard shortcuts and About Vastness. With reduced motion set on your device, the camera cuts to an object instead of flying.
+The ☰ button opens and closes the side panel; on a phone it opens as a sheet from the bottom. The ⋮ menu holds the theme, High contrast, Large text, Reset preferences, this guide, the keyboard shortcuts and About Vastness. With reduced motion set on your device, the camera cuts to an object instead of flying.
 
 ## The side panel
 
@@ -22,8 +22,6 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 - **Quality**: Auto picks a level for your device; choose low, medium or high yourself if the view is slow or you want more detail.
 - **Light pulse**: send a shell of light from the Sun or from Earth and watch it cross the system at its true speed. The read-out says how far it has gone; Voyager 1 is about a light-day away.
 - **Trails**: how far back and ahead spacecraft trails reach, up to their whole mission.
-- **Space weather**, **Deep Space Network** and **Impact hazard**: appear when those layers are on.
-- **Info**: details of the selected object (see below).
 
 ## Layers
 
@@ -51,7 +49,7 @@ The time bar at the bottom shows the date and time, in UTC or your local time zo
 - **Now**: the Now button or `N` jumps to the present and plays at real time.
 - **Timeline**: with an object selected, a strip shows when it has data and marks its launch, flybys and arrivals; click a mark to jump to it.
 
-A spacecraft is drawn only while Horizons has a trajectory for it. Before launch or after its mission ends, its info panel says why it is not shown.
+A spacecraft is drawn only while Horizons has a trajectory for it. Before launch or after its mission ends, its inspector says why it is not shown.
 
 ## Scale
 
@@ -62,9 +60,9 @@ The Scale menu in the top bar has two modes.
 
 The scale bar in the corner shows a distance on screen. The "How vast is it?" button in the top bar starts a short tour of these distances, from light crossing the solar system out past the heliopause and the Oort cloud to Proxima Centauri and Alpha Centauri, with how long light, Voyager 1 and Parker Solar Probe would take to get there; use `←` and `→` to step through it and `Esc` to leave.
 
-## The info panel
+## The inspector
 
-Choose an object to see its read-outs: distance from the Sun and from Earth, light-time from Earth, speed around the Sun and relative to Earth, and its orbital elements. Distance units can be km, AU or miles. Spacecraft also show their agency, launch, status and, where a record exists, which way they point (attitude). For Voyager 1 and 2 and Parker Solar Probe, "Measured on board" plots what their instruments recorded, such as the magnetic field and particle counts.
+Choosing an object opens the inspector right of the view (on a phone, atop the sheet); ✕ or `Esc` closes it. The **Space weather**, **Deep Space Network** and **Impact hazard** layers add tabs to it. Its **Info** tab shows the read-outs: distance from the Sun and from Earth, light-time from Earth, speed around the Sun and relative to Earth, and its orbital elements. Distance units can be km, AU or miles. Spacecraft also show their agency, launch, status and, where a record exists, which way they point (attitude). For Voyager 1 and 2 and Parker Solar Probe, "Measured on board" plots what their instruments recorded, such as the magnetic field and particle counts.
 
 ## Sharing a view
 
@@ -76,7 +74,7 @@ Positions are not computed from simplified orbits. They are fitted to samples fr
 
 ## Without 3D graphics
 
-If your browser cannot show WebGL 2, Vastness shows a table of every object with its distances instead, with the same time controls and info panel.
+If your browser cannot show WebGL 2, Vastness shows a table of every object with its distances instead, with the same time controls and inspector.
 
 ## Data and credits
 

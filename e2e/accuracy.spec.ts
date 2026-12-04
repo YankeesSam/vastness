@@ -36,7 +36,7 @@ for (const { id, name } of CASES) {
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await page.getByRole("button", { name, exact: true }).click();
     const info = page.getByRole("region", { name: "Info" });
-    await expect(info.getByRole("heading", { name })).toBeVisible();
+    await expect(page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name })).toBeVisible();
     const readouts = info.getByLabel("Read-outs");
     await expect(readouts).toBeVisible({ timeout: 15_000 });
     await info.getByRole("combobox", { name: "Distance units" }).selectOption("km");

@@ -3,11 +3,11 @@
   inset: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   grid-template-areas:
-    "top top"
-    "side main"
-    "bottom bottom";
+    "top top top"
+    "side main inspector"
+    "bottom bottom bottom";
   pointer-events: none;
 }
 
@@ -98,6 +98,23 @@
   display: none;
 }
 
+/* VN-UI-001 (T-151): the inspector, right of the view on a desktop */
+.inspector {
+  grid-area: inspector;
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  width: 24rem;
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--border);
+}
+
+.inspector > * {
+  flex: 1 0 auto;
+}
+
 .muted {
   color: var(--muted);
 }
@@ -170,6 +187,12 @@
   .top {
     flex-wrap: wrap;
     gap: 0.4rem 0.6rem;
+  }
+
+  /* in the sheet, the inspector comes first and is divided from the rest */
+  .side > aside {
+    margin: 0 calc(-1 * var(--space-3)) var(--space-3);
+    border-bottom: 1px solid var(--border);
   }
 
   .search {

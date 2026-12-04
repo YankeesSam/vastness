@@ -8,7 +8,9 @@ test.describe("info panel", () => {
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await page.getByRole("button", { name: "Mars", exact: true }).click();
     const info = page.getByRole("region", { name: "Info" });
-    await expect(info.getByRole("heading", { name: "Mars" })).toBeVisible();
+    await expect(
+      page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name: "Mars" }),
+    ).toBeVisible();
     const readouts = info.getByLabel("Read-outs");
     await expect(readouts).toContainText(/Distance from the Sun\s*2\d\d,\d{3},\d{3} km/); // 206.6 to 249.3 million km
     await expect(readouts).toContainText(/\d+ m \d\d s/);
@@ -33,5 +35,38 @@ test.describe("info panel", () => {
     const img = fig.locator("img");
     await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth)).toBe(512);
     await fig.screenshot({ path: test.info().outputPath("info-earth-epic.png") });
+  });
+
+  // T-151 (VN-UI-001, D-025): the inspector is its own panel right of the view, and the camera centres its target in
+  // the area between the side panel and the inspector, not in the window
+  test("VN-UI-001: the inspector beside the view, and the target centred in the free area", async ({ page }) => {
+    await page.goto("./?t=2026-01-01T00:00:00Z&still=1");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await page.getByRole("button", { name: "Earth", exact: true }).click();
+    await expect(canvas).toHaveAttribute("data-follow", "399", { timeout: 6000 });
+    const inspector = page.getByRole("complementary", { name: "Inspector" });
+    await expect(inspector).toBeVisible();
+    const side = (await page.locator("#side-panel").boundingBox())!;
+    const insp = (await inspector.boundingBox())!;
+    const top = (await page.getByRole("banner").boundingBox())!;
+    const bar = (await page.getByRole("contentinfo", { name: "Time" }).boundingBox())!;
+    expect(insp.x).toBeGreaterThan(side.x + side.width + 400); // right of the view, not in the side panel
+    const free = { x: (side.x + side.width + insp.x) / 2, y: (top.y + top.height + bar.y) / 2 };
+    const shift = (await canvas.getAttribute("data-view-shift"))!.split(",").map(Number);
+    expect(Math.abs(640 + shift[0]! - free.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(400 + shift[1]! - free.y)).toBeLessThanOrEqual(1);
+    // a click on the free centre picks Earth, which the camera follows there
+    await page.getByRole("button", { name: "Close inspector" }).click();
+    await expect(inspector).toHaveCount(0);
+    await expect
+      .poll(async () => (await canvas.getAttribute("data-view-shift"))!.split(",").map(Number)[0])
+      .toBe(Math.round((side.x + side.width) / 2));
+    const s2 = (await canvas.getAttribute("data-view-shift"))!.split(",").map(Number);
+    await page.mouse.click(side.x + side.width + 30, bar.y - 30); // empty sky: clears the selection
+    await page.mouse.click(640 + s2[0]!, 400 + s2[1]!);
+    await expect(
+      page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name: "Earth" }),
+    ).toBeVisible();
   });
 });

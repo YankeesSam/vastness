@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, type RefObject, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { PRESETS, presetCamera } from "../../core/camera/presets";
 import { TRAIL_RANGES_DAYS, TRAIL_WHOLE } from "../../core/trails/sample";
@@ -11,10 +11,8 @@ import { useShortcuts } from "../keys/useShortcuts";
 import { SceneView } from "../../scene/SceneView";
 import { About } from "../about/About";
 import { LoadingIndicator } from "../assets/LoadingIndicator";
-import { InfoPanel } from "../info/InfoPanel";
-import { SpaceWeatherPanel } from "../info/SpaceWeatherPanel";
-import { DsnPanel } from "../info/DsnPanel";
-import { HazardPanel } from "../info/HazardPanel";
+import { Inspector } from "../inspector/Inspector";
+import { setViewInsets } from "../../scene/camera/insets";
 import { PulseControl } from "../scale/PulseControl";
 import { ScaleBar } from "../scale/ScaleBar";
 import { SmallBodyNote } from "../scale/SmallBodyNote";
@@ -86,6 +84,61 @@ function TrailRangeSelect() {
 export const NARROW_QUERY = "(max-width: 767.98px)";
 const narrow = (): boolean => typeof matchMedia === "function" && matchMedia(NARROW_QUERY).matches;
 
+/** VN-PRF-005: whether the screen is narrow, following changes (rotation, resize). */
+function useNarrow(): boolean {
+  const [is, setIs] = useState(narrow);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const m = matchMedia(NARROW_QUERY);
+    const on = () => setIs(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return is;
+}
+
+/**
+ * VN-UI-001 (T-151, D-025): measures how far the bars and panels reach into the view and hands it to the camera, so
+ * its target is centred in the free area. On a narrow screen the sheet covers the view from the bottom.
+ */
+function useViewInsets(refs: {
+  top: RefObject<HTMLElement | null>;
+  side: RefObject<HTMLElement | null>;
+  inspector: RefObject<HTMLElement | null>;
+  shell: RefObject<HTMLElement | null>;
+}): void {
+  useLayoutEffect(() => {
+    const measure = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const r = (el: HTMLElement | null) => (el && !el.hidden ? el.getBoundingClientRect() : null);
+      const top = r(refs.top.current);
+      const side = r(refs.side.current);
+      const insp = r(refs.inspector.current);
+      const bar = refs.shell.current?.querySelector<HTMLElement>(":scope > footer") ?? null;
+      const bottom = r(bar);
+      const sheet = narrow();
+      let floor = bottom && bottom.height > 0 ? bottom.top : h;
+      if (sheet && side && side.height > 0) floor = Math.min(floor, side.top);
+      setViewInsets({
+        left: !sheet && side && side.width > 0 ? side.right : 0,
+        right: insp && insp.width > 0 && !sheet ? w - insp.left : 0,
+        top: top && top.height > 0 ? top.bottom : 0,
+        bottom: h - floor,
+      });
+    };
+    measure();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    const bar = refs.shell.current?.querySelector(":scope > footer");
+    for (const el of [refs.top.current, refs.side.current, refs.inspector.current, bar]) if (el) ro?.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  });
+}
+
 export function Shell() {
   // VN-GEN-008: preferences in localStorage, read once per page load; the sky settings follow them both ways
   const [prefsStore] = useState(createPrefsStore);
@@ -108,6 +161,17 @@ export function Shell() {
   const spaceWeather = useView((s) => s.layers.spaceweather);
   const dsn = useView((s) => s.layers.dsn);
   const hazard = useView((s) => s.layers.hazard);
+  const isNarrow = useNarrow();
+  // VN-UI-001 (T-151): the inspector opens on a selection or a data layer, and ✕ or Escape closes it until the next
+  const [inspectorClosed, setInspectorClosed] = useState(false);
+  const targetSeq = useView((s) => s.targetSeq); // choosing the selected object again counts too
+  useEffect(() => setInspectorClosed(false), [selection, targetSeq, spaceWeather, dsn, hazard]);
+  const inspectorOpen = !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard);
+  const topRef = useRef<HTMLElement>(null);
+  const sideRef = useRef<HTMLElement>(null);
+  const inspectorRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  useViewInsets({ top: topRef, side: sideRef, inspector: inspectorRef, shell: shellRef });
 
   // VN-ACC-001: app shortcuts (the camera's keys are in the scene's Controls).
   useShortcuts({
@@ -138,8 +202,20 @@ export function Shell() {
     if (query !== "") document.getElementById(OBJECT_LIST_ID)?.scrollIntoView?.({ block: "start" });
   }, [query]);
 
+  const inspector = (
+    <Inspector
+      selection={selection}
+      units={prefs.units}
+      onUnits={(units) => update({ ...prefs, units })}
+      spaceWeather={spaceWeather}
+      dsn={dsn}
+      hazard={hazard}
+      onClose={() => setInspectorClosed(true)}
+    />
+  );
+
   return (
-    <div className={styles.shell}>
+    <div ref={shellRef} className={styles.shell}>
       {webgl2 ? (
         <DescribedView className={styles.view}>
           <SceneView />
@@ -149,7 +225,7 @@ export function Shell() {
       )}
       <Announcements />
 
-      <header className={styles.top}>
+      <header ref={topRef} className={styles.top}>
         <button
           type="button"
           aria-label="Side panel"
@@ -238,7 +314,14 @@ export function Shell() {
         </MenuButton>
       </header>
 
-      <aside id="side-panel" className={styles.side} aria-label="Side panel" hidden={!panelOpen}>
+      {!isNarrow && inspectorOpen && (
+        <div ref={inspectorRef} className={styles.inspector}>
+          {inspector}
+        </div>
+      )}
+
+      <aside ref={sideRef} id="side-panel" className={styles.side} aria-label="Side panel" hidden={!panelOpen}>
+        {isNarrow && inspectorOpen && inspector}
         <Section title="Views">
           <ul className={styles.objects}>
             {PRESETS.map((p) => (
@@ -278,28 +361,6 @@ export function Shell() {
         </Section>
         <Section title="Trails">
           <TrailRangeSelect />
-        </Section>
-        {spaceWeather && (
-          <Section title="Space weather">
-            <SpaceWeatherPanel />
-          </Section>
-        )}
-        {dsn && (
-          <Section title="Deep Space Network">
-            <DsnPanel />
-          </Section>
-        )}
-        {hazard && (
-          <Section title="Impact hazard">
-            <HazardPanel />
-          </Section>
-        )}
-        <Section title="Info">
-          {selection === null ? (
-            <p className={styles.muted}>Select an object to see its details.</p>
-          ) : (
-            <InfoPanel selection={selection} units={prefs.units} onUnits={(units) => update({ ...prefs, units })} />
-          )}
         </Section>
       </aside>
 

@@ -1,6 +1,6 @@
 # Vastness requirements
 
-Document VN-SRS-001, revision P (draft), 2026-12-04.
+Document VN-SRS-001, revision Q (draft), 2026-12-04.
 Requirement IDs are stable. A retired requirement is struck through and kept; its ID is never reused.
 
 | Rev | Date | Change |
@@ -8,6 +8,7 @@ Requirement IDs are stable. A retired requirement is struck through and kept; it
 | A | 2026-11-26 | Initial baseline, from the Vastness Project Design Document v1.0 (2026-11-26) and the seeding chat; hosted on GitHub (user's choice in the seeding chat) |
 | B | 2026-11-26 | Lunar orbiters stored as orbital elements, measured before choosing full mission or window (seeding chat): VN-EPH-003 adds a 2 km tolerance, VN-EPH-009 reworded, new VN-EPH-011, OI-6 reworded |
 | C | 2026-11-26 | Open items answered through WORKINGLIST (W-001..W-009): OI-1 Apache-2.0 (VN-GEN-007), OI-3 GitHub Pages, OI-4 list is a minimum plus JWST (VN-CAT-002) and Earth satellites (new VN-CAT-007, VN-DAT-009), OI-5 default kept, OI-7 build time plus a manual refresh run (VN-DAT-006), OI-8 NASA public domain and CC BY with credit, OI-9 reference machine recorded (VN-PRF-001), OI-10 order confirmed |
+| Q | 2026-12-04 | User (session 48 chat, T-148 review, T-151): VN-UI-001 moves the info panel out of the side panel into an inspector beside the view, with space weather, DSN and impact hazard as its tabs, and centres the camera target in the free area |
 | P | 2026-12-04 | User (session 48 chat, T-148 review): new VN-UI-006 first-launch welcome card offering the tour, shown once |
 | O | 2026-12-03 | User (session 41 chat, W-037, W-038): VN-EXT-032 neighbour stars selectable and drawn as stars of their own size and colour, VN-EXT-033 the Sun in visible light with its sunspots for the date shown |
 | N | 2026-12-03 | User (session 41 chat, W-036): VN-SCL-006 adds a walkthrough out to the nearest star |
@@ -156,7 +157,7 @@ Out of scope (non-goals)
 
 ### 4.10 Interface (UI)
 
-- **VN-UI-001** (T, M0) The app shell: a full-window 3D view, a top bar (search, time, scale mode, menu), a collapsible side panel (object list, info panel), a bottom time bar; light and dark themes, dark by default.
+- **VN-UI-001** (T, M0) The app shell: a full-window 3D view, a top bar (search, time, scale mode, menu), a collapsible side panel (object list), an inspector panel for the chosen object (since revision Q: its own panel right of the view on a wide screen, the first content of the sheet on a narrow one; it opens on a selection, closes with ✕ or Escape, and holds the live-data layers as tabs), a bottom time bar; the camera centres its target in the area the panels leave free; light and dark themes, dark by default.
 - **VN-UI-002** (T, M4) The view state (time, rate, selected object, camera, scale mode, layers) is held in one store (Zustand) and mirrored to the URL fragment, so a link reopens the same view (VN-WEB-002).
 - **VN-UI-003** (T, M7) Settings: units, time zone display, quality tier, layers (orbits, trails, labels, markers, stars), textures on or off.
 - **VN-UI-004** (T, M0) An About box: version, commit, data dates (latest Horizons retrieval, leap-second table), licences, attributions.

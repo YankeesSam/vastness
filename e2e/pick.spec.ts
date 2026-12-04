@@ -27,7 +27,9 @@ test.describe("picking", () => {
     const sub = Number(await canvas.getAttribute("data-camera-distance")) / 3389.5;
     expect(sub).toBeGreaterThan(1e5); // Mars is far below a pixel here
 
-    await page.mouse.click(box.x + box.width - 60, box.y + box.height - 80); // clear of the bars and every marker
+    // clear of the bars, the inspector (T-151) and every marker
+    const inspector = (await page.getByRole("complementary", { name: "Inspector" }).boundingBox())!;
+    await page.mouse.click(inspector.x - 60, box.y + box.height - 80);
     await expect(object("Mars")).toHaveAttribute("aria-current", "false");
   });
 });

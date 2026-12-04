@@ -1,0 +1,43 @@
+/* VN-UI-001 (T-151): the inspector panel. Placement is the shell's; this is its inside. */
+.inspector {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  background: var(--panel);
+  color: var(--fg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-1) var(--space-4);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border-color: transparent;
+}
+
+.close:hover {
+  background: var(--hover);
+}
+
+.tabs {
+  padding: 0 var(--space-4) var(--space-4);
+}

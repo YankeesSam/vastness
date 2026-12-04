@@ -306,6 +306,56 @@ describe("welcome card (T-159)", () => {
   });
 });
 
+describe("inspector (T-151)", () => {
+  beforeEach(() => {
+    viewStore.getState().select(null);
+    for (const l of ["spaceweather", "dsn", "hazard"] as const) viewStore.getState().setLayer(l, false);
+  });
+
+  it("VN-UI-001: a selection opens the inspector beside the view, named after the object; ✕ closes it, a new selection reopens it", () => {
+    render(<App />);
+    expect(screen.queryByRole("complementary", { name: "Inspector" })).toBeNull();
+    fireEvent.click(within(screen.getByRole("region", { name: "Objects" })).getByRole("button", { name: "Mars" }));
+    const inspector = screen.getByRole("complementary", { name: "Inspector" });
+    expect(within(inspector).getByRole("heading", { level: 2 }).textContent).toBe("Mars");
+    expect(within(inspector).getByRole("region", { name: "Info" })).toBeTruthy();
+    // the info panel left the side panel (VN-UI-001 revision P)
+    const side = screen.getByRole("complementary", { name: /side panel/i });
+    expect(within(side).queryByRole("region", { name: "Info" })).toBeNull();
+    fireEvent.click(within(inspector).getByRole("button", { name: "Close inspector" }));
+    expect(screen.queryByRole("complementary", { name: "Inspector" })).toBeNull();
+    fireEvent.click(within(screen.getByRole("region", { name: "Objects" })).getByRole("button", { name: "Jupiter" }));
+    expect(screen.getByRole("complementary", { name: "Inspector" })).toBeTruthy();
+  });
+
+  it("VN-ACC-001: Escape inside the inspector closes it and is marked handled, so the follow stays", () => {
+    render(<App />);
+    fireEvent.click(within(screen.getByRole("region", { name: "Objects" })).getByRole("button", { name: "Mars" }));
+    const close = screen.getByRole("button", { name: "Close inspector" });
+    close.focus();
+    const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    act(() => {
+      close.dispatchEvent(escape);
+    });
+    expect(escape.defaultPrevented).toBe(true);
+    expect(screen.queryByRole("complementary", { name: "Inspector" })).toBeNull();
+  });
+
+  it("VN-UI-001: a data layer adds its tab beside Info and selects it; turning it off removes it", () => {
+    render(<App />);
+    act(() => viewStore.getState().setLayer("dsn", true));
+    const inspector = screen.getByRole("complementary", { name: "Inspector" });
+    const tabs = within(inspector)
+      .getAllByRole("tab")
+      .map((t) => t.textContent);
+    expect(tabs).toEqual(["Info", "DSN"]);
+    expect(within(inspector).getByRole("tab", { name: "DSN" }).getAttribute("aria-selected")).toBe("true");
+    expect(within(inspector).getByRole("region", { name: "Deep Space Network" })).toBeTruthy();
+    act(() => viewStore.getState().setLayer("dsn", false));
+    expect(screen.queryByRole("complementary", { name: "Inspector" })).toBeNull();
+  });
+});
+
 describe("search (T-156, D-028)", () => {
   it("VN-CAT-003: each query change scrolls the object list into view", () => {
     const scroll = vi.fn();

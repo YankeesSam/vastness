@@ -68,7 +68,9 @@ test.describe("landing sites", () => {
     // clicking the site's marker in the middle of the view selects it again after clearing
     await page.keyboard.press("Escape");
     const box = (await canvas.boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    // T-151 (D-025): the followed site sits in the centre of the area the panels leave free
+    const [sx, sy] = (await canvas.getAttribute("data-view-shift"))!.split(",").map(Number);
+    await page.mouse.click(box.x + box.width / 2 + sx!, box.y + box.height / 2 + sy!);
     await expect(page.getByRole("heading", { name: "Apollo 11" })).toBeVisible();
   });
 

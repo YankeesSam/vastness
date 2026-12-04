@@ -36,7 +36,9 @@ async function open(page: Page) {
   await expect(canvas).toHaveAttribute("data-follow", "399");
   const cdp = await page.context().newCDPSession(page);
   const box = (await canvas.boundingBox())!;
-  return { canvas, cdp, centre: { x: box.x + box.width / 2, y: box.y + box.height / 2 } };
+  // T-151 (D-025): the followed object sits in the centre of the area the bars leave free
+  const [sx, sy] = ((await canvas.getAttribute("data-view-shift")) ?? "0,0").split(",").map(Number);
+  return { canvas, cdp, centre: { x: box.x + box.width / 2 + sx!, y: box.y + box.height / 2 + sy! } };
 }
 
 /** The camera azimuth in degrees from the URL fragment (c=target,distance,azimuth,elevation). */
@@ -96,9 +98,9 @@ test("VN-PRF-005: two fingers pinch to zoom in and out, and do not select", asyn
     ],
   );
   await expect.poll(distance).toBeGreaterThan(d1 * 1.6);
-  // a pinch over Earth never selected it
+  // a pinch over Earth never selected it (T-151: the inspector opens on a selection)
   await page.getByRole("button", { name: "Side panel" }).click();
-  await expect(page.getByRole("region", { name: "Info" })).toContainText("Select an object");
+  await expect(page.getByRole("complementary", { name: "Inspector" })).toHaveCount(0);
 });
 
 test("VN-PRF-005: two fingers moved together pan, which releases follow", async ({ page }) => {
@@ -122,6 +124,9 @@ test("VN-PRF-005: a tap on Earth selects it", async ({ page }) => {
   await touch(cdp, "touchStart", [centre]);
   await touch(cdp, "touchEnd", []);
   await page.getByRole("button", { name: "Side panel" }).click();
-  await expect(page.getByRole("region", { name: "Info" })).toContainText("Earth");
-  await expect(page.getByRole("region", { name: "Info" })).not.toContainText("Select an object");
+  // T-151: the inspector is the sheet's first content
+  const inspector = page.locator("#side-panel").getByRole("complementary", { name: "Inspector" });
+  await expect(inspector.getByRole("heading", { name: "Earth" })).toBeVisible();
+  const first = await page.locator("#side-panel > *").first().getAttribute("aria-label");
+  expect(first).toBe("Inspector");
 });

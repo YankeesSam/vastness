@@ -37,7 +37,7 @@ test.describe("share", () => {
     await expect(bar2).toContainText("Paused");
     await expect(bar2.getByRole("combobox", { name: "Rate" })).toHaveValue("1"); // 1 min/s
     await expect(
-      other.getByRole("region", { name: "Info" }).getByRole("heading", { name: "New Horizons" }),
+      other.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name: "New Horizons" }),
     ).toBeVisible();
     await expect(c2).toHaveAttribute("data-follow", "-98");
     await expect(c2).toHaveAttribute("data-camera-distance", distance!);

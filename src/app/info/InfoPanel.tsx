@@ -233,9 +233,11 @@ export interface InfoPanelProps {
   ephemeris?: Promise<Ephemeris>;
   /** The attitude index (public/attitude); defaults to the app's. */
   attitudeIndex?: Promise<AttitudeIndexFile>;
+  /** Shows the object's name as a heading; the inspector (T-151) names it in its own header instead. */
+  named?: boolean;
 }
 
-export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex }: InfoPanelProps) {
+export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex, named = true }: InfoPanelProps) {
   const [eph, setEph] = useState<Ephemeris | null>(null);
   const [attIndex, setAttIndex] = useState<AttitudeIndexFile | null>(null);
   const [attitude, setAttitude] = useState<{ text: string; note?: string } | null>(null);
@@ -307,7 +309,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex 
   if (star) {
     return (
       <div>
-        <h3 className={styles.name}>{name}</h3>
+        {named && <h3 className={styles.name}>{name}</h3>}
         <p className={styles.type}>{bodyType(selection)}</p>
         <StarFacts star={star} />
       </div>
@@ -315,7 +317,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex 
   }
   return (
     <div>
-      <h3 className={styles.name}>{name}</h3>
+      {named && <h3 className={styles.name}>{name}</h3>}
       <p className={styles.type}>{bodyType(selection)}</p>
       {shown.status === "ok" ? (
         <dl className={styles.readouts} aria-label="Read-outs">
