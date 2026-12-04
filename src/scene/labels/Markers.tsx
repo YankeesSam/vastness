@@ -21,9 +21,10 @@ import {
 } from "../../core/labels/declutter";
 import type { BodyFrame } from "../bodies/Bodies";
 import { CATALOG_BY_ID } from "../../app/catalog";
-import { SCENE_OBJECTS, objectIndex } from "../bodies/positions";
+import { LANDING_BODY, SCENE_OBJECTS, objectIndex } from "../bodies/positions";
 import { isExoHostId, planetsOf } from "../../core/exoplanets";
 import { satelliteShown } from "../satellites/satellites";
+import { facesCamera, landingShown } from "../../core/landings";
 import { cameraFade } from "../stars/Gaia";
 import { drawnRadiusKm } from "../spacecraft/model";
 import { colourOf } from "../colours";
@@ -149,6 +150,17 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       if (!frame.ok[i]) continue;
       const b = SCENE_OBJECTS[i]!;
       if (b.kind === "satellite" && !satelliteShown(toEarth, st.selection === b.id)) continue;
+      // VN-EXT-029: landing sites only while the camera is near their body (or the site is selected)
+      if (b.kind === "landing") {
+        const j = LANDING_BODY[i]!;
+        const d = Math.hypot(
+          frame.world[3 * j]! - rig.cam[0]!,
+          frame.world[3 * j + 1]! - rig.cam[1]!,
+          frame.world[3 * j + 2]! - rig.cam[2]!,
+        );
+        if (!landingShown(d, frame.radius[j]!, st.selection === b.id)) continue;
+        if (!facesCamera(frame.world, 3 * i, frame.world, 3 * j, rig.cam)) continue;
+      }
       // VN-EXT-015: comets are a layer; a selected comet is shown anyway
       if (b.kind === "comet" && !st.layers.comets && st.selection !== b.id) continue;
       if (b.kind === "dwarf" && !st.layers.dwarfs && st.selection !== b.id) continue; // VN-SCN-008
@@ -175,7 +187,9 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       const drawn =
         b.kind === "spacecraft" || b.kind === "satellite"
           ? drawnRadiusKm(dist, fov, size.height, b.radiusKm)
-          : frame.radius[i]!; // VN-SCL-002: drawn radius
+          : b.kind === "landing"
+            ? 0 // VN-EXT-029: a point on the ground, always a marker
+            : frame.radius[i]!; // VN-SCL-002: drawn radius
       screen.radiusPx[i] = pixelRadius(drawn, dist, fov, size.height);
       if (st.layers.markers && markerShown(screen.radiusPx[i]!) && scratch.star[i] === 0) {
         screen.marker[i] = 1;

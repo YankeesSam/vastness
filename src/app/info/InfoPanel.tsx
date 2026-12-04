@@ -30,6 +30,8 @@ import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
 import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
 import { StarFacts } from "./StarFacts";
+import { LandingFacts } from "./LandingFacts";
+import { bodyName, landingById } from "../../core/landings";
 import { CRAFT_MODELS } from "../../scene/spacecraft/catalog";
 
 // VN-INF-001, VN-INF-002, VN-INF-004: the info panel for the selected body: name and type, distances from the Sun
@@ -47,6 +49,7 @@ export function bodyType(id: number): string {
   const type = CATALOG_BY_ID.get(id)?.type;
   if (type === "neighbour") return isBlackHole(neighbourById(id)!) ? "Black hole with a companion star" : "Star"; // VN-EXT-032
   if (type === "satellite") return "Earth satellite";
+  if (type === "landing") return `Landing site on ${bodyName(landingById(id)!.body)}`; // VN-EXT-029
   if (type === "dwarf") return "Dwarf planet";
   if (type === "comet") return "Comet";
   if (type === "moon") return "Moon";
@@ -72,6 +75,10 @@ function compute(eph: Ephemeris, id: number, t: number, body: Float64Array, eart
       return { status: "outside", reason: edge ? `${reason} ${illustrativeText(edge)}` : reason };
     }
   }
+  // VN-EXT-029: a landing site exists from its landing date
+  const site = landingById(id);
+  if (site && eph.has(id) && t < eph.coverage(id)!.start)
+    return { status: "outside", reason: `${site.name} had not landed yet at this time (landed ${site.date}).` };
   // D-007: a catalog object can be without an ephemeris in this build (Cassini, held out); it has no position.
   if (eph.has && !eph.has(id)) return { status: "none" };
   const a = eph.state(id, t, body);
@@ -345,8 +352,11 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex 
       {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
         <SignalControl craft={selection} name={name} eph={eph} />
       )}
-      {entry?.type === "spacecraft" && <MissionImages key={selection} craft={selection} />}
+      {(entry?.type === "spacecraft" || entry?.type === "landing") && (
+        <MissionImages key={selection} craft={selection} />
+      )}
       {INSITU_CRAFT.has(selection) && <InsituPanel craft={selection} />}
+      {entry?.type === "landing" && <LandingFacts site={landingById(selection)!} />}
       {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} attitude={attitude} />}
       <label className={styles.units}>
         Units{" "}

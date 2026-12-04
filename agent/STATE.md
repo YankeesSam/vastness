@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-138
-active_task: "T-138 landing sites: data/landings.json, surface markers, info panel (VN-EXT-029)"
+active_task_id: T-148
+active_task: "T-148 expert UX walkthrough, desktop and mobile: docs/ux/REVIEW.md, defects, follow-up slices (VN-UI-001, VN-UI-003, VN-ACC-001..003)"
 next_skill: vastness-execute
-session: 46
-updated: 2026-12-04T13:30:00-05:00
+session: 47
+updated: 2026-12-04T10:45:00-05:00
 branch: main
 last_commit: db59d16
 push: ok

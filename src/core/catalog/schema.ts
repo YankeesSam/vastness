@@ -12,6 +12,7 @@ export const OBJECT_TYPES = [
   "spacecraft",
   "satellite",
   "neighbour",
+  "landing",
 ] as const;
 export type ObjectType = (typeof OBJECT_TYPES)[number];
 
@@ -185,6 +186,7 @@ export function validateCatalog(json: unknown): Catalog {
     if (!OBJECT_TYPES.includes(o.type as ObjectType)) bad(`type must be one of ${OBJECT_TYPES.join(", ")}`);
     // T-144: the neighbour stars are built from data/neighbours.json (src/core/neighbours.ts), never written here
     if (o.type === "neighbour") bad("neighbour stars come from data/neighbours.json, not the catalog");
+    if (o.type === "landing") bad("landing sites come from data/landings.json, not the catalog"); // VN-EXT-029
     if (o.type === "star") {
       if (o.parent !== undefined) bad("the star has no parent");
     } else if (!Number.isInteger(o.parent)) bad("parent missing");

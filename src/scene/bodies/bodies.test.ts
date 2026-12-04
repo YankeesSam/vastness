@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { BODIES } from "../../core/constants";
 import { createEphemeris, type Ephemeris, type EphemerisManifest } from "../../core/ephem/ephemeris";
 import { parseUtc } from "../../core/time/scales";
-import { DRAWN_BODIES, SCENE_OBJECTS, worldPositions } from "./positions";
+import { DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./positions";
+import { withLandings } from "../../core/landings";
 
 const dir = new URL("../../../public/ephem/", import.meta.url);
 
@@ -93,5 +94,29 @@ describe("bodies", () => {
     expect(d(at(399), at(10)) / 1.496e8).toBeCloseTo(0.98, 1);
     expect(d(at(301), at(399))).toBeGreaterThan(356_000);
     expect(d(at(301), at(399))).toBeLessThan(407_000);
+  });
+
+  it("VN-EXT-029, VN-SCL-002: a landing site stays on its body's drawn surface in true and exaggerated scale", async () => {
+    const eph = withLandings(realEphemeris());
+    const t = parseUtc("2026-01-01T00:00:00");
+    await eph.load(t, [499]);
+    const n = SCENE_OBJECTS.length;
+    const truth = new Float64Array(3 * n);
+    const ok = new Uint8Array(n);
+    worldPositions(eph, t, truth, ok);
+    const i = SCENE_OBJECTS.findIndex((o) => o.name === "Perseverance");
+    const m = SCENE_OBJECTS.findIndex((o) => o.id === 499);
+    expect(ok[i]).toBe(1);
+    for (const amount of [0, 1]) {
+      const world = new Float64Array(3 * n);
+      const radius = new Float64Array(n);
+      drawnPositions(amount, truth, Uint8Array.from(ok), world, radius);
+      const d = Math.hypot(
+        world[3 * i]! - world[3 * m]!,
+        world[3 * i + 1]! - world[3 * m + 1]!,
+        world[3 * i + 2]! - world[3 * m + 2]!,
+      );
+      expect(d / radius[m]!).toBeCloseTo(1, 9);
+    }
   });
 });

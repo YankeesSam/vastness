@@ -49,6 +49,7 @@ describe("object search", () => {
       "Earth satellites",
       "Neighbour stars",
       "Exoplanet hosts",
+      "Landing sites",
     ]);
     expect(g[0]!.objects.map((o) => o.id)).toEqual([10, 199, 299, 399, 499, 599, 699, 799, 899]);
     const craft = g[4]!.objects.map((o) => o.name);

@@ -36,6 +36,9 @@ export interface MissionImage {
   height: number;
   sha256: string;
   bytes: number;
+  /** T-139 (VN-EXT-030): a rover raw image (`nasaId` is then its raw image ID), with its sol. */
+  raw?: true;
+  sol?: number;
 }
 
 export interface ImagesManifest {

@@ -1,0 +1,896 @@
+{
+  "retrieved": "2026-12-04",
+  "source": "Published landing coordinates: NASA NSSDCA, the LROC team (Arizona State University) and cited papers; one source per site",
+  "sites": [
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1970-12-15",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000001,
+      "kind": "lander",
+      "lat": -5.0,
+      "lon": -9.0,
+      "name": "Venera 7",
+      "note": "The first spacecraft to send data from the surface of another planet, for 23 minutes.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1972-07-22",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000002,
+      "kind": "lander",
+      "lat": -10.7,
+      "lon": -24.75,
+      "name": "Venera 8",
+      "note": "Measured surface light and the rock's radioactivity for 50 minutes on the day side.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1975-10-22",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000003,
+      "kind": "lander",
+      "lat": 31.01,
+      "lon": -68.36,
+      "name": "Venera 9",
+      "note": "Sent the first pictures from the surface of Venus.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1975-10-25",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000004,
+      "kind": "lander",
+      "lat": 15.42,
+      "lon": -68.49,
+      "name": "Venera 10",
+      "note": "Pictured slabs of rock near Beta Regio for 65 minutes.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1978-12-21",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000005,
+      "kind": "lander",
+      "lat": -7.0,
+      "lon": -66.0,
+      "name": "Venera 12",
+      "note": "Worked for 110 minutes and recorded electrical discharges during its descent.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1978-12-25",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000006,
+      "kind": "lander",
+      "lat": -14.0,
+      "lon": -61.0,
+      "name": "Venera 11",
+      "note": "Worked for 95 minutes; its cameras did not return pictures.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1982-03-01",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000007,
+      "kind": "lander",
+      "lat": -7.5,
+      "lon": -57.0,
+      "name": "Venera 13",
+      "note": "Took the first colour pictures of the surface and drilled a sample, surviving 127 minutes.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 299,
+      "date": "1982-03-05",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000008,
+      "kind": "lander",
+      "lat": -13.25,
+      "lon": -50.0,
+      "name": "Venera 14",
+      "note": "Drilled basalt rock east of Phoebe Regio; its arm landed on its own lens cap.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": ["Vega 1 lander"],
+      "body": 299,
+      "date": "1985-06-11",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000009,
+      "kind": "lander",
+      "lat": 7.2,
+      "lon": 177.8,
+      "name": "Vega 1",
+      "note": "Lander dropped on the way to Halley's comet; its soil experiment started early during the descent.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": ["Vega 2 lander"],
+      "body": 299,
+      "date": "1985-06-15",
+      "frame": "Venus IAU, planetocentric, east longitude",
+      "id": 8000010,
+      "kind": "lander",
+      "lat": -7.14,
+      "lon": 177.67,
+      "name": "Vega 2",
+      "note": "Lander dropped on the way to Halley's comet; analysed anorthosite-troctolite rock for 57 minutes.",
+      "source": {
+        "title": "NASA NSSDCA: Venera missions to Venus",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/venera.html"
+      },
+      "status": "ended",
+      "uncertainty": "Tracked only from Earth; known to within about 150 km. The coordinates are those compiled in the literature (e.g. B. Harvey 2007, Russian Planetary Exploration, Springer); the cited NSSDCA page describes the missions."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 301,
+      "date": "1966-02-03",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000011,
+      "kind": "lander",
+      "lat": 7.08,
+      "lon": -64.37,
+      "name": "Luna 9",
+      "note": "The first soft landing on another world and the first pictures from its surface.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1966-06-02",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000012,
+      "kind": "lander",
+      "lat": -2.4745,
+      "lon": -43.3398,
+      "name": "Surveyor 1",
+      "note": "The first American soft landing on the Moon, in Oceanus Procellarum.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Surveyor 1",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-045A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 301,
+      "date": "1966-12-24",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000013,
+      "kind": "lander",
+      "lat": 18.87,
+      "lon": -62.05,
+      "name": "Luna 13",
+      "note": "Landed in Oceanus Procellarum and probed the soil's density.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1967-04-20",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000014,
+      "kind": "lander",
+      "lat": -3.0162,
+      "lon": -23.418,
+      "name": "Surveyor 3",
+      "note": "Bounced twice before settling; Apollo 12 astronauts later brought parts of it home.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Surveyor 3",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1967-09-11",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000015,
+      "kind": "lander",
+      "lat": 1.4551,
+      "lon": 23.1943,
+      "name": "Surveyor 5",
+      "note": "Landed in Mare Tranquillitatis and analysed the soil with an alpha-scattering instrument.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Surveyor 5",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-084A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1967-11-10",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000016,
+      "kind": "lander",
+      "lat": 0.4742,
+      "lon": -1.4275,
+      "name": "Surveyor 6",
+      "note": "Landed in Sinus Medii and made the first lift-off from the Moon, a hop of about 2.5 m.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Surveyor 6",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-112A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1968-01-10",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000017,
+      "kind": "lander",
+      "lat": -40.9812,
+      "lon": -11.5127,
+      "name": "Surveyor 7",
+      "note": "Landed on the ejecta blanket north of the crater Tycho, the only Surveyor in the highlands.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Surveyor 7",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-001A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1969-07-20",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000018,
+      "kind": "crewed",
+      "lat": 0.67416,
+      "lon": 23.47314,
+      "name": "Apollo 11",
+      "note": "Eagle, the first crewed landing, in Mare Tranquillitatis. The position is the lunar module's descent stage.",
+      "source": {
+        "title": "NASA NSSDCA: Apollo Landing Site Coordinates (Wagner et al. 2017, from LRO images)",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1969-11-19",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000019,
+      "kind": "crewed",
+      "lat": -3.0128,
+      "lon": -23.4219,
+      "name": "Apollo 12",
+      "note": "Intrepid landed within about 180 m of Surveyor 3 in Oceanus Procellarum. The position is the lunar module's descent stage.",
+      "source": {
+        "title": "NASA NSSDCA: Apollo Landing Site Coordinates (Wagner et al. 2017, from LRO images)",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 301,
+      "date": "1970-09-20",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000020,
+      "kind": "lander",
+      "lat": -0.68,
+      "lon": 56.3,
+      "name": "Luna 16",
+      "note": "The first robotic sample return, from Mare Fecunditatis.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": ["Lunokhod 1", "Luna 17"],
+      "body": 301,
+      "date": "1970-11-17",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000021,
+      "kind": "rover",
+      "lat": 38.28,
+      "lon": -35.0,
+      "name": "Luna 17 and Lunokhod 1",
+      "note": "Delivered Lunokhod 1, the first rover on another world, to Mare Imbrium.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1971-02-05",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000022,
+      "kind": "crewed",
+      "lat": -3.64589,
+      "lon": -17.47194,
+      "name": "Apollo 14",
+      "note": "Antares landed in the Fra Mauro highlands. The position is the lunar module's descent stage.",
+      "source": {
+        "title": "NASA NSSDCA: Apollo Landing Site Coordinates (Wagner et al. 2017, from LRO images)",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1971-07-30",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000023,
+      "kind": "crewed",
+      "lat": 26.13239,
+      "lon": 3.6333,
+      "name": "Apollo 15",
+      "note": "Falcon landed at Hadley-Apennine; the first Lunar Roving Vehicle. The position is the lunar module's descent stage.",
+      "source": {
+        "title": "NASA NSSDCA: Apollo Landing Site Coordinates (Wagner et al. 2017, from LRO images)",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 301,
+      "date": "1972-02-21",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000024,
+      "kind": "lander",
+      "lat": 3.57,
+      "lon": 56.5,
+      "name": "Luna 20",
+      "note": "Returned samples from the highlands next to Mare Fecunditatis.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1972-04-21",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000025,
+      "kind": "crewed",
+      "lat": -8.9734,
+      "lon": 15.5011,
+      "name": "Apollo 16",
+      "note": "Orion landed in the Descartes highlands. The position is the lunar module's descent stage.",
+      "source": {
+        "title": "NASA NSSDCA: Apollo Landing Site Coordinates (Wagner et al. 2017, from LRO images)",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 301,
+      "date": "1972-12-11",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000026,
+      "kind": "crewed",
+      "lat": 20.1911,
+      "lon": 30.7723,
+      "name": "Apollo 17",
+      "note": "Challenger landed in the Taurus-Littrow valley; the last crewed landing so far. The position is the lunar module's descent stage.",
+      "source": {
+        "title": "NASA NSSDCA: Apollo Landing Site Coordinates (Wagner et al. 2017, from LRO images)",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": ["Lunokhod 2", "Luna 21"],
+      "body": 301,
+      "date": "1973-01-15",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000027,
+      "kind": "rover",
+      "lat": 25.85,
+      "lon": 30.45,
+      "name": "Luna 21 and Lunokhod 2",
+      "note": "Delivered Lunokhod 2 to the crater Le Monnier.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "Soviet Union",
+      "aliases": [],
+      "body": 301,
+      "date": "1976-08-18",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000028,
+      "kind": "lander",
+      "lat": 12.75,
+      "lon": 62.2,
+      "name": "Luna 24",
+      "note": "Returned a 2-m drill core from Mare Crisium.",
+      "source": {
+        "title": "NASA NSSDCA: Soviet Lunar Missions",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+      },
+      "status": "ended",
+      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+    },
+    {
+      "agency": "CNSA",
+      "aliases": ["Yutu", "Chang'e 3"],
+      "body": 301,
+      "date": "2013-12-14",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000029,
+      "kind": "rover",
+      "lat": 44.12,
+      "lon": -19.51,
+      "name": "Chang'e 3 and Yutu",
+      "note": "China's first lunar landing, in northern Mare Imbrium, with the rover Yutu.",
+      "source": {
+        "title": "LROC: Chang'e 3 lander and Yutu rover located (Arizona State University)",
+        "url": "https://www.lroc.asu.edu/posts/724"
+      },
+      "status": "ended",
+      "uncertainty": "The commonly reported landing zone; LROC placed the lander at its eastern edge from the descent images, within about a kilometre."
+    },
+    {
+      "agency": "CNSA",
+      "aliases": ["Yutu-2", "Chang'e 4"],
+      "body": 301,
+      "date": "2019-01-03",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000030,
+      "kind": "rover",
+      "lat": -45.4446,
+      "lon": 177.5991,
+      "name": "Chang'e 4 and Yutu-2",
+      "note": "The first landing on the far side, in Von Karman crater; relayed through the Queqiao satellite.",
+      "source": {
+        "title": "Liu, J. et al. 2019, Descent trajectory reconstruction and landing site positioning of Chang'E-4 on the lunar farside, Nature Communications 10",
+        "url": "https://doi.org/10.1038/s41467-019-12278-3"
+      },
+      "status": "unclear",
+      "status_note": "Lander and rover were reported working in 2024; no later public report was found."
+    },
+    {
+      "agency": "CNSA",
+      "aliases": [],
+      "body": 301,
+      "date": "2020-12-01",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000031,
+      "kind": "lander",
+      "lat": 43.0576,
+      "lon": -51.9161,
+      "name": "Chang'e 5",
+      "note": "Collected 1.7 kg of young mare basalt from Oceanus Procellarum; its ascent stage left for Earth on 3 December.",
+      "source": {
+        "title": "LROC: First Look: Chang'e 5 (Arizona State University)",
+        "url": "https://www.lroc.asu.edu/posts/1172"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "ISRO",
+      "aliases": ["Chandrayaan-3", "Vikram", "Pragyan"],
+      "body": 301,
+      "date": "2023-08-23",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000032,
+      "kind": "rover",
+      "lat": -69.3741,
+      "lon": 32.32,
+      "name": "Chandrayaan-3 Vikram",
+      "note": "India's first soft landing, the nearest to the south pole at the time; the rover Pragyan drove about 100 m.",
+      "source": {
+        "title": "LROC: Chandrayaan-3 landing site (Arizona State University)",
+        "url": "https://www.lroc.asu.edu/posts/1314"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "JAXA",
+      "aliases": ["Smart Lander for Investigating Moon"],
+      "body": 301,
+      "date": "2024-01-19",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000033,
+      "kind": "lander",
+      "lat": -13.316,
+      "lon": 25.251,
+      "name": "SLIM",
+      "note": "Japan's precision lander came down within about 55 m of its target near Shioli crater, upside down after an engine loss.",
+      "source": {
+        "title": "LROC: JAXA SLIM Landing (Arizona State University)",
+        "url": "https://www.lroc.asu.edu/posts/1358"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "Intuitive Machines (NASA CLPS)",
+      "aliases": ["Odysseus", "IM-1"],
+      "body": 301,
+      "date": "2024-02-22",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000034,
+      "kind": "lander",
+      "lat": -80.13,
+      "lon": 1.44,
+      "name": "IM-1 Odysseus",
+      "note": "The first commercial soft landing; it tipped onto its side in a degraded crater near Malapert A.",
+      "source": {
+        "title": "LROC: Intuitive Machines IM-1 On The Moon! (Arizona State University)",
+        "url": "https://www.lroc.asu.edu/posts/1360"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "CNSA",
+      "aliases": [],
+      "body": 301,
+      "date": "2024-06-01",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude; located in LRO images",
+      "id": 8000035,
+      "kind": "lander",
+      "lat": -41.6385,
+      "lon": -153.9852,
+      "name": "Chang'e 6",
+      "note": "The first sample return from the far side, from the Apollo basin in the South Pole-Aitken basin.",
+      "source": {
+        "title": "LROC: First Look: Chang'e 6 (Arizona State University)",
+        "url": "https://www.lroc.asu.edu/images/1374"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "Firefly Aerospace (NASA CLPS)",
+      "aliases": ["Blue Ghost"],
+      "body": 301,
+      "date": "2025-03-02",
+      "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
+      "id": 8000036,
+      "kind": "lander",
+      "lat": 18.562,
+      "lon": 61.81,
+      "name": "Blue Ghost Mission 1",
+      "note": "Landed upright in Mare Crisium near Mons Latreille and worked through a full lunar day.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Blue Ghost Mission 1 (Firefly)",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-010A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 499,
+      "date": "1976-07-20",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000037,
+      "kind": "lander",
+      "lat": 22.27,
+      "lon": -47.95,
+      "name": "Viking 1",
+      "note": "The first successful landing on Mars, in western Chryse Planitia; it worked for more than six years.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Viking 1 Lander",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 499,
+      "date": "1976-09-03",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000038,
+      "kind": "lander",
+      "lat": 47.6673,
+      "lon": 134.2809,
+      "name": "Viking 2",
+      "note": "Landed in Utopia Planitia, about 200 km west of the crater Mie, and saw frost on the ground in winter.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Viking 2 Lander",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083C"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["Sojourner", "Mars Pathfinder", "Carl Sagan Memorial Station"],
+      "body": 499,
+      "date": "1997-07-04",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000039,
+      "kind": "rover",
+      "lat": 19.33,
+      "lon": -33.55,
+      "name": "Mars Pathfinder and Sojourner",
+      "note": "Bounced to a stop on airbags in Ares Vallis and released Sojourner, the first rover on Mars.",
+      "source": {
+        "title": "NASA NSSDCA: Mars Pathfinder Landing Site",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/marsland.html"
+      },
+      "status": "ended",
+      "uncertainty": "The estimate made just after landing, from Viking orbiter images."
+    },
+    {
+      "agency": "ESA / UK",
+      "aliases": [],
+      "body": 499,
+      "date": "2003-12-25",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000040,
+      "kind": "lander",
+      "lat": 11.5265,
+      "lon": 90.4295,
+      "name": "Beagle 2",
+      "note": "Landed in Isidis Planitia but never called home: two of its solar panels did not open over the antenna. HiRISE found it in 2015.",
+      "source": {
+        "title": "Bridges, J. C. et al. 2017, Identification of the Beagle 2 lander on Mars, Royal Society Open Science 4, 170785",
+        "url": "https://doi.org/10.1098/rsos.170785"
+      },
+      "status": "failed"
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["MER-A"],
+      "body": 499,
+      "date": "2004-01-04",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000041,
+      "kind": "rover",
+      "lat": -14.572,
+      "lon": 175.478,
+      "name": "Spirit",
+      "note": "Explored Gusev crater and the Columbia Hills until it was stuck in soft sand; last heard from in March 2010.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Spirit",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["MER-B"],
+      "body": 499,
+      "date": "2004-01-25",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000042,
+      "kind": "rover",
+      "lat": -1.946,
+      "lon": -5.527,
+      "name": "Opportunity",
+      "note": "Rolled into Eagle crater on Meridiani Planum and drove more than 45 km before a dust storm ended it in 2018.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Opportunity",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-032A"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 499,
+      "date": "2008-05-25",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000043,
+      "kind": "lander",
+      "lat": 68.15,
+      "lon": -125.9,
+      "name": "Phoenix",
+      "note": "Dug into ice-cemented ground in the northern plains of Vastitas Borealis; silenced by its first winter.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Phoenix Mars Lander",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-034A"
+      },
+      "status": "ended",
+      "uncertainty": "The nominal site NSSDCA gives; the lander came down within about 10 km of it."
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["Mars Science Laboratory", "MSL", "Bradbury Landing"],
+      "body": 499,
+      "date": "2012-08-06",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000044,
+      "kind": "rover",
+      "lat": -4.5895,
+      "lon": 137.4417,
+      "name": "Curiosity",
+      "note": "Set down by the sky crane at Bradbury Landing in Gale crater; it has climbed Mount Sharp ever since.",
+      "source": {
+        "title": "Vasavada, A. R. et al. 2014, Overview of the Mars Science Laboratory mission: Bradbury Landing to Yellowknife Bay and beyond, JGR Planets 119",
+        "url": "https://doi.org/10.1002/2014JE004622"
+      },
+      "status": "operating",
+      "status_note": "Operating as of 2026-12-04 (NASA mission pages)."
+    },
+    {
+      "agency": "NASA",
+      "aliases": [],
+      "body": 499,
+      "date": "2018-11-26",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000045,
+      "kind": "lander",
+      "lat": 4.502,
+      "lon": 135.623,
+      "name": "InSight",
+      "note": "Listened to marsquakes from Elysium Planitia with its seismometer until dust covered its panels in December 2022.",
+      "source": {
+        "title": "Golombek, M. et al. 2020, Geology of the InSight landing site on Mars, Nature Communications 11, 1014",
+        "url": "https://doi.org/10.1038/s41467-020-14679-1"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["Mars 2020", "Ingenuity", "Octavia E. Butler Landing"],
+      "body": 499,
+      "date": "2021-02-18",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000046,
+      "kind": "rover",
+      "lat": 18.4447,
+      "lon": 77.4508,
+      "name": "Perseverance",
+      "note": "Landed in Jezero crater, an old lake bed, at Octavia E. Butler Landing; it caches rock cores for a later return and carried the Ingenuity helicopter.",
+      "source": {
+        "title": "NASA NSSDCA Master Catalog: Mars 2020",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A"
+      },
+      "status": "operating",
+      "status_note": "Operating as of 2026-12-04 (NASA mission pages).",
+      "uncertainty": "NASA's landing announcement (Octavia E. Butler Landing); the cited page describes the mission but does not give the coordinates."
+    },
+    {
+      "agency": "CNSA",
+      "aliases": ["Tianwen-1"],
+      "body": 499,
+      "date": "2021-05-14",
+      "frame": "Mars IAU 2000, planetocentric, east longitude",
+      "id": 8000047,
+      "kind": "rover",
+      "lat": 25.0659,
+      "lon": 109.9259,
+      "name": "Zhurong",
+      "note": "China's first Mars rover, from the Tianwen-1 lander in southern Utopia Planitia; it went into hibernation in May 2022 and did not wake.",
+      "source": {
+        "title": "Landing site positioning and descent trajectory reconstruction of Tianwen-1 on Mars, Astrodynamics (2021)",
+        "url": "https://doi.org/10.1007/s42064-021-0121-1"
+      },
+      "status": "ended",
+      "uncertainty": "From the lander's descent images matched to an orbital map, to about 2 m."
+    },
+    {
+      "agency": "ESA",
+      "aliases": [],
+      "body": 606,
+      "date": "2005-01-14",
+      "frame": "Titan IAU, planetocentric, east longitude (published as 192.335 W)",
+      "id": 8000048,
+      "kind": "probe",
+      "lat": -10.573,
+      "lon": 167.665,
+      "name": "Huygens",
+      "note": "Landed on a damp plain strewn with ice pebbles and sent data for 72 minutes, the most distant landing so far.",
+      "source": {
+        "title": "Karkoschka, E. et al. 2007, DISR imaging and the geometry of the descent of the Huygens probe within Titan's atmosphere, Planetary and Space Science 55",
+        "url": "https://doi.org/10.1016/j.pss.2007.04.019"
+      },
+      "status": "ended",
+      "uncertainty": "Placed by matching the descent images with Cassini radar and imaging; about a kilometre."
+    }
+  ]
+}

@@ -11,7 +11,8 @@ export type Group =
   | "Spacecraft"
   | "Earth satellites"
   | "Neighbour stars"
-  | "Exoplanet hosts";
+  | "Exoplanet hosts"
+  | "Landing sites";
 export const GROUPS: readonly Group[] = [
   "Sun and planets",
   "Dwarf planets",
@@ -21,10 +22,12 @@ export const GROUPS: readonly Group[] = [
   "Earth satellites",
   "Neighbour stars",
   "Exoplanet hosts",
+  "Landing sites",
 ];
 
 export function groupOf(o: Pick<CatalogObject, "type" | "id">): Group {
   if (o.type === "satellite") return "Earth satellites";
+  if (o.type === "landing") return "Landing sites"; // VN-EXT-029
   if (o.type === "neighbour" && isExoHostId(o.id)) return "Exoplanet hosts"; // VN-EXT-014
   if (o.type === "neighbour") return "Neighbour stars"; // VN-EXT-032
   if (o.type === "comet") return "Comets"; // VN-EXT-015

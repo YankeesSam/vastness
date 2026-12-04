@@ -1,7 +1,9 @@
 import { PC_KM } from "../sky/gaia";
 import { describe, expect, it } from "vitest";
 import {
+  blendAngle,
   createOrbit,
+  directionAngles,
   eyeOffset,
   keyAction,
   MAX_DISTANCE_KM,
@@ -102,5 +104,22 @@ describe("camera orbit", () => {
     expect(keyAction("-")).toEqual({ kind: "zoom", steps: 1 });
     expect(keyAction("PageDown")).toEqual({ kind: "zoom", steps: 5 });
     expect(keyAction("x")).toBeNull();
+  });
+
+  it("VN-EXT-029: the eye can be put along a direction (straight down onto a surface point)", () => {
+    const a = directionAngles(3, -4, 5, new Float64Array(2));
+    const o = createOrbit(10, a[0]!, a[1]!);
+    const e = eyeOffset(o, new Float64Array(3));
+    const n = Math.hypot(3, -4, 5);
+    expect(e[0]! / 10).toBeCloseTo(3 / n, 12);
+    expect(e[1]! / 10).toBeCloseTo(-4 / n, 12);
+    expect(e[2]! / 10).toBeCloseTo(5 / n, 12);
+    expect(directionAngles(0, 1, 0, new Float64Array(2))[1]).toBe(MAX_ELEVATION);
+  });
+
+  it("VN-EXT-029: angles blend the shorter way round", () => {
+    expect(blendAngle(3, -3, 0.5)).toBeCloseTo(Math.PI, 12);
+    expect(blendAngle(0.1, 0.5, 0.5)).toBeCloseTo(0.3, 12);
+    expect(blendAngle(-3, 3, 1)).toBeCloseTo(3, 12);
   });
 });

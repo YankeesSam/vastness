@@ -1,6 +1,7 @@
 import satellites from "../../../data/satellites.json";
 import { createEphemeris, type Ephemeris, type EphemerisManifest } from "../../core/ephem/ephemeris";
 import { isMoon } from "../../core/moons";
+import { isLandingId, withLandings } from "../../core/landings";
 import { withNeighbours } from "../../core/neighbours";
 import { launchFrom, satelliteTracks, withSatellites, type SatellitesData } from "../../scene/satellites/satellites";
 import { CATALOG_BY_ID } from "../catalog";
@@ -52,11 +53,13 @@ export function loadEphemeris(): Promise<Ephemeris> {
   ephemeris ??= loadAsset("ephem/index.json").then((buf) => {
     const manifest = JSON.parse(new TextDecoder().decode(buf)) as EphemerisManifest;
     const tracks = satelliteTracks(satellites as SatellitesData, launchFrom(CATALOG_BY_ID));
-    // T-144 (VN-EXT-032): the neighbour stars, fixed around the Sun
-    return withNeighbours(
-      withSatellites(
-        createEphemeris(manifest, (file) => loadAsset(`ephem/${file}`)),
-        tracks,
+    // T-144 (VN-EXT-032): the neighbour stars, fixed around the Sun; T-138 (VN-EXT-029): the landing sites
+    return withLandings(
+      withNeighbours(
+        withSatellites(
+          createEphemeris(manifest, (file) => loadAsset(`ephem/${file}`)),
+          tracks,
+        ),
       ),
     );
   });
@@ -89,6 +92,7 @@ export function preloadEphemeris(t: number): Promise<Ephemeris> {
 export function streamSpacecraft(e: Ephemeris, t: number): Promise<void> {
   return e.load(
     t,
-    e.ids.filter((id) => !firstFrame(id) && !isMoon(id)),
+    // VN-EXT-029: a landing site needs only its body, which the scene asks for when it shows the site
+    e.ids.filter((id) => !firstFrame(id) && !isMoon(id) && !isLandingId(id)),
   );
 }

@@ -1,0 +1,114 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// T-138 (VN-EXT-029): landing sites fixed to the surface of the Moon and Mars, shown near their body from the landing
+// date, picked into the info panel with the published coordinates, their frame and source, and the status.
+
+async function choose(page: Page, query: string, name: string) {
+  const search = page.getByRole("searchbox", { name: "Search objects" });
+  await search.fill(query);
+  await expect(page.getByRole("region", { name: "Landing sites" }).getByRole("button")).toContainText([name]);
+  await search.press("Enter");
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+}
+
+test.describe("landing sites", () => {
+  test("VN-EXT-029: on Mars, Perseverance is marked on the ground and its panel gives the published site", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./?t=2026-06-01T00:00:00Z&cam=499,30000,0,10");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await choose(page, "perseverance", "Perseverance");
+    await expect(canvas).toHaveAttribute("data-follow", /^\d+$/);
+    await expect(page.getByText("Landing site on Mars", { exact: true })).toBeVisible();
+    const facts = page.getByLabel("Landing facts");
+    await expect(facts).toContainText("2021-02-18 on Mars");
+    await expect(facts).toContainText("18.4447° N, 77.4508° E");
+    await expect(facts).toContainText("Mars IAU 2000, planetocentric, east longitude");
+    await expect(page.locator("[data-landing-status]")).toHaveAttribute("data-landing-status", "operating");
+    // looking straight down on the site: it and its neighbours in Jezero's region are labelled, none from the far side
+    await expect(canvas).toHaveAttribute("data-labels", /Perseverance/);
+    await expect(canvas).not.toHaveAttribute("data-labels", /Curiosity|Viking 1|Opportunity/);
+    await expect(page.getByTestId("no-position")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("VN-EXT-029: before its landing date a site is not shown and the panel says when it landed", async ({
+    page,
+  }) => {
+    await page.goto("./?t=2020-01-01T00:00:00Z&cam=499,30000,0,10");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await choose(page, "perseverance", "Perseverance");
+    await expect(page.getByTestId("no-position")).toHaveText(
+      "Perseverance had not landed yet at this time (landed 2021-02-18).",
+    );
+    await expect(canvas).not.toHaveAttribute("data-labels", /Perseverance/);
+  });
+
+  test("VN-EXT-029: on the Moon, Apollo 11 turns with the Moon and is picked into its panel", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./?t=2026-06-01T00:00:00Z&cam=301,20000,0,0");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await choose(page, "apollo 11", "Apollo 11");
+    await expect(page.getByText("Landing site on the Moon", { exact: true })).toBeVisible();
+    await expect(page.getByLabel("Landing facts")).toContainText("0.67416° N, 23.47314° E");
+    await expect(page.getByRole("link", { name: /Apollo Landing Site Coordinates/ })).toHaveAttribute(
+      "href",
+      "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+    );
+    await expect(canvas).toHaveAttribute("data-labels", /Apollo 11/);
+    // Surveyor 5 landed about 25 km away: in view; Chang'e 6 on the far side is not
+    await expect(canvas).toHaveAttribute("data-labels", /Surveyor 5/);
+    await expect(canvas).not.toHaveAttribute("data-labels", /Chang'e 6/);
+    // clicking the site's marker in the middle of the view selects it again after clearing
+    await page.keyboard.press("Escape");
+    const box = (await canvas.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.getByRole("heading", { name: "Apollo 11" })).toBeVisible();
+  });
+
+  test("VN-EXT-030: Curiosity's panel shows its library image, then recent raw images with sol and date", async ({
+    page,
+  }) => {
+    const loaded: string[] = [];
+    page.on("response", (r) => {
+      if (/\/images\/.+\.jpg$/.test(r.url()) && r.ok()) loaded.push(r.url());
+    });
+    await page.goto("./?t=2026-06-01T00:00:00Z&cam=499,30000,0,10");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await choose(page, "curiosity", "Curiosity");
+    const fig = page.locator("[data-images]");
+    await expect(fig).toHaveAttribute("data-image", "PIA24543");
+    await expect(fig).toContainText("NASA ID PIA24543");
+    await page.getByRole("button", { name: "Next image" }).click();
+    await expect(fig).toHaveAttribute("data-raw", "1");
+    await expect(fig).toContainText(/sol \d+, \d{4}-\d{2}-\d{2} · raw image /);
+    await expect(fig).toContainText("raw, unprocessed image");
+    await expect.poll(() => loaded.length).toBeGreaterThanOrEqual(2);
+  });
+
+  test("VN-EXT-031: on Mars the rovers' paths are drawn up to the time shown, with the distance driven", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // 2016-01-01 is Curiosity's sol 1209 (sol 1000 was 2015-05-31) and before Perseverance landed
+    await page.goto("./?t=2016-01-01T00:00:00Z&cam=499,30000,0,10");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-traverse", /^Curiosity:\d+$/);
+    const early = Number((await canvas.getAttribute("data-traverse"))!.split(":")[1]);
+    await choose(page, "curiosity", "Curiosity");
+    await expect(page.locator("[data-driven]")).toContainText(/^1\d\.\d\d km by sol 1209\./);
+    // later both rovers are on the map, Curiosity further along
+    await page.goto("./?t=2025-01-01T00:00:00Z&cam=499,30000,0,10");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-traverse", /^Curiosity:\d+,Perseverance:\d+$/);
+    const later = Number((await canvas.getAttribute("data-traverse"))!.match(/Curiosity:(\d+)/)![1]);
+    expect(later).toBeGreaterThan(early);
+  });
+});

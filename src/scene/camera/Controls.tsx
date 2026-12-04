@@ -14,11 +14,13 @@ import {
   pinch,
   wheelSteps,
   zoom,
+  blendAngle,
+  directionAngles,
 } from "../../core/camera/orbit";
 import { keepFramed } from "../../core/scale/mapping";
 import { flightAt, frameDistance, planFlight, type Flight } from "../../core/camera/flyto";
 import type { BodyFrame } from "../bodies/Bodies";
-import { objectIndex } from "../bodies/positions";
+import { LANDING_BODY, objectIndex } from "../bodies/positions";
 import { useRig, type Rig } from "../rig";
 import { PRIORITY } from "../Scene";
 import { reducedMotion } from "../motion";
@@ -41,6 +43,9 @@ interface Flying {
   to: number;
   start: Float64Array;
   elapsed: number;
+  /** The view direction at the start, rad (a flight to a landing site swings it to look straight down, VN-EXT-029). */
+  az: number;
+  el: number;
 }
 
 /** Releases follow and cancels a flight: the focus stays where it is and no longer moves (VN-CAM-003). */
@@ -66,7 +71,10 @@ export function Controls({ frame }: { frame: BodyFrame }) {
   const rig = useRig();
   const el = useThree((s) => s.gl.domElement);
   const camera = useThree((s) => s.camera);
-  const scratch = useMemo(() => ({ eye: new Float64Array(3), pan: new Float64Array(3), point: { u: 0, w: 0 } }), []);
+  const scratch = useMemo(
+    () => ({ eye: new Float64Array(3), pan: new Float64Array(3), point: { u: 0, w: 0 }, angles: new Float64Array(2) }),
+    [],
+  );
   const flying = useMemo<{ current: Flying | null }>(() => ({ current: null }), []);
   /** The followed object's drawn radius last frame (VN-SCL-003). */
   const lastRadius = useMemo(() => ({ id: null as number | null, r: 0 }), []);
@@ -173,6 +181,8 @@ export function Controls({ frame }: { frame: BodyFrame }) {
         to: s.target,
         start: Float64Array.from(rig.focus),
         elapsed: 0,
+        az: rig.orbit.azimuth,
+        el: rig.orbit.elevation,
       };
     });
 
@@ -218,6 +228,18 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       rig.focus[1] = f.start[1]! + (ey - f.start[1]!) * p.u;
       rig.focus[2] = f.start[2]! + (ez - f.start[2]!) * p.u;
       rig.orbit.distance = p.w;
+      const b = LANDING_BODY[j]!;
+      if (b >= 0 && frame.ok[b]) {
+        // VN-EXT-029: arrive looking straight down on a landing site, never from under the ground
+        const n = directionAngles(
+          ex - frame.world[3 * b]!,
+          ey - frame.world[3 * b + 1]!,
+          ez - frame.world[3 * b + 2]!,
+          scratch.angles,
+        );
+        rig.orbit.azimuth = blendAngle(f.az, n[0]!, p.u);
+        rig.orbit.elevation = f.el + (n[1]! - f.el) * p.u;
+      }
       if (tau >= 1) {
         rig.follow = f.to;
         flying.current = null;

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { creditText, missionImages, MissionImages } from "./MissionImages";
+import { creditText, missionImages, MissionImages, sourceText } from "./MissionImages";
 
 afterEach(cleanup);
 
@@ -37,5 +37,18 @@ describe("mission images in a spacecraft's panel (T-123)", () => {
     cleanup();
     const { container } = render(<MissionImages craft={-226} />);
     expect(container.innerHTML).toBe("");
+  });
+
+  it("VN-EXT-030: a landing site shows its library images, and an operating rover its raw images with sol and date", () => {
+    const apollo11 = missionImages(8000018);
+    expect(apollo11.map((i) => i.nasaId)).toEqual(["as11-40-5902", "as11-40-5863"]);
+    const curiosity = missionImages(8000044);
+    const raw = curiosity.filter((i) => i.raw);
+    expect(raw.length).toBeGreaterThan(0);
+    expect(curiosity.findIndex((i) => i.raw)).toBe(curiosity.length - raw.length); // library images first
+    const r = raw[0]!;
+    expect(creditText(r)).toBe(`${r.credit} · sol ${r.sol}, ${r.date} · raw image ${r.nasaId}`);
+    expect(sourceText(r)).toMatch(/raw, unprocessed image/);
+    expect(sourceText(apollo11[0]!)).toBe("From the NASA Image and Video Library.");
   });
 });

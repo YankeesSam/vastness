@@ -1,28 +1,32 @@
 schema: 1
-from_session: 46
-to_session: 47
-completed: [T-141, T-142]
+from_session: 47
+to_session: 48
+completed: [T-138, T-139, T-140]
 failed: []
-next_task_id: T-138
-next_task: "T-138 landing sites: data/landings.json, surface markers, info panel (VN-EXT-029)"
+next_task_id: T-148
+next_task: "T-148 expert UX walkthrough, desktop and mobile (user W-039): docs/ux/REVIEW.md, D-* for bugs, follow-up slices in Next"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - src/scene/bodies/orient.ts
+  - src/app/scale/ScaleControls.tsx
+  - src/app/objects/ObjectList.tsx
+  - src/app/shell/Shell.tsx
   - src/app/info/InfoPanel.tsx
-  - src/core/catalog/schema.ts
-  - docs/DATA_SOURCES.md
+  - e2e/mobile.spec.ts
+  - docs/TESTBED.md
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
-  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, testdata, .cache, dist, nightly, release
-  - data/exoplanets.json, data/models.json (generated)
-tests: "pass (vitest 848/848; e2e 126/126 full run, first render 2.1 s; typecheck, prettier clean; models --check 18 ok)"
-commit: 9cc761c
+  - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
+  - data/exoplanets.json, data/models.json, data/landings.json (generated or long)
+tests: "pass (vitest 877/877; e2e 131/131 full run, first render 1.5 s on fast 4G; typecheck, prettier clean; nasaimages --check 61 ok)"
+commit: COMMIT_SHA
 push: ok
 notes:
-  - Nightly green at db59d16 (v1.0.0-52-gdb59d16-nightly). Web app at http://192.168.1.166:8770/ (200).
-  - User asked for a batch of 3-6 related tasks; the plan held only two satellite tasks (T-141, T-142), so the batch is those two plus a look at D-024 (left open, no cause shown). Next natural batch is landing sites T-138, T-139, T-140.
-  - T-141: catalog `size` {m, what, source} required on satellites (largest published dimension; Meteosat-12 only stowed 5.2 m published). Info panel rows Size and Model (data-size, data-model).
-  - T-142: models.json entries may carry `note` (stand-ins: Landsat 8 for Landsat 9, Suomi NPP for NOAA-20, GOES-R series, TDRS second generation). sources.ts gained `drop` (ISS stray discs). Attitude axes for Landsat and Suomi NPP are a best reading of the geometry (+y to Earth), not checked against flight documents.
+  - User asked for a batch of 3-6 related tasks: did the landing-site set T-138, T-139, T-140. T-140 covers Curiosity and Perseverance only (MMGIS); other rovers split to T-149, small-body touchdowns to T-150 (no rotation models for 67P, Eros, Itokawa, Ryugu, Bennu).
+  - User (W-039) asked to plan a deep UX walkthrough of desktop and mobile next: T-148 is NOW, P0. It is a review task: findings, defects and follow-up slices; keep every feature. The layer checkboxes live in src/app/scale/ScaleControls.tsx, the side panel in src/app/shell/Shell.tsx.
+  - Landing coordinates: checked against fetched source text for Apollo, Luna, Surveyor, Viking, Pathfinder, Spirit, Opportunity, Phoenix (nominal), Blue Ghost, LROC sites (Chang'e 3 zone, 5, 6, Chandrayaan-3, SLIM, IM-1), Chang'e 4, Tianwen-1, InSight. From the cited paper but not seen in fetched text (paywall): Curiosity, Huygens, Beagle 2; Perseverance from NASA's announcement (its cited NSSDCA page lacks numbers); Venera/Vega from the literature (about 150 km).
+  - Fly-to a landing site swings the view to look straight down (Controls.tsx, directionAngles/blendAngle); sites on the far side of their body are hidden (facesCamera). Mars in the e2e is on its night side at 00:00 UTC 2026-06-01; that is real lighting.
+  - e2e a11y and camera specs now click the Mars button with exact: true ("Mars Pathfinder and Sojourner" also matched).
+  - Raw rover images change with each `npm run nasaimages` refresh (cached in .cache/nasaimages; a rebuild on the same cache is identical).

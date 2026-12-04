@@ -1,8 +1,10 @@
-# CONTEXT (session 47, T-138)
+# CONTEXT (session 48, T-148)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/scene/bodies/orient.ts
+- src/app/scale/ScaleControls.tsx
+- src/app/objects/ObjectList.tsx
+- src/app/shell/Shell.tsx
 - src/app/info/InfoPanel.tsx
-- src/core/catalog/schema.ts
-- docs/DATA_SOURCES.md
+- e2e/mobile.spec.ts
+- docs/TESTBED.md

@@ -47,7 +47,7 @@ test.describe("camera", () => {
   }) => {
     const canvas = page.locator("canvas");
     const start = Date.now();
-    await page.getByRole("button", { name: "Mars" }).click();
+    await page.getByRole("button", { name: "Mars", exact: true }).click();
     await expect(canvas).toHaveAttribute("data-flying", "499");
     await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 6000 });
     const elapsed = Date.now() - start;
@@ -77,7 +77,7 @@ test.describe("camera", () => {
         attributeFilter: ["data-flying", "data-follow"],
       });
     });
-    await page.getByRole("button", { name: "Mars" }).click();
+    await page.getByRole("button", { name: "Mars", exact: true }).click();
     await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 2000 });
     const cutMs = await page.evaluate(() => (window as unknown as { cutMs?: number }).cutMs);
     expect(cutMs).toBeDefined();

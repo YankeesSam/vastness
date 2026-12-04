@@ -4,6 +4,7 @@ import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
 import { moonParent } from "../../core/moons";
 import { neighbourById, neighbourRadiusKm } from "../../core/neighbours";
+import { bodyRadiusKm, landingById } from "../../core/landings";
 import { mapBodies, mapSmall, moonRadius, scaleTable } from "../../core/scale/mapping";
 import { CRAFT_MODELS } from "../spacecraft/catalog";
 
@@ -31,11 +32,17 @@ export const STAR_NOMINAL_RADIUS_KM = 70_000;
 /** A comet nucleus's nominal radius, km, where the catalog gives no published one (nuclei are about 1 to 30 km). */
 export const COMET_RADIUS_KM = 5;
 
+/**
+ * VN-EXT-029: a landing site's size for the camera, as a fraction of its body's radius: fly-to frames it from a fifth
+ * of the body's radius up (680 km on Mars), and the camera stops about 180 km above Mars. Its marker is not sized by it.
+ */
+export const LANDING_RADIUS_FRACTION = 0.05;
+
 export interface SceneObject {
   id: number;
   name: string;
   radiusKm: number;
-  kind: "body" | "spacecraft" | "dwarf" | "moon" | "comet" | "satellite" | "star";
+  kind: "body" | "spacecraft" | "dwarf" | "moon" | "comet" | "satellite" | "star" | "landing";
 }
 
 export const SCENE_OBJECTS: readonly SceneObject[] = [
@@ -75,7 +82,22 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
       radiusKm: neighbourRadiusKm(neighbourById(o.id)!) ?? STAR_NOMINAL_RADIUS_KM,
       kind: "star" as const,
     })),
+  // T-138 (VN-EXT-029): the landing sites, after the stars
+  ...CATALOG.objects
+    .filter((o) => o.type === "landing")
+    .map((o) => ({
+      id: o.id,
+      name: o.name,
+      radiusKm: LANDING_RADIUS_FRACTION * bodyRadiusKm(o.parent!),
+      kind: "landing" as const,
+    })),
 ];
+
+/** VN-EXT-029: per object, the index of the body a landing site is on, -1 for the rest. */
+export const LANDING_BODY = Int32Array.from(SCENE_OBJECTS, (o) => {
+  const s = o.kind === "landing" ? landingById(o.id) : undefined;
+  return s ? SCENE_OBJECTS.findIndex((b) => b.id === s.body) : -1;
+});
 
 /** 1 for moons whose planet the scale table enlarges (all but Pluto's Charon). */
 const PUSHED = Uint8Array.from(SCENE_OBJECTS, (o) =>
@@ -107,7 +129,10 @@ export function worldPositions(
 ): number {
   let n = 0;
   for (let i = 0; i < SCENE_OBJECTS.length; i++) {
-    if (wanted && wanted[i] === 0) {
+    // VN-EXT-029: a landing site only where its body is placed (bodies and moons come first); a body not asked for
+    // (a moon far away) leaves its sites out too
+    const lb = LANDING_BODY[i]!;
+    if ((wanted && wanted[i] === 0) || (lb >= 0 && ok[lb] === 0)) {
       ok[i] = 0;
       if (outside) outside[i] = 1;
       if (illustrative) illustrative[i] = 0;
@@ -152,6 +177,16 @@ export function drawnPositions(
   mapBodies(SCALE_TABLE, amount, truth, ok, world, radius);
   for (let i = DRAWN_BODIES.length; i < SCENE_OBJECTS.length; i++) {
     const o = SCENE_OBJECTS[i]!;
+    const b = LANDING_BODY[i]!;
+    if (b >= 0) {
+      // VN-EXT-029: a landing site stays on its body's drawn surface (its offset scaled with the drawn radius)
+      const k = radius[b]! / SCENE_OBJECTS[b]!.radiusKm;
+      radius[i] = o.radiusKm * (k > 0 ? k : 1);
+      if (ok[i] && ok[b]) {
+        for (let a = 0; a < 3; a++) world[3 * i + a] = world[3 * b + a]! + k * (truth[3 * i + a]! - truth[3 * b + a]!);
+      }
+      continue;
+    }
     radius[i] = o.kind === "moon" ? moonRadius(o.radiusKm, amount, PUSHED[i] === 1) : o.radiusKm;
     if (ok[i]) mapSmall(SCALE_TABLE, truth, ok, world, radius, 3 * i, world);
   }

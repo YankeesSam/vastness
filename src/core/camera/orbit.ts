@@ -72,6 +72,29 @@ export function eyeOffset(s: OrbitState, out: Float64Array): Float64Array {
 }
 
 /**
+ * VN-EXT-029: the azimuth and elevation (rad) that put the eye along direction (x, y, z) from the focus (scene frame),
+ * elevation clamped to +-MAX_ELEVATION, into out[0..1]: the view straight down onto a surface point uses its normal.
+ */
+export function directionAngles(x: number, y: number, z: number, out: Float64Array): Float64Array {
+  const r = Math.hypot(x, y, z);
+  const el = r > 0 ? Math.asin(y / r) : 0;
+  out[0] = Math.atan2(x, z);
+  out[1] = el > MAX_ELEVATION ? MAX_ELEVATION : el < -MAX_ELEVATION ? -MAX_ELEVATION : el;
+  return out;
+}
+
+/** The angle a + u (b - a) along the shorter way round, rad, wrapped to (-pi, pi]. */
+export function blendAngle(a: number, b: number, u: number): number {
+  let d = (b - a) % (2 * Math.PI);
+  if (d > Math.PI) d -= 2 * Math.PI;
+  else if (d < -Math.PI) d += 2 * Math.PI;
+  let r = a + u * d;
+  if (r > Math.PI) r -= 2 * Math.PI;
+  else if (r <= -Math.PI) r += 2 * Math.PI;
+  return r;
+}
+
+/**
  * The focus shift for a drag of (dxPx, dyPx) screen pixels (y down) in a viewport `heightPx` tall with vertical
  * field of view `fovRad`: the point at the focus stays under the cursor. Into out, km.
  */

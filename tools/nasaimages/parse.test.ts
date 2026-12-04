@@ -21,6 +21,8 @@ import {
   type ImagesManifest,
 } from "./parse.ts";
 import { WANTED } from "./wanted.ts";
+import landings from "../../data/landings.json";
+import { parseRawFeed, pickRaw, RAW_ROVERS, rawFeedUrl, rawTitle } from "./raw.ts";
 
 const root = new URL("../../", import.meta.url);
 const fixture = (f: string): unknown => JSON.parse(readFileSync(new URL(`testdata/nasaimages/${f}`, root), "utf8"));
@@ -114,8 +116,11 @@ describe("NASA Image and Video Library", () => {
     expect(verifyImage(e, new Uint8Array(MIN_IMAGE_BYTES)).join()).toMatch(/not a JPEG/);
   });
 
-  it("VN-EXT-021: every chosen ID belongs to a catalogue spacecraft and is chosen once", () => {
-    const craft = new Set(catalog.objects.filter((o) => o.type === "spacecraft").map((o) => o.id));
+  it("VN-EXT-021, VN-EXT-030: every chosen ID belongs to a catalogue spacecraft or a landing site, chosen once", () => {
+    const craft = new Set([
+      ...catalog.objects.filter((o) => o.type === "spacecraft").map((o) => o.id),
+      ...landings.sites.map((s) => s.id),
+    ]);
     const ids = Object.values(WANTED).flatMap((w) => w.map((x) => x.id));
     for (const k of Object.keys(WANTED)) expect(craft.has(Number(k))).toBe(true);
     expect(new Set(ids).size).toBe(ids.length);
@@ -126,7 +131,14 @@ describe("NASA Image and Video Library", () => {
     const m = JSON.parse(readFileSync(new URL("data/images.json", root), "utf8")) as ImagesManifest;
     const all = Object.values(m.craft).flat();
     expect(readdirSync(new URL("public/images/", root)).sort()).toEqual(all.map((i) => i.file).sort());
-    for (const [k, w] of Object.entries(WANTED)) expect(m.craft[k]!.map((i) => i.nasaId)).toEqual(w.map((x) => x.id));
+    for (const [k, w] of Object.entries(WANTED))
+      expect(m.craft[k]!.filter((i) => !i.raw).map((i) => i.nasaId)).toEqual(w.map((x) => x.id));
+    // VN-EXT-030: the operating rovers' raw images follow, with their sol
+    for (const k of Object.keys(RAW_ROVERS)) {
+      const raw = m.craft[k]!.filter((i) => i.raw);
+      expect(raw.length).toBeGreaterThan(0);
+      for (const i of raw) expect(i.sol).toBeGreaterThan(0);
+    }
     let total = 0;
     for (const e of all) {
       expect(verifyImage(e, new Uint8Array(readFileSync(new URL(`public/images/${e.file}`, root))))).toEqual([]);
@@ -138,5 +150,32 @@ describe("NASA Image and Video Library", () => {
     expect(total).toBeLessThanOrEqual(MAX_TOTAL_BYTES);
     expect(m.maxSide).toBe(MAX_SIDE);
     expect(m.credit).toBe(LIBRARY_CREDIT);
+  });
+
+  it("VN-EXT-030: reads a recorded Curiosity raw-image feed and picks full-frame wide views, newest sol first", () => {
+    expect(rawFeedUrl("msl")).toMatch(/^https:\/\/mars\.nasa\.gov\/api\/v1\/raw_image_items\/.*msl:mission/);
+    const items = parseRawFeed("msl", fixture("raw-msl.json"));
+    expect(items).toHaveLength(8);
+    expect(items[0]).toMatchObject({ instrument: "MAHLI", full: false, credit: "NASA/JPL-Caltech/MSSS", sol: 5093 });
+    const pick = pickRaw("msl", items);
+    // thumbnails, subframes and ChemCam close-ups are left out
+    expect(pick.map((i) => i.imageId)).toEqual([
+      "NLB_849625291EDR_F1270468NCAM00354M_",
+      "NLB_849625322EDR_F1270468NCAM00354M_",
+    ]);
+    expect(pick[0]).toMatchObject({ date: "2026-12-04", credit: "NASA/JPL-Caltech" });
+    expect(pick[0]!.url).toMatch(/^https:.*\.JPG$/);
+    expect(rawTitle(pick[0]!)).toBe("Sol 5093, Navigation Camera (left)");
+    expect(() => parseRawFeed("msl", {})).toThrow(/no items/);
+  });
+
+  it("VN-EXT-030: reads a recorded Perseverance raw-image feed, one image per camera first, with the feed's credit", () => {
+    const items = parseRawFeed("mars2020", fixture("raw-m2020.json"));
+    const pick = pickRaw("mars2020", items);
+    expect(pick.map((i) => i.instrument)).toEqual(["FRONT_HAZCAM_LEFT_A", "FRONT_HAZCAM_RIGHT_A"]);
+    expect(pick[0]).toMatchObject({ sol: 2057, date: "2026-12-03", credit: "NASA/JPL-Caltech" });
+    expect(pick[0]!.url).toMatch(/_1200\.jpg$/);
+    expect(pickRaw("mars2020", [])).toEqual([]);
+    expect(() => parseRawFeed("mars2020", { items: [] })).toThrow(/no images/);
   });
 });

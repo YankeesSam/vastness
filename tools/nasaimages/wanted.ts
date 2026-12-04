@@ -30,4 +30,24 @@ export const WANTED: Record<number, WantedImage[]> = {
   [-24]: [{ id: "9139575", title: "Launch of Pioneer 11 on an Atlas-Centaur, 5 April 1973" }],
   [-77]: [{ id: "PIA18176" }, { id: "S89-48714" }, { id: "PIA00708" }],
   [-82]: [{ id: "PIA22766" }, { id: "PIA04603" }, { id: "PIA17172" }],
+  // T-139 (VN-EXT-030): landing sites (IDs from data/landings.json), chosen from images-api.nasa.gov searches on
+  // 2026-12-04: the lander or rover on the ground, or its view. NASA-made only; the Soviet, Chinese, Indian, Japanese,
+  // commercial and ESA landers have none here. Curiosity and Perseverance also get recent raw images (raw.ts).
+  [8000014]: [{ id: "as12-48-7121" }], // Surveyor 3
+  [8000017]: [{ id: "PIA02977" }], // Surveyor 7
+  [8000018]: [{ id: "as11-40-5902" }, { id: "as11-40-5863" }], // Apollo 11
+  [8000019]: [{ id: "AS12-48-7133" }], // Apollo 12
+  [8000022]: [{ id: "as14-66-9233" }], // Apollo 14
+  [8000023]: [{ id: "as15-86-11603" }], // Apollo 15
+  [8000025]: [{ id: "as16-113-18339" }], // Apollo 16
+  [8000026]: [{ id: "AS17-134-20384" }], // Apollo 17
+  [8000037]: [{ id: "PIA00381" }, { id: "PIA03164" }], // Viking 1
+  [8000038]: [{ id: "PIA00568" }, { id: "PIA00573" }], // Viking 2
+  [8000039]: [{ id: "PIA00998" }], // Mars Pathfinder and Sojourner
+  [8000041]: [{ id: "PIA03250" }], // Spirit
+  [8000042]: [{ id: "PIA05633" }, { id: "PIA13667" }], // Opportunity
+  [8000043]: [{ id: "PIA10701" }], // Phoenix
+  [8000044]: [{ id: "PIA24543" }], // Curiosity
+  [8000045]: [{ id: "PIA22876" }, { id: "PIA25287" }], // InSight
+  [8000046]: [{ id: "PIA24542" }, { id: "PIA24744" }], // Perseverance
 };

@@ -1,5 +1,370 @@
 {
   "craft": {
+    "8000014": [
+      {
+        "bytes": 52123,
+        "credit": "NASA/JSC",
+        "date": "1969-11-20",
+        "file": "as12-48-7121.jpg",
+        "height": 480,
+        "nasaId": "as12-48-7121",
+        "sha256": "1d26cf46ef3f2d34b2d389d49df90f36bf3466297a7e03ba19847636124e82d1",
+        "title": "View of Surveyor III in its crater",
+        "width": 480
+      }
+    ],
+    "8000017": [
+      {
+        "bytes": 66421,
+        "credit": "NASA/JPL",
+        "date": "2000-11-04",
+        "file": "PIA02977.jpg",
+        "height": 369,
+        "nasaId": "PIA02977",
+        "sha256": "1b93e637f0854d77b4c39b09a22867f06302ad8313e6e3b6c332de352fe4b266",
+        "title": "Photomosaic of Tycho Crater - Surveyor 7",
+        "width": 480
+      }
+    ],
+    "8000018": [
+      {
+        "bytes": 61073,
+        "credit": "NASA/JSC",
+        "date": "1969-07-20",
+        "file": "as11-40-5902.jpg",
+        "height": 480,
+        "nasaId": "as11-40-5902",
+        "sha256": "415b8c6a7edb1d3be3dd2ac6d36fbc09bdbdc5d29fc8c7eea843fa5e2eaa81f6",
+        "title": "Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module",
+        "width": 465
+      },
+      {
+        "bytes": 37170,
+        "credit": "NASA/JSC",
+        "date": "1969-07-20",
+        "file": "as11-40-5863.jpg",
+        "height": 480,
+        "nasaId": "as11-40-5863",
+        "sha256": "af5f3b238a1b4fb3b748e8c2a64fd6aa3a597f703a3e830ec4b5939ad721b3bd",
+        "title": "Astronaut Edwin Aldrin egresses lunar module on lunar surface",
+        "width": 473
+      }
+    ],
+    "8000019": [
+      {
+        "bytes": 34662,
+        "credit": "NASA/JSC",
+        "date": "1969-11-20",
+        "file": "AS12-48-7133.jpg",
+        "height": 480,
+        "nasaId": "AS12-48-7133",
+        "sha256": "47a966305954f6891bad81c2a6e1966369369f51b0e97db81b79ae7e790b32f6",
+        "title": "View of two U.S. spacecraft on the surface of the moon",
+        "width": 480
+      }
+    ],
+    "8000022": [
+      {
+        "bytes": 27091,
+        "credit": "NASA/JSC",
+        "date": "1971-02-05",
+        "file": "as14-66-9233.jpg",
+        "height": 480,
+        "nasaId": "as14-66-9233",
+        "sha256": "88e32bc9b3cb67e7488eb6e4b800eae3a9a6e299a00e7698cd5c4b67563631a9",
+        "title": "Apollo 14 Mission image - Astronaut Edgar D. Mitchell, lunar module pilot for the Apollo 14 lunar landing mission, stands by the deployed U.S. flag on the lunar surface during the early moments of the first extravehicular activity (EVA-1) of the mission.",
+        "width": 480
+      }
+    ],
+    "8000023": [
+      {
+        "bytes": 41605,
+        "credit": "NASA/JSC",
+        "date": "1971-07-31",
+        "file": "as15-86-11603.jpg",
+        "height": 480,
+        "nasaId": "as15-86-11603",
+        "sha256": "0161fa0a3b05ad43df32cdf7146997045bf0b5ff94d4a7329c07d125d6b8ca2e",
+        "title": "Astronaut James Irwin works at Lunar Roving Vehicle during Apollo 15 EVA",
+        "width": 480
+      }
+    ],
+    "8000025": [
+      {
+        "bytes": 50694,
+        "credit": "NASA/JSC",
+        "date": "1971-04-20",
+        "file": "as16-113-18339.jpg",
+        "height": 480,
+        "nasaId": "as16-113-18339",
+        "sha256": "b14c84fb8fbc86aa8a34785f8a1be3600b9158fcada7d05a782582b07d154843",
+        "title": "Astronaut John Young leaps from lunar surface to salute flag",
+        "width": 480
+      }
+    ],
+    "8000026": [
+      {
+        "bytes": 28796,
+        "credit": "NASA/JSC",
+        "date": "1972-12-13",
+        "file": "AS17-134-20384.jpg",
+        "height": 480,
+        "nasaId": "AS17-134-20384",
+        "sha256": "8858c30d76c17625be01b74a61ffc9ad250cd1452b9270f30b41c41ccde69846",
+        "title": "Astronaut Harrison Schmitt next to deployed U.S. flag on lunar surface",
+        "width": 480
+      }
+    ],
+    "8000037": [
+      {
+        "bytes": 25607,
+        "credit": "NASA/JPL",
+        "date": "1996-12-12",
+        "file": "PIA00381.jpg",
+        "height": 171,
+        "nasaId": "PIA00381",
+        "sha256": "45ab6f39dee32c4bec12e3ce4f770adf86ba6432a99acc230e22721aef207b3d",
+        "title": "First Photograph Taken On Mars Surface",
+        "width": 480
+      },
+      {
+        "bytes": 10564,
+        "credit": "NASA/JPL",
+        "date": "2001-07-30",
+        "file": "PIA03164.jpg",
+        "height": 104,
+        "nasaId": "PIA03164",
+        "sha256": "e6837f1f5947039b661ddffd4706632364fdf1987ff1d542d26a3b241f365785",
+        "title": "Morning on Chryse Planitia - Viking Lander 1 Camera 2 Mosaic",
+        "width": 480
+      }
+    ],
+    "8000038": [
+      {
+        "bytes": 35854,
+        "credit": "NASA/JPL",
+        "date": "1997-02-28",
+        "file": "PIA00568.jpg",
+        "height": 393,
+        "nasaId": "PIA00568",
+        "sha256": "be881b2732533292e9984092adaee1f147a8e2e51a0d2debc9455d2bc2e7a5ad",
+        "title": "First Color Image of the Viking Lander 2 Site",
+        "width": 480
+      },
+      {
+        "bytes": 23860,
+        "credit": "NASA/JPL",
+        "date": "1997-02-28",
+        "file": "PIA00573.jpg",
+        "height": 480,
+        "nasaId": "PIA00573",
+        "sha256": "c5bc9ef5aa41193312a35e7145c33c922df1e5fe7c091d0f951b615888474f4a",
+        "title": "Frost at the Viking Lander 2 Site",
+        "width": 193
+      }
+    ],
+    "8000039": [
+      {
+        "bytes": 49289,
+        "credit": "NASA/JPL",
+        "date": "1997-11-04",
+        "file": "PIA00998.jpg",
+        "height": 301,
+        "nasaId": "PIA00998",
+        "sha256": "acd41748284c233c870dd92f7871b0132eebce5c8f5e2110e3d07031e78c3e19",
+        "title": "Sojourner View of Yogi",
+        "width": 480
+      }
+    ],
+    "8000041": [
+      {
+        "bytes": 9903,
+        "credit": "NASA/JPL-Caltech/Cornell",
+        "date": "2005-12-23",
+        "file": "PIA03250.jpg",
+        "height": 58,
+        "nasaId": "PIA03250",
+        "sha256": "572a3095ed2d1c13ddb9413b88dcb53ee9b134ef7a712b26cef48cb5987a637f",
+        "title": "Sweeping View of the Columbia",
+        "width": 480
+      }
+    ],
+    "8000042": [
+      {
+        "bytes": 18808,
+        "credit": "NASA/JPL",
+        "date": "2004-03-25",
+        "file": "PIA05633.jpg",
+        "height": 159,
+        "nasaId": "PIA05633",
+        "sha256": "b58a66e18a5e05ecc4dcdb7572d224060384e1c49499e80621f17ce1f96bfee2",
+        "title": "A Well-Traveled Eagle Crater",
+        "width": 480
+      },
+      {
+        "bytes": 7058,
+        "credit": "NASA/JPL-Caltech/Cornell University",
+        "date": "2010-12-16",
+        "file": "PIA13667.jpg",
+        "height": 160,
+        "nasaId": "PIA13667",
+        "sha256": "f3057647dc20d14cafd8ebb4f454feedeb662206c4eb5e7531439b7ed75ecf39",
+        "title": "East Rim of Endeavour Crater in Opportunity View, Sol 2407",
+        "width": 480
+      }
+    ],
+    "8000043": [
+      {
+        "bytes": 16249,
+        "credit": "NASA/JPL-Caltech/University of Arizona",
+        "date": "2008-05-27",
+        "file": "PIA10701.jpg",
+        "height": 480,
+        "nasaId": "PIA10701",
+        "sha256": "54923af1ef1b6e79cd63b752ba5f9b969ba5a2e9229beb8380858424506146ae",
+        "title": "Color Image of Phoenix Lander on Mars Surface",
+        "width": 406
+      }
+    ],
+    "8000044": [
+      {
+        "bytes": 28124,
+        "credit": "NASA/JPL-Caltech/MSSS",
+        "date": "2021-03-30",
+        "file": "PIA24543.jpg",
+        "height": 317,
+        "nasaId": "PIA24543",
+        "sha256": "250c1b07726da9fdc349a40a892fc74cef810f430a0d3c59d7632f14d1d0ed70",
+        "title": "Curiosity's Selfie at Mont Mercou",
+        "width": 480
+      },
+      {
+        "bytes": 59813,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2026-12-04",
+        "file": "NLB_849623414EDR_F1270414NCAM00385M_.jpg",
+        "height": 480,
+        "nasaId": "NLB_849623414EDR_F1270414NCAM00385M_",
+        "raw": true,
+        "sha256": "4d5e6e4bfbe60c5925de1b4b8ca7c47d76dd382ef039d973c4d89349ca05cac1",
+        "sol": 5093,
+        "title": "Sol 5093, Navigation Camera (left)",
+        "width": 480
+      },
+      {
+        "bytes": 33738,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2026-12-04",
+        "file": "FLB_849624159EDR_F1270468FHAZ00302M_.jpg",
+        "height": 480,
+        "nasaId": "FLB_849624159EDR_F1270468FHAZ00302M_",
+        "raw": true,
+        "sha256": "0881de65aae2c08e1db1172925efbced3ce5852273f31fbdb88505bdc6607d84",
+        "sol": 5093,
+        "title": "Sol 5093, Front Hazard Camera (left)",
+        "width": 480
+      },
+      {
+        "bytes": 56283,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2026-12-04",
+        "file": "NLB_849623446EDR_F1270414NCAM00385M_.jpg",
+        "height": 480,
+        "nasaId": "NLB_849623446EDR_F1270414NCAM00385M_",
+        "raw": true,
+        "sha256": "ec7abc16bd8624f6906e724253b491c15fd85cc10fec387ff34552090fd5ad61",
+        "sol": 5093,
+        "title": "Sol 5093, Navigation Camera (left)",
+        "width": 480
+      }
+    ],
+    "8000045": [
+      {
+        "bytes": 22132,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2018-12-11",
+        "file": "PIA22876.jpg",
+        "height": 273,
+        "nasaId": "PIA22876",
+        "sha256": "8ae6aa84505ac7cad04fb785afa1521af0676b92bb266450a3d0c1c0aab49baa",
+        "title": "InSight's First Selfie",
+        "width": 480
+      },
+      {
+        "bytes": 15740,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2022-05-23",
+        "file": "PIA25287.jpg",
+        "height": 288,
+        "nasaId": "PIA25287",
+        "sha256": "c15b1a4d87ea6132ac65cf5f02ee7a1dec36b9477669b3f0f27b1b91012c5637",
+        "title": "InSight's Final Selfie",
+        "width": 480
+      }
+    ],
+    "8000046": [
+      {
+        "bytes": 29254,
+        "credit": "NASA/JPL-Caltech/MSSS",
+        "date": "2021-04-07",
+        "file": "PIA24542.jpg",
+        "height": 353,
+        "nasaId": "PIA24542",
+        "sha256": "ff38d39547ae515440f9b31012659ff1b665a115d20e67452ce5e88fa22f6dce",
+        "title": "Perseverance's Selfie with Ingenuity",
+        "width": 480
+      },
+      {
+        "bytes": 18096,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2021-07-21",
+        "file": "PIA24744.jpg",
+        "height": 191,
+        "nasaId": "PIA24744",
+        "sha256": "a567137b7170589f2e99c3160ff8a4d07e975adfdff5d99759e492e370ab4c24",
+        "title": "The End of One Drive by Perseverance on the Floor of Jezero Crater",
+        "width": 480
+      },
+      {
+        "bytes": 33023,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2026-12-03",
+        "file": "NLF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J.jpg",
+        "height": 361,
+        "nasaId": "NLF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J",
+        "raw": true,
+        "sha256": "b64a4672b9fb638439a6059eaecc16580391e58cdaf06d429ee32d584bf4e1bb",
+        "sol": 2057,
+        "title": "Sol 2057, Navigation Camera (left)",
+        "width": 480
+      },
+      {
+        "bytes": 33232,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2026-12-03",
+        "file": "NRF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J.jpg",
+        "height": 361,
+        "nasaId": "NRF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J",
+        "raw": true,
+        "sha256": "c93eee1b5d675ebf1b8638fcf9e82eec2a6a772e5b9a75888b2d8b29e8d75828",
+        "sol": 2057,
+        "title": "Sol 2057, Navigation Camera (right)",
+        "width": 480
+      },
+      {
+        "bytes": 28369,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2026-12-03",
+        "file": "FLF_2057_0849551004_427ECM_N0930000FHAZ00206_01_295J.jpg",
+        "height": 360,
+        "nasaId": "FLF_2057_0849551004_427ECM_N0930000FHAZ00206_01_295J",
+        "raw": true,
+        "sha256": "15cc3a761666d0b78796223620a7731c2602abca426e0d0b1e68dc870bb5443b",
+        "sol": 2057,
+        "title": "Sol 2057, Front Hazard Camera (left)",
+        "width": 480
+      }
+    ],
     "-1176": [
       {
         "bytes": 12271,
@@ -390,5 +755,5 @@
   "credit": "Images from the NASA Image and Video Library (images.nasa.gov).",
   "maxSide": 480,
   "retrieved": "2026-12-04",
-  "source": "https://images-api.nasa.gov (search?nasa_id= and asset/), the ~medium JPEG shrunk to 480 px on the longest side"
+  "source": "https://images-api.nasa.gov (search?nasa_id= and asset/), the ~medium JPEG shrunk to 480 px on the longest side; rover raw images from the mars.nasa.gov raw-image feeds (T-139)"
 }
