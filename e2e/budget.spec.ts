@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-073 (VN-PRF-002): render budgets from renderer.info on the reference scene (docs/TESTBED.md): all planets, all
 // catalog spacecraft with 2-year trails (a year back and ahead), labels, stars, at 1920x1080. The limits are in
@@ -64,5 +65,7 @@ test("VN-PRF-003: the low tier chosen in settings draws fewer stars and no more 
   expect(low.stars).toBeGreaterThan(0);
   expect(low.stars).toBeLessThan(high.stars);
   expect(low.drawCalls).toBeLessThanOrEqual(high.drawCalls);
-  await expect(page.getByRole("combobox", { name: "Quality" })).toHaveValue("low");
+  await expect((await openLayers(page, "Sky and quality")).getByRole("combobox", { name: "Quality" })).toHaveValue(
+    "low",
+  );
 });

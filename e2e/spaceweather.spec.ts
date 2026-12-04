@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLayers } from "./layers";
 
 // T-101, T-102 (VN-EXT-005..007): the space weather layer. Off by default (its data is not even fetched); on, at the
 // 2024-05-10 Gannon storm, CME shells fly, arrivals ring Earth, and the panel gives each value with its source.
@@ -45,7 +46,7 @@ test("VN-EXT-005: the storm's measured shock and observed Kp 9 the next day", as
 test("VN-EXT-005: the layer switch turns it on and a link keeps it", async ({ page }) => {
   await page.goto(`./?t=${GANNON}&still=1`);
   await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-  await page.getByLabel(/Space weather/).check();
+  await (await openLayers(page)).getByLabel(/Space weather/).check();
   await expect(page.getByTestId("space-weather")).toBeVisible({ timeout: 10_000 });
   await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/l=[a-z]*w/);
 });
