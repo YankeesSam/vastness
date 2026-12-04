@@ -51,3 +51,24 @@ test.describe("accessibility", () => {
     await expect(page.locator("html")).toHaveAttribute("data-text", "large");
   });
 });
+
+// VN-UI-006 (T-159): the first-launch welcome card, from an empty profile (the config marks it dismissed elsewhere).
+test.describe("welcome card", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("VN-UI-006, VN-ACC-003: a first visit shows the welcome card, which passes axe and is gone after a reload once dismissed", async ({
+    page,
+  }) => {
+    await page.goto("./");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const card = page.getByRole("region", { name: "Welcome to Vastness" });
+    await expect(card).toBeVisible();
+    await expect(card.getByRole("button", { name: "Take the tour" })).toBeVisible();
+    await audit(page);
+    await card.getByRole("button", { name: "Explore on my own" }).click();
+    await expect(card).toBeHidden();
+    await page.reload();
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(page.getByRole("region", { name: "Welcome to Vastness" })).toHaveCount(0);
+  });
+});

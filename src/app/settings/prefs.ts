@@ -1,5 +1,5 @@
 // VN-GEN-008: preferences live in localStorage only, under one key: theme, text size, distance units, time zone
-// display and the sky settings. Nothing identifying, no cookies. Only values that differ from the defaults are
+// display, the sky settings and whether the welcome card was dismissed (VN-UI-006). Nothing identifying, no cookies. Only values that differ from the defaults are
 // stored; Reset removes the key. Storage that throws or holds junk gives the defaults, field by field.
 // VN-UI-003: the settings the interface offers read and write them through the prefs store.
 
@@ -26,6 +26,8 @@ export interface Prefs {
   sky: SkySettings;
   /** VN-PRF-003: a quality tier, or auto (from the device). */
   quality: QualitySetting;
+  /** VN-UI-006: the first-launch welcome card was dismissed. */
+  welcomed: boolean;
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -35,6 +37,7 @@ export const DEFAULT_PREFS: Prefs = {
   zone: "utc",
   sky: DEFAULT_SKY,
   quality: "auto",
+  welcomed: false,
 };
 
 const THEMES: readonly Theme[] = ["dark", "light", "contrast"];
@@ -67,6 +70,7 @@ export function loadPrefs(): Prefs {
       zone: ZONES.find((z) => z === p?.zone) ?? DEFAULT_PREFS.zone,
       sky: skyFrom(p?.sky),
       quality: QUALITY_SETTINGS.find((q) => q === p?.quality) ?? DEFAULT_PREFS.quality,
+      welcomed: p?.welcomed === true,
     };
   } catch {
     return { ...DEFAULT_PREFS };
@@ -82,6 +86,7 @@ export function savePrefs(prefs: Prefs): void {
     if (prefs.largeText !== DEFAULT_PREFS.largeText) diff.largeText = prefs.largeText;
     if (prefs.zone !== DEFAULT_PREFS.zone) diff.zone = prefs.zone;
     if (prefs.quality !== DEFAULT_PREFS.quality) diff.quality = prefs.quality;
+    if (prefs.welcomed !== DEFAULT_PREFS.welcomed) diff.welcomed = prefs.welcomed;
     const sky: Partial<SkySettings> = {};
     for (const k of SKY_KEYS) if (prefs.sky[k] !== DEFAULT_SKY[k]) sky[k] = prefs.sky[k];
     if (Object.keys(sky).length > 0) diff.sky = sky;

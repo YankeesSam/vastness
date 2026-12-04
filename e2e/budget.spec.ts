@@ -57,7 +57,7 @@ test("VN-PRF-002: draw calls, triangles and texture memory on the reference scen
 test("VN-PRF-003: the low tier chosen in settings draws fewer stars and no more draw calls", async ({ page }) => {
   await page.goto(REFERENCE);
   const high = await settled(page);
-  await page.evaluate(() => localStorage.setItem("vastness.prefs", JSON.stringify({ quality: "low" })));
+  await page.evaluate(() => localStorage.setItem("vastness.prefs", JSON.stringify({ quality: "low", welcomed: true })));
   await page.reload();
   const low = await settled(page);
   expect(low.quality).toBe("low");

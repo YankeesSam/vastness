@@ -3,25 +3,29 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #05070d;
-  --panel: rgb(14 18 28 / 88%);
+  --panel: rgb(14 18 28 / 97%); /* T-159: opaque enough that scene labels do not show through */
   --fg: #e6e9f0;
   --muted: #9aa3b5;
   --border: rgb(255 255 255 / 12%);
   --hover: rgb(255 255 255 / 8%);
   --backdrop: rgb(0 0 0 / 55%);
   --accent: #7fb2ff;
+  --shadow-panel: 0 8px 24px rgb(0 0 0 / 35%);
+  --shadow-pop: 0 16px 40px rgb(0 0 0 / 50%);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f3f5f9;
-  --panel: rgb(255 255 255 / 92%);
+  --panel: rgb(255 255 255 / 97%);
   --fg: #141821;
   --muted: #535c6e;
   --border: rgb(0 0 0 / 14%);
   --hover: rgb(0 0 0 / 6%);
   --backdrop: rgb(0 0 0 / 35%);
   --accent: #1d5fd1;
+  --shadow-panel: 0 8px 24px rgb(20 24 33 / 14%);
+  --shadow-pop: 0 16px 40px rgb(20 24 33 / 22%);
 }
 
 /* VN-ACC-003: high contrast: opaque black panels, white text and borders, yellow accent (21:1 and 19:1). */
@@ -35,6 +39,27 @@
   --hover: rgb(255 255 255 / 25%);
   --backdrop: rgb(0 0 0 / 80%);
   --accent: #ffe600;
+  --shadow-panel: none;
+  --shadow-pop: none;
+}
+
+/* T-159 (VN-UI-001): design tokens. Spacing and type in rem, so large text (VN-ACC-003) scales them; radii in px. */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.86rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.3rem;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --control-height: 2.3rem;
 }
 
 /* VN-ACC-003: large text, 125%; the interface is sized in rem, so it all scales. */
@@ -64,8 +89,8 @@ select {
   color: inherit;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
 }
 
 button {

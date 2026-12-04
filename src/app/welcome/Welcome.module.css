@@ -1,0 +1,38 @@
+/* VN-UI-006 (T-159): the welcome card, centred over the view. */
+.card {
+  grid-area: main;
+  align-self: center;
+  justify-self: center;
+  z-index: 3;
+  width: min(30rem, calc(100% - 2 * var(--space-4)));
+  pointer-events: auto;
+}
+
+.lead {
+  margin: 0 0 var(--space-3);
+  line-height: 1.5;
+}
+
+.hint {
+  margin: 0 0 var(--space-4);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.actions button {
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+}
+
+.primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--bg) !important;
+  font-weight: 600;
+}

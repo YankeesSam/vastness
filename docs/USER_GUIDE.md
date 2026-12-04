@@ -2,6 +2,8 @@
 
 Vastness shows the Sun, the planets, their major moons and the robotic explorers of deep space where they really are, at any moment from 1900 to 2100. Positions, distances and light-times come from NASA/JPL Horizons, the system mission navigators use. This guide takes a few minutes to read; press `?` at any time for the full list of keyboard shortcuts.
 
+On your first visit a welcome card offers the "How vast is it?" tour; close it or take the tour and it will not come back (Reset preferences in the ⋮ menu shows it again).
+
 ## Moving around
 
 - **Orbit**: drag with the mouse or one finger, or use the arrow keys.
@@ -9,7 +11,7 @@ Vastness shows the Sun, the planets, their major moons and the robotic explorers
 - **Fly to an object**: choose it in the side panel's Objects list, or press `/`, type part of its name and press `Enter`. The camera flies there and then follows the object as time runs.
 - **Stop following**: press `Esc` or pan the view. `F` flies back to the selected object and follows it again.
 
-The ☰ button opens and closes the side panel; on a phone it opens as a sheet from the bottom. The ⋮ menu holds the theme, High contrast, Large text, Reset preferences, this guide, the keyboard shortcuts and About Vastness. With reduced motion set on your device, the camera cuts to an object instead of flying.
+The ☰ button opens and closes the side panel; on a phone it opens as a sheet from the bottom. The ⋮ menu (open it with `Enter` or `↓`, move with the arrow keys, close with `Esc`) holds the theme, High contrast, Large text, Reset preferences, this guide, the keyboard shortcuts and About Vastness. With reduced motion set on your device, the camera cuts to an object instead of flying.
 
 ## The side panel
 

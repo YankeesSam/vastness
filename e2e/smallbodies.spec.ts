@@ -28,7 +28,7 @@ test("VN-EXT-010, VN-PRF-002: the asteroid belt is one draw call, labelled, and 
   await expect.poll(calls).toBe(before + 1);
   await expect(page.getByRole("note", { name: "Small bodies" })).toContainText("not Horizons positions");
   await page.screenshot({ path: test.info().outputPath("belt.png") });
-  await page.evaluate(() => localStorage.setItem("vastness.prefs", JSON.stringify({ quality: "low" })));
+  await page.evaluate(() => localStorage.setItem("vastness.prefs", JSON.stringify({ quality: "low", welcomed: true })));
   await page.goto(`${VIEW},smallbodies`);
   await expect(canvas).toHaveAttribute("data-small-body-count", "5000", { timeout: 20_000 });
 });

@@ -31,10 +31,12 @@ import { StatsOverlay } from "../stats/StatsOverlay";
 import { useView, viewStore } from "../store/view";
 import { testParams } from "../testparams";
 import { MenuButton } from "./MenuButton";
+import { Section } from "../ui/Section";
 import styles from "./Shell.module.css";
 import { SelectionTimeline } from "../time/Timeline";
 import { TimeBar } from "../time/TimeBar";
 import { HowVastTour } from "../tour/Tour";
+import { Welcome } from "../welcome/Welcome";
 
 // VN-DOC-004: the user guide loads only when opened
 const UserGuide = lazy(() => import("../help/UserGuide"));
@@ -237,8 +239,7 @@ export function Shell() {
       </header>
 
       <aside id="side-panel" className={styles.side} aria-label="Side panel" hidden={!panelOpen}>
-        <section aria-label="Views">
-          <h2>Views</h2>
+        <Section title="Views">
           <ul className={styles.objects}>
             {PRESETS.map((p) => (
               <li key={p.id}>
@@ -249,9 +250,8 @@ export function Shell() {
               </li>
             ))}
           </ul>
-        </section>
-        <section aria-label="Objects">
-          <h2>Objects</h2>
+        </Section>
+        <Section title="Objects">
           <ObjectList
             objects={CATALOG.objects}
             order={OBJECT_ORDER}
@@ -259,57 +259,48 @@ export function Shell() {
             selection={selection}
             onChoose={chooseObject}
           />
-        </section>
-        <section aria-label="Layers">
-          <h2>Layers</h2>
+        </Section>
+        <Section title="Layers">
           <LayerSwitches className={styles.objects} />
-        </section>
-        <section aria-label="Sky">
-          <h2>Sky</h2>
+        </Section>
+        <Section title="Sky">
           <SkyControls className={styles.objects} />
-        </section>
-        <section aria-label="Quality">
-          <h2>Quality</h2>
+        </Section>
+        <Section title="Quality">
           <QualitySelect
             value={prefs.quality}
             autoTier={autoTier}
             onChange={(quality) => update({ ...prefs, quality })}
           />
-        </section>
-        <section aria-label="Light pulse">
-          <h2>Light pulse</h2>
+        </Section>
+        <Section title="Light pulse">
           <PulseControl />
-        </section>
-        <section aria-label="Trails">
-          <h2>Trails</h2>
+        </Section>
+        <Section title="Trails">
           <TrailRangeSelect />
-        </section>
+        </Section>
         {spaceWeather && (
-          <section aria-label="Space weather">
-            <h2>Space weather</h2>
+          <Section title="Space weather">
             <SpaceWeatherPanel />
-          </section>
+          </Section>
         )}
         {dsn && (
-          <section aria-label="Deep Space Network">
-            <h2>Deep Space Network</h2>
+          <Section title="Deep Space Network">
             <DsnPanel />
-          </section>
+          </Section>
         )}
         {hazard && (
-          <section aria-label="Impact hazard">
-            <h2>Impact hazard</h2>
+          <Section title="Impact hazard">
             <HazardPanel />
-          </section>
+          </Section>
         )}
-        <section aria-label="Info">
-          <h2>Info</h2>
+        <Section title="Info">
           {selection === null ? (
             <p className={styles.muted}>Select an object to see its details.</p>
           ) : (
             <InfoPanel selection={selection} units={prefs.units} onUnits={(units) => update({ ...prefs, units })} />
           )}
-        </section>
+        </Section>
       </aside>
 
       {webgl2 && (
@@ -325,6 +316,19 @@ export function Shell() {
         <SelectionTimeline />
       </TimeBar>
 
+      {!prefs.welcomed && (
+        <Welcome
+          onTour={
+            webgl2
+              ? () => {
+                  update({ ...prefs, welcomed: true });
+                  setTourOpen(true);
+                }
+              : undefined
+          }
+          onClose={() => update({ ...prefs, welcomed: true })}
+        />
+      )}
       {tourOpen && <HowVastTour store={viewStore} onClose={() => setTourOpen(false)} />}
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}

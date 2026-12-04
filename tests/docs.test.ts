@@ -202,7 +202,7 @@ describe("user guide (T-082)", () => {
   });
 
   it("VN-DOC-004: the guide covers every side panel section and every layer the app offers", () => {
-    const sections = [...shell.matchAll(/<h2>([^<{]+)<\/h2>/g)].map((m) => m[1]!.trim());
+    const sections = [...shell.matchAll(/<Section title="([^"]+)">/g)].map((m) => m[1]!.trim());
     expect(sections.length).toBeGreaterThanOrEqual(8);
     for (const s of sections) expect(guide, s).toContain(s);
     const layers = [...read("src/app/scale/ScaleControls.tsx").matchAll(/^\s+\["\w+", "([^"]+)"\],$/gm)].map(

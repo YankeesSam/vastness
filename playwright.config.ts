@@ -51,6 +51,17 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}/`,
     trace: "retain-on-failure",
+    // VN-UI-006 (T-159): every spec starts as a returning visitor, so the first-launch welcome card does not cover the
+    // view; e2e/welcome.spec.ts clears this to see it
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: `http://127.0.0.1:${port}`,
+          localStorage: [{ name: "vastness.prefs", value: JSON.stringify({ welcomed: true }) }],
+        },
+      ],
+    },
   },
   // Specs that time wall-clock budgets (first render, fly-to) run after the rest, one at a time: SwiftShader renders
   // on the CPU, so parallel specs would be measuring each other.

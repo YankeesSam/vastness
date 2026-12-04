@@ -84,7 +84,7 @@ describe("app shell", () => {
     expect(text).toMatch(/NASA\/JPL Horizons/);
     const hrefs = [...about.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(expect.arrayContaining(["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"]));
-    fireEvent.click(screen.getByRole("button", { name: /close/i }));
+    fireEvent.click(within(about).getByRole("button", { name: /close/i }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
@@ -273,6 +273,36 @@ describe("menu button (T-156, D-027)", () => {
       fireEvent.pointerDown(screen.getByTestId("scene"));
     });
     expect(screen.queryByRole("menu")).toBeNull();
+  });
+});
+
+describe("welcome card (T-159)", () => {
+  it("VN-UI-006: on first launch a welcome card offers the tour; dismissing it is remembered, Reset shows it again", () => {
+    const first = render(<App />);
+    const card = screen.getByRole("region", { name: "Welcome to Vastness" });
+    expect(within(card).getByRole("button", { name: "Take the tour" })).toBeTruthy();
+    fireEvent.click(within(card).getByRole("button", { name: "Explore on my own" }));
+    expect(screen.queryByRole("region", { name: "Welcome to Vastness" })).toBeNull();
+    expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ welcomed: true });
+    first.unmount();
+
+    render(<App />);
+    expect(screen.queryByRole("region", { name: "Welcome to Vastness" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /menu/i }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /reset/i }));
+    expect(screen.getByRole("region", { name: "Welcome to Vastness" })).toBeTruthy();
+  });
+
+  it("VN-UI-006, VN-SCL-006: Take the tour starts the tour and dismisses the card; ✕ dismisses it too", () => {
+    const first = render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Take the tour" }));
+    expect(screen.queryByRole("region", { name: "Welcome to Vastness" })).toBeNull();
+    expect(screen.getByRole("button", { name: "How vast is it?" }).getAttribute("aria-pressed")).toBe("true");
+    first.unmount();
+    localStorage.clear();
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Close Welcome to Vastness" }));
+    expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ welcomed: true });
   });
 });
 

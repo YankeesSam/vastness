@@ -1,6 +1,6 @@
 # Vastness requirements
 
-Document VN-SRS-001, revision J (draft), 2026-12-03.
+Document VN-SRS-001, revision P (draft), 2026-12-04.
 Requirement IDs are stable. A retired requirement is struck through and kept; its ID is never reused.
 
 | Rev | Date | Change |
@@ -8,6 +8,7 @@ Requirement IDs are stable. A retired requirement is struck through and kept; it
 | A | 2026-11-26 | Initial baseline, from the Vastness Project Design Document v1.0 (2026-11-26) and the seeding chat; hosted on GitHub (user's choice in the seeding chat) |
 | B | 2026-11-26 | Lunar orbiters stored as orbital elements, measured before choosing full mission or window (seeding chat): VN-EPH-003 adds a 2 km tolerance, VN-EPH-009 reworded, new VN-EPH-011, OI-6 reworded |
 | C | 2026-11-26 | Open items answered through WORKINGLIST (W-001..W-009): OI-1 Apache-2.0 (VN-GEN-007), OI-3 GitHub Pages, OI-4 list is a minimum plus JWST (VN-CAT-002) and Earth satellites (new VN-CAT-007, VN-DAT-009), OI-5 default kept, OI-7 build time plus a manual refresh run (VN-DAT-006), OI-8 NASA public domain and CC BY with credit, OI-9 reference machine recorded (VN-PRF-001), OI-10 order confirmed |
+| P | 2026-12-04 | User (session 48 chat, T-148 review): new VN-UI-006 first-launch welcome card offering the tour, shown once |
 | O | 2026-12-03 | User (session 41 chat, W-037, W-038): VN-EXT-032 neighbour stars selectable and drawn as stars of their own size and colour, VN-EXT-033 the Sun in visible light with its sunspots for the date shown |
 | N | 2026-12-03 | User (session 41 chat, W-036): VN-SCL-006 adds a walkthrough out to the nearest star |
 | M | 2026-12-03 | User (session 41 chat, W-034, W-035): VN-CAT-008 Earth satellites drawn with a model near the camera, the real one where a usable public model exists |
@@ -160,6 +161,7 @@ Out of scope (non-goals)
 - **VN-UI-003** (T, M7) Settings: units, time zone display, quality tier, layers (orbits, trails, labels, markers, stars), textures on or off.
 - **VN-UI-004** (T, M0) An About box: version, commit, data dates (latest Horizons retrieval, leap-second table), licences, attributions.
 - **VN-UI-005** (T, M3) Loading states: the scene shows immediately with the planets; spacecraft ephemerides stream in with a quiet indicator; no blocking spinner after the first frame.
+- **VN-UI-006** (T, M9) On first launch a welcome card says what Vastness is and how to move around, and offers the "How vast is it?" tour (VN-SCL-006); it does not block the view, and dismissing it (or taking the tour) is kept in the preferences so it shows once; Reset (VN-GEN-008) shows it again.
 
 ### 4.11 Accessibility (ACC)
 
