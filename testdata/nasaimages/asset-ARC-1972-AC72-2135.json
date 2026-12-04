@@ -1,0 +1,26 @@
+{
+ "collection": {
+  "href": "http://images-api.nasa.gov/asset/ARC-1972-AC72-2135",
+  "items": [
+   {
+    "href": "http://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~orig.jpg"
+   },
+   {
+    "href": "http://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~large.jpg"
+   },
+   {
+    "href": "http://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~medium.jpg"
+   },
+   {
+    "href": "http://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~small.jpg"
+   },
+   {
+    "href": "http://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~thumb.jpg"
+   },
+   {
+    "href": "http://images-assets.nasa.gov/image/ARC-1972-AC72-2135/metadata.json"
+   }
+  ],
+  "version": "1.1"
+ }
+}

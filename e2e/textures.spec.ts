@@ -70,3 +70,21 @@ test("VN-EXT-016, T-118: Earth shows the GIBS true-colour day nearest the time, 
   await expect(canvas).toHaveAttribute("data-surfaces", /(^|,)399(,|$)/, { timeout: 15_000 });
   await expect(canvas).toHaveAttribute("data-earth-day", "");
 });
+
+// T-126 (VN-EXT-023): a large moon wears its map once drawn large, turned by its IAU model; far away it holds none.
+test("VN-EXT-023: close to Io its map loads; from Jupiter's distance none does", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("./?t=2026-06-21T12:00:00Z&cam=501,8000,0,10&still=1&layers=bodies,textures,moons");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-moon-maps", /(^|,)501(,|$)/, { timeout: 15_000 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: test.info().outputPath("io-textured.png") });
+
+  await page.goto("./?t=2026-01-01T00:00:00Z&cam=10,1.2e9,30,25&still=1&layers=bodies,textures,moons");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await page.waitForTimeout(1000);
+  await expect(canvas).toHaveAttribute("data-moon-maps", "");
+  expect(errors).toEqual([]);
+});

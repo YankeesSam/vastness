@@ -122,3 +122,19 @@
 .nowrap {
   white-space: nowrap;
 }
+
+.imageTitle {
+  color: var(--fg);
+}
+
+.imageNav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.imageNav button {
+  min-width: 2rem;
+}

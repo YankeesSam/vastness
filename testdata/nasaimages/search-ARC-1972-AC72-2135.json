@@ -1,0 +1,66 @@
+{
+ "collection": {
+  "href": "http://images-api.nasa.gov/search?nasa_id=ARC-1972-AC72-2135",
+  "items": [
+   {
+    "data": [
+     {
+      "center": "ARC",
+      "date_created": "1972-02-26T00:00:00Z",
+      "description": "PIONEER F (PIONEER-10) SPACECRAFT AT CAPE KENNEDY BEING READIED FOR MISSION (SHOWS THE POSITION OF THE PIONEER INTERSTALLER PLAQUE)",
+      "keywords": [
+       "Pioneer"
+      ],
+      "media_type": "image",
+      "nasa_id": "ARC-1972-AC72-2135",
+      "title": "ARC-1972-AC72-2135"
+     }
+    ],
+    "href": "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/collection.json",
+    "links": [
+     {
+      "height": 853,
+      "href": "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "size": 109000,
+      "width": 1280
+     },
+     {
+      "height": 426,
+      "href": "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "size": 35000,
+      "width": 640
+     },
+     {
+      "height": 426,
+      "href": "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "size": 35000,
+      "width": 640
+     },
+     {
+      "height": 1280,
+      "href": "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "size": 216000,
+      "width": 1920
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~orig.jpg",
+      "rel": "canonical",
+      "render": "image"
+     }
+    ]
+   }
+  ],
+  "metadata": {
+   "total_hits": 1
+  },
+  "version": "1.1"
+ }
+}

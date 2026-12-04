@@ -1,0 +1,142 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import catalog from "../../data/catalog.json";
+import {
+  assetUrl,
+  creditFor,
+  displayTitle,
+  fileName,
+  fitSize,
+  LIBRARY_CREDIT,
+  MAX_IMAGE_BYTES,
+  MAX_SIDE,
+  MAX_TOTAL_BYTES,
+  MIN_IMAGE_BYTES,
+  parseSearch,
+  pickAsset,
+  rightsProblem,
+  searchUrl,
+  verifyImage,
+  type ImageMeta,
+  type ImagesManifest,
+} from "./parse.ts";
+import { WANTED } from "./wanted.ts";
+
+const root = new URL("../../", import.meta.url);
+const fixture = (f: string): unknown => JSON.parse(readFileSync(new URL(`testdata/nasaimages/${f}`, root), "utf8"));
+
+const meta = (o: Partial<ImageMeta> = {}): ImageMeta => ({
+  nasaId: "PIA00001",
+  title: "A title",
+  description: "",
+  date: "2000-01-01",
+  center: "JPL",
+  photographer: null,
+  secondaryCreator: null,
+  ...o,
+});
+
+describe("NASA Image and Video Library", () => {
+  it("VN-EXT-021: reads one item's NASA ID, title, date, centre and creators from a recorded search answer", () => {
+    expect(searchUrl("ARC-1972-AC72-2135")).toBe("https://images-api.nasa.gov/search?nasa_id=ARC-1972-AC72-2135");
+    const m = parseSearch(fixture("search-ARC-1972-AC72-2135.json"), "ARC-1972-AC72-2135");
+    expect(m).toMatchObject({ nasaId: "ARC-1972-AC72-2135", title: "ARC-1972-AC72-2135", date: "1972-02-26" });
+    expect(m.center).toBe("ARC");
+    expect(m.description).toMatch(/^PIONEER F \(PIONEER-10\) SPACECRAFT AT CAPE KENNEDY/);
+    expect(() => parseSearch(fixture("search-ARC-1972-AC72-2135.json"), "PIA00001")).toThrow(/0 items/);
+    expect(() => parseSearch({}, "x")).toThrow(/not a search answer/);
+  });
+
+  it("VN-EXT-021: an image or video that is not an image is refused", () => {
+    const j = {
+      collection: {
+        items: [{ data: [{ nasa_id: "v1", media_type: "video", title: "t", date_created: "2001-01-01T00:00:00Z" }] }],
+      },
+    };
+    expect(() => parseSearch(j, "v1")).toThrow(/video/);
+  });
+
+  it("VN-EXT-021: takes the ~medium JPEG from a recorded asset answer, over https", () => {
+    expect(assetUrl("ARC-1972-AC72-2135")).toBe("https://images-api.nasa.gov/asset/ARC-1972-AC72-2135");
+    expect(pickAsset(fixture("asset-ARC-1972-AC72-2135.json"), "ARC-1972-AC72-2135")).toBe(
+      "https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~medium.jpg",
+    );
+    const noMedium = { collection: { items: [{ href: "http://a/x~thumb.jpg" }, { href: "http://a/x~orig.jpg" }] } };
+    expect(pickAsset(noMedium, "x")).toBe("https://a/x~orig.jpg");
+    expect(() => pickAsset({ collection: { items: [{ href: "http://a/x~orig.tif" }] } }, "x")).toThrow(/no JPEG/);
+  });
+
+  it("VN-EXT-021: credit is the photographer, else the secondary creator, else NASA and its centre", () => {
+    expect(creditFor(meta({ photographer: "NASA/Bill Ingalls", secondaryCreator: "x" }))).toBe("NASA/Bill Ingalls");
+    expect(creditFor(meta({ secondaryCreator: "NASA/JPL-Caltech" }))).toBe("NASA/JPL-Caltech");
+    expect(creditFor(meta())).toBe("NASA/JPL");
+    expect(creditFor(meta({ center: null }))).toBe("NASA");
+  });
+
+  it("VN-EXT-021: items marked with another's copyright or a CC licence do not ship (recorded ESA Rosetta item)", () => {
+    const esa = parseSearch(fixture("search-PIA18429.json"), "PIA18429");
+    expect(rightsProblem(esa)).toMatch(/credit states other rights/);
+    expect(rightsProblem(meta({ secondaryCreator: "Image processing by A. Person © CC BY" }))).toMatch(/©/);
+    expect(rightsProblem(meta({ description: "Licensed under Creative Commons" }))).toMatch(/description/);
+    expect(rightsProblem(meta({ secondaryCreator: "NASA/JPL-Caltech" }))).toBeNull();
+  });
+
+  it("VN-EXT-021: a title that is only the NASA ID needs a written one", () => {
+    expect(displayTitle(meta())).toBe("A title");
+    expect(displayTitle(meta(), "Mine")).toBe("Mine");
+    expect(() => displayTitle(meta({ title: "PIA00001" }))).toThrow(/wanted\.ts/);
+  });
+
+  it("VN-EXT-021: shrinks the longest side to MAX_SIDE, never enlarges, and names files safely", () => {
+    expect(fitSize(1920, 1080)).toEqual({ width: MAX_SIDE, height: 270 });
+    expect(fitSize(1000, 2000)).toEqual({ width: 240, height: MAX_SIDE });
+    expect(fitSize(300, 200)).toEqual({ width: 300, height: 200 });
+    expect(fileName("nasa goddard (2)")).toBe("nasa_goddard__2_.jpg");
+  });
+
+  it("VN-EXT-021: an image is checked for hash, byte size and pixel size", () => {
+    const b = new Uint8Array(MIN_IMAGE_BYTES);
+    b.set([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x0e, 0x01, 0xe0]); // 480 x 270
+    const e = {
+      nasaId: "x",
+      title: "",
+      credit: "",
+      date: "",
+      file: "x.jpg",
+      width: 480,
+      height: 270,
+      sha256: "0",
+      bytes: b.length,
+    };
+    expect(verifyImage(e, b).join()).toMatch(/sha256/);
+    expect(verifyImage(e, b).join()).not.toMatch(/expected 480x270|outside/);
+    expect(verifyImage({ ...e, width: 200 }, b).join()).toMatch(/expected 200x270/);
+    expect(verifyImage(e, new Uint8Array(MIN_IMAGE_BYTES)).join()).toMatch(/not a JPEG/);
+  });
+
+  it("VN-EXT-021: every chosen ID belongs to a catalogue spacecraft and is chosen once", () => {
+    const craft = new Set(catalog.objects.filter((o) => o.type === "spacecraft").map((o) => o.id));
+    const ids = Object.values(WANTED).flatMap((w) => w.map((x) => x.id));
+    for (const k of Object.keys(WANTED)) expect(craft.has(Number(k))).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("VN-DOC-002, VN-EXT-021: public/images matches data/images.json, the chosen IDs, and the budget", () => {
+    if (!existsSync(new URL("data/images.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/images.json", root), "utf8")) as ImagesManifest;
+    const all = Object.values(m.craft).flat();
+    expect(readdirSync(new URL("public/images/", root)).sort()).toEqual(all.map((i) => i.file).sort());
+    for (const [k, w] of Object.entries(WANTED)) expect(m.craft[k]!.map((i) => i.nasaId)).toEqual(w.map((x) => x.id));
+    let total = 0;
+    for (const e of all) {
+      expect(verifyImage(e, new Uint8Array(readFileSync(new URL(`public/images/${e.file}`, root))))).toEqual([]);
+      expect(e.bytes).toBeLessThanOrEqual(MAX_IMAGE_BYTES);
+      expect(e.title).not.toBe(e.nasaId);
+      expect(e.credit).toMatch(/\S/);
+      total += e.bytes;
+    }
+    expect(total).toBeLessThanOrEqual(MAX_TOTAL_BYTES);
+    expect(m.maxSide).toBe(MAX_SIDE);
+    expect(m.credit).toBe(LIBRARY_CREDIT);
+  });
+});

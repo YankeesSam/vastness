@@ -1,0 +1,19 @@
+{
+  "bodies": {
+    "401": {
+      "bytes": 113284,
+      "credit": "Phobos shape: R. W. Gaskell, Gaskell Phobos Shape Model V1.0, NASA Planetary Data System (Small Bodies Node)",
+      "file": "phobos.glb",
+      "meanRadiusKm": 11.117,
+      "name": "phobos",
+      "sha256": "5b936d6201385bcb3c8dfc8271ec660bdea3fe887de23be9343f47002091eb29",
+      "sourceTriangles": 49152,
+      "sourceVertices": 25350,
+      "triangles": 8000,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/gaskell.phobos.shape-model/data/phobos_ver64q.tab",
+      "volumeKm3": 5754.3
+    }
+  },
+  "retrieved": "2026-12-04",
+  "source": "PDS Small Bodies Node vertex-facet shape models (https://sbnarchive.psi.edu/pds4/non_mission), decimated with meshoptimizer"
+}

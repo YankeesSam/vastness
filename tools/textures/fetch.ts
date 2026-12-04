@@ -15,6 +15,8 @@ export interface TextureEntry {
   bytes: number;
   width: number;
   height: number;
+  /** T-126: an entry's own credit where it is not the manifest's (the moons, from NASA 3D Resources). */
+  credit?: string;
 }
 
 export interface TextureManifest {
@@ -70,7 +72,8 @@ async function main(): Promise<void> {
         continue;
       }
       await new Promise((r) => setTimeout(r, 1000));
-      const res = await fetch(e.url, { headers: { Referer: REFERER, "User-Agent": USER_AGENT } });
+      const referer = e.url.startsWith("https://www.solarsystemscope.com/") ? { Referer: REFERER } : {};
+      const res = await fetch(e.url, { headers: { ...referer, "User-Agent": USER_AGENT } });
       if (!res.ok) throw new Error(`${e.url}: HTTP ${res.status}`);
       const b = new Uint8Array(await res.arrayBuffer());
       const p = verify(e, b);

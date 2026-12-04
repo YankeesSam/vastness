@@ -40,6 +40,42 @@
       "url": "https://www.solarsystemscope.com/textures/download/2k_mars.jpg",
       "width": 2048
     },
+    "501": {
+      "bytes": 702001,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "io.jpg",
+      "height": 720,
+      "sha256": "fdd79a58331864ec1f93035b3ebb92767b01715d2ce75d5b73cf8537b6af3382",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Jupiter%20-%20Io%20%28A%29/Jupiter%20-%20Io%20%28A%29.jpg",
+      "width": 1440
+    },
+    "502": {
+      "bytes": 610862,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "europa.jpg",
+      "height": 720,
+      "sha256": "50d01ca5c01352d1c507bb17fefd1c46ba11260305656250062c6cdac89c8ebf",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Jupiter%20-%20Europa/Jupiter%20-%20Europa.jpg",
+      "width": 1440
+    },
+    "503": {
+      "bytes": 710923,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "ganymede.jpg",
+      "height": 720,
+      "sha256": "1aa9d5a6f20e72230c13ce3d78592fc056e22f1e1ee39ea7acfa7e08d09fe173",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Jupiter%20-%20Ganymede/Jupiter%20-%20Ganymede.jpg",
+      "width": 1440
+    },
+    "504": {
+      "bytes": 783405,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "callisto.jpg",
+      "height": 720,
+      "sha256": "b9f4fa5db94debabd12814853fd132db3449889646a490b6f95a897b2c47b121",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Jupiter%20-%20Callisto/Jupiter%20-%20Callisto.jpg",
+      "width": 1440
+    },
     "599": {
       "bytes": 498976,
       "file": "jupiter.jpg",
@@ -47,6 +83,69 @@
       "sha256": "b0f04d005350252636b0e3396fc592548cbd9e9126b269d32d5c6abd4b0e4f2b",
       "url": "https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg",
       "width": 2048
+    },
+    "601": {
+      "bytes": 513028,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "mimas.jpg",
+      "height": 720,
+      "sha256": "0836f8f98719dc1cb1ccc58b23d5f3e50cc3ba01d1a7f0535b4f7d11695a378b",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Mimas/Saturn%20-%20Mimas.jpg",
+      "width": 1440
+    },
+    "602": {
+      "bytes": 472211,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "enceladus.jpg",
+      "height": 720,
+      "sha256": "4e16d38b98b788468e4f005b56d04282ccfe2f086eebfb1c0e5d20d8fd65ebef",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Enceladus/Saturn%20-%20Enceladus.jpg",
+      "width": 1440
+    },
+    "603": {
+      "bytes": 597139,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "tethys.jpg",
+      "height": 720,
+      "sha256": "84f70e3fe6fa48661df4d973f78a540771e629ebbc68e032539d2e28e1d8eea1",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Tethys/Saturn%20-%20Tethys.jpg",
+      "width": 1440
+    },
+    "604": {
+      "bytes": 574654,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "dione.jpg",
+      "height": 720,
+      "sha256": "c55d228900524557b6aff323f4b9391fc9816433e213a24ccf348c9b4291f89e",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Dione/Saturn%20-%20Dione.jpg",
+      "width": 1440
+    },
+    "605": {
+      "bytes": 458149,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "rhea.jpg",
+      "height": 720,
+      "sha256": "487f642639a3a4b2e8e21c2aaf9dc5cd010e5e4a91d2e6b6ff61aff97bc157ac",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Rhea/Saturn%20-%20Rhea.jpg",
+      "width": 1440
+    },
+    "606": {
+      "bytes": 49233,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "titan.jpg",
+      "height": 360,
+      "sha256": "a213516e3ccbe46bfbdb576963859c82c75799612ccab775ec3cf24b451feca0",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Titan/Saturn%20-%20Titan.jpg",
+      "width": 720
+    },
+    "608": {
+      "bytes": 384551,
+      "credit": "Moon maps from NASA 3D Resources (github.com/nasa/NASA-3D-Resources), NASA, without copyright",
+      "file": "iapetus.jpg",
+      "height": 720,
+      "sha256": "9acb66830defdeffcf7938976c737d772600d9bc808e8cf45829690e8d1c7405",
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee/Images%20and%20Textures/Saturn%20-%20Iapetus/Saturn%20-%20Iapetus.jpg",
+      "width": 1440
     },
     "699": {
       "bytes": 199916,

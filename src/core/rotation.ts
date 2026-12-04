@@ -10,7 +10,8 @@ const DEG = Math.PI / 180;
 const DAY = 86400;
 const CENTURY = 36525 * DAY;
 
-type Term = [number, number, number, string];
+/** [amplitude, phase, rate, "T" or "d", optional rate per T squared (Mars's angles, T-127)]. */
+type Term = [number, number, number, string, number?];
 interface Quantity {
   c: number[];
   terms?: Term[];
@@ -21,16 +22,16 @@ interface Model {
   w: Quantity;
 }
 
-/** Flattened model: per quantity the polynomial and terms as [amplitude, phase, rate, inCenturies (1 or 0)]. */
+/** Flattened model: per quantity the polynomial and terms as [amplitude, phase, rate, inCenturies (1 or 0), rate2]. */
 interface Compiled {
   c: Float64Array;
   terms: Float64Array;
 }
 
 function compile(q: Quantity): Compiled {
-  const terms = new Float64Array(4 * (q.terms?.length ?? 0));
+  const terms = new Float64Array(5 * (q.terms?.length ?? 0));
   q.terms?.forEach((t, i) => {
-    terms.set([t[0], t[1], t[2], t[3] === "T" ? 1 : 0], 4 * i);
+    terms.set([t[0], t[1], t[2], t[3] === "T" ? 1 : 0, t[4] ?? 0], 5 * i);
   });
   return { c: Float64Array.from([q.c[0] ?? 0, q.c[1] ?? 0, q.c[2] ?? 0]), terms };
 }
@@ -50,7 +51,8 @@ export const ROTATION_SOURCE: string = (raw as { source: string }).source;
 function periodic(q: Compiled, T: number, d: number, f: (x: number) => number): number {
   let s = 0;
   const t = q.terms;
-  for (let i = 0; i < t.length; i += 4) s += t[i]! * f((t[i + 1]! + t[i + 2]! * (t[i + 3]! ? T : d)) * DEG);
+  for (let i = 0; i < t.length; i += 5)
+    s += t[i]! * f((t[i + 1]! + t[i + 2]! * (t[i + 3]! ? T : d) + t[i + 4]! * T * T) * DEG);
   return s;
 }
 

@@ -67,7 +67,10 @@ export function About({ onClose }: { onClose: () => void }) {
         <p>
           Planet textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>{" "}
           (solarsystemscope.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, based on NASA
-          data. Body orientation from the IAU WGCCRE 2015 rotation models (Archinal et al. 2018).
+          data. Moon maps from <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources</a>. Phobos&apos;s
+          shape from R. W. Gaskell&apos;s model in the NASA Planetary Data System (Small Bodies Node). Body orientation
+          from the IAU WGCCRE 2015 rotation models (Archinal et al. 2018; the moons as transcribed in NAIF&apos;s
+          pck00011).
         </p>
         <p>
           Small-body orbits from <a href="https://www.minorplanetcenter.org/iau/MPCORB/MPCORB.DAT">MPCORB</a>, provided
@@ -104,6 +107,10 @@ export function About({ onClose }: { onClose: () => void }) {
         <p>
           Full-disc Earth images in Earth&apos;s panel from NASA&apos;s <a href="https://epic.gsfc.nasa.gov/">EPIC</a>{" "}
           camera on NOAA&apos;s DSCOVR spacecraft, courtesy of the NASA EPIC Team.
+        </p>
+        <p>
+          Mission images in spacecraft panels from the{" "}
+          <a href="https://images.nasa.gov/">NASA Image and Video Library</a>, each credited with its NASA ID.
         </p>
         <p>
           Deep Space Network activity from <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> (NASA/JPL-Caltech),

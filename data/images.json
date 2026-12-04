@@ -1,0 +1,394 @@
+{
+  "craft": {
+    "-1176": [
+      {
+        "bytes": 12271,
+        "credit": "Daniel J. Rutter",
+        "date": "2022-02-02",
+        "file": "ACD22-0003-003.jpg",
+        "height": 270,
+        "nasaId": "ACD22-0003-003",
+        "sha256": "9ad8b77bd9fb244fcc6e2fb9c3dbe5cbf0f5aa16323d1a2cec470b5fac22082d",
+        "title": "CAPSTONE in orbit near the Moon (Illustration)",
+        "width": 480
+      }
+    ],
+    "-159": [
+      {
+        "bytes": 31098,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2021-04-01",
+        "file": "PIA24321.jpg",
+        "height": 320,
+        "nasaId": "PIA24321",
+        "sha256": "bcfd1a7eac760df7fc0ce2fde3c370fad196c0afe5b1f3f85750abf48401c149",
+        "title": "Europa Clipper Spacecraft (Illustration)",
+        "width": 480
+      },
+      {
+        "bytes": 39684,
+        "credit": "NASA/JPL-Caltech/Johns Hopkins APL",
+        "date": "2022-03-03",
+        "file": "PIA25125.jpg",
+        "height": 266,
+        "nasaId": "PIA25125",
+        "sha256": "92b5933c9acc19c86dfff74209336b0b30899c486cfa333e07bc8b763240fb15",
+        "title": "NASA Begins Assembly of Europa Clipper Spacecraft",
+        "width": 480
+      }
+    ],
+    "-170": [
+      {
+        "bytes": 34870,
+        "credit": "NASA/GSFC",
+        "date": "2017-12-08",
+        "file": "GSFC_20171208_Archive_e000357.jpg",
+        "height": 360,
+        "nasaId": "GSFC_20171208_Archive_e000357",
+        "sha256": "72b1eb07412ae7b505f61b148fce2a3ce1c124a7243534a22868b753aa123d56",
+        "title": "James Webb Space Telescope Revealed",
+        "width": 480
+      }
+    ],
+    "-23": [
+      {
+        "bytes": 24846,
+        "credit": "NASA/ARC",
+        "date": "1972-02-26",
+        "file": "ARC-1972-AC72-2135.jpg",
+        "height": 320,
+        "nasaId": "ARC-1972-AC72-2135",
+        "sha256": "359c64c0089f1b1332be375e5221f3321c34e97b30a60f837d32a517c0de201d",
+        "title": "Pioneer 10 at Cape Kennedy being readied for launch",
+        "width": 480
+      },
+      {
+        "bytes": 28618,
+        "credit": "NASA/ARC",
+        "date": "1973-08-28",
+        "file": "ARC-1973-AC73-4247.jpg",
+        "height": 320,
+        "nasaId": "ARC-1973-AC73-4247",
+        "sha256": "714ba312428d981c01e2454f006a624fd240626bea63f4093b39852e7cec59bb",
+        "title": "Pioneer 10 passing Jupiter (painting by Rick Guidice)",
+        "width": 480
+      }
+    ],
+    "-24": [
+      {
+        "bytes": 26357,
+        "credit": "NASA/MSFC",
+        "date": "1973-04-15",
+        "file": "9139575.jpg",
+        "height": 365,
+        "nasaId": "9139575",
+        "sha256": "6a57644300062848440022c17a6cdd95a5c0773418a666276960c7bdc0cd7a67",
+        "title": "Launch of Pioneer 11 on an Atlas-Centaur, 5 April 1973",
+        "width": 480
+      }
+    ],
+    "-255": [
+      {
+        "bytes": 10863,
+        "credit": "NASA/JPL-Caltech/ASU",
+        "date": "2021-03-29",
+        "file": "PIA24473.jpg",
+        "height": 320,
+        "nasaId": "PIA24473",
+        "sha256": "eb883bfb4f9c0b5d09fb6eb11902e249e18c2648252acb8337443c7e8f63cfae",
+        "title": "Psyche Spacecraft (Illustration)",
+        "width": 480
+      },
+      {
+        "bytes": 26062,
+        "credit": "NASA/Isaac Watson",
+        "date": "2022-05-03",
+        "file": "KSC-20220503-PH-ILW01_0062.jpg",
+        "height": 264,
+        "nasaId": "KSC-20220503-PH-ILW01_0062",
+        "sha256": "27fa25aa3a8e82ae8bacce07fecc6b3ed9b1c36d049e26f6bf73044d299c2042",
+        "title": "Psyche Spacecraft Unwrapped",
+        "width": 480
+      }
+    ],
+    "-28": [
+      {
+        "bytes": 32292,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2020-09-21",
+        "file": "PIA24025.jpg",
+        "height": 320,
+        "nasaId": "PIA24025",
+        "sha256": "4e0134d7d7dadb09e3046450c7a649d22fbf3dc58ad8b2f43ac8363172a8fc82",
+        "title": "JUICE Mission's RIME Transmitter Exits Thermal Chamber",
+        "width": 480
+      }
+    ],
+    "-31": [
+      {
+        "bytes": 18954,
+        "credit": "NASA/JPL-Caltech/KSC",
+        "date": "1977-09-05",
+        "file": "PIA21746.jpg",
+        "height": 480,
+        "nasaId": "PIA21746",
+        "sha256": "2452362d3a6355e5d9d2875cbe947bd7e68690b63755a692f10139d143872057",
+        "title": "Voyager 1 Launch",
+        "width": 379
+      },
+      {
+        "bytes": 17787,
+        "credit": "NASA/JPL",
+        "date": "1996-09-12",
+        "file": "PIA00452.jpg",
+        "height": 480,
+        "nasaId": "PIA00452",
+        "sha256": "f995289117129b1205d2bf57b9c8ea85781c62accb7ce67a85b1633ed52b79f8",
+        "title": "Solar System Portrait - Earth as Pale Blue Dot",
+        "width": 354
+      },
+      {
+        "bytes": 24446,
+        "credit": "NASA/JPL/Walt Feimer",
+        "date": "2003-12-12",
+        "file": "PIA04927.jpg",
+        "height": 324,
+        "nasaId": "PIA04927",
+        "sha256": "e17067a3287178923770eb77827c7c40226dbc3d3186c621d66a2dc97b6a30d3",
+        "title": "Voyager Approaches Final Frontier Artist Concept",
+        "width": 480
+      }
+    ],
+    "-32": [
+      {
+        "bytes": 14370,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2018-12-10",
+        "file": "PIA22915.jpg",
+        "height": 270,
+        "nasaId": "PIA22915",
+        "sha256": "fef7efe6a40f90ca3812faa2166599c35986ca9fce538cb84d868dd33eb06b96",
+        "title": "Voyager 2 Spacecraft Instruments",
+        "width": 480
+      },
+      {
+        "bytes": 26849,
+        "credit": "NASA/JPL-Caltech",
+        "date": "1977-08-20",
+        "file": "PIA21744.jpg",
+        "height": 480,
+        "nasaId": "PIA21744",
+        "sha256": "6c6fb6f8e8044f7fa080d385f84c03395198bf165babbe22ec5297f3dae324f1",
+        "title": "Voyager 2 Launch",
+        "width": 377
+      }
+    ],
+    "-49": [
+      {
+        "bytes": 16076,
+        "credit": "NASA/Bill Ingalls",
+        "date": "2021-10-16",
+        "file": "NHQ202110160009.jpg",
+        "height": 480,
+        "nasaId": "NHQ202110160009",
+        "sha256": "5ac8494af88a0113f71345405527934d2f3af8a52a06601484e2aed424255060",
+        "title": "Lucy Spacecraft Launch",
+        "width": 378
+      },
+      {
+        "bytes": 32041,
+        "credit": "NASA/Glenn Benson",
+        "date": "2021-09-01",
+        "file": "KSC-20210901-PH-GEB01_0002.jpg",
+        "height": 320,
+        "nasaId": "KSC-20210901-PH-GEB01_0002",
+        "sha256": "cb53eecd9991f3419e4e7741e8f7f66ab728cf252307927c220975e173cf8e09",
+        "title": "Lucy Spacecraft Rotation",
+        "width": 480
+      }
+    ],
+    "-61": [
+      {
+        "bytes": 10313,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2016-06-29",
+        "file": "PIA20704.jpg",
+        "height": 270,
+        "nasaId": "PIA20704",
+        "sha256": "75fbb6db3f40bf96ef45aa1379ad1297791be2b839ae7b7dc5756f465276d49c",
+        "title": "Juno Above Jupiter (Artist Concept)",
+        "width": 480
+      },
+      {
+        "bytes": 7961,
+        "credit": "NASA/Bill Ingalls",
+        "date": "2011-08-05",
+        "file": "201108050008HQ.jpg",
+        "height": 480,
+        "nasaId": "201108050008HQ",
+        "sha256": "b642c09f569dd8040559d40b435c5e17fd083211f3bea68fda3707e6cfd75b39",
+        "title": "Atlas V Rocket Launches with Juno Spacecraft",
+        "width": 320
+      }
+    ],
+    "-64": [
+      {
+        "bytes": 31554,
+        "credit": "NASA/Kim Shiflett",
+        "date": "2016-09-07",
+        "file": "KSC-20160907-PH_KLS01_0147.jpg",
+        "height": 320,
+        "nasaId": "KSC-20160907-PH_KLS01_0147",
+        "sha256": "d57662e66eb9d3bd6f1d35e0b40a53a96a186b1f89d3d2bb423a1d51603bbe5f",
+        "title": "OSIRIS-REx Rollout for Launch",
+        "width": 480
+      },
+      {
+        "bytes": 33252,
+        "credit": "NASA/Keegan Barber",
+        "date": "2023-09-24",
+        "file": "NHQ202309240007.jpg",
+        "height": 320,
+        "nasaId": "NHQ202309240007",
+        "sha256": "285871be322f1d838346220e6ad6c9b4a0ce34712534db1d97409d6e8deb4b3e",
+        "title": "OSIRIS-REx Sample Return",
+        "width": 480
+      }
+    ],
+    "-77": [
+      {
+        "bytes": 28928,
+        "credit": "NASA",
+        "date": "1996-01-02",
+        "file": "PIA18176.jpg",
+        "height": 386,
+        "nasaId": "PIA18176",
+        "sha256": "0f8a02619a1b0672dba63a3c90d8d026f5d24e04cd3be3b7eecd468155222d9f",
+        "title": "Galileo Over Io Artist Concept",
+        "width": 480
+      },
+      {
+        "bytes": 27190,
+        "credit": "NASA/JSC",
+        "date": "1989-10-18",
+        "file": "S89-48714.jpg",
+        "height": 480,
+        "nasaId": "S89-48714",
+        "sha256": "5e69803f583253892e7c6d1a15fe968b02a237acd1003170a38e536097774272",
+        "title": "STS-34 Galileo spacecraft / IUS deployment taken by the IMAX camera",
+        "width": 360
+      },
+      {
+        "bytes": 15580,
+        "credit": "NASA/JPL/Cornell University",
+        "date": "1997-09-07",
+        "file": "PIA00708.jpg",
+        "height": 343,
+        "nasaId": "PIA00708",
+        "sha256": "7d48209f065a0e4b571e8bf8d95d41501a236c658f7b61fa2cb53479a9d2b2b3",
+        "title": "True Color of Jupiter Great Red Spot",
+        "width": 480
+      }
+    ],
+    "-82": [
+      {
+        "bytes": 11015,
+        "credit": "NASA/JPL-Caltech",
+        "date": "2018-10-02",
+        "file": "PIA22766.jpg",
+        "height": 203,
+        "nasaId": "PIA22766",
+        "sha256": "27669898d1f804c2637310a9c20688c7f4d835769fa03b322f710bd239b0b6ad",
+        "title": "Cassini orbiting Saturn (Illustration)",
+        "width": 480
+      },
+      {
+        "bytes": 42983,
+        "credit": "NASA/JPL",
+        "date": "2003-07-02",
+        "file": "PIA04603.jpg",
+        "height": 471,
+        "nasaId": "PIA04603",
+        "sha256": "6b7d6e78187f9308ed24f337da3e42ab209d738bc5271c7f61d79186c47afb0a",
+        "title": "Cassini Spacecraft in a JPL Assembly Room",
+        "width": 480
+      },
+      {
+        "bytes": 7738,
+        "credit": "NASA/JPL-Caltech/SSI",
+        "date": "2013-11-12",
+        "file": "PIA17172.jpg",
+        "height": 186,
+        "nasaId": "PIA17172",
+        "sha256": "672e95cb49da4895f19932e6483b64a398253d371f5d88fde75f150ff6d0c843",
+        "title": "The Day the Earth Smiled",
+        "width": 480
+      }
+    ],
+    "-85": [
+      {
+        "bytes": 21878,
+        "credit": "NASA/GSFC",
+        "date": "2008-07-24",
+        "file": "PIA18163.jpg",
+        "height": 270,
+        "nasaId": "PIA18163",
+        "sha256": "0f1c82dc50f5421d2374f816653b7f5e5bffc94d5a914a6484fada4138673059",
+        "title": "Lunar Reconnaissance Orbiter Artist Concept",
+        "width": 480
+      },
+      {
+        "bytes": 30894,
+        "credit": "NASA/GSFC",
+        "date": "2017-12-08",
+        "file": "GSFC_20171208_Archive_e000496.jpg",
+        "height": 480,
+        "nasaId": "GSFC_20171208_Archive_e000496",
+        "sha256": "d6b0949c582702b0c29a7a2d9343b748f8c178a60cce919feb44ed250ecb6617",
+        "title": "NASA Releases New High-Resolution Earthrise Image",
+        "width": 480
+      }
+    ],
+    "-96": [
+      {
+        "bytes": 24501,
+        "credit": "NASA/Bill Ingalls",
+        "date": "2018-08-12",
+        "file": "NHQ201808120017.jpg",
+        "height": 365,
+        "nasaId": "NHQ201808120017",
+        "sha256": "0f79853d4a5b6068819a31d5b5214bcfe2fa1b6e4bf40fc9c029daab51834379",
+        "title": "Parker Solar Probe Launch",
+        "width": 480
+      }
+    ],
+    "-98": [
+      {
+        "bytes": 20842,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+        "date": "2015-12-05",
+        "file": "PIA20202.jpg",
+        "height": 270,
+        "nasaId": "PIA20202",
+        "sha256": "b0e4b18f99b1f5bef592e6e5cd5fb4cb4d31da4a6959aa15f45d185f775036f2",
+        "title": "New Horizons Very Best View of Pluto",
+        "width": 480
+      },
+      {
+        "bytes": 11502,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Steve Gribben",
+        "date": "2018-01-04",
+        "file": "PIA22190.jpg",
+        "height": 240,
+        "nasaId": "PIA22190",
+        "sha256": "0c93beb7bb518cc5aa32de0a242c29303ac7b2b5d94e371f854e7616e85a8c88",
+        "title": "New Horizons Encountering 2014 MU69 (Artist's Impression)",
+        "width": 480
+      }
+    ]
+  },
+  "credit": "Images from the NASA Image and Video Library (images.nasa.gov).",
+  "maxSide": 480,
+  "retrieved": "2026-12-04",
+  "source": "https://images-api.nasa.gov (search?nasa_id= and asset/), the ~medium JPEG shrunk to 480 px on the longest side"
+}

@@ -63,10 +63,17 @@ export const LOOKUP_FIXTURES = [
 
 /**
  * T-098 (VN-SCN-009): observer tables, rotation-<id>.json, for the rotation models: each body seen from the Sun's
- * centre (the Sun from Earth's) every 4 years over 2000-2028, plus 2026-11-27 hourly for 7 hours (the spin).
+ * centre (the Sun from Earth's) every 4 years over 2000-2028, plus 2026-11-27 hourly for 7 hours (the spin). T-126
+ * adds the moons that carry a map (VN-EXT-023).
  */
 export const ROTATION_FIXTURES: Record<string, VectorQuery> = Object.fromEntries(
-  ["10", "199", "299", "399", "301", "499", "599", "699", "799", "899"].flatMap((id) => {
+  [
+    ...["10", "199", "299", "399", "301", "499", "599", "699", "799", "899"],
+    // T-126 (VN-EXT-023): the textured moons; T-127 (VN-EXT-024): Phobos and Deimos
+    ...["401", "402"],
+    ...["501", "502", "503", "504", "601", "602", "603", "604", "605", "606", "608"],
+    ...["701", "702", "703", "704", "705", "801", "901"],
+  ].flatMap((id) => {
     const center = id === "10" ? "500@399" : "500@10";
     return [
       [`rotation-${id}`, { command: id, center, start: "2000-01-01", stop: "2028-01-02", step: "1461 d" }],
@@ -81,7 +88,7 @@ async function main(): Promise<void> {
   mkdirSync(dir, { recursive: true });
   const client = new HorizonsClient({
     cacheDir: fileURLToPath(new URL("../../.cache/horizons/", import.meta.url)),
-    budget: 60,
+    budget: 100,
   });
   for (const [name, q] of Object.entries(FIXTURES)) {
     const file = join(dir, `${name}.json`);

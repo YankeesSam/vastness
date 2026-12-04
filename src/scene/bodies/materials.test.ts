@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { LOAD_PX, RELEASE_PX, radiusPx, TEXTURED_BODIES, wantTexture } from "./materials";
 
 describe("body textures on demand", () => {
-  it("VN-SCN-006: the planets and the Moon have maps, the Sun does not", () => {
-    expect([...TEXTURED_BODIES].sort((a, b) => a - b)).toEqual([199, 299, 301, 399, 499, 599, 699, 799, 899]);
+  it("VN-SCN-006, VN-EXT-023: the planets, the Moon and the large moons of Jupiter and Saturn have maps, the Sun not", () => {
+    expect([...TEXTURED_BODIES].sort((a, b) => a - b)).toEqual([
+      199, 299, 301, 399, 499, 501, 502, 503, 504, 599, 601, 602, 603, 604, 605, 606, 608, 699, 799, 899,
+    ]);
   });
 
   it("VN-PRF-002: a map is held from LOAD_PX of drawn radius and let go below RELEASE_PX", () => {
