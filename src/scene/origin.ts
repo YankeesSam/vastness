@@ -4,8 +4,11 @@
 
 /** Smallest near plane, km (1 m). */
 export const MIN_NEAR_KM = 1e-3;
-/** Far plane, km (about 320 pc: past the farthest camera, 65 pc, plus the 50 pc Gaia neighbourhood, VN-EXT-020; the log depth buffer keeps the ratio usable). */
-export const FAR_KM = 1e16;
+/**
+ * Far plane, km (about 3.2 kpc: past the farthest camera, 970 pc, plus Gaia BH1 at 480 pc on the far side of the Sun,
+ * VN-EXT-027; the log depth buffer keeps the ratio usable).
+ */
+export const FAR_KM = 1e17;
 /** Near plane as a fraction of the distance to the focus. */
 export const NEAR_RATIO = 1e-6;
 

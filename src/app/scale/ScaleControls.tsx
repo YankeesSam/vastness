@@ -59,6 +59,7 @@ const LAYERS: readonly [Layer, string][] = [
   ["topography", "Topography (elevation colours)"],
   ["dsn", "Deep Space Network (snapshot)"],
   ["hazard", "Impact hazard (Sentry, Scout, fireballs)"],
+  ["heliosphere", "Heliosphere and Oort cloud"],
 ];
 
 /** VN-SCL-001, VN-SCN-003: each layer can be turned off. */

@@ -19,7 +19,7 @@ ADR-0004 (rendering at astronomical scale) is the law here.
 ## Floating origin and depth (VN-SCN-004, VN-CAM-004)
 
 - The camera sits at the render origin. Every frame, each object's render position is `world64 - camera64`, computed in float64 on the CPU, then written to `object.position` (float32 is fine once the difference is taken).
-- Render units are km. `<Canvas gl={{ logarithmicDepthBuffer: true }}>`, near and far adapted from the distance to the focus (near = max(1e-3 km, d x 1e-6), far = 1e16 km since T-122); check that no material overrides depth in a way that breaks the log-depth chunk.
+- Render units are km. `<Canvas gl={{ logarithmicDepthBuffer: true }}>`, near and far adapted from the distance to the focus (near = max(1e-3 km, d x 1e-6), far = 1e17 km since T-131); check that no material overrides depth in a way that breaks the log-depth chunk.
 - Lines that are long and pass near the camera (orbits, trails) use relative-to-eye encoding: each vertex as a high and a low float32 pair, the camera as high and low uniforms, the subtraction in the vertex shader. A plain float32 line spanning 30 AU is off by hundreds of km near the camera and jitters.
 - Test it: the jitter check renders two frames at a fixed time with a 1 m camera move and compares; the scale views (F5) must show no z-fighting at Earth-Moon, inner, outer and 150 AU.
 
@@ -31,7 +31,7 @@ ADR-0004 (rendering at astronomical scale) is the law here.
 
 ## Camera (VN-CAM-001..006)
 
-- State: focus (world64 or an object ID), distance, azimuth, elevation. Zoom multiplies distance by a fixed ratio per wheel step; clamp to [object radius x 1.05, 2e15 km] (65 pc since T-122, for the Gaia neighbourhood).
+- State: focus (world64 or an object ID), distance, azimuth, elevation. Zoom multiplies distance by a fixed ratio per wheel step; clamp to [object radius x 1.05, 3e16 km] (970 pc since T-131, so the Sun and Gaia BH1 at 480 pc frame together).
 - Fly-to interpolates log(distance) and the focus position along a curve that rises to a distance that frames both start and end, duration from log of the distance ratio, under 4 s; with reduced motion it cuts (VN-CAM-006).
 - Follow keeps the offset to the focus as time runs; Escape or a pan releases.
 

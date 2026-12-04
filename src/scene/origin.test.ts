@@ -35,6 +35,8 @@ describe("floating origin", () => {
     expect(clipPlanes(1e8).far).toBe(FAR_KM);
     // VN-EXT-020: a star 50 pc from the Sun on the far side from a camera at the farthest distance stays inside.
     expect(FAR_KM).toBeGreaterThan(MAX_DISTANCE_KM + 50 * PC_KM);
+    // VN-EXT-027: and Gaia BH1 (480 pc) from the farthest camera on the far side of the Sun.
+    expect(FAR_KM).toBeGreaterThan(MAX_DISTANCE_KM + 480 * PC_KM);
     // VN-CAM-004: a craft 1 km away and the Sun 150 million km away fit in the same frustum.
     const p = clipPlanes(1);
     expect(p.near).toBeLessThan(1);

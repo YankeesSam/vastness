@@ -30,6 +30,8 @@ import { DsnLayer } from "./signal/Dsn";
 import { HazardLayer } from "./neo/Hazard";
 import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
+import { createDeepBoard, DeepLabels, DeepLabelsLayer } from "./labels/Deep";
+import { HeliosphereLayer } from "./heliosphere/Heliosphere";
 import { Markers } from "./labels/Markers";
 import { createScreenFrame } from "./labels/screen";
 import { Orbits } from "./orbits/Orbits";
@@ -38,6 +40,7 @@ import { SmallBodies, wantMoons } from "./bodies/Small";
 import { SaturnRings } from "./bodies/Rings";
 import { Stars } from "./stars/Stars";
 import { GaiaStars } from "./stars/Gaia";
+import { NeighbourStars } from "./stars/Neighbours";
 import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
 import { AuroraOvals } from "./spaceweather/Aurora";
@@ -168,6 +171,7 @@ export function SceneView() {
   const frame = useMemo(() => createBodyFrame(), []);
   const screen = useMemo(() => createScreenFrame(), []);
   const names = useMemo(() => createNameFrame(), []);
+  const deep = useMemo(() => createDeepBoard(), []);
   const callouts = useMemo(() => createCalloutFrame(), []);
   const [eph, setEph] = useState<Ephemeris | null>(null);
   const [failed, setFailed] = useState(false);
@@ -205,6 +209,8 @@ export function SceneView() {
           <OriginCamera />
           <Stars frame={frame} />
           <GaiaStars frame={frame} />
+          <NeighbourStars frame={frame} board={deep} />
+          <HeliosphereLayer frame={frame} board={deep} />
           <Bodies frame={frame} />
           <SmallBodies frame={frame} />
           <SaturnRings frame={frame} />
@@ -227,6 +233,7 @@ export function SceneView() {
           <CommandSignal eph={eph} />
           <DsnLayer frame={frame} />
           <HazardLayer frame={frame} />
+          <DeepLabelsLayer board={deep} />
           <ReadyMarker
             frame={frame}
             failed={failed}
@@ -240,6 +247,7 @@ export function SceneView() {
         </RigContext.Provider>
       </Canvas>
       <SurfaceLabels names={names} />
+      <DeepLabels board={deep} />
       <Labels screen={screen} />
       <CalloutLabels callouts={callouts} />
     </div>

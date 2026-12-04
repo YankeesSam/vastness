@@ -1,12 +1,14 @@
 import { AU_KM, C_KM_S } from "../constants";
+import { BLACK_HOLES, NEIGHBOURS, neighbourPc } from "../neighbours";
+import { PC_KM } from "../sky/gaia";
 
 // VN-SCL-004: the logarithmic scale indicator. It shows how wide the view is at the focus in km, AU and light-time,
-// on a logarithmic bar from the camera's closest view of a spacecraft to beyond the heliopause, with marks for
-// reference distances.
+// on a logarithmic bar from the camera's closest view of a spacecraft to the farthest camera (VN-EXT-027), with marks
+// for reference distances.
 
-/** The bar's ends, km: 1 m to 10^12 km (6,700 AU). */
+/** The bar's ends, km: 1 m to 10^17 km (3.2 kpc, past the widest view from the farthest camera). */
 export const BAR_MIN_KM = 1e-3;
-export const BAR_MAX_KM = 1e12;
+export const BAR_MAX_KM = 1e17;
 
 export interface ReferenceMark {
   name: string;
@@ -15,13 +17,16 @@ export interface ReferenceMark {
 
 /**
  * Fixed reference distances. Earth-Moon: mean distance 384 400 km (NASA Moon fact sheet). Earth-Sun: 1 AU (IAU 2012
- * B2). Sun-Neptune: Neptune's mean distance, semi-major axis 30.07 AU (NASA Neptune fact sheet). Voyager 1 is added at
- * its distance from the Sun at the current time (from the ephemeris).
+ * B2). Sun-Neptune: Neptune's mean distance, semi-major axis 30.07 AU (NASA Neptune fact sheet). Sun-Proxima: from
+ * Proxima Centauri's parallax (data/neighbours.json, VN-EXT-026). Gaia BH1: from its parallax (VN-EXT-027). Voyager 1 is added at its distance from the Sun at the
+ * current time (from the ephemeris), after these.
  */
 export const REFERENCE_MARKS: readonly ReferenceMark[] = [
   { name: "Earth–Moon", km: 384_400 },
   { name: "Earth–Sun", km: AU_KM },
   { name: "Sun–Neptune", km: 30.07 * AU_KM },
+  { name: "Sun–Proxima", km: neighbourPc(NEIGHBOURS.find((n) => n.name === "Proxima Centauri")!) * PC_KM },
+  { name: "Gaia BH1", km: neighbourPc(BLACK_HOLES.find((n) => n.name === "Gaia BH1")!) * PC_KM },
 ];
 
 /** Width of the view at distance d from the camera, km: the horizontal field from the vertical one and the aspect. */
@@ -66,9 +71,11 @@ function num(x: number): string {
   return Number(x.toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 6 });
 }
 
-/** A distance in km for people: m below 1 km, "million" and "billion" above. */
+/** A distance in km for people: m below 1 km, "million", "billion" and "trillion" above, powers of ten past that. */
 export function formatKm(km: number): string {
   if (km < 1) return `${num(km * 1000)} m`;
+  if (km >= 1e15) return `${sci(km, 1)} km`;
+  if (km >= 1e12) return `${Number((km / 1e12).toPrecision(3))} trillion km`;
   if (km >= 1e9) return `${Number((km / 1e9).toPrecision(3))} billion km`;
   if (km >= 1e6) return `${Number((km / 1e6).toPrecision(3))} million km`;
   return `${num(km)} km`;

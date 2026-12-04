@@ -5,8 +5,11 @@
 
 /** Distance ratio per wheel step (one notch out). */
 export const ZOOM_RATIO = 1.15;
-/** Farthest camera distance, km: 2e15 km (65 pc), so the Gaia neighbourhood (50 pc, VN-EXT-020) can be seen whole. */
-export const MAX_DISTANCE_KM = 2e15;
+/**
+ * Farthest camera distance, km: 3e16 km (970 pc), so the Gaia neighbourhood (50 pc, VN-EXT-020) can be seen whole and
+ * the Sun and Gaia BH1 (480 pc, VN-EXT-027) framed together.
+ */
+export const MAX_DISTANCE_KM = 3e16;
 /** Closest approach to a point with no radius, km (1 m). */
 export const MIN_DISTANCE_KM = 1e-3;
 /** Elevation limit, rad (89 degrees; the view never flips over a pole). */

@@ -1,6 +1,6 @@
 # Vastness requirements
 
-Document VN-SRS-001, revision I (draft), 2026-12-02.
+Document VN-SRS-001, revision J (draft), 2026-12-03.
 Requirement IDs are stable. A retired requirement is struck through and kept; its ID is never reused.
 
 | Rev | Date | Change |
@@ -8,6 +8,7 @@ Requirement IDs are stable. A retired requirement is struck through and kept; it
 | A | 2026-11-26 | Initial baseline, from the Vastness Project Design Document v1.0 (2026-11-26) and the seeding chat; hosted on GitHub (user's choice in the seeding chat) |
 | B | 2026-11-26 | Lunar orbiters stored as orbital elements, measured before choosing full mission or window (seeding chat): VN-EPH-003 adds a 2 km tolerance, VN-EPH-009 reworded, new VN-EPH-011, OI-6 reworded |
 | C | 2026-11-26 | Open items answered through WORKINGLIST (W-001..W-009): OI-1 Apache-2.0 (VN-GEN-007), OI-3 GitHub Pages, OI-4 list is a minimum plus JWST (VN-CAT-002) and Earth satellites (new VN-CAT-007, VN-DAT-009), OI-5 default kept, OI-7 build time plus a manual refresh run (VN-DAT-006), OI-8 NASA public domain and CC BY with credit, OI-9 reference machine recorded (VN-PRF-001), OI-10 order confirmed |
+| J | 2026-12-03 | User (session 38 chat, W-029..W-031): VN-EXT-025 heliosphere and Oort cloud shells, VN-EXT-026 named neighbour stars, VN-EXT-027 nearest black hole with the camera and scale indicator widened past the Gaia neighbourhood; VN-SCL-004 gains the Sun-Proxima and Gaia BH1 marks and covers the camera's whole range; VN-EXT-025's Voyager agreement is within 10 percent (an axisymmetric shell) |
 | I | 2026-12-02 | User (session 31 chat, W-024, W-026, W-027): VN-EXT-022 space weather look beyond cones, VN-EXT-023 large moons textured with topography, VN-EXT-024 irregular moons from shape models |
 | H | 2026-12-02 | User (session 32, W-018..W-023): W-017 revisit items confirmed for M9: VN-EXT-016 GIBS daily Earth imagery, VN-EXT-017 EPIC full-disc Earth, VN-EXT-018 OVATION aurora oval, VN-EXT-019 Sentry, Scout and Fireball, VN-EXT-020 Gaia neighbourhood, VN-EXT-021 NASA Image and Video Library; M9 prioritized |
 | G | 2026-11-27 | User (session 18, W-015..W-017): VN-EXT-008 place names, VN-EXT-009 real Sun, VN-EXT-010 asteroid belt (optimized), VN-EXT-011 SPICE attitude (in Next); VN-EXT-012 DSN Now, VN-EXT-013 HAPI, VN-EXT-014 exoplanet hosts, VN-EXT-015 comets (M9); other sources noted to revisit |
@@ -141,7 +142,7 @@ Out of scope (non-goals)
 - **VN-SCL-001** (T, M5) True-scale mode: true radii and distances; markers and labels can be turned off so the emptiness shows.
 - **VN-SCL-002** (T, M5) Exaggerated-scale mode: body radii enlarged by per-class factors chosen so no body overlaps another or its moons (moons pushed out to clear the enlarged parent), with an on-screen note of the factors. The mode is a pure function from true positions and radii to drawn ones (ADR-0004).
 - **VN-SCL-003** (T, M5) Switching modes animates over 1 s (instant with reduced motion) and keeps the selected object in frame.
-- **VN-SCL-004** (T, M5) A logarithmic scale indicator shows the width of the view in km, AU and light-time, with a mark for reference distances (Earth-Moon, Earth-Sun, Sun-Neptune, Voyager 1).
+- **VN-SCL-004** (T, M5) A logarithmic scale indicator shows the width of the view in km, AU and light-time, with a mark for reference distances (Earth-Moon, Earth-Sun, Sun-Neptune, Voyager 1; Sun-Proxima Centauri and Gaia BH1 since revision J), over the whole range the camera can reach.
 - **VN-SCL-005** (T, M5) Distance callouts: a line from the selected object to the Sun and to Earth, labelled with the distance and light-time.
 - **VN-SCL-006** (D, M5) "How vast is it?": a guided overlay of short steps that moves the camera and time (light leaving the Sun and reaching each planet at true speed, the scale of the planets beside the gaps, how long Voyager's signal takes), skippable, keyboard-operable, its text in docs/content.
 - **VN-SCL-007** (T, M5) A light-speed pulse: an optional expanding sphere from the Sun (or Earth) at the speed of light in simulation time.
@@ -210,6 +211,9 @@ Out of scope (non-goals)
 - **VN-EXT-022** (T, M9) Space weather that reads as weather, not geometry (VN-EXT-005): a CME as a lit, turbulent shell or particle cloud with a bright leading edge and a fainter flux-rope body that thins as it expands; a flare as a brief brightening on the Sun at its source; the ambient solar wind as faint particles streaming outward along the Parker spiral at the measured speed where known (VN-EXT-007); all within the render budgets of the quality tier (VN-PRF-003).
 - **VN-EXT-023** (T, M9) The large moons (Io, Europa, Ganymede, Callisto, Titan, Triton and the other moons with global maps) textured from public mission mosaics (Galileo, Voyager, Cassini, New Horizons from USGS or NASA, credited) at 2k, 4k on the high tier, with colour-coded topography where a global elevation model exists (VN-SCN-006), and oriented by the IAU model (VN-SCN-009).
 - **VN-EXT-024** (T, M9) Irregular bodies (Phobos, Deimos and the other small moons, and asteroids and comet nuclei with published models) drawn with their measured shapes from public shape models (PDS Small Bodies Node or NASA 3D Resources, credited), at true size and oriented by the IAU model; a sphere of the mean radius only where no shape is published.
+- **VN-EXT-025** (T, M9) The heliosphere (termination shock, heliopause, bow-shock or bow-wave region) and the Oort cloud (inner and outer edges) drawn as faint shells at their published estimated sizes, centred on the Sun, the heliosphere elongated tailward away from the interstellar wind direction, each labelled with its distance; the Voyager crossings of the termination shock and heliopause lie within 10 percent of the shells; shown when zoomed out far enough for their scale to read against the planets.
+- **VN-EXT-026** (T, M9) Named stars in the Gaia neighbourhood (VN-EXT-020): a curated list of nearby stars (Proxima and Alpha Centauri, Barnard's Star, Sirius, ...) with their common names, matched to Gaia DR3 sources or given from published positions where Gaia has none, labelled with their distance in light-years and parsecs.
+- **VN-EXT-027** (T, M9) The nearest known black hole (Gaia BH1, from its published Gaia DR3 astrometry, about 480 pc) marked and labelled when zoomed far out; the camera limit widened past it and the scale indicator (VN-SCL-004) reading to that distance.
 - **VN-EXT-004** (T, M9) Light-time animation of a command to and the reply from a selected spacecraft, at true speed or scaled.
 
 ## 5. Reference objects

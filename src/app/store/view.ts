@@ -27,6 +27,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * smallbodies: VN-EXT-010 the asteroid belt and other small bodies as a point cloud (off by default).
  * dsn: VN-EXT-012 the Deep Space Network complexes and, near the snapshot's time, their links (off by default).
  * hazard: VN-EXT-019 Sentry and Scout objects (Scout sampled orbits) and fireballs on Earth (off by default).
+ * heliosphere: VN-EXT-025 termination shock, heliopause, bow wave and Oort cloud shells, shown when zoomed out past them (on by default).
  */
 export type Layer =
   | "bodies"
@@ -45,7 +46,8 @@ export type Layer =
   | "topography"
   | "smallbodies"
   | "dsn"
-  | "hazard";
+  | "hazard"
+  | "heliosphere";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -155,6 +157,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       smallbodies: false,
       dsn: false,
       hazard: false,
+      heliosphere: true,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",

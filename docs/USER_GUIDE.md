@@ -36,6 +36,8 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
 - **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.
 - **Impact hazard (Sentry, Scout, fireballs)**: fireballs reported since 1988 as dots on Earth, larger for more energy; for each unconfirmed new object on Scout's list, one of the many orbits that fit its few observations; and in the panel, the objects with the highest impact risk on Sentry's list and Scout's new objects.
+- **Heliosphere and Oort cloud** (on): zoomed out past the planets, faint shells for the termination shock (where the solar wind slows below the speed of sound), the heliopause (where it meets the interstellar medium; both Voyagers crossed it near 120 AU), the bow wave ahead of them, and, further out, the estimated inner and outer edges of the Oort cloud (2,000 and 100,000 AU; never observed). The heliosphere points into the interstellar wind and stretches away from it; the sizes are published estimates, the tail's length a model choice.
+- **Named neighbour stars** (with the stars): once you are out of the solar system, the best-known nearby stars (Proxima and Alpha Centauri, Barnard's Star, Sirius, Vega, ...) are ringed and labelled with their distances in light-years and parsecs; where labels would overlap, the brighter star's name wins.
 
 ## Time
 
@@ -67,7 +69,7 @@ Choose an object to see its read-outs: distance from the Sun and from Earth, lig
 
 ## How accurate it is
 
-Positions are not computed from simplified orbits. They are fitted to samples from NASA/JPL Horizons and checked against Horizons values the fit never saw: within 10 km for the planets and the Moon, within 50 km for spacecraft in cruise and within 2 km for those in low lunar orbit. The read-outs agree with Horizons within the same limits. Anything less exact says so: the asteroid and Kuiper belt sample is approximate, and a lunar orbiter past the end of its stored trajectory is drawn on an illustrative orbit, with no read-outs. Space weather, the Deep Space Network and the impact hazard lists are snapshots taken when the app was built, not live feeds.
+Positions are not computed from simplified orbits. They are fitted to samples from NASA/JPL Horizons and checked against Horizons values the fit never saw: within 10 km for the planets and the Moon, within 50 km for spacecraft in cruise and within 2 km for those in low lunar orbit. The read-outs agree with Horizons within the same limits. Anything less exact says so: the asteroid and Kuiper belt sample is approximate, the heliosphere and Oort cloud shells are estimated sizes, and a lunar orbiter past the end of its stored trajectory is drawn on an illustrative orbit, with no read-outs. Space weather, the Deep Space Network and the impact hazard lists are snapshots taken when the app was built, not live feeds.
 
 ## Without 3D graphics
 

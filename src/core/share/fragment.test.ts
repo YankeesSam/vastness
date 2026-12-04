@@ -31,6 +31,7 @@ const view: ViewFragment = {
     smallbodies: false,
     dsn: false,
     hazard: false,
+    heliosphere: false,
   },
 };
 
@@ -88,6 +89,7 @@ describe("view fragment", () => {
         smallbodies: false,
         dsn: false,
         hazard: false,
+        heliosphere: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -112,6 +114,7 @@ describe("view fragment", () => {
       smallbodies: false,
       dsn: false,
       hazard: false,
+      heliosphere: false,
     });
   });
 
@@ -127,6 +130,13 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-z]*r/);
     expect(decodeFragment(text, known).layers!.dsn).toBe(true);
     expect(decodeFragment("v=1&l=bmowa", known).layers!.dsn).toBe(false);
+  });
+
+  it("VN-EXT-025: the heliosphere layer is e; links made before it open with it off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, heliosphere: true } });
+    expect(text).toMatch(/&l=[a-z]*e/);
+    expect(decodeFragment(text, known).layers!.heliosphere).toBe(true);
+    expect(decodeFragment("v=1&l=bmowar", known).layers!.heliosphere).toBe(false);
   });
 
   it("VN-EXT-019: the impact hazard layer is i; links made before it open with it off", () => {

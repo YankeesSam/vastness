@@ -58,3 +58,12 @@
   border: 5px solid transparent;
   border-top: 7px solid var(--accent, #6cb4ff);
 }
+
+/* Two neighbours on the same side: one name ends at its mark, the next starts at its own. */
+.markName.endAt {
+  transform: translateX(-100%);
+}
+
+.markName.startAt {
+  transform: none;
+}

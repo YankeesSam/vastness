@@ -1,3 +1,4 @@
+import { PC_KM } from "../sky/gaia";
 import { describe, expect, it } from "vitest";
 import {
   createOrbit,
@@ -27,13 +28,14 @@ describe("camera orbit", () => {
     }
   });
 
-  it("VN-CAM-001: zoom clamps to 1.05 x the radius and to 2e15 km (VN-EXT-020: out to the Gaia neighbourhood)", () => {
+  it("VN-CAM-001: zoom clamps to 1.05 x the radius and to 3e16 km (VN-EXT-027: out past Gaia BH1, 480 pc)", () => {
     const s = createOrbit(7000);
     zoom(s, -100, minDistanceFor(6371));
     expect(s.distance).toBeCloseTo(6371 * 1.05, 9);
     zoom(s, 1000, minDistanceFor(6371));
     expect(s.distance).toBe(MAX_DISTANCE_KM);
-    expect(MAX_DISTANCE_KM).toBe(2e15);
+    expect(MAX_DISTANCE_KM).toBe(3e16);
+    expect(MAX_DISTANCE_KM).toBeGreaterThan(1.5 * 480 * PC_KM); // frames the Sun and Gaia BH1 together
     expect(minDistanceFor(0)).toBe(1e-3);
   });
 

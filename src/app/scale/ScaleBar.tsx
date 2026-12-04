@@ -1,11 +1,23 @@
 import { useEffect, useRef } from "react";
-import { indicator } from "../../core/scale/indicator";
+import { indicator, REFERENCE_MARKS } from "../../core/scale/indicator";
 import { viewReadout, type ViewReadout } from "./readout";
 import styles from "./ScaleBar.module.css";
 
-// VN-SCL-004: the logarithmic scale indicator under the view: a bar from 1 m to 10^12 km with marks for reference
+// VN-SCL-004: the logarithmic scale indicator under the view: a bar from 1 m to 10^17 km with marks for reference
 // distances and a pointer at the width of the view, which is written out in km, AU and light-time. It follows the
 // scene's readout once per animation frame, touching the DOM only when the text changes.
+
+/** Voyager 1's mark follows the fixed ones. */
+const VOYAGER = REFERENCE_MARKS.length;
+
+/**
+ * Below the bar Earth–Sun, Voyager 1 and Sun–Proxima are close on a bar of 20 decades: Earth–Sun's name ends at its
+ * mark, the other two start at theirs.
+ */
+const ANCHOR: Readonly<Record<string, string | undefined>> = {
+  "Earth–Sun": styles.endAt,
+  "Sun–Proxima": styles.startAt,
+};
 
 const pct = (p: number) => `${(100 * p).toFixed(2)}%`;
 
@@ -38,7 +50,7 @@ export function ScaleBar({
         width.current.textContent = s;
         pointer.current.style.left = pct(ind.position);
       }
-      const v = ind.marks[3];
+      const v = ind.marks[VOYAGER];
       const vs = v ? pct(v.position) : "";
       if (vs !== lastV && voyager.current) {
         lastV = vs;
@@ -58,19 +70,20 @@ export function ScaleBar({
       </figcaption>
       <div className={styles.bar}>
         {/* names alternate above and below the bar so neighbours do not collide */}
-        {first.marks.slice(0, 3).map((m, i) => (
+        {first.marks.slice(0, VOYAGER).map((m, i) => (
           <span key={m.name} className={styles.mark} style={{ left: pct(m.position) }} title={m.name}>
-            <span className={`${styles.markName} ${i % 2 ? styles.below : ""}`}>{m.name}</span>
+            <span className={`${styles.markName} ${i % 2 ? styles.below : ""} ${ANCHOR[m.name] ?? ""}`}>{m.name}</span>
           </span>
         ))}
         <span
           ref={voyager}
           className={styles.mark}
-          style={{ left: pct(first.marks[3]?.position ?? 0) }}
-          hidden={first.marks.length < 4}
+          style={{ left: pct(first.marks[VOYAGER]?.position ?? 0) }}
+          hidden={first.marks.length <= VOYAGER}
           title="Voyager 1"
         >
-          <span className={`${styles.markName} ${styles.below}`}>Voyager 1</span>
+          {/* below, like Earth–Sun: Earth–Sun's name ends at its mark and Voyager 1's starts at its own */}
+          <span className={`${styles.markName} ${styles.below} ${styles.startAt}`}>Voyager 1</span>
         </span>
         <span ref={pointer} className={styles.pointer} style={{ left: pct(first.position) }} aria-hidden="true" />
       </div>

@@ -10,7 +10,7 @@ describe("scale bar", () => {
     render(<ScaleBar readout={{ widthKm: AU_KM, voyager1Km: 170 * AU_KM }} />);
     const fig = screen.getByRole("figure", { name: "Scale" });
     expect(fig.textContent).toContain("150 million km · 1 AU · 8.32 light-minutes");
-    for (const name of ["Earth–Moon", "Earth–Sun", "Sun–Neptune", "Voyager 1"])
+    for (const name of ["Earth–Moon", "Earth–Sun", "Sun–Neptune", "Sun–Proxima", "Gaia BH1", "Voyager 1"])
       expect(screen.getByTitle(name)).toBeTruthy();
     expect(screen.getByTitle("Voyager 1").hidden).toBe(false);
   });

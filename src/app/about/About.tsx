@@ -60,7 +60,8 @@ export function About({ onClose }: { onClose: () => void }) {
           stellar neighbourhood uses data from the European Space Agency (ESA) mission{" "}
           <a href="https://www.cosmos.esa.int/gaia">Gaia</a> (DR3), processed by the Gaia Data Processing and Analysis
           Consortium (DPAC); funding for the DPAC has been provided by national institutions, in particular the
-          institutions participating in the Gaia Multilateral Agreement. Saturn&apos;s rings from the NASA NSSDCA
+          institutions participating in the Gaia Multilateral Agreement. Named neighbour stars: this research has made
+          use of the SIMBAD database, operated at CDS, Strasbourg, France. Saturn&apos;s rings from the NASA NSSDCA
           Saturnian Rings Fact Sheet.
         </p>
         <p>

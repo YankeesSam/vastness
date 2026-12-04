@@ -61,6 +61,7 @@ describe("url sync", () => {
           smallbodies: false,
           dsn: false,
           hazard: false,
+          heliosphere: true,
         },
       }),
     );
@@ -92,6 +93,7 @@ describe("url sync", () => {
       smallbodies: false,
       dsn: false,
       hazard: false,
+      heliosphere: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

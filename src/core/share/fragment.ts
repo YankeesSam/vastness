@@ -43,7 +43,8 @@ export type FragmentLayer =
   | "topography"
   | "smallbodies"
   | "dsn"
-  | "hazard";
+  | "hazard"
+  | "heliosphere";
 
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
@@ -63,6 +64,7 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["smallbodies", "a"],
   ["dsn", "r"],
   ["hazard", "i"],
+  ["heliosphere", "e"],
 ];
 
 export interface FragmentCamera {
