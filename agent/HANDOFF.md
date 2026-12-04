@@ -18,8 +18,8 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, testdata, .cache, dist, nightly, release
 tests: "pass (vitest 814 incl. 15 new; e2e 122/123 full run, the 1 is D-005 camera VN-CAM-006 timing, also failing 4/4 on the session-start tree; new e2e neighbours 3/3; typecheck, prettier clean)"
-commit: pending
-push: pending
+commit: 33ba4be
+push: ok
 notes:
   - T-144 done. Neighbour stars are catalog objects (type "neighbour", ids 9000001.. in data/neighbours.json, 9000901 Gaia BH1) built in src/core/neighbours.ts, and ephemeris objects via withNeighbours (fixed from the Sun, moving with it; no proper motion). Camera target for T-143: cam=9000001,... or setTarget(9000001); fly-to frames by radius (nominal 70,000 km where no diameter).
   - Physical data: `npm run neighbours` (tools/neighbours): JMDC interferometric diameters via VizieR (Harvard mirror), SIMBAD mesFe_h Teff median since 2000; 25/32 radii, 30/32 Teff. Recorded in testdata/neighbours.
