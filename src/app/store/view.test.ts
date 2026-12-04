@@ -160,3 +160,12 @@ describe("sky settings (VN-SCN-005, VN-SCN-007)", () => {
     expect(store.getState().sky.glowSize).toBe(0.25);
   });
 });
+
+describe("Sun view (T-145)", () => {
+  it("VN-EXT-033: extreme ultraviolet by default, switchable to visible light", () => {
+    const s = createViewStore();
+    expect(s.getState().sunView).toBe("euv");
+    s.getState().setSunView("visible");
+    expect(s.getState().sunView).toBe("visible");
+  });
+});

@@ -79,6 +79,23 @@ test("VN-EXT-009: the image stays on the hemisphere it shows; from the far side 
   expect(Math.abs(face[1]! + face[3]!)).toBeLessThanOrEqual(0.2);
 });
 
+test("VN-EXT-033: the Sun in visible light: the switch loads the HMI continuum image of the same date", async ({
+  page,
+}) => {
+  await page.goto(`./?t=${GANNON}&cam=10,4e6,0,15&still=1&layers=bodies,spaceweather`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-sun-view", "euv", { timeout: 15_000 });
+  await page.getByTestId("sun-view").getByLabel("Visible light").check();
+  await expect(canvas).toHaveAttribute("data-sun-view", "visible", { timeout: 15_000 });
+  // HMI's frame nearest the storm's eruption, 2024-05-09 09:23:50 (data/sun.json visible)
+  await expect(canvas).toHaveAttribute("data-sun-image", /^2024-05-09T09:2\d:\d\dZ$/);
+  await expect(page.getByTestId("sun-image")).toContainText("HMI continuum");
+  await page.screenshot({ path: "test-results/sun-visible.png" });
+  await page.getByTestId("sun-view").getByLabel("Extreme ultraviolet").check();
+  await expect(canvas).toHaveAttribute("data-sun-view", "euv", { timeout: 15_000 });
+});
+
 test("VN-EXT-009: from far away the image is not fetched", async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (r) => {

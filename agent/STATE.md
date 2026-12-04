@@ -3,8 +3,8 @@ project: vastness
 milestone: M9
 phase: 9
 status: running
-active_task_id: T-145
-active_task: "T-145 sunspots: HMI continuum images, a Sun view switch, SWPC regions and sunspot number (VN-EXT-033)"
+active_task_id: T-125
+active_task: "T-125 storms beyond cones: CME particle clouds, flare flashes, Parker-spiral solar wind (VN-EXT-022)"
 next_skill: vastness-execute
 session: 51
 updated: 2026-12-04T19:30:00-05:00

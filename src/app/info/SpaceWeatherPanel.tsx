@@ -17,10 +17,15 @@ import {
 import type { Flare, SolarWindHour } from "../../core/spaceweather/types";
 import { formatUtc } from "../../core/time/scales";
 import { ensureSpaceWeather, spaceWeatherCache } from "../assets/spaceweather";
-import { viewStore } from "../store/view";
-import { MIN_PX, SUN_IMAGES, sunImageAt } from "../../scene/sun/SunImage";
+import { useView, viewStore } from "../store/view";
+import { MIN_PX, SUN_IMAGES, SUN_VISIBLE, sunImageAt, sunViewUsed } from "../../scene/sun/SunImage";
 
 const SUN_IMAGE_COUNT = SUN_IMAGES.length;
+// T-145 (VN-EXT-033): what each Sun view shows
+const SUN_VIEW_TEXT = {
+  euv: "SDO/AIA 171 Å (extreme ultraviolet: the corona's loops)",
+  visible: "SDO/HMI continuum (visible light: the photosphere and its sunspots)",
+} as const;
 import styles from "./InfoPanel.module.css";
 
 // T-101, T-102 (VN-EXT-005..007): the space weather panel, shown while the layer is on: the CMEs in flight with
@@ -189,15 +194,7 @@ export function SpaceWeatherPanel() {
           </ul>
         </>
       )}
-      {(() => {
-        const img = sunImageAt(now.t);
-        return img ? (
-          <p className={styles.note} data-testid="sun-image">
-            The Sun up close: SDO/AIA 171 Å image of {img.imageDate.replace("T", " ").replace("Z", " UTC")} (the nearest
-            of {SUN_IMAGE_COUNT} in the build), shown on the Sun once it is drawn larger than {MIN_PX} px.
-          </p>
-        ) : null;
-      })()}
+      <SunImageNote t={now.t} />
       <h3 className={styles.name}>Solar wind at L1</h3>
       {now.wind ? (
         <Wind w={now.wind} />
@@ -228,5 +225,36 @@ export function SpaceWeatherPanel() {
         </ul>
       </details>
     </div>
+  );
+}
+
+function SunImageNote({ t }: { t: number }) {
+  const view = sunViewUsed(useView((s) => s.sunView));
+  const img = sunImageAt(t, view);
+  if (!img) return null;
+  return (
+    <>
+      {SUN_VISIBLE.length > 0 && (
+        <fieldset className={`${styles.note} ${styles.sunView}`} data-testid="sun-view">
+          <legend>Sun image</legend>
+          {(["euv", "visible"] as const).map((v) => (
+            <label key={v}>
+              <input
+                type="radio"
+                name="sun-view"
+                checked={view === v}
+                onChange={() => viewStore.getState().setSunView(v)}
+              />{" "}
+              {v === "euv" ? "Extreme ultraviolet" : "Visible light"}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <p className={styles.note} data-testid="sun-image">
+        The Sun up close: {SUN_VIEW_TEXT[view]} image of {img.imageDate.replace("T", " ").replace("Z", " UTC")} (the
+        nearest of {SUN_IMAGE_COUNT} in the build), on the hemisphere that faced SDO then, shown once the Sun is drawn
+        larger than {MIN_PX} px.
+      </p>
+    </>
   );
 }

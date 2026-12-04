@@ -4,6 +4,7 @@ import type { DonkiFile } from "../../src/core/spaceweather/types";
 import {
   closestUrl,
   fileName,
+  IMAGE_SCALE,
   MAX_IMAGE_BYTES,
   MAX_TOTAL_BYTES,
   pngSize,
@@ -69,9 +70,10 @@ describe("Helioviewer selection (T-104)", () => {
   it("VN-DOC-002, VN-PRF-004: every file in public/sun is in data/sun.json, matches it, and fits the budget", () => {
     if (!existsSync(new URL("data/sun.json", root))) return;
     const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
-    expect(readdirSync(new URL("public/sun/", root)).sort()).toEqual(m.images.map((i) => i.file).sort());
+    const all = [...m.images, ...(m.visible ?? [])];
+    expect(readdirSync(new URL("public/sun/", root)).sort()).toEqual(all.map((i) => i.file).sort());
     let total = 0;
-    for (const e of m.images) {
+    for (const e of all) {
       const b = new Uint8Array(readFileSync(new URL(`public/sun/${e.file}`, root)));
       expect(verifyImage(e, b)).toEqual([]);
       expect(pngSize(b)).toEqual({ width: SIZE_PX, height: SIZE_PX });
@@ -80,5 +82,26 @@ describe("Helioviewer selection (T-104)", () => {
     }
     expect(total).toBeLessThanOrEqual(MAX_TOTAL_BYTES);
     expect(m.credit).toContain("Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams");
+  });
+
+  it("VN-EXT-033: the visible-light view: SDO/HMI continuum, its own source and file names", () => {
+    const u = new URL(screenshotUrl("2024-05-09T09:24Z", "visible"));
+    expect(u.searchParams.get("layers")).toBe("[SDO,HMI,HMI,continuum,1,100]");
+    expect(u.searchParams.get("imageScale")).toBe(String(IMAGE_SCALE));
+    expect(closestUrl("2024-05-09T09:24Z", "visible")).toContain("sourceId=18");
+    expect(fileName("2024-05-09T09:24Z", "visible")).toBe("hmi-20240509-0924.png");
+    // Helioviewer's answer for HMI Int at 2024-05-09T09:24 (recorded 2026-12-04)
+    const c = readClosest(
+      '{"id":"156576604","date":"2024-05-09 09:23:50","name":"HMI Int","scale":0.6058876011884065,"rsun":1583.8647269191927}',
+    );
+    expect(c.imageDate).toBe("2024-05-09T09:23:50Z");
+    expect(c.diskFraction).toBeCloseTo(0.781, 3);
+  });
+
+  it("VN-EXT-033: data/sun.json has a visible-light image for every EUV date", () => {
+    if (!existsSync(new URL("data/sun.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
+    expect(m.visible?.map((i) => i.requested)).toEqual(m.images.map((i) => i.requested));
+    expect(m.visibleLayer).toContain("HMI");
   });
 });

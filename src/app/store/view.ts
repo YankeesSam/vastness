@@ -63,6 +63,8 @@ export interface SkySettings {
 
 export const DEFAULT_SKY: SkySettings = { stars: 0.8, glow: 1, glowSize: 1 };
 
+export type SunView = "euv" | "visible";
+
 export interface ViewState {
   /** TDB seconds since J2000. */
   t: number;
@@ -92,6 +94,9 @@ export interface ViewState {
   sky: SkySettings;
   /** VN-PRF-003: the quality tier the scene draws at. */
   quality: QualityTier;
+  /** VN-EXT-033: the Sun image shown up close: extreme ultraviolet (SDO/AIA 171) or visible light (SDO/HMI). */
+  sunView: SunView;
+  setSunView(view: SunView): void;
   tick(dtRealS: number): void;
   setTime(t: number): void;
   setRate(rate: number): void;
@@ -164,6 +169,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",
+    sunView: "euv",
+    setSunView: (sunView) => set({ sunView }),
     trailDays: TRAIL_DEFAULT_DAYS,
     scale: "true",
     pulse: null,

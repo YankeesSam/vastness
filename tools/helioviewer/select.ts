@@ -12,6 +12,14 @@ export const IMAGE_SCALE = 9.6;
 export const LAYER = "[SDO,AIA,AIA,171,1,100]";
 /** Helioviewer's source ID for SDO AIA 171 (getClosestImage). */
 export const SOURCE_ID = 10;
+
+// T-145 (VN-EXT-033): the same dates in visible light, SDO/HMI continuum (intensitygram): the photosphere with its
+// sunspots. The dates start in 2010-07, after HMI's first science data (2010-05), so SOHO/MDI is never needed.
+export type SunView = "euv" | "visible";
+export const VIEWS: Record<SunView, { layer: string; sourceId: number; prefix: string }> = {
+  euv: { layer: LAYER, sourceId: SOURCE_ID, prefix: "" },
+  visible: { layer: "[SDO,HMI,HMI,continuum,1,100]", sourceId: 18, prefix: "hmi-" },
+};
 export const SERIES_FROM = "2010-07-01";
 export const STORM_KP = 8;
 /** Download budget: per image and for all of them (one loads at a time, only when the Sun is drawn large). */
@@ -39,6 +47,9 @@ export interface SunManifest {
   sizePx: number;
   imageScale: number;
   images: SunImage[];
+  /** T-145: HMI continuum images for the same dates (requested matches images[i].requested). */
+  visibleLayer?: string;
+  visible?: SunImage[];
 }
 
 export interface Wanted {
@@ -82,15 +93,15 @@ export function selectDates(donki: Pick<DonkiFile, "storms" | "cmes">, end: stri
   return [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function fileName(date: string): string {
-  return `${date.slice(0, 16).replace(/[-:]/g, "").replace("T", "-")}.png`;
+export function fileName(date: string, view: SunView = "euv"): string {
+  return `${VIEWS[view].prefix}${date.slice(0, 16).replace(/[-:]/g, "").replace("T", "-")}.png`;
 }
 
-export function screenshotUrl(date: string): string {
+export function screenshotUrl(date: string, view: SunView = "euv"): string {
   const q = new URLSearchParams({
     date: `${date.slice(0, 16)}:00Z`,
     imageScale: String(IMAGE_SCALE),
-    layers: LAYER,
+    layers: VIEWS[view].layer,
     x0: "0",
     y0: "0",
     width: String(SIZE_PX),
@@ -101,8 +112,8 @@ export function screenshotUrl(date: string): string {
   return `https://api.helioviewer.org/v2/takeScreenshot/?${q}`;
 }
 
-export function closestUrl(date: string): string {
-  return `https://api.helioviewer.org/v2/getClosestImage/?date=${date.slice(0, 16)}:00Z&sourceId=${SOURCE_ID}`;
+export function closestUrl(date: string, view: SunView = "euv"): string {
+  return `https://api.helioviewer.org/v2/getClosestImage/?date=${date.slice(0, 16)}:00Z&sourceId=${VIEWS[view].sourceId}`;
 }
 
 /** The image date and disk fraction from a getClosestImage answer. */
