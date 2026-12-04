@@ -33,10 +33,11 @@ import { AttitudeTracks } from "./tracks";
 // are sized by drawnRadiusKm and hidden beyond range (no draw call). T-106 (VN-EXT-011): where a measured attitude
 // track (public/attitude, from NAIF SPICE C-kernels) covers the time, the model turns by it instead. On the canvas,
 // for e2e specs: data-models lists the names drawn, data-real-models those drawn as their published model and
-// data-measured those of them turned by a measured attitude.
+// data-measured those of them turned by a measured attitude. T-141 (VN-CAT-008): Earth satellites are drawn the same
+// way, at their published size.
 
 const CRAFT = SCENE_OBJECTS.map((o, i) => ({ ...o, i, model: CRAFT_MODELS.get(o.id) ?? null })).filter(
-  (o) => o.kind === "spacecraft",
+  (o) => o.kind === "spacecraft" || o.kind === "satellite", // T-141 (VN-CAT-008): Earth satellites too
 );
 const SUN = objectIndex(10);
 const EARTH = objectIndex(399);

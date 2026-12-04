@@ -165,6 +165,7 @@ describe("catalog schema", () => {
     const sat = (over: Record<string, unknown> = {}) => ({
       ...craft({ id: -125544, name: "ISS", type: "satellite", parent: 399, goals: [] }),
       norad: 25544,
+      size: { m: 109, what: "end to end", source: "https://www.nasa.gov/" },
       ...over,
     });
     expect(satelliteId(25544)).toBe(-125544); // Horizons' ID for the ISS
@@ -173,6 +174,29 @@ describe("catalog schema", () => {
     expect(check(earth, sat({ norad: undefined }))).toThrow(/norad must be/);
     expect(check(earth, sat({ parent: 10 }))).toThrow(/parent is Earth/);
     expect(check(craft({ norad: 1 } as Partial<CatalogObject>))).toThrow(/only satellites have a NORAD number/);
+  });
+
+  it("VN-CAT-008: a satellite carries its published size, with what it measures and a source", () => {
+    const earth = { ...sun, id: 399, name: "Earth", type: "planet", parent: 10 };
+    const sat = (size: unknown) => ({
+      ...craft({ id: -125544, name: "ISS", type: "satellite", parent: 399, goals: [] }),
+      norad: 25544,
+      size,
+    });
+    expect(check(earth, sat(undefined))).toThrow(/a satellite needs size/);
+    expect(check(earth, sat({ m: 0, what: "x", source: "https://www.nasa.gov/" }))).toThrow(/size.m must be/);
+    expect(check(earth, sat({ m: 10, what: "", source: "https://www.nasa.gov/" }))).toThrow(/size.what/);
+    expect(check(earth, sat({ m: 10, what: "x", source: "http://a.b/" }))).toThrow(/size.source/);
+    const withSize = { ...craft(), size: { m: 10, what: "x", source: "https://www.nasa.gov/" } };
+    expect(check(withSize)).toThrow(/only satellites have a size/);
+  });
+
+  it("VN-CAT-008: every catalog satellite has a published size (ISS 109 m, Hubble 13.2 m)", () => {
+    const sats = validateCatalog(catalogJson).objects.filter((o) => o.type === "satellite");
+    expect(sats.length).toBe(13);
+    for (const o of sats) expect(o.size!.m).toBeGreaterThan(1);
+    expect(byId(validateCatalog(catalogJson)).get(-125544)!.size!.m).toBe(109);
+    expect(byId(validateCatalog(catalogJson)).get(-120580)!.size!.m).toBe(13.2);
   });
 
   it("VN-CAT-007: the catalog names the ISS, Hubble, Tiangong, Starlink and geostationary satellites", () => {

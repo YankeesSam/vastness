@@ -84,6 +84,11 @@ export interface CatalogObject {
    * optional): the nucleus's published mean or effective radius (docs/DATA_SOURCES.md).
    */
   radius_km?: number;
+  /**
+   * T-141 (VN-CAT-008): Earth satellites only: the published largest dimension, m (deployed where published), what it
+   * measures and where it is published. The drawn model's bounding radius is half of it.
+   */
+  size?: { m: number; what: string; source: string };
 }
 
 export interface Catalog {
@@ -130,6 +135,7 @@ const KEYS = new Set([
   "colour",
   "priority",
   "radius_km",
+  "size",
 ]);
 
 /** VN-TIM-005: dated, known kind, labelled, in order, between launch and the status check (no planned events). */
@@ -231,6 +237,15 @@ export function validateCatalog(json: unknown): Catalog {
     }
     if (sized && o.radius_km === undefined)
       bad(o.type === "dwarf" ? "a dwarf planet needs radius_km" : "a moon needs radius_km");
+    if (o.type === "satellite") {
+      const z = o.size as Record<string, unknown> | undefined;
+      if (!z || typeof z !== "object") bad("a satellite needs size (its published largest dimension)");
+      else {
+        if (!(typeof z.m === "number" && z.m > 0)) bad("size.m must be a positive number of metres");
+        if (!isStr(z.what)) bad("size.what must say what the size measures");
+        if (!isSafeUrl(z.source)) bad("size.source must be an https URL");
+      }
+    } else if (o.size !== undefined) bad("only satellites have a size");
     if (!Number.isInteger(o.priority) || (o.priority as number) < 0 || (o.priority as number) > 100) {
       bad("priority must be an integer 0..100");
     }

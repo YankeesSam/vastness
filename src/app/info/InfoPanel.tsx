@@ -30,6 +30,7 @@ import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
 import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
 import { StarFacts } from "./StarFacts";
+import { CRAFT_MODELS } from "../../scene/spacecraft/catalog";
 
 // VN-INF-001, VN-INF-002, VN-INF-004: the info panel for the selected body: name and type, distances from the Sun
 // and Earth with light-time, heliocentric speed and speed relative to Earth, at the current simulation time.
@@ -124,6 +125,13 @@ export function attitudeText(index: AttitudeIndexFile | null, id: number, t: num
   return { text: "Conventional, not measured (no public C-kernel used)" };
 }
 
+/** T-141 (VN-CAT-008): which model an Earth satellite is drawn with near the camera. */
+export function modelText(o: CatalogObject): string {
+  return CRAFT_MODELS.has(o.id)
+    ? "Its published model (NASA 3D Resources), at true size"
+    : "Generic satellite model at the published size, panels to the Sun (no public model used)";
+}
+
 function Mission({ o, attitude }: { o: CatalogObject; attitude: { text: string; note?: string } | null }) {
   const links = o.sources.filter((s) => isSafeUrl(s.url));
   return (
@@ -155,6 +163,16 @@ function Mission({ o, attitude }: { o: CatalogObject; attitude: { text: string; 
           <>
             <dt>Agency</dt>
             <dd>{o.agency}</dd>
+          </>
+        )}
+        {o.size && (
+          <>
+            <dt>Size</dt>
+            <dd data-size>
+              {o.size.m} m<small className={styles.note}>{o.size.what}</small>
+            </dd>
+            <dt>Model</dt>
+            <dd data-model>{modelText(o)}</dd>
           </>
         )}
         {attitude && (

@@ -51,4 +51,22 @@ test.describe("Earth satellites", () => {
     );
     await expect(page.getByTestId("no-position")).toContainText("illustrative orbit");
   });
+
+  test("VN-CAT-008: near the ISS it is drawn as a model at its published size; the panel says which model", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("./?t=2026-11-27T00:00:00Z&cam=-125544,0.3,30,20");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-models", /International Space Station/, { timeout: 10_000 });
+    await page.screenshot({ path: test.info().outputPath("iss-model.png") });
+    const search = page.getByRole("searchbox", { name: "Search objects" });
+    await search.fill("iss");
+    await search.press("Enter");
+    await expect(page.locator("[data-size]")).toContainText("109 m");
+    await expect(page.locator("[data-model]")).toContainText("Generic satellite model");
+    expect(errors).toEqual([]);
+  });
 });

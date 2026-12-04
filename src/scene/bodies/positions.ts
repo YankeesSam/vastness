@@ -59,7 +59,13 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
     .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km ?? COMET_RADIUS_KM, kind: "comet" as const })),
   ...CATALOG.objects
     .filter((o) => o.type === "satellite")
-    .map((o) => ({ id: o.id, name: o.name, radiusKm: SPACECRAFT_RADIUS_KM, kind: "satellite" as const })),
+    // T-141 (VN-CAT-008): true size, half the published largest dimension
+    .map((o) => ({
+      id: o.id,
+      name: o.name,
+      radiusKm: CRAFT_MODELS.get(o.id)?.radiusKm ?? (o.size ? o.size.m / 2000 : SPACECRAFT_RADIUS_KM),
+      kind: "satellite" as const,
+    })),
   // T-144 (VN-EXT-032): the neighbour stars and Gaia BH1, last
   ...CATALOG.objects
     .filter((o) => o.type === "neighbour")

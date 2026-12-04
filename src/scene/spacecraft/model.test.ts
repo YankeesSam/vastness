@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { markerShown, pixelRadius } from "../../core/labels/declutter";
 import { drawnRadiusKm, MODEL_ICON_RADIUS_PX, MODEL_RANGE_KM, modelShown } from "./model";
-import { SPACECRAFT_RADIUS_KM } from "../bodies/positions";
+import { SCENE_OBJECTS, SPACECRAFT_RADIUS_KM } from "../bodies/positions";
 
 const FOV = (50 * Math.PI) / 180;
 const H = 800;
@@ -38,5 +38,12 @@ describe("spacecraft model sizing", () => {
 
   it("VN-CAT-006: close up the true size wins over the icon size", () => {
     expect(drawnRadiusKm(0.02, FOV, H)).toBe(SPACECRAFT_RADIUS_KM); // the fly-to framing distance
+  });
+
+  it("VN-CAT-008: an Earth satellite's true radius is half its published size", () => {
+    const iss = SCENE_OBJECTS.find((o) => o.id === -125544)!;
+    expect(iss.kind).toBe("satellite");
+    expect(iss.radiusKm).toBeCloseTo(0.0545, 9);
+    expect(SCENE_OBJECTS.find((o) => o.id === -120580)!.radiusKm).toBeCloseTo(0.0066, 9);
   });
 });

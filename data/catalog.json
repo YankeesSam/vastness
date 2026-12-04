@@ -1878,7 +1878,12 @@
         }
       ],
       "colour": "#e8f0ff",
-      "priority": 58
+      "priority": 58,
+      "size": {
+        "m": 109,
+        "what": "end to end across the truss and solar arrays",
+        "source": "https://www.nasa.gov/reference/international-space-station-facts-and-figures/"
+      }
     },
     {
       "id": -120580,
@@ -1910,7 +1915,12 @@
         }
       ],
       "colour": "#ffe6a8",
-      "priority": 56
+      "priority": 56,
+      "size": {
+        "m": 13.2,
+        "what": "length of the telescope",
+        "source": "https://science.nasa.gov/mission/hubble/overview/"
+      }
     },
     {
       "id": -148274,
@@ -1941,7 +1951,12 @@
         }
       ],
       "colour": "#ffb3b3",
-      "priority": 56
+      "priority": 56,
+      "size": {
+        "m": 55.6,
+        "what": "length of the three-module station",
+        "source": "https://en.wikipedia.org/wiki/Tiangong_space_station"
+      }
     },
     {
       "id": -149155,
@@ -1970,7 +1985,12 @@
         }
       ],
       "colour": "#9fb4c8",
-      "priority": 30
+      "priority": 30,
+      "size": {
+        "m": 11,
+        "what": "end to end with its single solar array extended (Starlink v1.5)",
+        "source": "https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/"
+      }
     },
     {
       "id": -156287,
@@ -1999,7 +2019,12 @@
         }
       ],
       "colour": "#9fb4c8",
-      "priority": 30
+      "priority": 30,
+      "size": {
+        "m": 30,
+        "what": "span of the two solar array wings (Starlink V2 Mini)",
+        "source": "https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/"
+      }
     },
     {
       "id": -164157,
@@ -2028,7 +2053,12 @@
         }
       ],
       "colour": "#9fb4c8",
-      "priority": 30
+      "priority": 30,
+      "size": {
+        "m": 30,
+        "what": "span of the two solar array wings (Starlink V2 Mini)",
+        "source": "https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/"
+      }
     },
     {
       "id": -160133,
@@ -2059,7 +2089,12 @@
         }
       ],
       "colour": "#8fd6ff",
-      "priority": 40
+      "priority": 40,
+      "size": {
+        "m": 10.1,
+        "what": "width with the solar array extended (33 ft, GOES-R series)",
+        "source": "https://spaceflightnow.com/2016/11/16/weather-satellite-that-will-touch-the-lives-of-every-american-ready-to-launch/"
+      }
     },
     {
       "id": -151850,
@@ -2090,7 +2125,12 @@
         }
       ],
       "colour": "#8fd6ff",
-      "priority": 40
+      "priority": 40,
+      "size": {
+        "m": 10.1,
+        "what": "width with the solar array extended (33 ft, GOES-R series)",
+        "source": "https://spaceflightnow.com/2016/11/16/weather-satellite-that-will-touch-the-lives-of-every-american-ready-to-launch/"
+      }
     },
     {
       "id": -141836,
@@ -2118,7 +2158,12 @@
         }
       ],
       "colour": "#8fd6ff",
-      "priority": 38
+      "priority": 38,
+      "size": {
+        "m": 8.0,
+        "what": "largest deployed dimension (5.2 x 8.0 x 5.3 m)",
+        "source": "https://www.eoportal.org/satellite-missions/himawari-8-9"
+      }
     },
     {
       "id": -154743,
@@ -2146,7 +2191,12 @@
         }
       ],
       "colour": "#8fd6ff",
-      "priority": 38
+      "priority": 38,
+      "size": {
+        "m": 5.2,
+        "what": "largest stowed dimension (2.3 x 2.8 x 5.2 m); the deployed span is not published",
+        "source": "https://www.esa.int/Applications/Observing_the_Earth/Meteorological_missions/meteosat_third_generation/Facts_and_figures"
+      }
     },
     {
       "id": -142915,
@@ -2174,7 +2224,12 @@
         }
       ],
       "colour": "#c8c8ff",
-      "priority": 34
+      "priority": 34,
+      "size": {
+        "m": 21,
+        "what": "span of the deployed solar arrays (69 ft)",
+        "source": "https://spaceflightnow.com/?p=26901"
+      }
     },
     {
       "id": -149260,
@@ -2202,7 +2257,12 @@
         }
       ],
       "colour": "#a8e6a8",
-      "priority": 34
+      "priority": 34,
+      "size": {
+        "m": 9.8,
+        "what": "the deployed solar panel",
+        "source": "https://www.nasa.gov/wp-content/uploads/2015/04/landsat_9_fast_facts.pdf"
+      }
     },
     {
       "id": -143013,
@@ -2230,7 +2290,12 @@
         }
       ],
       "colour": "#a8e6a8",
-      "priority": 34
+      "priority": 34,
+      "size": {
+        "m": 10.4,
+        "what": "length with the solar array and booms deployed (3.2 x 3.4 x 10.4 m)",
+        "source": "https://www.spacesymposium.org/wp-content/uploads/2017/10/Asbury-Scott_JPSS-1-Building-the-Nations-Next-Generation-Operational-Weather-Satellite.pdf"
+      }
     }
   ]
 }
