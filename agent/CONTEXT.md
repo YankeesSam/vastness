@@ -1,7 +1,7 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/net/polite.ts
-- tools/epic/
-- src/app/info/
-- data/catalog.json
-- docs/DATA_SOURCES.md
+- agent/DEFECTS.md
+- src/core/rotation.test.ts
+- src/core/rotation.ts
+- tools/rotation/pck.ts
+- tools/ephem/horizons.ts
