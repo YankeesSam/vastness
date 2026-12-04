@@ -45,3 +45,4 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-030 → VN-EXT-026, T-130 kind:feature neighbouring stars named and labelled in the Gaia neighbourhood (Proxima and Alpha Centauri, Barnard's Star, Sirius, ...), with their distances (session 38 chat)
 - [x] W-031 → VN-EXT-027, T-131, T-132 kind:feature the closest known black hole (Gaia BH1, about 480 pc / 1,560 ly) marked when zoomed far out; it lies past the current 65 pc camera limit, so the limit or scale would need to widen (session 38 chat)
 - [x] W-032 → VN-EXT-028, T-134 kind:feature some representation of the Oort cloud, not just a sphere (session 40 chat)
+- [x] W-033 → VN-EXT-029, VN-EXT-030, VN-EXT-031, T-138, T-139, T-140 kind:feature New features to add: locations of landing probes and rovers, and other landing missions including for operational probes/rovers.  When selected, show photos from the mission. For rovers, if possible, show track over time (session 41 chat)
