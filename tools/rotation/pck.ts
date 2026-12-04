@@ -15,6 +15,22 @@ export const PCK_URL = "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/p
 export const MOON_IDS = [
   401, 402, 501, 502, 503, 504, 601, 602, 603, 604, 605, 606, 608, 701, 702, 703, 704, 705, 801, 901,
 ];
+/**
+ * T-163: Pluto, Ceres and comet 67P (with its measured shape), app (Horizons) ID -> the
+ * kernel's NAIF ID (Ceres is 2000001 there, 20000001 in Horizons' small-body numbering) and the kernel. Ceres takes
+ * the Dawn mission's final model (NAIF's dawn_ceres_v06.tpc: "Dawn Final", Raymond and Roatsch 2018, archived in
+ * DAWN-A-FC2-5-CERESSHAPESPC-V1.0), which is the one Horizons uses; pck00011's pre-Dawn IAU 2015 model is 0.3 degree
+ * off it. Not 9P/Tempel 1: Horizons turns it at 212.064 degrees a day as the IAU 2009 model, but with neither that
+ * model's pole and meridian nor pck00011's 2015 ones (T-166).
+ */
+export const DAWN_CERES_URL = "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/pck/dawn_ceres_v06.tpc";
+export const SMALL_IDS: Readonly<Record<number, { naif: number; kernel: string }>> = {
+  999: { naif: 999, kernel: PCK_URL },
+  20000001: { naif: 2000001, kernel: DAWN_CERES_URL },
+  1000012: { naif: 1000012, kernel: PCK_URL },
+};
+
+const J2000_JD = 2451545.0;
 
 export type Term = [number, number, number, "T" | "d", number?];
 export interface Quantity {
@@ -83,11 +99,22 @@ export function moonModel(vars: Map<string, number[]>, id: number): Model {
     });
     return terms.length ? { c: poly(c), terms } : { c: poly(c) };
   };
-  return {
+  const model: Model = {
     ra: quantity(get("POLE_RA"), "NUT_PREC_RA"),
     dec: quantity(get("POLE_DEC"), "NUT_PREC_DEC"),
     w: quantity(get("PM"), "NUT_PREC_PM"),
   };
+  // T-163: a body's constants may hold at their own epoch (9P/Tempel 1: the Stardust NExT flyby), not J2000; moved
+  // to J2000 here, which a fixed pole and a uniform spin allow
+  const epoch = vars.get(`BODY${id}_CONSTANTS_JED_EPOCH`)?.[0];
+  if (epoch !== undefined && epoch !== J2000_JD) {
+    const fixed = (q: Quantity): boolean => !q.terms && q.c.slice(1).every((x) => x === 0);
+    if (!fixed(model.ra) || !fixed(model.dec) || model.w.terms || model.w.c.length > 2)
+      throw new Error(`BODY${id}: constants at JED ${epoch} with a moving pole or a changing spin`);
+    const [w0, rate] = model.w.c as [number, number];
+    model.w.c = [(((w0 - rate * (epoch - J2000_JD)) % 360) + 360) % 360, rate];
+  }
+  return model;
 }
 
 async function main(): Promise<void> {
@@ -96,12 +123,15 @@ async function main(): Promise<void> {
     cacheDir: path(".cache/naif"),
     name: "NAIF",
     offline: process.argv.includes("--offline"),
-    budget: 2,
+    budget: 3,
   });
-  const vars = parseKernel((await client.get(PCK_URL)).body);
+  const kernels = new Map<string, Map<string, number[]>>();
+  for (const url of [PCK_URL, DAWN_CERES_URL]) kernels.set(url, parseKernel((await client.get(url)).body));
+  const vars = kernels.get(PCK_URL)!;
   const file = path("data/rotation.json");
   const rot = JSON.parse(readFileSync(file, "utf8")) as { source: string; bodies: Record<string, Model> };
   for (const id of MOON_IDS) rot.bodies[String(id)] = moonModel(vars, id);
+  for (const [id, k] of Object.entries(SMALL_IDS)) rot.bodies[id] = moonModel(kernels.get(k.kernel)!, k.naif);
   if (!rot.source.includes("pck00011"))
     rot.source += `; moons from NAIF pck00011.tpc (${PCK_URL}), the same WGCCRE 2015 models`;
   // one quantity per line, as the file was written by hand (prettier wraps the long ones)
@@ -111,7 +141,7 @@ async function main(): Promise<void> {
   const top = Object.entries(head).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`);
   const list = Object.entries(bodies).map(([k, m]) => `${JSON.stringify(k)}: ${body(m)}`);
   writeFileSync(file, `{\n${[...top, `"bodies": {\n${list.join(",\n")}\n}`].join(",\n")}\n}\n`);
-  console.log(`rotation: ${MOON_IDS.length} moons from pck00011.tpc`);
+  console.log(`rotation: ${MOON_IDS.length} moons and ${Object.keys(SMALL_IDS).length} small bodies`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

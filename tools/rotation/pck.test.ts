@@ -37,3 +37,23 @@ describe("pck parser", () => {
     ]);
   });
 });
+
+describe("pck constants epoch", () => {
+  it("VN-SCN-009, T-163: constants given at their own epoch (9P/Tempel 1) are moved to J2000", () => {
+    const k = String.raw`
+\begindata
+           BODY1000093_POLE_RA       = (   255.       0.         0.  )
+           BODY1000093_POLE_DEC      = (    64.5      0.         0.  )
+           BODY1000093_PM            = (    69.2    212.807      0.  )
+           BODY1000093_CONSTANTS_JED_EPOCH = 2455607.694660
+\begintext
+`;
+    const m = moonModel(parseKernel(k), 1000093);
+    const [w0, rate] = m.w.c as [number, number];
+    expect(rate).toBe(212.807);
+    // the meridian at the kernel's epoch is still 69.2 degrees
+    const atEpoch = (((w0 + rate * (2455607.69466 - 2451545)) % 360) + 360) % 360;
+    expect(atEpoch).toBeCloseTo(69.2, 6);
+    expect(m.ra.c).toEqual([255, 0]);
+  });
+});

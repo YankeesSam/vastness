@@ -61,6 +61,13 @@ export const LOOKUP_FIXTURES = [
   "9999999",
 ];
 
+/** Horizons commands where the ID alone is not one: Ceres by its number (observer tables refuse 20000001), comets
+ * by the apparition closest to now (as tools/ephem/main.ts). */
+const ROTATION_COMMANDS: Record<string, string> = {
+  "20000001": "1;",
+  "1000012": "DES=67P;CAP;NOFRAG",
+};
+
 /**
  * T-098 (VN-SCN-009): observer tables, rotation-<id>.json, for the rotation models: each body seen from the Sun's
  * centre (the Sun from Earth's) every 4 years over 2000-2028, plus 2026-11-27 hourly for 7 hours (the spin). T-126
@@ -73,11 +80,14 @@ export const ROTATION_FIXTURES: Record<string, VectorQuery> = Object.fromEntries
     ...["401", "402"],
     ...["501", "502", "503", "504", "601", "602", "603", "604", "605", "606", "608"],
     ...["701", "702", "703", "704", "705", "801", "901"],
+    // T-163 (VN-SCN-009): Pluto, Ceres and comet 67P with its shape (VN-EXT-024)
+    ...["999", "20000001", "1000012"],
   ].flatMap((id) => {
     const center = id === "10" ? "500@399" : "500@10";
+    const command = ROTATION_COMMANDS[id] ?? id;
     return [
-      [`rotation-${id}`, { command: id, center, start: "2000-01-01", stop: "2028-01-02", step: "1461 d" }],
-      [`rotation-${id}-spin`, { command: id, center, start: "2026-11-27", stop: "2026-11-27 07:00", step: "60 m" }],
+      [`rotation-${id}`, { command, center, start: "2000-01-01", stop: "2028-01-02", step: "1461 d" }],
+      [`rotation-${id}-spin`, { command, center, start: "2026-11-27", stop: "2026-11-27 07:00", step: "60 m" }],
     ];
   }),
 );

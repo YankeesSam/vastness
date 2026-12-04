@@ -63,18 +63,48 @@ function table(name: string): Table {
 
 /**
  * Planetodetic latitude, degrees, of a body-fixed point (x, y, z) on the spheroid of equatorial radius a and polar
- * radius c, allowing for the point's height above or below it (fixed-point iteration, as SPICE's RECGEO).
+ * radius c: the latitude of the spheroid's normal through the point, from the nearest point of the meridian ellipse
+ * (Eberly's bisection, robust also far below the surface; T-163: a fixed-point iteration as SPICE's RECGEO diverged
+ * there, on 67P whose b/a is 0.65).
  */
 function geodeticLat(x: number, y: number, z: number, a: number, c: number): number {
-  const p = Math.hypot(x, y);
-  const e2 = 1 - (c * c) / (a * a);
-  let lat = Math.atan2(z, p * (1 - e2));
-  for (let i = 0; i < 30; i++) {
-    const n = a / Math.sqrt(1 - e2 * Math.sin(lat) ** 2);
-    const h = Math.abs(Math.cos(lat)) > 1e-12 ? p / Math.cos(lat) - n : Math.abs(z) - c;
-    lat = Math.atan2(z, p * (1 - (e2 * n) / (n + h)));
+  const y0 = Math.hypot(x, y);
+  const y1 = Math.abs(z);
+  let x0: number;
+  let x1: number;
+  if (y1 > 0) {
+    if (y0 > 0) {
+      const r0 = (a / c) ** 2;
+      const z0 = y0 / a;
+      const z1 = y1 / c;
+      let g = z0 * z0 + z1 * z1 - 1;
+      let s = 0;
+      if (g !== 0) {
+        const n0 = r0 * z0;
+        let s0 = z1 - 1;
+        let s1 = g < 0 ? 0 : Math.hypot(n0, z1) - 1;
+        for (let i = 0; i < 200; i++) {
+          s = (s0 + s1) / 2;
+          if (s === s0 || s === s1) break;
+          g = (n0 / (s + r0)) ** 2 + (z1 / (s + 1)) ** 2 - 1;
+          if (g > 0) s0 = s;
+          else if (g < 0) s1 = s;
+          else break;
+        }
+      }
+      x0 = (r0 * y0) / (s + r0);
+      x1 = y1 / (s + 1);
+    } else {
+      x0 = 0;
+      x1 = c;
+    }
+  } else {
+    const d = a * a - c * c;
+    const q = (a * y0) / d;
+    x0 = q < 1 ? a * q : a;
+    x1 = q < 1 ? c * Math.sqrt(1 - q * q) : 0;
   }
-  return lat / DEG;
+  return (Math.sign(z) * Math.atan2(x1 / (c * c), x0 / (a * a))) / DEG;
 }
 
 /**
