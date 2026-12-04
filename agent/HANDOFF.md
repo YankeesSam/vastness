@@ -19,7 +19,7 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, testdata, .cache, dist, nightly, release
 tests: "pass (vitest 814/814 on 3 of 3 runs, no unhandled error; e2e 123/123 full run at 2 workers; scale-modes 20/20 under --repeat-each=5; VN-CAM-006 4/4; typecheck, prettier clean)"
-commit: SHA
+commit: 61c5908
 push: ok
 notes:
   - User asked for a batch of 3-6 related tasks: did the test-reliability batch T-147 (D-020) + D-014 + D-008 + D-005, all closed.
