@@ -21,8 +21,8 @@ do_not_read:
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
   - data/sun.json, data/exoplanets.json, data/models.json, data/landings.json (generated or long)
 tests: "pass (vitest 923/923; typecheck, prettier clean; chromium e2e spaceweather, visual, budget 24/24)"
-commit: e705222
-push: pending
+commit: 0f9af8c
+push: ok
 notes:
   - Batch session (user asked for 3-6 related tasks, the Sun and space weather): T-160, T-145, T-125, one commit each.
   - T-160 (D-031): the Sun image is a sphere at 1.002 r whose shader maps each point into the image taken from Earth's direction at the image time, carried by the IAU Sun rotation; far side plain; the corona beyond the limb is no longer drawn. Canvas data-sun-face. VN-EXT-009 reworded (revision R).
