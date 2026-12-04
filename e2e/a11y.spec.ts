@@ -14,7 +14,7 @@ async function audit(page: Page) {
 
 async function menu(page: Page, item: string | RegExp) {
   await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("menu").getByText(item).click();
+  await page.getByRole("menu").getByText(item, { exact: true }).click();
 }
 
 test.describe("accessibility", () => {
@@ -46,7 +46,7 @@ test.describe("accessibility", () => {
     // Four axe audits while a textured Mars fills the view; SwiftShader renders on the CPU (T-062).
     test.slow();
     await page.getByRole("button", { name: "Mars", exact: true }).click();
-    await menu(page, "Light theme");
+    await menu(page, "Light");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await audit(page);
     await menu(page, "High contrast");

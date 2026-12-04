@@ -12,12 +12,16 @@ import {
   landingObjects,
   landingShown,
   latLonText,
+  isLocalNight,
+  sunElevation,
   surfaceOffset,
   validateLandings,
   withLandings,
 } from "./landings";
 import { ROTATING_BODIES } from "./rotation";
 import { parseUtc } from "./time/scales";
+import { readFileSync } from "node:fs";
+import { createEphemeris, type EphemerisManifest } from "./ephem/ephemeris";
 
 const DAY = 86400;
 
@@ -144,5 +148,41 @@ describe("landing sites (VN-EXT-029)", () => {
   it("VN-EXT-029: coordinates read as degrees north/south and east/west", () => {
     expect(latLonText(-4.5895, 137.4417)).toBe("4.5895° S, 137.4417° E");
     expect(latLonText(0.67416, -23.47314)).toBe("0.67416° N, 23.47314° W");
+  });
+});
+
+describe("local day and night at a landing site (T-155)", () => {
+  async function elevation(id: number, iso: string): Promise<number> {
+    const dir = new URL("../../public/ephem/", import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL("manifest.json", dir), "utf8")) as EphemerisManifest;
+    const eph = createEphemeris(manifest, async (file) => readFileSync(new URL(file, dir)));
+    const site = landingById(id)!;
+    const t = parseUtc(iso);
+    await eph.load(t, [10, site.body]);
+    const sun = new Float64Array(6);
+    const body = new Float64Array(6);
+    expect(eph.state(10, t, sun)).toBe("ok");
+    expect(eph.state(site.body, t, body)).toBe("ok");
+    return sunElevation(site, t, body, sun)!;
+  }
+
+  it("VN-INF-001: the Sun stood 10.8° over Tranquility Base at Apollo 11's landing, and was down a fortnight later", async () => {
+    // Apollo 11 Mission Report (NASA MSC-00171, 1969), section 5: the Sun elevation at landing was 10.8 degrees.
+    const landing = await elevation(8000018, "1969-07-20T20:17:40Z");
+    expect(landing).toBeGreaterThan(10.8 - 1.5);
+    expect(landing).toBeLessThan(10.8 + 1.5);
+    expect(isLocalNight(landing)).toBe(false);
+    const later = await elevation(8000018, "1969-08-04T20:00:00Z");
+    expect(isLocalNight(later)).toBe(true);
+  });
+
+  it("VN-INF-001: the Sun is at the zenith straight above a site and at the nadir straight below", () => {
+    const site = landingById(8000044)!; // Curiosity
+    const t = parseUtc("2012-08-06T05:17:57Z");
+    const up = new Float64Array(3);
+    expect(surfaceOffset(site, t, up)).toBe(true);
+    const sunAbove = [up[0]! * 1e6, up[1]! * 1e6, up[2]! * 1e6];
+    expect(sunElevation(site, t, [0, 0, 0], sunAbove)).toBeCloseTo(90, 4);
+    expect(sunElevation(site, t, [0, 0, 0], [-sunAbove[0]!, -sunAbove[1]!, -sunAbove[2]!])).toBeCloseTo(-90, 4);
   });
 });

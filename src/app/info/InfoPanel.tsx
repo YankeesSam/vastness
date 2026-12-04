@@ -304,6 +304,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
     return <p data-muted>Select an object to see its details.</p>;
   }
   const isEarth = selection === EARTH;
+  const isSun = selection === 10;
   const entry = CATALOG_BY_ID.get(selection);
   const star = neighbourById(selection); // VN-EXT-032
   if (star) {
@@ -321,24 +322,39 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       <p className={styles.type}>{bodyType(selection)}</p>
       {shown.status === "ok" ? (
         <dl className={styles.readouts} aria-label="Read-outs">
-          <dt>Distance from the Sun</dt>
-          <dd>{selection === 10 ? "—" : formatDistance(shown.r.sunKm, units)}</dd>
-          <dt>Distance from Earth</dt>
-          <dd>{isEarth ? "—" : formatDistance(shown.r.earthKm, units)}</dd>
-          <dt>Light-time from Earth</dt>
-          <dd>
-            {isEarth ? "—" : formatLightTime(shown.r.lightTimeS)}
-            {!isEarth && (
-              <small className={styles.note}>
-                A signal sent from Earth now reaches {name} after this long, and what we see of {name} left it this long
-                ago; a command needs that long to arrive.
-              </small>
-            )}
-          </dd>
-          <dt>Speed around the Sun</dt>
-          <dd>{selection === 10 ? "—" : formatSpeed(shown.r.helioSpeedKmS, units)}</dd>
-          <dt>Speed relative to Earth</dt>
-          <dd>{isEarth ? "—" : formatSpeed(shown.r.earthSpeedKmS, units)}</dd>
+          {/* T-155: rows that cannot apply (the Sun from the Sun, Earth from Earth) are left out */}
+          {!isSun && (
+            <>
+              <dt>Distance from the Sun</dt>
+              <dd>{formatDistance(shown.r.sunKm, units)}</dd>
+            </>
+          )}
+          {!isEarth && (
+            <>
+              <dt>Distance from Earth</dt>
+              <dd>{formatDistance(shown.r.earthKm, units)}</dd>
+              <dt>Light-time from Earth</dt>
+              <dd>
+                {formatLightTime(shown.r.lightTimeS)}
+                <small className={styles.note}>
+                  A signal sent from Earth now reaches {name} after this long, and what we see of {name} left it this
+                  long ago; a command needs that long to arrive.
+                </small>
+              </dd>
+            </>
+          )}
+          {!isSun && (
+            <>
+              <dt>Speed around the Sun</dt>
+              <dd>{formatSpeed(shown.r.helioSpeedKmS, units)}</dd>
+            </>
+          )}
+          {!isEarth && (
+            <>
+              <dt>Speed relative to Earth</dt>
+              <dd>{formatSpeed(shown.r.earthSpeedKmS, units)}</dd>
+            </>
+          )}
         </dl>
       ) : (
         <p data-testid="no-position">
@@ -358,7 +374,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
         <MissionImages key={selection} craft={selection} />
       )}
       {INSITU_CRAFT.has(selection) && <InsituPanel craft={selection} />}
-      {entry?.type === "landing" && <LandingFacts site={landingById(selection)!} />}
+      {entry?.type === "landing" && <LandingFacts site={landingById(selection)!} eph={eph} />}
       {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} attitude={attitude} />}
       <label className={styles.units}>
         Units{" "}

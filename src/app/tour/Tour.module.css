@@ -1,11 +1,12 @@
-/* VN-SCL-006: the tour panel sits at the bottom of the view, above the time bar, leaving the scene in sight. */
+/* VN-SCL-006: the tour panel sits at the top of the view, under the top bar, leaving the scene in sight; T-155: at
+   the top it stays clear of the scale bar and notes, which sit at the bottom. */
 .tour {
   grid-area: main;
-  align-self: end;
+  align-self: start;
   justify-self: center;
   z-index: 5;
   width: min(30rem, calc(100% - 1.5rem));
-  margin-bottom: 0.75rem;
+  margin-top: 0.75rem;
   padding: 0.9rem 1.1rem;
   border-radius: 8px;
   border: 1px solid var(--border);

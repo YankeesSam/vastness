@@ -123,6 +123,13 @@ function useViewInsets(refs: {
   });
 }
 
+/** T-155 (VN-ACC-003): the themes the menu offers, in order. */
+const THEMES: readonly [Prefs["theme"], string][] = [
+  ["dark", "Dark"],
+  ["light", "Light"],
+  ["contrast", "High contrast"],
+];
+
 /** T-154 (VN-PRF-005): the bottom sheet's heights on a phone. */
 export type Snap = "peek" | "half" | "full";
 const SNAPS: readonly Snap[] = ["peek", "half", "full"];
@@ -410,26 +417,22 @@ export function Shell() {
                   </button>
                 </li>
               )}
+              {/* T-155 (VN-ACC-003): the theme as a radio group */}
               <li role="none">
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={api.choose(() => update({ ...prefs, theme: prefs.theme === "light" ? "dark" : "light" }))}
-                >
-                  {prefs.theme === "light" ? "Dark theme" : "Light theme"}
-                </button>
-              </li>
-              <li role="none">
-                <button
-                  type="button"
-                  role="menuitemcheckbox"
-                  aria-checked={prefs.theme === "contrast"}
-                  onClick={api.choose(() =>
-                    update({ ...prefs, theme: prefs.theme === "contrast" ? "dark" : "contrast" }),
-                  )}
-                >
-                  High contrast
-                </button>
+                <ul role="group" aria-label="Theme" className={styles.menuGroup}>
+                  {THEMES.map(([theme, name]) => (
+                    <li role="none" key={theme}>
+                      <button
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={prefs.theme === theme}
+                        onClick={api.choose(() => update({ ...prefs, theme }))}
+                      >
+                        {name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </li>
               <li role="none">
                 <button

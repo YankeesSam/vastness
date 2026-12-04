@@ -2,7 +2,8 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import { readTraverse } from "../../core/traverse";
 import { viewStore } from "../store/view";
 import { afterEach, describe, expect, it } from "vitest";
-import { LANDINGS } from "../../core/landings";
+import { LANDINGS, surfaceOffset } from "../../core/landings";
+import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { bodyType } from "./InfoPanel";
 import { LandingFacts } from "./LandingFacts";
 
@@ -55,5 +56,30 @@ describe("landing facts (VN-EXT-029)", () => {
     cleanup();
     render(<LandingFacts site={by("Apollo 11")} />);
     expect(screen.queryByText("Driven", { selector: "dt" })).toBeNull();
+  });
+});
+
+describe("local night at a landing site (T-155)", () => {
+  /** An ephemeris with the body at the origin and the Sun 1e8 km along `dir` times the site's up. */
+  function sunAt(site: ReturnType<typeof by>, dir: 1 | -1): Ephemeris {
+    const up = new Float64Array(3);
+    surfaceOffset(site, viewStore.getState().t, up);
+    const n = Math.hypot(up[0]!, up[1]!, up[2]!);
+    return {
+      state: (id: number, _t: number, out: Float64Array) => {
+        out.fill(0);
+        if (id === 10) for (let k = 0; k < 3; k++) out[k] = (dir * 1e8 * up[k]!) / n;
+        return "ok";
+      },
+    } as unknown as Ephemeris;
+  }
+
+  it("VN-INF-001: a note says when the site is in local night, and none by day", () => {
+    const site = by("Apollo 11");
+    render(<LandingFacts site={site} eph={sunAt(site, -1)} />);
+    expect(screen.getByText(/^Local night: the Sun is 90° below the horizon at Apollo 11/)).toBeTruthy();
+    cleanup();
+    render(<LandingFacts site={site} eph={sunAt(site, 1)} />);
+    expect(screen.queryByText(/Local night/)).toBeNull();
   });
 });

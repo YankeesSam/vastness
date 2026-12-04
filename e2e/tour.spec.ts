@@ -9,6 +9,11 @@ test("VN-SCL-006: the tour steps by keyboard and Escape puts the view back", asy
   await page.getByRole("button", { name: "How vast is it?" }).click();
   const tour = page.getByRole("dialog", { name: /how vast is it/i });
   await expect(tour).toContainText("1 of 8");
+  // T-155: the card is clear of the scale bar
+  const a = (await tour.boundingBox())!;
+  const b = (await page.getByRole("figure", { name: "Scale" }).boundingBox())!;
+  const apart = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
+  expect(apart).toBe(true);
   // the tour starts a light pulse from the Sun (its controls are in the Layers popover since T-152)
   await expect(canvas).not.toHaveAttribute("data-pulse", "");
   await expect(tour.getByRole("button", { name: "Next" })).toBeFocused();

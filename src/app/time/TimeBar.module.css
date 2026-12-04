@@ -19,8 +19,17 @@
 }
 
 .state {
-  min-width: 6.5rem;
+  min-width: 4rem;
   color: var(--muted);
+}
+
+/* T-155: the time and playback, centred on a wide screen */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
 }
 
 /* T-154 (VN-PRF-005): the phone layout, two rows */
@@ -71,4 +80,14 @@
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-2);
+}
+
+/* T-155: from the bottom bar the picker opens upwards (on a phone the popover is a bottom sheet anyway) */
+@media (min-width: 768px) {
+  .timeWrap > [role="dialog"] {
+    top: auto;
+    bottom: calc(100% + var(--space-2));
+    left: 0;
+    right: auto;
+  }
 }

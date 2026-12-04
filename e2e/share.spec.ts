@@ -14,9 +14,11 @@ test.describe("share", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     const bar = page.getByRole("contentinfo", { name: "Time" });
     await bar.getByRole("button", { name: "Pause", exact: true }).click();
-    const picker = bar.getByLabel("Date and time");
+    await bar.getByRole("button", { name: /^Change time/ }).click(); // T-155: the time opens the picker
+    const picker = bar.getByLabel("Date and time", { exact: true });
     await picker.fill("2015-07-14T11:00:00");
     await picker.press("Enter");
+    await page.keyboard.press("Escape"); // close the picker
     await bar.getByRole("button", { name: "Faster", exact: true }).click();
     await page.getByRole("button", { name: /^Spacecraft \d+$/ }).click(); // T-153: closed at first
     await page.getByRole("button", { name: "New Horizons", exact: true }).click();

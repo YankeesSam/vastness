@@ -240,3 +240,28 @@ export function withLandings(eph: Ephemeris): Ephemeris {
     illustrative: (id, t, out, o = 0) => (BY_ID.has(id) ? "outside" : eph.illustrative(id, t, out, o)),
   };
 }
+
+const offset = new Float64Array(3);
+
+/**
+ * T-155 (VN-INF-001): the Sun's elevation above a landing site's horizon at TDB time t, degrees, from the body's and
+ * the Sun's positions (any common frame, km; ecliptic J2000 like surfaceOffset). The site's up is its radius vector
+ * on the body's sphere. Null when the body has no rotation model.
+ */
+export function sunElevation(
+  site: LandingSite,
+  t: number,
+  body: ArrayLike<number>,
+  sun: ArrayLike<number>,
+): number | null {
+  if (!surfaceOffset(site, t, offset)) return null;
+  const r = Math.hypot(offset[0]!, offset[1]!, offset[2]!);
+  const sx = sun[0]! - body[0]! - offset[0]!;
+  const sy = sun[1]! - body[1]! - offset[1]!;
+  const sz = sun[2]! - body[2]! - offset[2]!;
+  const s = Math.hypot(sx, sy, sz);
+  return Math.asin((offset[0]! * sx + offset[1]! * sy + offset[2]! * sz) / (r * s)) / DEG;
+}
+
+/** Local night: the Sun's centre below the horizon. */
+export const isLocalNight = (elevationDeg: number): boolean => elevationDeg < 0;

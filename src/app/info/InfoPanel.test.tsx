@@ -48,12 +48,15 @@ describe("info panel", () => {
     expect(dl.textContent).toMatch(/command/);
   });
 
-  it("VN-INF-004: the unit choice is reported, and Earth shows no distance from itself", async () => {
+  it("VN-INF-004, T-155: the unit choice is reported; Earth's rows about Earth are left out", async () => {
     const onUnits = vi.fn();
     render(<InfoPanel selection={399} units="km" onUnits={onUnits} ephemeris={Promise.resolve(fakeEphemeris())} />);
     const dl = await screen.findByLabelText("Read-outs");
     expect(dl.textContent).toContain("149,597,871 km");
-    expect(dl.textContent).toContain("—");
+    expect(dl.textContent).not.toContain("—");
+    expect(dl.textContent).not.toContain("from Earth");
+    expect(dl.textContent).not.toContain("relative to Earth");
+    expect(dl.textContent).toContain("Speed around the Sun");
     fireEvent.change(screen.getByRole("combobox", { name: "Distance units" }), { target: { value: "mi" } });
     expect(onUnits).toHaveBeenCalledWith("mi");
   });

@@ -59,18 +59,27 @@ describe("app shell", () => {
     expect(panel.hidden).toBe(false);
   });
 
-  it("VN-UI-001: dark theme by default, light on request", () => {
+  it("VN-UI-001, T-155: dark theme by default; the theme is a radio group of Dark, Light and High contrast", () => {
     render(<App />);
     expect(document.documentElement.dataset.theme).toBe("dark");
     fireEvent.click(screen.getByRole("button", { name: /menu/i }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /light theme/i }));
+    const group = screen.getByRole("group", { name: "Theme" });
+    const radios = within(group).getAllByRole("menuitemradio");
+    expect(radios.map((r) => [r.textContent, r.getAttribute("aria-checked")])).toEqual([
+      ["Dark", "true"],
+      ["Light", "false"],
+      ["High contrast", "false"],
+    ]);
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "Light" }));
     expect(document.documentElement.dataset.theme).toBe("light");
+    fireEvent.click(screen.getByRole("button", { name: /menu/i }));
+    expect(screen.getByRole("menuitemradio", { name: "Light" }).getAttribute("aria-checked")).toBe("true");
   });
 
   it("VN-GEN-008: the theme is kept in localStorage only, and Reset clears it", () => {
     const first = render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /menu/i }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /light theme/i }));
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "Light" }));
     expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ theme: "light" });
     expect(document.cookie).toBe("");
     first.unmount();
@@ -464,7 +473,7 @@ describe("themes and text size", () => {
   it("VN-ACC-003: high contrast and large text from the menu, kept in preferences, cleared by Reset", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /menu/i }));
-    const contrast = screen.getByRole("menuitemcheckbox", { name: /high contrast/i });
+    const contrast = screen.getByRole("menuitemradio", { name: /high contrast/i });
     expect(contrast.getAttribute("aria-checked")).toBe("false");
     fireEvent.click(contrast);
     expect(document.documentElement.dataset.theme).toBe("contrast");
@@ -473,7 +482,7 @@ describe("themes and text size", () => {
     expect(document.documentElement.dataset.text).toBe("large");
     expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ theme: "contrast", largeText: true });
     fireEvent.click(screen.getByRole("button", { name: /menu/i }));
-    expect(screen.getByRole("menuitemcheckbox", { name: /high contrast/i }).getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByRole("menuitemradio", { name: /high contrast/i }).getAttribute("aria-checked")).toBe("true");
     fireEvent.click(screen.getByRole("menuitem", { name: /reset/i }));
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(document.documentElement.dataset.text).toBe("normal");
@@ -481,10 +490,17 @@ describe("themes and text size", () => {
   });
 });
 
+/** T-155: the time zone is in the time picker, behind the time read-out. */
+function zoneSelect(): HTMLSelectElement {
+  if (!screen.queryByRole("dialog", { name: "Time picker" }))
+    fireEvent.click(screen.getByRole("button", { name: /^Change time/ }));
+  return screen.getByRole("combobox", { name: "Time zone" }) as HTMLSelectElement;
+}
+
 describe("preferences across a reload", () => {
   it("VN-GEN-008, VN-UI-003: time zone and sky settings are remembered and Reset clears them", () => {
     const first = render(<App />);
-    fireEvent.change(screen.getByRole("combobox", { name: "Time zone" }), { target: { value: "local" } });
+    fireEvent.change(zoneSelect(), { target: { value: "local" } });
     openLayers("Sky and quality");
     fireEvent.change(screen.getByRole("slider", { name: /star brightness/i }), { target: { value: "0.3" } });
     expect(JSON.parse(localStorage.getItem(PREFS_KEY) ?? "{}")).toEqual({ zone: "local", sky: { stars: 0.3 } });
@@ -492,11 +508,11 @@ describe("preferences across a reload", () => {
     act(() => viewStore.getState().setSky({ stars: 0.8 })); // a fresh page starts from the defaults
 
     render(<App />);
-    expect((screen.getByRole("combobox", { name: "Time zone" }) as HTMLSelectElement).value).toBe("local");
+    expect(zoneSelect().value).toBe("local");
     expect(viewStore.getState().sky.stars).toBe(0.3);
     fireEvent.click(screen.getByRole("button", { name: /menu/i }));
     fireEvent.click(screen.getByRole("menuitem", { name: /reset/i }));
-    expect((screen.getByRole("combobox", { name: "Time zone" }) as HTMLSelectElement).value).toBe("utc");
+    expect(zoneSelect().value).toBe("utc");
     expect(viewStore.getState().sky.stars).toBe(0.8);
     expect(localStorage.getItem(PREFS_KEY)).toBeNull();
   });

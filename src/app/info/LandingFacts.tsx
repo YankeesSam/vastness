@@ -1,4 +1,12 @@
-import { bodyName, landingKindText, latLonText, type LandingSite } from "../../core/landings";
+import {
+  bodyName,
+  isLocalNight,
+  landingKindText,
+  latLonText,
+  sunElevation,
+  type LandingSite,
+} from "../../core/landings";
+import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { isSafeUrl } from "../../core/catalog/schema";
 import styles from "./InfoPanel.module.css";
 import { useEffect, useState } from "react";
@@ -47,13 +55,45 @@ function Driven({ site, load }: { site: number; load: (site: number) => Promise<
   );
 }
 
+/**
+ * T-155 (VN-INF-001): a note while the site is in local night (the Sun below its horizon), so a dark view of it is
+ * expected. Follows the time shown.
+ */
+function LocalNight({ site, eph }: { site: LandingSite; eph: Ephemeris }) {
+  const [below, setBelow] = useState<number | null>(null);
+  useEffect(() => {
+    const sun = new Float64Array(6);
+    const body = new Float64Array(6);
+    const update = () => {
+      const t = viewStore.getState().t;
+      const e =
+        eph.state(10, t, sun) === "ok" && eph.state(site.body, t, body) === "ok"
+          ? sunElevation(site, t, body, sun)
+          : null;
+      setBelow(e !== null && isLocalNight(e) ? Math.round(-e) : null);
+    };
+    update();
+    const timer = setInterval(update, READOUT_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [site, eph]);
+  if (below === null) return null;
+  return (
+    <p className={styles.note} data-local-night>
+      Local night: the Sun is {below}° below the horizon at {site.name}, so the site is dark.
+    </p>
+  );
+}
+
 const STATUS = { operating: "Operating", ended: "Ended", failed: "Failed", unclear: "Unclear" } as const;
 
 export function LandingFacts({
   site,
   load = loadTraverse,
+  eph = null,
 }: {
   site: LandingSite;
+  /** For the local-night note (T-155); none while loading. */
+  eph?: Ephemeris | null;
   /** Loads a traverse; tests pass their own. */
   load?: (site: number) => Promise<Traverse>;
 }) {
@@ -84,6 +124,7 @@ export function LandingFacts({
         </dd>
         {TRAVERSE_SITES.includes(site.id) && <Driven site={site.id} load={load} />}
       </dl>
+      {eph && <LocalNight site={site} eph={eph} />}
       <p className={styles.summary}>{site.note}</p>
       {isSafeUrl(site.source.url) && (
         <>

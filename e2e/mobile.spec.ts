@@ -191,7 +191,7 @@ test("T-154 VN-PRF-005: the time bar's two rows: the time opens a picker with No
   const bar = page.locator("footer");
   const time = bar.getByRole("button", { name: /^Change time/ });
   await time.click();
-  const picker = page.getByRole("dialog", { name: "Date and time" });
+  const picker = page.getByRole("dialog", { name: "Time picker" });
   await expect(picker.getByLabel("Date and time")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(picker).toHaveCount(0);

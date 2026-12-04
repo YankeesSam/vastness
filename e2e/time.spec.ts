@@ -10,9 +10,11 @@ test.describe("time control", () => {
 
     await bar.getByRole("button", { name: "Pause", exact: true }).click();
     await expect(bar).toContainText("Paused");
-    const picker = bar.getByLabel("Date and time");
+    await bar.getByRole("button", { name: /^Change time/ }).click(); // T-155: the time opens the picker
+    const picker = bar.getByLabel("Date and time", { exact: true });
     await picker.fill("1989-08-25T04:00:00");
     await picker.press("Enter");
+    await page.keyboard.press("Escape"); // close the picker
     await expect(bar.locator("time")).toHaveText("1989-08-25 04:00:00 UTC");
 
     await bar.getByRole("button", { name: "Play", exact: true }).click();

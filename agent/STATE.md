@@ -3,8 +3,8 @@ project: vastness
 milestone: M9
 phase: 9
 status: running
-active_task_id: T-153
-active_task: "T-153 navigator: grouped disclosures with counts, moons under planets, landing sites under bodies, search as a combobox with listbox, skip links (VN-CAT-003, VN-ACC-001, VN-ACC-002)"
+active_task_id: T-160
+active_task: "T-160 the Sun image on the Sun's sphere, not a camera-facing disc (fix D-031, VN-EXT-009)"
 next_skill: vastness-execute
 session: 50
 updated: 2026-12-04T15:00:00-05:00

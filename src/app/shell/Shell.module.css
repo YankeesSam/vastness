@@ -76,6 +76,14 @@
   z-index: 5;
 }
 
+/* T-155: the theme group inside the menu, divided from the other items */
+.menuGroup {
+  list-style: none;
+  margin: 0 0 var(--space-1);
+  padding: 0 0 var(--space-1);
+  border-bottom: 1px solid var(--border);
+}
+
 .menu button {
   display: block;
   width: 100%;
@@ -93,7 +101,7 @@
 
 .side {
   grid-area: side;
-  width: 18rem;
+  width: clamp(18rem, 18vw, 28rem); /* T-155: wider on a wide screen */
   overflow: auto;
   padding: var(--space-2) var(--space-3);
   border-right: 1px solid var(--border);
@@ -110,7 +118,7 @@
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  width: 24rem;
+  width: clamp(18rem, 18vw, 28rem); /* T-155 */
   min-height: 0;
   overflow: auto;
   border-left: 1px solid var(--border);

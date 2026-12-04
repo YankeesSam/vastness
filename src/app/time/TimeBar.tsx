@@ -119,7 +119,8 @@ export function TimeBar({
           </option>
         ))}
       </select>
-      <span className={styles.state}>{paused ? "Paused" : rateLabel(rate)}</span>
+      {/* T-155: one rate read-out: the select shows the rate, this only says when time stands still */}
+      <span className={styles.state}>{paused ? "Paused" : ""}</span>
       {!compact && now}
     </div>
   );
@@ -129,22 +130,26 @@ export function TimeBar({
     </time>
   );
   const footer = `${className ?? ""} ${styles.bar} ${compact ? styles.compact : ""}`;
+  // T-155: one time read-out: the time is the button that opens the picker (and, on a phone, the timeline)
+  const timePicker = (
+    <Popover
+      label="Time picker"
+      button={time}
+      buttonLabel={`Change time, ${label}`}
+      className={styles.timeWrap}
+      buttonClassName={styles.timeButton}
+    >
+      <div className={styles.picker}>
+        {compact && children}
+        {picker}
+      </div>
+    </Popover>
+  );
   if (compact)
     return (
       <footer id={TIME_BAR_ID} tabIndex={-1} className={footer} aria-label="Time">
         <div className={styles.row}>
-          <Popover
-            label="Date and time"
-            button={time}
-            buttonLabel={`Change time, ${label}`}
-            className={styles.timeWrap}
-            buttonClassName={styles.timeButton}
-          >
-            <div className={styles.picker}>
-              {children}
-              {picker}
-            </div>
-          </Popover>
+          {timePicker}
           {now}
         </div>
         {playback}
@@ -153,9 +158,10 @@ export function TimeBar({
   return (
     <footer id={TIME_BAR_ID} tabIndex={-1} className={footer} aria-label="Time">
       {children}
-      {time}
-      {picker}
-      {playback}
+      <div className={styles.main}>
+        {timePicker}
+        {playback}
+      </div>
     </footer>
   );
 }
