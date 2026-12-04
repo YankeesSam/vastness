@@ -43,6 +43,18 @@
   --shadow-pop: none;
 }
 
+/* T-157 (D-029, VN-UI-001): space is dark in every theme; the theme changes the chrome only. Labels drawn over the
+   sky take the sky's own text colour (with a dark halo), not the chrome's. */
+:root {
+  --sky: #05070d;
+  --sky-fg: #e6e9f0;
+}
+
+:root[data-theme="contrast"] {
+  --sky: #000;
+  --sky-fg: #fff;
+}
+
 /* T-159 (VN-UI-001): design tokens. Spacing and type in rem, so large text (VN-ACC-003) scales them; radii in px. */
 :root {
   --space-1: 0.25rem;

@@ -19,7 +19,7 @@ export function Labels({ screen }: { screen: ScreenFrame }) {
             top: 0,
             transform: "translate(-9999px, -9999px)",
             font: "12px/1.2 system-ui, sans-serif",
-            color: "var(--fg, #e8e8e8)",
+            color: "var(--sky-fg, #e6e9f0)", // T-157 (D-029): the sky stays dark in every theme
             textShadow: "0 0 3px #000, 0 0 2px #000",
             whiteSpace: "nowrap",
             willChange: "transform",

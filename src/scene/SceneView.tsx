@@ -194,7 +194,8 @@ export function SceneView() {
   }, []);
 
   return (
-    <div style={{ position: "absolute", inset: 0 }}>
+    // T-157 (D-029, VN-UI-001): an opaque dark sky behind the canvas in every theme
+    <div style={{ position: "absolute", inset: 0, background: "var(--sky, #05070d)" }} data-testid="sky">
       <Canvas
         camera={{ position: [0, 0, 0], fov: VERTICAL_FOV_DEG, near: MIN_NEAR_KM, far: FAR_KM }}
         gl={{ antialias: true, logarithmicDepthBuffer: true }}

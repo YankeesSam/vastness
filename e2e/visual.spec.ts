@@ -36,6 +36,24 @@ async function shot(page: Page, cam: string, layers: string, t = T): Promise<Buf
 const deg = (rad: number) => (rad * 180) / Math.PI;
 
 test.describe("visual baselines", () => {
+  test("T-157 (D-029) VN-UI-001: the light theme changes the chrome only; the view is the same dark sky", async ({
+    page,
+  }) => {
+    const cam = "399,1.2e6,30,25";
+    const dark = await shot(page, cam, "stars,orbits");
+    await page.addInitScript(() =>
+      localStorage.setItem("vastness.prefs", JSON.stringify({ welcomed: true, theme: "light" })),
+    );
+    const light = await shot(page, cam, "stars,orbits");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.getByTestId("sky")).toHaveCSS("background-color", "rgb(5, 7, 13)");
+    await expect(page.getByTestId("labels").getByText("Earth", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(230, 233, 240)",
+    );
+    expect(light.equals(dark)).toBe(true);
+  });
+
   for (const p of PRESETS) {
     test(`VN-SCN-007: preset ${p.id} with the stars`, async ({ page }) => {
       const c = presetCamera(p.id);
