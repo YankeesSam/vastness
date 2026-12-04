@@ -4,7 +4,7 @@ milestone: M9
 phase: 9
 status: ready
 active_task_id: T-156
-active_task: "T-156 UX quick fixes from the T-148 review: phone time bar and scale bar fit (D-026), ⋮ menu keyboard model (D-027), search scrolls results into view (D-028) (VN-ACC-001, VN-ACC-003, VN-PRF-005)"
+active_task: "T-156 UX fixes that survive the redesign: ⋮ menu keyboard model (D-027), search scrolls results into view (D-028) (VN-ACC-001, VN-CAT-003)"
 next_skill: vastness-execute
 session: 48
 updated: 2026-12-04T11:45:00-05:00

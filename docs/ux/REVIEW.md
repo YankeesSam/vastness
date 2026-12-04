@@ -160,4 +160,16 @@ Requirement impact: the inspector separates the info panel from the side panel, 
 
 ## Follow-up slices (PLAN Next)
 
-T-156 quick fixes (D-026, D-027, D-028); T-151 inspector and view offset (D-025); T-152 layers popover; T-153 navigator; T-154 phone layout; T-157 light theme sky (D-029); T-158 label occlusion (D-030); T-155 ultrawide and small issues. Order and files are in agent/PLAN.md.
+In order:
+
+1. T-156: the ⋮ menu keyboard model and search scrolling into view (D-027, D-028). These are the fixes that survive the redesign.
+2. T-159: the visual design pass (tokens, shared panel components, a first-launch card), following the session 48 mock-up.
+3. T-151: the inspector and the camera view offset (D-025).
+4. T-152: the layers popover.
+5. T-153: the navigator.
+6. T-154: the phone layout, which includes D-026.
+7. T-155: ultrawide and small issues.
+8. T-157: a dark sky in the light theme (D-029).
+9. T-158: label occlusion (D-030).
+
+Files and tests for each are in agent/PLAN.md.
