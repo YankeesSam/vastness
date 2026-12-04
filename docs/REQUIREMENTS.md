@@ -8,6 +8,7 @@ Requirement IDs are stable. A retired requirement is struck through and kept; it
 | A | 2026-11-26 | Initial baseline, from the Vastness Project Design Document v1.0 (2026-11-26) and the seeding chat; hosted on GitHub (user's choice in the seeding chat) |
 | B | 2026-11-26 | Lunar orbiters stored as orbital elements, measured before choosing full mission or window (seeding chat): VN-EPH-003 adds a 2 km tolerance, VN-EPH-009 reworded, new VN-EPH-011, OI-6 reworded |
 | C | 2026-11-26 | Open items answered through WORKINGLIST (W-001..W-009): OI-1 Apache-2.0 (VN-GEN-007), OI-3 GitHub Pages, OI-4 list is a minimum plus JWST (VN-CAT-002) and Earth satellites (new VN-CAT-007, VN-DAT-009), OI-5 default kept, OI-7 build time plus a manual refresh run (VN-DAT-006), OI-8 NASA public domain and CC BY with credit, OI-9 reference machine recorded (VN-PRF-001), OI-10 order confirmed |
+| N | 2026-12-03 | User (session 41 chat, W-036): VN-SCL-006 adds a walkthrough out to the nearest star |
 | M | 2026-12-03 | User (session 41 chat, W-034, W-035): VN-CAT-008 Earth satellites drawn with a model near the camera, the real one where a usable public model exists |
 | L | 2026-12-03 | User (session 41 chat, W-033): VN-EXT-029 landing sites of landers, probes and rovers (past and operational), VN-EXT-030 mission photos when a landing site is selected, VN-EXT-031 rover traverses over time |
 | K | 2026-12-03 | User (session 40 chat, W-032): VN-EXT-028 the Oort cloud as a population (a seeded cloud of comet points, a flattened inner Hills cloud and a round outer cloud, densest inward), not only shells |
@@ -148,7 +149,7 @@ Out of scope (non-goals)
 - **VN-SCL-003** (T, M5) Switching modes animates over 1 s (instant with reduced motion) and keeps the selected object in frame.
 - **VN-SCL-004** (T, M5) A logarithmic scale indicator shows the width of the view in km, AU and light-time, with a mark for reference distances (Earth-Moon, Earth-Sun, Sun-Neptune, Voyager 1; Sun-Proxima Centauri and Gaia BH1 since revision J), over the whole range the camera can reach.
 - **VN-SCL-005** (T, M5) Distance callouts: a line from the selected object to the Sun and to Earth, labelled with the distance and light-time.
-- **VN-SCL-006** (D, M5) "How vast is it?": a guided overlay of short steps that moves the camera and time (light leaving the Sun and reaching each planet at true speed, the scale of the planets beside the gaps, how long Voyager's signal takes), skippable, keyboard-operable, its text in docs/content.
+- **VN-SCL-006** (D, M5) "How vast is it?": a guided overlay of short steps that moves the camera and time (light leaving the Sun and reaching each planet at true speed, the scale of the planets beside the gaps, how long Voyager's signal takes, and on out past the heliopause and the Oort cloud to the nearest star, Proxima Centauri: its distance in light-years and how long light, Voyager 1 and the fastest spacecraft would take to cross it), skippable, keyboard-operable, its text in docs/content.
 - **VN-SCL-007** (T, M5) A light-speed pulse: an optional expanding sphere from the Sun (or Earth) at the speed of light in simulation time.
 
 ### 4.10 Interface (UI)

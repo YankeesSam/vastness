@@ -48,3 +48,4 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-033 → VN-EXT-029, VN-EXT-030, VN-EXT-031, T-138, T-139, T-140 kind:feature New features to add: locations of landing probes and rovers, and other landing missions including for operational probes/rovers.  When selected, show photos from the mission. For rovers, if possible, show track over time (session 41 chat)
 - [x] W-034 → D-023, T-141 kind:defect Also defect to more, earth satellites are all empty models (session 41 chat)
 - [x] W-035 → VN-CAT-008, T-142 kind:feature Ideally have real 3d models, if available and able to use (session 41 chat, for the Earth satellites)
+- [x] W-036 → VN-SCL-006, T-143 kind:feature Let's add also to the tour of how vast is it? A walkthrough of the closest star (session 41 chat)
