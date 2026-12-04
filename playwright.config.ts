@@ -43,8 +43,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   // Each SwiftShader instance renders on several CPU threads; since the surface textures (T-062) more than 4 at once
-  // saturate a 16-core machine and specs time out waiting. CI keeps the default, half its cores.
-  workers: process.env.CI ? "50%" : 4,
+  // saturate a 16-core machine and specs time out waiting, and at 4 animation and scene-ready polls still time out
+  // in full runs (D-008), so 2 locally. CI keeps the default, half its cores.
+  workers: process.env.CI ? "50%" : 2,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {

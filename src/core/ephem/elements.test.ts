@@ -383,16 +383,22 @@ describe("element files in the runtime ephemeris", () => {
     const out = new Float64Array(6);
     const span = f.end - f.start;
     for (let i = 0; i < 1_000_000; i++) e.state(-85, f.start + (i % 9973) * (span / 9973), out);
-    let gcs = 0;
-    const obs = new PerformanceObserver((list) => {
-      gcs += list.getEntries().length;
-    });
-    obs.observe({ entryTypes: ["gc"] });
-    await new Promise((r) => setTimeout(r, 20));
-    gcs = 0;
-    for (let i = 0; i < 1_000_000; i++) e.state(-85, f.start + (i % 9973) * (span / 9973), out);
-    await new Promise((r) => setTimeout(r, 20));
-    obs.disconnect();
-    expect(gcs).toBe(0);
+    // A stray GC from the test runner's own work can land inside the loop under load (D-014, as D-012). Allocation
+    // by the evaluator would GC on every attempt, so the best of three attempts must be clean.
+    let best = Infinity;
+    for (let attempt = 0; attempt < 3 && best > 0; attempt++) {
+      let gcs = 0;
+      const obs = new PerformanceObserver((list) => {
+        gcs += list.getEntries().length;
+      });
+      obs.observe({ entryTypes: ["gc"] });
+      await new Promise((r) => setTimeout(r, 20));
+      gcs = 0;
+      for (let i = 0; i < 1_000_000; i++) e.state(-85, f.start + (i % 9973) * (span / 9973), out);
+      await new Promise((r) => setTimeout(r, 20));
+      obs.disconnect();
+      best = Math.min(best, gcs);
+    }
+    expect(best).toBe(0);
   });
 });

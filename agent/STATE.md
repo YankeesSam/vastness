@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-147
-active_task: "T-147 fix D-020: vitest onTaskUpdate RPC timeout from the long nightly-build test turned the Nightly red"
-next_skill: vastness-start
-session: 43
-updated: 2026-12-03T23:30:00-05:00
+active_task_id: T-143
+active_task: "T-143 \"How vast is it?\" walkthrough to the nearest star"
+next_skill: vastness-execute
+session: 44
+updated: 2026-12-04T00:30:00-05:00
 branch: main
 last_commit: 33ba4be
 push: ok

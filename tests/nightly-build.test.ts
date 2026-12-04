@@ -1,8 +1,9 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 // T-008: scripts/nightly-build.sh is run twice into separate folders. VASTNESS_NIGHTLY_FAST=1 skips npm ci,
@@ -13,8 +14,16 @@ const outA = join(tmp, "a");
 const outB = join(tmp, "b");
 const sh = (cmd: string, args: string[], env: Record<string, string> = {}): string =>
   execFileSync(cmd, args, { cwd: root, encoding: "utf8", env: { ...process.env, ...env } });
-const build = (out: string): string =>
-  sh("bash", ["scripts/nightly-build.sh", out], { VASTNESS_NIGHTLY_FAST: "1", VASTNESS_RELEASE: "" });
+// D-020: the builds run as async child processes. execFileSync held the worker's event loop for about 73 s, so it
+// could not answer vitest's RPC ("Timeout calling onTaskUpdate"), and the run failed with every test passing.
+const run = promisify(execFile);
+const build = async (out: string, release = ""): Promise<void> => {
+  await run("bash", ["scripts/nightly-build.sh", out], {
+    cwd: root,
+    env: { ...process.env, VASTNESS_NIGHTLY_FAST: "1", VASTNESS_RELEASE: release },
+    maxBuffer: 64 * 1024 * 1024,
+  });
+};
 const zipList = (zip: string): string[] =>
   sh("unzip", ["-Z1", zip])
     .split("\n")
@@ -23,9 +32,9 @@ const zipList = (zip: string): string[] =>
 let files: string[] = [];
 let ver = "";
 
-beforeAll(() => {
-  build(outA);
-  build(outB);
+beforeAll(async () => {
+  await build(outA);
+  await build(outB);
   files = readdirSync(outA).sort();
   ver = (JSON.parse(readFileSync(join(outA, "build.json"), "utf8")) as { version: string }).version;
 }, 120_000);
@@ -97,12 +106,8 @@ describe("nightly build (T-008)", () => {
 describe("release build (T-083)", () => {
   const out = join(tmp, "release");
   let files: string[] = [];
-  beforeAll(() => {
-    execFileSync("bash", ["scripts/nightly-build.sh", out], {
-      cwd: root,
-      encoding: "utf8",
-      env: { ...process.env, VASTNESS_NIGHTLY_FAST: "1", VASTNESS_RELEASE: "v1.0.0" },
-    });
+  beforeAll(async () => {
+    await build(out, "v1.0.0");
     files = readdirSync(out).sort();
   }, 180_000);
 

@@ -64,18 +64,24 @@ test.describe("camera", () => {
     const canvas = page.locator("canvas");
     const flying: string[] = [];
     await page.exposeFunction("noteFlying", (v: string) => flying.push(v));
+    // D-005: the cut is timed inside the page, from the click's pointerdown to data-follow naming Mars, so
+    // Playwright's own round trips (actionability checks, polling) under load are not counted against the app.
     await canvas.evaluate((el) => {
-      new MutationObserver(() =>
-        (window as unknown as { noteFlying(v: string): void }).noteFlying(el.dataset.flying ?? ""),
-      ).observe(el, {
+      const w = window as unknown as { noteFlying(v: string): void; cutT0?: number; cutMs?: number };
+      document.addEventListener("pointerdown", () => (w.cutT0 ??= performance.now()), { capture: true });
+      new MutationObserver(() => {
+        w.noteFlying(el.dataset.flying ?? "");
+        if (el.dataset.follow === "499" && w.cutT0 !== undefined) w.cutMs ??= performance.now() - w.cutT0;
+      }).observe(el, {
         attributes: true,
-        attributeFilter: ["data-flying"],
+        attributeFilter: ["data-flying", "data-follow"],
       });
     });
-    const start = Date.now();
     await page.getByRole("button", { name: "Mars" }).click();
     await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 2000 });
-    expect(Date.now() - start).toBeLessThan(1500);
+    const cutMs = await page.evaluate(() => (window as unknown as { cutMs?: number }).cutMs);
+    expect(cutMs).toBeDefined();
+    expect(cutMs!).toBeLessThan(1500);
     await expect(canvas).toHaveAttribute("data-camera-distance", (3389.5 * 4).toPrecision(4));
     // the flight lasted at most a frame or two: no intermediate distance was ever drawn
     expect(flying.filter((v) => v === "499").length).toBeLessThanOrEqual(1);

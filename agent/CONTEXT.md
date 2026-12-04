@@ -1,9 +1,9 @@
-# CONTEXT (session 44, T-147)
+# CONTEXT (session 45, T-143)
 
 - agent/STATE.md
 - agent/PLAN.md
-- agent/DEFECTS.md (D-020 only)
-- tests/nightly-build.test.ts
-- vitest.config.ts
-- package.json
-- .github/workflows/nightly.yml
+- src/app/tour/steps.ts
+- src/app/tour/tour.ts
+- src/core/neighbours.ts
+- src/app/tour/Tour.test.tsx
+- e2e/tour.spec.ts

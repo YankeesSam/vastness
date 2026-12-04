@@ -14,13 +14,21 @@ test.describe("scale modes", () => {
     // VN-SCL-004: the scale bar reads the view width (2 x 20,000 km x tan 25 deg x 1280/(800 - bars) at the focus)
     const bar = page.getByRole("figure", { name: "Scale" }).locator("figcaption");
     await expect(bar).toHaveText(/^View width \d\d,\d00 km · .* AU · \d+(\.\d+)? light-milliseconds$/);
-    await page.getByRole("combobox", { name: "Scale mode" }).selectOption("exaggerated");
-    // part way: neither end
-    await page.waitForFunction(() => {
-      const a = Number(document.querySelector("canvas")?.dataset.scaleAmount);
-      return a > 0 && a < 1;
+    // part way: neither end. Recorded by an observer set up before the switch, not polled after it: under load the
+    // switch's own round trip can outlast the 1 s animation (D-008).
+    await page.evaluate(() => {
+      const c = document.querySelector("canvas")!;
+      const seen: string[] = [];
+      new MutationObserver(() => seen.push(c.dataset.scaleAmount ?? "")).observe(c, {
+        attributes: true,
+        attributeFilter: ["data-scale-amount"],
+      });
+      (window as unknown as { seen: string[] }).seen = seen;
     });
+    await page.getByRole("combobox", { name: "Scale mode" }).selectOption("exaggerated");
     await expect(canvas).toHaveAttribute("data-scale-amount", "1.00");
+    const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+    expect(seen.some((v) => Number(v) > 0 && Number(v) < 1)).toBe(true);
     // VN-SCL-002: Earth x1000, and the camera moved out with it (same apparent size), still following Earth
     await expect(canvas).toHaveAttribute("data-follow", "399");
     await expect(canvas).toHaveAttribute("data-camera-distance", "2.000e+7");
