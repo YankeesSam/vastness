@@ -65,6 +65,36 @@ export function parseVertexFacet(text: string): Shape {
   return { position, index };
 }
 
+/**
+ * T-165: a PDS3 plate model written as VRML (the Rosetta 67P SPC models): a "# nv nf" comment line, nv lines "x y z"
+ * (km), then after "coordIndex [" nf lines "a b c -1" (0-based). Triangles facing inward are turned outward.
+ */
+export function parsePlateVrml(text: string): Shape {
+  const lines = text.split(/\r?\n/);
+  const at = lines.findIndex((l) => /^#\s+\d+\s+\d+\s*$/.test(l));
+  if (at < 0) throw new Error("plate VRML: no vertex and facet count");
+  const [nv, nf] = lines[at]!.slice(1).trim().split(/\s+/).map(Number) as [number, number];
+  const position = new Float64Array(3 * nv);
+  for (let i = 0; i < nv; i++) {
+    const f = (lines[at + 1 + i] ?? "").trim().split(/\s+/).map(Number);
+    if (f.length !== 3 || f.some((x) => !Number.isFinite(x))) throw new Error(`plate VRML: bad vertex row ${i + 1}`);
+    position.set(f, 3 * i);
+  }
+  const start = lines.findIndex((l, k) => k > at + nv && /coordIndex\s*\[/.test(l));
+  if (start < 0) throw new Error("plate VRML: no coordIndex");
+  const index = new Uint32Array(3 * nf);
+  for (let i = 0; i < nf; i++) {
+    const f = (lines[start + 1 + i] ?? "").trim().split(/\s+/).map(Number);
+    if (f.length !== 4 || f[3] !== -1 || f.slice(0, 3).some((x) => !Number.isInteger(x) || x < 0 || x >= nv))
+      throw new Error(`plate VRML: bad facet row ${i + 1}`);
+    index.set(f.slice(0, 3), 3 * i);
+  }
+  const shape = { position, index };
+  if (volume(shape) < 0)
+    for (let t = 0; t < index.length; t += 3) [index[t + 1], index[t + 2]] = [index[t + 2]!, index[t + 1]!];
+  return shape;
+}
+
 /** Enclosed volume, km^3 (positive for outward-facing triangles). */
 export function volume(s: Shape): number {
   let v = 0;

@@ -55,8 +55,11 @@ export class Reducer {
     }
   }
 
-  /** The reduced grid; cells with no data are filled from their neighbours. `westEdge` is column 0's longitude. */
-  finish(westEdge: 0 | -180, scale = 1): Grid {
+  /**
+   * The reduced grid; cells with no data are filled from their neighbours, or with `fillValue` (T-164: an image's
+   * unimaged regions in one plain tone). `westEdge` is column 0's longitude.
+   */
+  finish(westEdge: 0 | -180, scale = 1, fillValue?: number): Grid {
     if (this.row !== this.inHeight) throw new RangeError(`${this.row} rows of ${this.inHeight}`);
     const { width, height } = this;
     const data = new Float32Array(width * height);
@@ -66,7 +69,8 @@ export class Reducer {
         const o = j * width + ((i + shift) % width);
         data[j * width + i] = this.weight[o]! > 0 ? (this.sum[o]! / this.weight[o]!) * scale : NaN;
       }
-    fill(data, width, height);
+    if (fillValue === undefined) fill(data, width, height);
+    else for (let k = 0; k < data.length; k++) if (Number.isNaN(data[k]!)) data[k] = fillValue;
     return { width, height, data };
   }
 }
@@ -111,6 +115,8 @@ export interface TiffInfo {
   height: number;
   /** File offset of row 0; rows follow one another. */
   offset: number;
+  /** Bytes per sample: 2 (signed) or 1 (unsigned). */
+  bytes: 1 | 2;
 }
 
 /** An uncompressed little-endian GeoTIFF of one signed 16-bit band with contiguous rows (what the USGS mosaics are). */
@@ -138,15 +144,19 @@ export function readTiff(read: (at: number, n: number) => Uint8Array): TiffInfo 
   };
   const width = value(256);
   const height = value(257);
-  if (value(258) !== 16 || value(259, 1) !== 1 || value(277, 1) !== 1 || value(339, 1) !== 2)
-    throw new Error("TIFF is not one uncompressed signed 16-bit band");
+  // T-164: also one unsigned 8-bit band (the USGS image mosaics)
+  const bits = value(258);
+  const format = value(339, 1);
+  if (!((bits === 16 && format === 2) || (bits === 8 && format === 1)) || value(259, 1) !== 1 || value(277, 1) !== 1)
+    throw new Error("TIFF is not one uncompressed signed 16-bit or unsigned 8-bit band");
+  const bytes = bits / 8;
   const strips = tags.get(273)!;
   const rows = value(278, height);
   const table = strips.count === 1 ? strips.at : u(strips.at, 4);
   const offset = u(table, 4);
   for (let k = 1; k < strips.count; k++)
-    if (u(table + 4 * k, 4) !== offset + k * rows * width * 2) throw new Error("TIFF strips are not contiguous");
-  return { width, height, offset };
+    if (u(table + 4 * k, 4) !== offset + k * rows * width * bytes) throw new Error("TIFF strips are not contiguous");
+  return { width, height, offset, bytes: bytes as 1 | 2 };
 }
 
 export type Stop = readonly [metres: number, r: number, g: number, b: number];

@@ -13,6 +13,7 @@ import { PoliteClient } from "../net/polite.ts";
 import {
   MAX_TRIANGLES,
   meanRadius,
+  parsePlateVrml,
   parseVertexFacet,
   toReduced,
   verifyShape,
@@ -24,7 +25,12 @@ import {
 
 const SBN = "https://sbnarchive.psi.edu/pds4/non_mission";
 
-export const SOURCES: Record<number, { name: string; url: string; credit: string; volumeKm3: number }> = {
+const ROSETTA_SHAPE = "https://pds-smallbodies.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/data/triplate";
+
+export const SOURCES: Record<
+  number,
+  { name: string; url: string; credit: string; volumeKm3: number; format?: "vertex-facet" | "plate-vrml" }
+> = {
   401: {
     name: "phobos",
     url: `${SBN}/gaskell.phobos.shape-model/data/phobos_ver64q.tab`,
@@ -32,6 +38,17 @@ export const SOURCES: Record<number, { name: string; url: string; credit: string
       "Phobos shape: R. W. Gaskell, Gaskell Phobos Shape Model V1.0, NASA Planetary Data System (Small Bodies Node)",
     // Willner et al. 2014 (Planetary and Space Science 102), 5742 +- 35 km^3
     volumeKm3: 5742,
+  },
+  // T-165: the Rosetta OSIRIS stereophotoclinometry model, 24,134 plates, in the Cheops frame the IAU 2015 rotation
+  // model of 67P is defined in (NAIF pck00011)
+  1000012: {
+    name: "67p",
+    url: `${ROSETTA_SHAPE}/spc_lam_psi/shap5/cg_spc_shap5_024k_cart.wrl`,
+    credit:
+      "67P shape: R. Gaskell, L. Jorda, C. Capanna, S. Hviid and P. Gutierrez, SPC SHAP5 cartesian plate model for comet 67P/C-G (RO-C-MULTI-5-67P-SHAPE-V2.0), ESA/Rosetta/OSIRIS, NASA Planetary Data System and ESA Planetary Science Archive",
+    // Jorda et al. 2016 (Icarus 277): 18.8 +- 0.3 km^3
+    volumeKm3: 18.8,
+    format: "plate-vrml",
   },
 };
 
@@ -77,7 +94,7 @@ async function main(): Promise<void> {
   for (const [id, src] of Object.entries(SOURCES)) {
     const res = await client.get(src.url);
     retrieved.push(res.retrieved.slice(0, 10));
-    const full = parseVertexFacet(res.body);
+    const full = src.format === "plate-vrml" ? parsePlateVrml(res.body) : parseVertexFacet(res.body);
     const v0 = volume(full);
     if (Math.abs(v0 / src.volumeKm3 - 1) > 0.02)
       throw new Error(`${src.name}: volume ${v0} km^3, published ${src.volumeKm3}`);

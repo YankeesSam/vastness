@@ -170,6 +170,36 @@
       "sha256": "cb42ea82709741d28b0af44d8b283cbc6dbd0c521a7f0e1e1e010ade00977df6",
       "url": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
       "width": 2048
+    },
+    "901": {
+      "built": "tools/maps (retrieved 2026-12-04; 66 percent imaged, the rest the imaged mean; tinted #a39c95)",
+      "bytes": 256524,
+      "credit": "Charon map: NASA/JHUAPL/SwRI New Horizons LORRI and MVIC global mosaic (300 m, July 2017), USGS Astrogeology Science Center",
+      "file": "charon.jpg",
+      "height": 1024,
+      "sha256": "3d046ced2e38db215e6946db1da5a9b56e12c57b9985e71a23ae5e8e08579df8",
+      "url": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+      "width": 2048
+    },
+    "999": {
+      "built": "tools/maps (retrieved 2026-12-04; 68 percent imaged, the rest the imaged mean; tinted #d8c4a8)",
+      "bytes": 305765,
+      "credit": "Pluto map: NASA/JHUAPL/SwRI New Horizons LORRI and MVIC global mosaic (300 m, July 2017), USGS Astrogeology Science Center",
+      "file": "pluto.jpg",
+      "height": 1024,
+      "sha256": "5829a723c5d5ac0956d7170f90bb2bb7964374db4def6e1f5202594809ba0d13",
+      "url": "https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+      "width": 2048
+    },
+    "20000001": {
+      "built": "tools/maps (retrieved 2026-12-04; 97 percent imaged, the rest the imaged mean; tinted #b8b0a4)",
+      "bytes": 623022,
+      "credit": "Ceres map: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA Dawn Framing Camera global mosaic (20 px/degree, DLR, October 2015), USGS Astrogeology Science Center",
+      "file": "ceres.jpg",
+      "height": 1024,
+      "sha256": "d4138a0923924dac168c1f49cf10d41f962ceea42d2863820fc4f33698dac54e",
+      "url": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
+      "width": 2048
     }
   },
   "credit": "Planet textures by Solar System Scope (solarsystemscope.com), CC BY 4.0, based on NASA data",

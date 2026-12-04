@@ -14,10 +14,12 @@ const MAX_BYTES = 1_100_000;
 const MAX_TOTAL = 12_000_000;
 /** T-126: the moons with a map (VN-EXT-023). */
 const MOONS = [501, 502, 503, 504, 601, 602, 603, 604, 605, 606, 608];
+/** T-164: maps built by tools/maps from USGS mosaics (Pluto, Charon, Ceres; tested in tools/maps/maps.test.ts). */
+const BUILT = [901, 999, 20000001];
 
 describe("body textures", () => {
   it("VN-SCN-006: the planets (not the Sun) and the Moon each have a 2k equirectangular map", () => {
-    const planets = entries.filter(([id]) => !MOONS.includes(Number(id)));
+    const planets = entries.filter(([id]) => !MOONS.includes(Number(id)) && !BUILT.includes(Number(id)));
     expect(planets.map(([id]) => Number(id)).sort((a, b) => a - b)).toEqual([
       199, 299, 301, 399, 499, 599, 699, 799, 899,
     ]);
@@ -26,7 +28,8 @@ describe("body textures", () => {
 
   it("VN-EXT-023: the large moons of Jupiter and Saturn have equirectangular maps, each with its own credit", () => {
     // T-126: NASA 3D Resources has no larger copy (1440x720; Titan's haze 720x360). Left plain, and why: Triton
-    // and Uranus's moons are 60 to 80 percent unimaged (Voyager 2 saw one hemisphere), Charon's map is painted.
+    // and Uranus's moons are 60 to 80 percent unimaged (Voyager 2 saw one hemisphere), Charon's map is painted
+    // (T-164 builds Charon's from the New Horizons mosaic instead).
     const moons = entries.filter(([id]) => MOONS.includes(Number(id)));
     expect(moons.map(([id]) => Number(id)).sort((a, b) => a - b)).toEqual(MOONS);
     const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");

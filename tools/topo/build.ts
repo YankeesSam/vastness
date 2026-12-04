@@ -179,7 +179,8 @@ export interface TopoManifest {
   bodies: Record<string, TopoEntry>;
 }
 
-async function download(s: Source, file: string, offline: boolean): Promise<string> {
+/** Downloads `s.url` once into `file` (with a .meta.json of its retrieval date); returns that date. */
+export async function download(s: { name: string; url: string }, file: string, offline: boolean): Promise<string> {
   const meta = `${file}.meta.json`;
   if (!existsSync(file)) {
     if (offline) throw new Error(`${s.name}: offline and not cached`);
@@ -210,7 +211,8 @@ function readGrid(s: Source, file: string): Grid {
     if (readSync(fd, b, 0, n, at) !== n) throw new Error(`${s.name}: file too short`);
     return b;
   };
-  const info = f.kind === "tiff" ? readTiff(read) : { width: f.width, height: f.height, offset: 0 };
+  const info = f.kind === "tiff" ? readTiff(read) : { width: f.width, height: f.height, offset: 0, bytes: 2 };
+  if (info.bytes !== 2) throw new Error(`${s.name}: not a 16-bit grid`);
   const r = new Reducer(info.width, info.height, WIDTH, HEIGHT, f.kind === "tiff" ? f.nodata : null);
   const row = new Float64Array(info.width);
   for (let j = 0; j < info.height; j++) {
@@ -223,7 +225,7 @@ function readGrid(s: Source, file: string): Grid {
 }
 
 /** An RGB image as PNG, for handing to the browser. */
-function png(rgb: Uint8Array, w: number, h: number): Buffer {
+export function png(rgb: Uint8Array, w: number, h: number): Buffer {
   const raw = Buffer.alloc(h * (1 + 3 * w));
   for (let j = 0; j < h; j++) raw.set(rgb.subarray(3 * w * j, 3 * w * (j + 1)), j * (1 + 3 * w) + 1);
   const chunk = (type: string, data: Buffer): Buffer => {

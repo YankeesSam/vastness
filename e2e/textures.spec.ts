@@ -89,3 +89,22 @@ test("VN-EXT-023: close to Io its map loads; from Jupiter's distance none does",
   await expect(canvas).toHaveAttribute("data-moon-maps", "");
   expect(errors).toEqual([]);
 });
+
+// T-164 (VN-EXT-023): Pluto, Charon and Ceres wear their New Horizons and Dawn maps once drawn large.
+for (const [name, id, km, layers] of [
+  ["Pluto", 999, 6000, "bodies,textures,moons,dwarfs"],
+  ["Charon", 901, 3000, "bodies,textures,moons,dwarfs"],
+  ["Ceres", 20000001, 2500, "bodies,textures,dwarfs"],
+] as const) {
+  test(`VN-EXT-023: close to ${name} its map loads`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`./?t=2015-07-14T12:00:00Z&cam=${id},${km},0,10&still=1&layers=${layers}`);
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-moon-maps", new RegExp(`(^|,)${id}(,|$)`), { timeout: 15_000 });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: test.info().outputPath(`${name.toLowerCase()}-textured.png`) });
+    expect(errors).toEqual([]);
+  });
+}

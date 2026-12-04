@@ -17,6 +17,8 @@ export interface TextureEntry {
   height: number;
   /** T-126: an entry's own credit where it is not the manifest's (the moons, from NASA 3D Resources). */
   credit?: string;
+  /** T-164: made by a build tool from `url` (tools/maps), not fetched as is: only verified here. */
+  built?: string;
 }
 
 export interface TextureManifest {
@@ -67,8 +69,9 @@ async function main(): Promise<void> {
   for (const e of Object.values(manifest.bodies)) {
     const path = fileURLToPath(new URL(`public/textures/${e.file}`, root));
     if (!existsSync(path) || verify(e, readFileSync(path)).length > 0) {
-      if (check) {
+      if (check || e.built) {
         problems.push(...(existsSync(path) ? verify(e, readFileSync(path)) : [`${e.file}: missing`]));
+        if (e.built) problems.push(`${e.file}: rebuild with npm run maps`);
         continue;
       }
       await new Promise((r) => setTimeout(r, 1000));

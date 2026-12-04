@@ -35,6 +35,7 @@
     "cdaw": "node --experimental-strip-types --no-warnings tools/cdaw/build.ts",
     "swpc": "node --experimental-strip-types --no-warnings tools/swpc/build.ts",
     "topo": "node --experimental-strip-types --no-warnings tools/topo/build.ts",
+    "maps": "node --experimental-strip-types --no-warnings tools/maps/build.ts",
     "mpc": "node --experimental-strip-types --no-warnings tools/mpc/build.ts",
     "models": "node --experimental-strip-types --no-warnings tools/models/build.ts",
     "names": "node --experimental-strip-types --no-warnings tools/names/build.ts",

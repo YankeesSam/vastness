@@ -71,9 +71,11 @@ export function About({ onClose }: { onClose: () => void }) {
           Planet textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>{" "}
           (solarsystemscope.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, based on NASA
           data. Moon maps from <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources</a>. Phobos&apos;s
-          shape from R. W. Gaskell&apos;s model in the NASA Planetary Data System (Small Bodies Node). Body orientation
-          from the IAU WGCCRE 2015 rotation models (Archinal et al. 2018; the moons as transcribed in NAIF&apos;s
-          pck00011).
+          shape from R. W. Gaskell&apos;s model in the NASA Planetary Data System (Small Bodies Node); comet 67P&apos;s
+          from ESA/Rosetta/OSIRIS (SPC SHAP5, NASA PDS and ESA PSA). Pluto and Charon maps from NASA/JHUAPL/SwRI New
+          Horizons, Ceres from NASA/JPL-Caltech/UCLA/MPS/DLR/IDA Dawn, mosaics by the USGS Astrogeology Science Center.
+          Body orientation from the IAU WGCCRE 2015 rotation models (Archinal et al. 2018; the moons, Pluto and 67P as
+          transcribed in NAIF&apos;s pck00011; Ceres from the Dawn mission&apos;s final model).
         </p>
         <p>
           Small-body orbits from <a href="https://www.minorplanetcenter.org/iau/MPCORB/MPCORB.DAT">MPCORB</a>, provided

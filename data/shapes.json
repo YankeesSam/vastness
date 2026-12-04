@@ -12,6 +12,19 @@
       "triangles": 8000,
       "url": "https://sbnarchive.psi.edu/pds4/non_mission/gaskell.phobos.shape-model/data/phobos_ver64q.tab",
       "volumeKm3": 5754.3
+    },
+    "1000012": {
+      "bytes": 113284,
+      "credit": "67P shape: R. Gaskell, L. Jorda, C. Capanna, S. Hviid and P. Gutierrez, SPC SHAP5 cartesian plate model for comet 67P/C-G (RO-C-MULTI-5-67P-SHAPE-V2.0), ESA/Rosetta/OSIRIS, NASA Planetary Data System and ESA Planetary Science Archive",
+      "file": "67p.glb",
+      "meanRadiusKm": 1.647,
+      "name": "67p",
+      "sha256": "0957b74937b09a9acb069cff49b836f2adcbed7b158cb9d583f97d79b45b5244",
+      "sourceTriangles": 24134,
+      "sourceVertices": 12070,
+      "triangles": 8000,
+      "url": "https://pds-smallbodies.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/data/triplate/spc_lam_psi/shap5/cg_spc_shap5_024k_cart.wrl",
+      "volumeKm3": 18.7
     }
   },
   "retrieved": "2026-12-04",

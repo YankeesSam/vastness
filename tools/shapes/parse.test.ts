@@ -7,6 +7,7 @@ import {
   MAX_BYTES,
   MAX_TRIANGLES,
   meanRadius,
+  parsePlateVrml,
   parseVertexFacet,
   toReduced,
   verifyShape,
@@ -91,6 +92,57 @@ describe("shape models (T-127)", () => {
     const k = depth.indexOf(Math.min(...depth));
     expect(k * 10).toBeGreaterThanOrEqual(290);
     expect(k * 10).toBeLessThanOrEqual(320);
+    const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
+    expect(sources).toContain(e.credit);
+  });
+});
+
+/** The octahedron as a Rosetta plate VRML: 0-based, "-1" ends each facet, every facet turned inward. */
+const OCTA_VRML = `#VRML V2.0 utf8\r
+Shape {  geometry IndexedFaceSet { coord Coordinate { point [\r
+# Number of vertices and number of facets:\r
+#      6     8\r
+  0.2E+01 0.0E+00 0.0E+00\r
+ -0.2E+01 0.0E+00 0.0E+00\r
+  0.0E+00 0.2E+01 0.0E+00\r
+  0.0E+00 -0.2E+01 0.0E+00\r
+  0.0E+00 0.0E+00 0.2E+01\r
+  0.0E+00 0.0E+00 -0.2E+01\r
+] }\r
+  coordIndex [\r
+${["0 4 2", "2 4 1", "1 4 3", "3 4 0", "2 5 0", "1 5 2", "3 5 1", "0 5 3"].map((t) => `  ${t} -1`).join("\r\n")}\r
+] }\r
+`;
+
+describe("shape models (T-165)", () => {
+  it("VN-EXT-024: reads a PDS3 plate VRML and turns inward facets outward", () => {
+    const s = parsePlateVrml(OCTA_VRML);
+    expect(s.position.length / 3).toBe(6);
+    expect(s.index.length / 3).toBe(8);
+    // an octahedron of radius 2: (4/3) r^3
+    expect(volume(s)).toBeCloseTo(32 / 3, 9);
+    expect(() => parsePlateVrml(OCTA_VRML.replace("#      6     8", "#      6     9"))).toThrow(/facet row 9/);
+    expect(() => parsePlateVrml(OCTA_VRML.replace("0 5 3 -1", "0 5 6 -1"))).toThrow(/facet row 8/);
+  });
+
+  it("VN-DOC-002, VN-EXT-024: 67P ships at true size in the Cheops frame: volume, axes, budget", () => {
+    if (!existsSync(new URL("data/shapes.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/shapes.json", root), "utf8")) as ShapesManifest;
+    const e = m.bodies["1000012"]!;
+    const bytes = new Uint8Array(readFileSync(new URL(`public/shapes/${e.file}`, root)));
+    expect(verifyShape(e, bytes)).toEqual([]);
+    const s = decoded(bytes);
+    // Jorda et al. 2016: 18.8 +- 0.3 km^3
+    expect(Math.abs(volume(s) - 18.8)).toBeLessThan(0.3);
+    // the frame's x is the long axis and z (the spin axis) the shortest, as Horizons' radii 2.4, 1.55, 1.2 km have it
+    const span = [0, 1, 2].map((k) => {
+      const v = s.position.filter((_, i) => i % 3 === k);
+      return Math.max(...v) - Math.min(...v);
+    });
+    expect(span[0]!).toBeGreaterThan(span[1]!);
+    expect(span[1]!).toBeGreaterThan(span[2]!);
+    expect(span[0]!).toBeGreaterThan(4.5);
+    expect(span[0]!).toBeLessThan(5.5);
     const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
     expect(sources).toContain(e.credit);
   });
