@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  behindSphere,
   bodyPriority,
   createLabelSet,
   declutter,
@@ -161,5 +162,21 @@ describe("priorities", () => {
     expect(bodyPriority(10, false)).toBeGreaterThan(bodyPriority(399, false));
     expect(bodyPriority(399, false)).toBeGreaterThan(bodyPriority(301, false));
     expect(bodyPriority(301, true)).toBeGreaterThan(bodyPriority(10, false));
+  });
+
+  it("T-158 (D-030) VN-SCN-003: an object is hidden behind a body's disc, not in front of it or beside it", () => {
+    const R = 1737.4; // the Moon, km
+    // camera at the origin, the Moon 10,400 km ahead on +z
+    const rel = (p: [number, number, number]) => new Float64Array([0, 0, 10400, ...p]);
+    expect(behindSphere(rel([0, 0, 5e9]), 1, 0, R)).toBe(true); // a far spacecraft straight behind
+    expect(behindSphere(rel([1500 * 500, 0, 10400 * 500]), 1, 0, R)).toBe(true); // behind, off centre, within the disc
+    expect(behindSphere(rel([2000 * 500, 0, 10400 * 500]), 1, 0, R)).toBe(false); // beside the disc
+    expect(behindSphere(rel([0, 0, 5000]), 1, 0, R)).toBe(false); // between the camera and the Moon
+    expect(behindSphere(rel([0, 0, 10400 - R]), 1, 0, R)).toBe(false); // on the near surface (a landing site)
+    expect(behindSphere(rel([0, 0, 10400 + R]), 1, 0, R)).toBe(true); // on the far surface
+    expect(behindSphere(rel([0, 0, -5e9]), 1, 0, R)).toBe(false); // behind the camera
+    // a camera inside the sphere hides nothing; a zero radius hides nothing
+    expect(behindSphere(new Float64Array([0, 0, 100, 0, 0, 5e9]), 1, 0, R)).toBe(false);
+    expect(behindSphere(rel([0, 0, 5e9]), 1, 0, 0)).toBe(false);
   });
 });

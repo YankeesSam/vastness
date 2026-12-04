@@ -12,6 +12,7 @@ import {
 } from "three";
 import { viewStore } from "../../app/store/view";
 import {
+  behindSphere,
   bodyPriority,
   declutter,
   LABEL_OFFSET_PX,
@@ -111,6 +112,11 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
         b.kind !== "star" ? 0 : isExoHostId(b.id) ? 2 : planetsOf(b.id) ? 1 : 0,
       ),
       placed: new Uint8Array(n),
+      // T-158: the objects drawn as spheres, which can hide others behind their disc
+      solid: Uint8Array.from(SCENE_OBJECTS, (b) =>
+        b.kind === "body" || b.kind === "moon" || b.kind === "dwarf" ? 1 : 0,
+      ),
+      discs: new Int32Array(n),
     }),
     [n],
   );
@@ -200,6 +206,24 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       }
     }
     points.geometry.setDrawRange(0, k);
+
+    // T-158 (D-030): an object behind a drawn body's disc gets no label and is not picked, like its marker (which
+    // the depth test hides). The discs are the few bodies drawn larger than a marker.
+    let nd = 0;
+    for (let j = 0; j < n; j++)
+      if (scratch.solid[j] && s.ok[j] && Number.isFinite(screen.radiusPx[j]!) && !markerShown(screen.radiusPx[j]!))
+        scratch.discs[nd++] = j;
+    if (nd > 0)
+      for (let i = 0; i < n; i++) {
+        if (!s.ok[i]) continue;
+        for (let q = 0; q < nd; q++) {
+          const j = scratch.discs[q]!;
+          if (j !== i && behindSphere(rel, i, j, frame.radius[j]!)) {
+            s.ok[i] = 0;
+            break;
+          }
+        }
+      }
     pos.needsUpdate = true;
     col.needsUpdate = true;
 

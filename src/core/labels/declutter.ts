@@ -144,3 +144,27 @@ export function bodyPriority(horizonsId: number, selected: boolean): number {
   const base = horizonsId === 10 ? 100 : horizonsId > 100 && horizonsId % 100 === 99 ? 80 : 40;
   return selected ? base + 1000 : base;
 }
+
+/**
+ * T-158 (D-030, VN-SCN-003): whether the object at camera-relative position p (km, rel[3*i..]) is hidden behind the
+ * sphere of radius r centred at c (rel[3*j..]): the line of sight from the camera to p enters the sphere before it
+ * reaches p. A point on the near surface (a landing site) is not hidden; a camera inside the sphere hides nothing.
+ * Float64 throughout.
+ */
+export function behindSphere(rel: ArrayLike<number>, i: number, j: number, r: number): boolean {
+  const px = rel[3 * i]!;
+  const py = rel[3 * i + 1]!;
+  const pz = rel[3 * i + 2]!;
+  const cx = rel[3 * j]!;
+  const cy = rel[3 * j + 1]!;
+  const cz = rel[3 * j + 2]!;
+  const d = Math.hypot(px, py, pz);
+  const c2 = cx * cx + cy * cy + cz * cz;
+  if (!(d > 0) || !(r > 0) || c2 <= r * r) return false;
+  const t = (px * cx + py * cy + pz * cz) / d; // the centre's distance along the line of sight
+  if (t <= 0) return false; // the sphere is behind the camera
+  const perp2 = c2 - t * t;
+  if (perp2 >= r * r) return false; // the line of sight misses it
+  const near = t - Math.sqrt(r * r - perp2); // where the line of sight enters it
+  return d > near + 1e-6 * r; // with a little slack for a point on the surface
+}
