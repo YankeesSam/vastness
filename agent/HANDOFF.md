@@ -28,3 +28,4 @@ notes:
   - Stars are pickable only while their rings show (stars layer, camera past ~134 AU); they get no marker or DOM label from Markers (NeighbourStars draws rings and deep labels). Rings are now written camera-relative in float64 per frame (they were off by ~1e6 km as a float32 offset from the Sun).
   - Binaries as components, companions, proper motion and radii JMDC lacks split to T-146.
   - T-143's plan line names docs/content/tour.md, which does not exist: the tour texts live in src/app/tour/steps.ts.
+  - Web app served at http://192.168.1.166:8770/ (200) from e713500.
