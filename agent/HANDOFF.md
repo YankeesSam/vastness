@@ -21,7 +21,7 @@ do_not_read:
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
   - data/exoplanets.json, data/models.json, data/landings.json (generated or long)
 tests: "pass (vitest 877/877; e2e 131/131 full run, first render 1.5 s on fast 4G; typecheck, prettier clean; nasaimages --check 61 ok)"
-commit: COMMIT_SHA
+commit: b2bb07f
 push: ok
 notes:
   - User asked for a batch of 3-6 related tasks: did the landing-site set T-138, T-139, T-140. T-140 covers Curiosity and Perseverance only (MMGIS); other rovers split to T-149, small-body touchdowns to T-150 (no rotation models for 67P, Eros, Itokawa, Ryugu, Bennu).
