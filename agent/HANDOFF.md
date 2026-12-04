@@ -24,6 +24,7 @@ tests: "pass (vitest 877/877; e2e 131/131 full run, first render 1.5 s on fast 4
 commit: b2bb07f
 push: ok
 notes:
+  - Nightly green at e835808 (v1.0.0-55-ge835808-nightly). Web app at http://192.168.1.166:8770/ (200).
   - User asked for a batch of 3-6 related tasks: did the landing-site set T-138, T-139, T-140. T-140 covers Curiosity and Perseverance only (MMGIS); other rovers split to T-149, small-body touchdowns to T-150 (no rotation models for 67P, Eros, Itokawa, Ryugu, Bennu).
   - User (W-039) asked to plan a deep UX walkthrough of desktop and mobile next: T-148 is NOW, P0. It is a review task: findings, defects and follow-up slices; keep every feature. The layer checkboxes live in src/app/scale/ScaleControls.tsx, the side panel in src/app/shell/Shell.tsx.
   - Landing coordinates: checked against fetched source text for Apollo, Luna, Surveyor, Viking, Pathfinder, Spirit, Opportunity, Phoenix (nominal), Blue Ghost, LROC sites (Chang'e 3 zone, 5, 6, Chandrayaan-3, SLIM, IM-1), Chang'e 4, Tianwen-1, InSight. From the cited paper but not seen in fetched text (paywall): Curiosity, Huygens, Beagle 2; Perseverance from NASA's announcement (its cited NSSDCA page lacks numbers); Venera/Vega from the literature (about 150 km).
