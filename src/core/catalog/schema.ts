@@ -3,7 +3,16 @@
 // science goals, source links, colour and marker priority. `validateCatalog` collects every problem it finds and
 // throws them together, so a bad edit shows all its faults at once. Pure: no I/O.
 
-export const OBJECT_TYPES = ["star", "planet", "dwarf", "moon", "comet", "spacecraft", "satellite"] as const;
+export const OBJECT_TYPES = [
+  "star",
+  "planet",
+  "dwarf",
+  "moon",
+  "comet",
+  "spacecraft",
+  "satellite",
+  "neighbour",
+] as const;
 export type ObjectType = (typeof OBJECT_TYPES)[number];
 
 /** Mission state. "unclear" when public sources disagree; the note says why. */
@@ -168,6 +177,8 @@ export function validateCatalog(json: unknown): Catalog {
       names.set(key, o.id as number);
     }
     if (!OBJECT_TYPES.includes(o.type as ObjectType)) bad(`type must be one of ${OBJECT_TYPES.join(", ")}`);
+    // T-144: the neighbour stars are built from data/neighbours.json (src/core/neighbours.ts), never written here
+    if (o.type === "neighbour") bad("neighbour stars come from data/neighbours.json, not the catalog");
     if (o.type === "star") {
       if (o.parent !== undefined) bad("the star has no parent");
     } else if (!Number.isInteger(o.parent)) bad("parent missing");

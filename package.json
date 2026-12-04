@@ -46,7 +46,8 @@
     "gibs": "node --experimental-strip-types --no-warnings tools/gibs/build.ts",
     "epic": "node --experimental-strip-types --no-warnings tools/epic/build.ts",
     "nasaimages": "node --experimental-strip-types --no-warnings tools/nasaimages/build.ts",
-    "shapes": "node --experimental-strip-types --no-warnings tools/shapes/build.ts"
+    "shapes": "node --experimental-strip-types --no-warnings tools/shapes/build.ts",
+    "neighbours": "node --experimental-strip-types --no-warnings tools/neighbours/build.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

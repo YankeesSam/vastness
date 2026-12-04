@@ -1,29 +1,28 @@
 schema: 1
-from_session: 42
-to_session: 43
-completed: [T-137]
+from_session: 43
+to_session: 44
+completed: [T-144]
 failed: []
-next_task_id: T-144
-next_task: "T-144 neighbour stars selectable: scene objects, picking, fly-to, star spheres from Teff (VN-EXT-032)"
+next_task_id: T-143
+next_task: "T-143 \"How vast is it?\" walkthrough to the nearest star: past the heliopause and Oort cloud to Proxima and Alpha Centauri (VN-SCL-006, VN-EXT-026)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - data/neighbours.json
+  - src/app/tour/steps.ts
+  - src/app/tour/tour.ts
   - src/core/neighbours.ts
-  - src/scene/stars/
-  - src/app/info/
+  - e2e/tour.spec.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN-* IDs instead)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, testdata, .cache, dist, nightly, release
-tests: "pass (vitest 799 incl. 2 new; e2e shapes 1/1; ephem:check 61/61; typecheck, prettier clean)"
-commit: cdac0ae
-push: ok
+tests: "pass (vitest 814 incl. 15 new; e2e 122/123 full run, the 1 is D-005 camera VN-CAM-006 timing, also failing 4/4 on the session-start tree; new e2e neighbours 3/3; typecheck, prettier clean)"
+commit: pending
+push: pending
 notes:
-  - D-021 closed. Cause 1: tools/rotation/pck.ts parseKernel only matched `NAME = ( ... )`, so `BODY4_MAX_PHASE_DEGREE = 2` was skipped and Mars's angle triples were read as pairs; Phobos and Deimos models regenerated (only those two changed in data/rotation.json).
-  - Cause 2: Horizons' ObsSub-LAT is the planetodetic latitude on the (a, a, c) spheroid of the line-of-sight point on the triaxial (a, b, c) ellipsoid (with height). rotation.test.ts now does that (geodeticLat); OPEN_D021 and LAT_TOLERANCE removed, every body at 0.01 deg.
-  - Horizons' rotation models match WGCCRE 2015 / pck00011, so nothing added to DATA_SOURCES.
-  - Next chosen as the first Next item (T-144); D-023 (T-141, sev:med) is a short alternative if wanted.
-open_defects_blocking: []
-optimizations_applied: []
+  - T-144 done. Neighbour stars are catalog objects (type "neighbour", ids 9000001.. in data/neighbours.json, 9000901 Gaia BH1) built in src/core/neighbours.ts, and ephemeris objects via withNeighbours (fixed from the Sun, moving with it; no proper motion). Camera target for T-143: cam=9000001,... or setTarget(9000001); fly-to frames by radius (nominal 70,000 km where no diameter).
+  - Physical data: `npm run neighbours` (tools/neighbours): JMDC interferometric diameters via VizieR (Harvard mirror), SIMBAD mesFe_h Teff median since 2000; 25/32 radii, 30/32 Teff. Recorded in testdata/neighbours.
+  - Stars are pickable only while their rings show (stars layer, camera past ~134 AU); they get no marker or DOM label from Markers (NeighbourStars draws rings and deep labels). Rings are now written camera-relative in float64 per frame (they were off by ~1e6 km as a float32 offset from the Sun).
+  - Binaries as components, companions, proper motion and radii JMDC lacks split to T-146.
+  - T-143's plan line names docs/content/tour.md, which does not exist: the tour texts live in src/app/tour/steps.ts.

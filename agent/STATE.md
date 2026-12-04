@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-144
-active_task: "T-144 neighbour stars selectable: scene objects, picking, fly-to, star spheres from Teff (VN-EXT-032)"
+active_task_id: T-143
+active_task: "T-143 \"How vast is it?\" walkthrough to the nearest star: past the heliopause and Oort cloud to Proxima and Alpha Centauri (VN-SCL-006, VN-EXT-026)"
 next_skill: vastness-start
-session: 42
-updated: 2026-12-03T23:59:00-05:00
+session: 43
+updated: 2026-12-03T23:30:00-05:00
 branch: main
 last_commit: cdac0ae
 push: ok

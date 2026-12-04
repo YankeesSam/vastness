@@ -47,6 +47,7 @@ describe("object search", () => {
       "Comets",
       "Spacecraft",
       "Earth satellites",
+      "Neighbour stars",
     ]);
     expect(g[0]!.objects.map((o) => o.id)).toEqual([10, 199, 299, 399, 499, 599, 699, 799, 899]);
     const craft = g[4]!.objects.map((o) => o.name);
@@ -55,6 +56,14 @@ describe("object search", () => {
       ["Sun and planets", ["Jupiter"]],
       ["Spacecraft", ["JUICE", "Juno"]],
     ]);
+  });
+
+  it("VN-EXT-032: the neighbour stars are found by name or SIMBAD identifier, nearest first", () => {
+    const g = searchObjects(CATALOG.objects, "", ORDER).find((x) => x.group === "Neighbour stars")!;
+    expect(g.objects[0]!.name).toBe("Proxima Centauri");
+    expect(g.objects.map((o) => o.name)).toContain("Gaia BH1");
+    expect(firstMatch(CATALOG.objects, "proxima", ORDER)?.name).toBe("Proxima Centauri");
+    expect(firstMatch(CATALOG.objects, "alf cma", ORDER)?.name).toBe("Sirius");
   });
 });
 

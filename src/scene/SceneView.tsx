@@ -16,11 +16,8 @@ import { DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./b
 /** Indices of the spacecraft in SCENE_OBJECTS (not the dwarf planets or comets, T-084, T-107). */
 const SPACECRAFT = SCENE_OBJECTS.flatMap((o, i) => (o.kind === "spacecraft" ? [i] : []));
 
-/** Satellites come last in SCENE_OBJECTS. */
-const FIRST_SATELLITE = (() => {
-  const i = SCENE_OBJECTS.findIndex((o) => o.kind === "satellite");
-  return i < 0 ? SCENE_OBJECTS.length : i;
-})();
+/** Indices of the Earth satellites in SCENE_OBJECTS. */
+const SATELLITES = SCENE_OBJECTS.flatMap((o, i) => (o.kind === "satellite" ? [i] : []));
 import { FAR_KM, MIN_NEAR_KM } from "./origin";
 import { CalloutLabels, Callouts, createCalloutFrame } from "./callouts/Callouts";
 import { Controls } from "./camera/Controls";
@@ -41,6 +38,7 @@ import { SaturnRings } from "./bodies/Rings";
 import { Stars } from "./stars/Stars";
 import { GaiaStars } from "./stars/Gaia";
 import { NeighbourStars } from "./stars/Neighbours";
+import { StarSpheres } from "./stars/Spheres";
 import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
 import { AuroraOvals } from "./spaceweather/Aurora";
@@ -133,7 +131,7 @@ function ReadyMarker({ frame, failed, onFirstFrame }: { frame: BodyFrame; failed
     let b = 0;
     for (let i = 0; i < DRAWN_BODIES.length; i++) b += frame.ok[i]!;
     let sats = 0;
-    for (let i = FIRST_SATELLITE; i < frame.ok.length; i++) sats += frame.ok[i]!;
+    for (const i of SATELLITES) sats += frame.ok[i]!;
     let c = 0;
     for (const i of SPACECRAFT) c += frame.ok[i]!;
     const bodies = String(b);
@@ -210,6 +208,7 @@ export function SceneView() {
           <Stars frame={frame} />
           <GaiaStars frame={frame} />
           <NeighbourStars frame={frame} board={deep} />
+          <StarSpheres frame={frame} />
           <HeliosphereLayer frame={frame} board={deep} />
           <Bodies frame={frame} />
           <SmallBodies frame={frame} />

@@ -2,7 +2,8 @@ import type { CatalogObject } from "../../core/catalog/schema";
 
 // VN-CAT-003: the object list's groups and its type-ahead. Pure.
 
-export type Group = "Sun and planets" | "Dwarf planets" | "Moons" | "Comets" | "Spacecraft" | "Earth satellites";
+export type Group =
+  "Sun and planets" | "Dwarf planets" | "Moons" | "Comets" | "Spacecraft" | "Earth satellites" | "Neighbour stars";
 export const GROUPS: readonly Group[] = [
   "Sun and planets",
   "Dwarf planets",
@@ -10,10 +11,12 @@ export const GROUPS: readonly Group[] = [
   "Comets",
   "Spacecraft",
   "Earth satellites",
+  "Neighbour stars",
 ];
 
 export function groupOf(o: Pick<CatalogObject, "type">): Group {
   if (o.type === "satellite") return "Earth satellites";
+  if (o.type === "neighbour") return "Neighbour stars"; // VN-EXT-032
   if (o.type === "comet") return "Comets"; // VN-EXT-015
   if (o.type === "dwarf") return "Dwarf planets"; // VN-SCN-008
   return o.type === "spacecraft" ? "Spacecraft" : o.type === "moon" ? "Moons" : "Sun and planets";

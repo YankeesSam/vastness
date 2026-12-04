@@ -10,8 +10,10 @@ import {
   neighbourLabel,
   neighbourPosition,
   neighbourPriority,
+  neighbourRadiusKm,
   type Neighbour,
 } from "../../core/neighbours";
+import { sphereShown } from "./Spheres";
 import type { BodyFrame } from "../bodies/Bodies";
 import { pushDeep, type DeepBoard } from "../labels/Deep";
 import { cameraFade } from "./Gaia";
@@ -21,9 +23,10 @@ import { PRIORITY } from "../Scene";
 // T-130 (VN-EXT-026): the named neighbour stars (src/core/neighbours.ts) as small rings at their distances, labelled
 // with them. Shown with the Gaia neighbourhood (same fade, stars layer); the ring marks the star whether or not Gaia's
 // set holds it (the brightest are not in it). T-132 (VN-EXT-027): Gaia BH1, the nearest known black hole, as a
-// larger violet ring, its label first where labels overlap. The points sit at Sun - camera, taken in float64
-// (ADR-0004). The canvas carries data-neighbours with the number of stars marked and data-blackholes with the number
-// of black holes.
+// larger violet ring, its label first where labels overlap. T-144: each point is written every frame at its own
+// position minus the camera's, taken in float64 (ADR-0004; a float32 offset from the Sun is off by a million km out
+// there), and a star drawn as a sphere (Spheres.tsx) loses its ring. The canvas carries data-neighbours with the
+// number of stars marked and data-blackholes with the number of black holes.
 
 const RING_PX = 11;
 const COLOUR = "rgb(255, 226, 160)";
@@ -36,9 +39,12 @@ const SUN_CLEAR_PX = 24;
 
 const vertex = /* glsl */ `
 uniform float size;
+attribute float shown;
+varying float vShown;
 #include <common>
 #include <logdepthbuf_pars_vertex>
 void main() {
+  vShown = shown;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
   #include <logdepthbuf_vertex>
@@ -49,11 +55,12 @@ void main() {
 const fragment = /* glsl */ `
 uniform float opacity;
 uniform vec3 colour;
+varying float vShown;
 #include <logdepthbuf_pars_fragment>
 void main() {
   #include <logdepthbuf_fragment>
   float d = length(gl_PointCoord - 0.5) * 2.0;
-  float a = opacity * (smoothstep(0.62, 0.75, d) - smoothstep(0.85, 1.0, d));
+  float a = vShown * opacity * (smoothstep(0.62, 0.75, d) - smoothstep(0.85, 1.0, d));
   if (a <= 0.0) discard;
   gl_FragColor = vec4(colour, a);
   #include <colorspace_fragment>
@@ -69,6 +76,8 @@ interface Rings {
   colour: string;
   /** Distance from the Sun, km. */
   r: Float64Array;
+  /** Measured radius, km; NaN where there is none (never drawn as a sphere). */
+  radius: Float64Array;
 }
 
 function rings(
@@ -89,6 +98,7 @@ function rings(
   });
   const g = new BufferGeometry();
   g.setAttribute("position", new BufferAttribute(pos, 3));
+  g.setAttribute("shown", new BufferAttribute(new Float32Array(list.length).fill(1), 1));
   const m = new ShaderMaterial({
     vertexShader: vertex,
     fragmentShader: fragment,
@@ -103,7 +113,8 @@ function rings(
   points.visible = false;
   const r = new Float64Array(list.length);
   for (let i = 0; i < list.length; i++) r[i] = Math.hypot(at[3 * i]!, at[3 * i + 1]!, at[3 * i + 2]!);
-  return { points, at, text: list.map(label), priority: list.map(priority), colour, r };
+  const radius = Float64Array.from(list, (s) => neighbourRadiusKm(s) ?? NaN);
+  return { points, at, text: list.map(label), priority: list.map(priority), colour, r, radius };
 }
 
 /**
@@ -117,10 +128,27 @@ function show(
   board: DeepBoard,
   pxPerKmAtSun: number,
   clearPx: number,
+  fov: number,
+  height: number,
 ): void {
   r.points.visible = fade > 0;
   if (!r.points.visible) return;
-  r.points.position.set(rel[0]!, rel[1]!, rel[2]!);
+  const pos = r.points.geometry.getAttribute("position") as BufferAttribute;
+  const shown = r.points.geometry.getAttribute("shown") as BufferAttribute;
+  const p = pos.array as Float32Array;
+  const v = shown.array as Float32Array;
+  for (let i = 0; i < r.r.length; i++) {
+    const o = 3 * i;
+    const x = rel[0]! + r.at[o]!;
+    const y = rel[1]! + r.at[o + 1]!;
+    const z = rel[2]! + r.at[o + 2]!;
+    p[o] = x;
+    p[o + 1] = y;
+    p[o + 2] = z;
+    v[i] = sphereShown(r.radius[i]!, Math.hypot(x, y, z), fov, height) ? 0 : 1;
+  }
+  pos.needsUpdate = true;
+  shown.needsUpdate = true;
   r.points.material.uniforms.opacity!.value = 0.8 * fade;
   if (fade <= 0.3) return;
   for (let i = 0; i < r.text.length; i++) {
@@ -175,8 +203,8 @@ export function NeighbourStars({ frame, board }: { frame: BodyFrame; board: Deep
     const fov = camera instanceof PerspectiveCamera ? (camera.fov * Math.PI) / 180 : 1;
     const dSun = Math.hypot(rel[0]!, rel[1]!, rel[2]!);
     const pxPerKm = dSun > 0 ? height / (2 * Math.tan(fov / 2)) / dSun : 0;
-    show(holes, fade, rel, board, pxPerKm, 0);
-    show(stars, fade, rel, board, pxPerKm, SUN_CLEAR_PX);
+    show(holes, fade, rel, board, pxPerKm, 0, fov, height);
+    show(stars, fade, rel, board, pxPerKm, SUN_CLEAR_PX, fov, height);
     tag(canvas, "neighbours", fade > 0 ? String(NEIGHBOURS.length) : "");
     tag(canvas, "blackholes", fade > 0 ? String(BLACK_HOLES.length) : "");
   }, PRIORITY.objects);

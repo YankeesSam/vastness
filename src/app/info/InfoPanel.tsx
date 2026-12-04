@@ -14,6 +14,7 @@ import {
   type Readout,
 } from "../../core/readouts";
 import { isMoon } from "../../core/moons";
+import { isBlackHole, neighbourById } from "../../core/neighbours";
 import { elementsAge } from "../../scene/satellites/satellites";
 import { coverageState, reasonText } from "../../scene/spacecraft/coverage";
 import { loadAttitudeIndex } from "../../scene/spacecraft/tracks";
@@ -28,6 +29,7 @@ import { SignalControl } from "./SignalControl";
 import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
 import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
+import { StarFacts } from "./StarFacts";
 
 // VN-INF-001, VN-INF-002, VN-INF-004: the info panel for the selected body: name and type, distances from the Sun
 // and Earth with light-time, heliocentric speed and speed relative to Earth, at the current simulation time.
@@ -42,6 +44,7 @@ const ELEMENT_EPOCHS = new Map(
 
 export function bodyType(id: number): string {
   const type = CATALOG_BY_ID.get(id)?.type;
+  if (type === "neighbour") return isBlackHole(neighbourById(id)!) ? "Black hole with a companion star" : "Star"; // VN-EXT-032
   if (type === "satellite") return "Earth satellite";
   if (type === "dwarf") return "Dwarf planet";
   if (type === "comet") return "Comet";
@@ -275,6 +278,16 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex 
   }
   const isEarth = selection === EARTH;
   const entry = CATALOG_BY_ID.get(selection);
+  const star = neighbourById(selection); // VN-EXT-032
+  if (star) {
+    return (
+      <div>
+        <h3 className={styles.name}>{name}</h3>
+        <p className={styles.type}>{bodyType(selection)}</p>
+        <StarFacts star={star} />
+      </div>
+    );
+  }
   return (
     <div>
       <h3 className={styles.name}>{name}</h3>

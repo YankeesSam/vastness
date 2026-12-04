@@ -1,8 +1,8 @@
-# CONTEXT (session 43, T-144)
+# CONTEXT (session 44, T-143)
 
 - agent/STATE.md
 - agent/PLAN.md
-- data/neighbours.json
+- src/app/tour/steps.ts
+- src/app/tour/tour.ts
 - src/core/neighbours.ts
-- src/scene/stars/
-- src/app/info/
+- e2e/tour.spec.ts

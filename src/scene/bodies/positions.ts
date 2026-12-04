@@ -3,12 +3,13 @@ import { BODIES, type Body, type BodyId } from "../../core/constants";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
 import { moonParent } from "../../core/moons";
+import { neighbourById, neighbourRadiusKm } from "../../core/neighbours";
 import { mapBodies, mapSmall, moonRadius, scaleTable } from "../../core/scale/mapping";
 import { CRAFT_MODELS } from "../spacecraft/catalog";
 
 // VN-SCN-001, VN-CAT-006: the objects in the scene and their float64 world positions (scene frame, km) for a time.
 // Bodies come first (drawn as spheres, in DRAWN_BODIES order), then the catalog's spacecraft (markers, and models up close), then its
-// dwarf planets and major moons (markers and spheres, VN-SCN-008), its comets (markers and tails, VN-EXT-015), then its Earth satellites (markers near Earth, VN-CAT-007).
+// dwarf planets and major moons (markers and spheres, VN-SCN-008), its comets (markers and tails, VN-EXT-015), then its Earth satellites (markers near Earth, VN-CAT-007), then the neighbour stars (VN-EXT-032).
 
 /** Sun, planets in order from the Sun, the Moon after Earth. */
 export const DRAWN_BODIES: readonly Body[] = [10, 199, 299, 399, 301, 499, 599, 699, 799, 899].map(
@@ -21,6 +22,12 @@ export const SCALE_TABLE = scaleTable(DRAWN_BODIES.map((b) => b.horizonsId as Bo
 /** A spacecraft's nominal size for the camera (closest approach, framing), km, where no published model gives it. */
 export const SPACECRAFT_RADIUS_KM = 0.005;
 
+/**
+ * T-144: a neighbour star's size for the camera (fly-to, closest approach) where no measured diameter gives one: about
+ * Jupiter's, the size of the brown dwarfs and late M dwarfs that make up most of those. Its sphere is not drawn.
+ */
+export const STAR_NOMINAL_RADIUS_KM = 70_000;
+
 /** A comet nucleus's nominal radius, km, where the catalog gives no published one (nuclei are about 1 to 30 km). */
 export const COMET_RADIUS_KM = 5;
 
@@ -28,7 +35,7 @@ export interface SceneObject {
   id: number;
   name: string;
   radiusKm: number;
-  kind: "body" | "spacecraft" | "dwarf" | "moon" | "comet" | "satellite";
+  kind: "body" | "spacecraft" | "dwarf" | "moon" | "comet" | "satellite" | "star";
 }
 
 export const SCENE_OBJECTS: readonly SceneObject[] = [
@@ -53,6 +60,15 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
   ...CATALOG.objects
     .filter((o) => o.type === "satellite")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: SPACECRAFT_RADIUS_KM, kind: "satellite" as const })),
+  // T-144 (VN-EXT-032): the neighbour stars and Gaia BH1, last
+  ...CATALOG.objects
+    .filter((o) => o.type === "neighbour")
+    .map((o) => ({
+      id: o.id,
+      name: o.name,
+      radiusKm: neighbourRadiusKm(neighbourById(o.id)!) ?? STAR_NOMINAL_RADIUS_KM,
+      kind: "star" as const,
+    })),
 ];
 
 /** 1 for moons whose planet the scale table enlarges (all but Pluto's Charon). */

@@ -61,8 +61,9 @@ export function About({ onClose }: { onClose: () => void }) {
           <a href="https://www.cosmos.esa.int/gaia">Gaia</a> (DR3), processed by the Gaia Data Processing and Analysis
           Consortium (DPAC); funding for the DPAC has been provided by national institutions, in particular the
           institutions participating in the Gaia Multilateral Agreement. Named neighbour stars: this research has made
-          use of the SIMBAD database, operated at CDS, Strasbourg, France. Saturn&apos;s rings from the NASA NSSDCA
-          Saturnian Rings Fact Sheet.
+          use of the SIMBAD database, operated at CDS, Strasbourg, France; their angular diameters from the JMMC
+          Measured Stellar Diameters Catalogue (Duvert 2016) through the VizieR catalogue access tool, CDS.
+          Saturn&apos;s rings from the NASA NSSDCA Saturnian Rings Fact Sheet.
         </p>
         <p>
           Planet textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>{" "}

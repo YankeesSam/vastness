@@ -23,6 +23,7 @@ import type { BodyFrame } from "../bodies/Bodies";
 import { CATALOG_BY_ID } from "../../app/catalog";
 import { SCENE_OBJECTS, objectIndex } from "../bodies/positions";
 import { satelliteShown } from "../satellites/satellites";
+import { cameraFade } from "../stars/Gaia";
 import { drawnRadiusKm } from "../spacecraft/model";
 import { colourOf } from "../colours";
 import { toCamera } from "../origin";
@@ -32,6 +33,8 @@ import type { ScreenFrame } from "./screen";
 
 // VN-SCN-003: constant-size markers (one Points draw call, round sprites) for every body whose disc is too small to
 // see, and the label layout: project each body, declutter by priority, move the DOM labels. Runs after the camera.
+// T-144 (VN-EXT-032): the neighbour stars are placed for picking only while their rings show (the stars layer, the
+// camera out past the heliopause); their rings and labels are drawn by NeighbourStars, so here they get neither.
 
 /** Marker diameter, px. */
 export const MARKER_SIZE_PX = 7;
@@ -97,6 +100,9 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       lastShown: new Uint8Array(n),
       earth: objectIndex(399),
       labels: "",
+      sun: new Float64Array(3),
+      star: Uint8Array.from(SCENE_OBJECTS, (b) => (b.kind === "star" ? 1 : 0)),
+      placed: new Uint8Array(n),
     }),
     [n],
   );
@@ -123,6 +129,7 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
           frame.world[3 * e + 2]! - rig.cam[2]!,
         )
       : Infinity;
+    const stars = st.layers.stars && cameraFade(frame, rig.cam, scratch.sun) > 0;
     for (let i = 0; i < n; i++) {
       screen.marker[i] = 0;
       s.ok[i] = 0;
@@ -138,6 +145,7 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       // VN-EXT-015: comets are a layer; a selected comet is shown anyway
       if (b.kind === "comet" && !st.layers.comets && st.selection !== b.id) continue;
       if (b.kind === "dwarf" && !st.layers.dwarfs && st.selection !== b.id) continue; // VN-SCN-008
+      if (b.kind === "star" && !stars) continue;
       toCamera(frame.world, rig.cam, rel, 3 * i, 3 * i);
       const x = rel[3 * i]!;
       const y = rel[3 * i + 1]!;
@@ -155,7 +163,7 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       // VN-CAT-006: within model range a spacecraft is drawn at least icon-sized, and its marker gives way to it.
       const drawn = b.kind === "spacecraft" ? drawnRadiusKm(dist, fov, size.height, b.radiusKm) : frame.radius[i]!; // VN-SCL-002: drawn radius
       screen.radiusPx[i] = pixelRadius(drawn, dist, fov, size.height);
-      if (st.layers.markers && markerShown(screen.radiusPx[i]!)) {
+      if (st.layers.markers && markerShown(screen.radiusPx[i]!) && scratch.star[i] === 0) {
         screen.marker[i] = 1;
         pos.setXYZ(k, x, y, z);
         const c = scratch.colours[i]!;
@@ -167,7 +175,18 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
     pos.needsUpdate = true;
     col.needsUpdate = true;
 
+    // the stars take no part in the label layout, and stay pickable
+    const placed = scratch.placed;
+    for (let i = 0; i < n; i++) {
+      placed[i] = scratch.star[i]! & s.ok[i]!;
+      if (placed[i]) s.ok[i] = 0;
+    }
     declutter(s, n, size.width, size.height);
+    for (let i = 0; i < n; i++)
+      if (placed[i]) {
+        s.ok[i] = 1;
+        s.shown[i] = 0;
+      }
     let changed = false;
     for (let i = 0; i < n; i++) {
       const on = st.layers.labels && s.shown[i] === 1;

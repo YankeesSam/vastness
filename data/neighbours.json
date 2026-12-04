@@ -2,42 +2,87 @@
   "source": "SIMBAD (CDS, Wenger et al. 2000) basic and allfluxes tables via the TAP service (mirror https://simbad.harvard.edu/simbad/sim-tap/sync), queried 2026-12-03 by identifier; the rows are recorded in testdata/simbad/neighbours.csv",
   "stars": [
     {
+      "id": 9000001,
       "name": "Proxima Centauri",
       "simbad": "NAME Proxima Centauri",
       "raDeg": 217.42894222160578,
       "decDeg": -62.67949018907555,
       "plxMas": 768.0665,
       "spType": "M5.5Ve",
-      "vmag": 11.13
+      "vmag": 11.13,
+      "diameter": {
+        "ldMas": 1.044,
+        "errMas": 0.08,
+        "band": "K'",
+        "bibcode": "2003A&A...397L...5S"
+      },
+      "teff": {
+        "k": 2883,
+        "n": 11
+      }
     },
     {
+      "id": 9000002,
       "name": "Alpha Centauri A",
       "simbad": "* alf Cen A",
       "raDeg": 219.90205833170774,
       "decDeg": -60.83399268831004,
       "plxMas": 742.12,
       "spType": "G2V",
-      "vmag": 0.01
+      "vmag": 0.01,
+      "diameter": {
+        "ldMas": 8.511,
+        "errMas": 0.016,
+        "band": "K",
+        "bibcode": "2003A&A...404.1087K"
+      },
+      "teff": {
+        "k": 5793,
+        "n": 28
+      }
     },
     {
+      "id": 9000003,
       "name": "Alpha Centauri B",
       "simbad": "* alf Cen B",
       "raDeg": 219.89609628987276,
       "decDeg": -60.83752756558407,
       "plxMas": 742.12,
       "spType": "K1V",
-      "vmag": 1.33
+      "vmag": 1.33,
+      "diameter": {
+        "ldMas": 6.039,
+        "errMas": 0.016,
+        "band": "K",
+        "bibcode": "2003A&A...408..681K"
+      },
+      "teff": {
+        "k": 5228,
+        "n": 26
+      }
     },
     {
+      "id": 9000004,
       "name": "Barnard's Star",
       "simbad": "NAME Barnard's star",
       "raDeg": 269.4520769586187,
       "decDeg": 4.693364966576667,
       "plxMas": 546.9759,
       "spType": "M4V",
-      "vmag": 9.511
+      "vmag": 9.511,
+      "diameter": {
+        "ldMas": 1.026,
+        "errMas": 0.04,
+        "band": "2.2",
+        "bibcode": "2001ApJ...551L..81L"
+      },
+      "teff": {
+        "k": 3243,
+        "n": 54
+      }
     },
     {
+      "id": 9000005,
       "name": "Luhman 16",
       "simbad": "NAME Luhman 16",
       "raDeg": 162.32881400000002,
@@ -47,246 +92,503 @@
       "vmag": 16.2
     },
     {
+      "id": 9000006,
       "name": "WISE 0855-0714",
       "simbad": "WISE J085510.83-071442.5",
       "raDeg": 133.81890825,
       "decDeg": -7.247048000000001,
-      "plxMas": 439.0,
+      "plxMas": 439,
       "spType": "Y2"
     },
     {
+      "id": 9000007,
       "name": "Wolf 359",
       "simbad": "V* CN Leo",
       "raDeg": 164.1205036259475,
       "decDeg": 7.014723134801666,
       "plxMas": 415.1794,
       "spType": "dM6",
-      "vmag": 13.507
+      "vmag": 13.507,
+      "diameter": {
+        "ldMas": 0.582,
+        "errMas": 0.02,
+        "band": "H",
+        "bibcode": "2019MNRAS.484.2674R"
+      },
+      "teff": {
+        "k": 2767,
+        "n": 26
+      }
     },
     {
+      "id": 9000008,
       "name": "Lalande 21185",
       "simbad": "HD  95735",
       "raDeg": 165.8341450816425,
       "decDeg": 35.96988227279361,
       "plxMas": 392.7529,
       "spType": "M2+V",
-      "vmag": 7.52
+      "vmag": 7.52,
+      "diameter": {
+        "ldMas": 1.432,
+        "errMas": 0.013,
+        "band": "K",
+        "bibcode": "2012ApJ...757..112B"
+      },
+      "teff": {
+        "k": 3574,
+        "n": 60
+      }
     },
     {
+      "id": 9000009,
       "name": "Sirius",
       "simbad": "* alf CMa",
       "raDeg": 101.28715533333335,
       "decDeg": -16.71611586111111,
       "plxMas": 379.21,
       "spType": "A0mA1Va",
-      "vmag": -1.46
+      "vmag": -1.46,
+      "diameter": {
+        "ldMas": 5.993,
+        "errMas": 0.108,
+        "band": "800nm",
+        "bibcode": "2003AJ....126.2502M"
+      },
+      "teff": {
+        "k": 9771,
+        "n": 12
+      }
     },
     {
+      "id": 9000010,
       "name": "Luyten 726-8",
       "simbad": "V* BL Cet",
       "raDeg": 24.75573856713083,
       "decDeg": -17.950718742164163,
       "plxMas": 367.7119,
-      "spType": "M5.5V"
+      "spType": "M5.5V",
+      "diameter": {
+        "ldMas": 0.573,
+        "errMas": 0.02,
+        "band": "H",
+        "bibcode": "2016A&A...593A.127K"
+      },
+      "teff": {
+        "k": 2810,
+        "n": 1
+      }
     },
     {
+      "id": 9000011,
       "name": "Ross 154",
       "simbad": "V* V1216 Sgr",
       "raDeg": 282.45568240083537,
       "decDeg": -23.83623538204166,
       "plxMas": 336.0266,
       "spType": "M3.5Ve",
-      "vmag": 10.43
+      "vmag": 10.43,
+      "diameter": {
+        "ldMas": 0.642,
+        "errMas": 0.02,
+        "band": "H",
+        "bibcode": "2019MNRAS.484.2674R"
+      },
+      "teff": {
+        "k": 3268,
+        "n": 21
+      }
     },
     {
+      "id": 9000012,
       "name": "Epsilon Eridani",
       "simbad": "* eps Eri",
       "raDeg": 53.23268537982792,
       "decDeg": -9.458260970518056,
       "plxMas": 310.5773,
       "spType": "K2V",
-      "vmag": 3.73
+      "vmag": 3.73,
+      "diameter": {
+        "ldMas": 2.126,
+        "errMas": 0.014,
+        "band": "K'",
+        "bibcode": "2007A&A...475..243D"
+      },
+      "teff": {
+        "k": 5079,
+        "n": 92
+      }
     },
     {
+      "id": 9000013,
       "name": "Lacaille 9352",
       "simbad": "NAME Lacaille 9352",
       "raDeg": 346.4668157737879,
       "decDeg": -35.85307088473306,
       "plxMas": 304.1354,
       "spType": "M2V",
-      "vmag": 7.39
+      "vmag": 7.39,
+      "diameter": {
+        "ldMas": 1.328,
+        "errMas": 0.005,
+        "band": "H",
+        "bibcode": "2019MNRAS.484.2674R"
+      },
+      "teff": {
+        "k": 3684,
+        "n": 16
+      }
     },
     {
+      "id": 9000014,
       "name": "Ross 128",
       "simbad": "V* FI Vir",
       "raDeg": 176.93498861725834,
       "decDeg": 0.8045556493308333,
       "plxMas": 296.3053,
       "spType": "dM4",
-      "vmag": 11.153
+      "vmag": 11.153,
+      "diameter": {
+        "ldMas": 0.54,
+        "errMas": 0.029,
+        "band": "H",
+        "bibcode": "2019MNRAS.484.2674R"
+      },
+      "teff": {
+        "k": 3206,
+        "n": 43
+      }
     },
     {
+      "id": 9000015,
       "name": "61 Cygni",
       "simbad": "*  61 Cyg A",
       "raDeg": 316.7247482895925,
       "decDeg": 38.74941731943694,
       "plxMas": 285.9949,
       "spType": "K5V",
-      "vmag": 5.21
+      "vmag": 5.21,
+      "diameter": {
+        "ldMas": 1.775,
+        "errMas": 0.013,
+        "band": "K",
+        "bibcode": "2008A&A...488..667K"
+      },
+      "teff": {
+        "k": 4386,
+        "n": 32
+      }
     },
     {
+      "id": 9000016,
       "name": "Procyon",
       "simbad": "* alf CMi",
       "raDeg": 114.82549790798149,
       "decDeg": 5.224987557059477,
       "plxMas": 284.56,
       "spType": "F5IV-V+DQZ",
-      "vmag": 0.37
+      "vmag": 0.37,
+      "diameter": {
+        "ldMas": 5.448,
+        "errMas": 0.047,
+        "band": "K",
+        "bibcode": "2004A&A...413..251K"
+      },
+      "teff": {
+        "k": 6580,
+        "n": 88
+      }
     },
     {
+      "id": 9000017,
       "name": "Epsilon Indi",
       "simbad": "* eps Ind",
       "raDeg": 330.8402234423433,
       "decDeg": -56.785978554364995,
       "plxMas": 274.8431,
       "spType": "K5V",
-      "vmag": 4.69
+      "vmag": 4.69,
+      "diameter": {
+        "ldMas": 1.89,
+        "errMas": 0.02,
+        "band": "K",
+        "bibcode": "2004A&A...426..297K"
+      },
+      "teff": {
+        "k": 4700,
+        "n": 28
+      }
     },
     {
+      "id": 9000018,
       "name": "Tau Ceti",
       "simbad": "* tau Cet",
       "raDeg": 26.01701307163417,
       "decDeg": -15.93747989102139,
       "plxMas": 273.8097,
       "spType": "G8V",
-      "vmag": 3.5
+      "vmag": 3.5,
+      "diameter": {
+        "ldMas": 2.072,
+        "errMas": 0.01,
+        "band": "550 to 850",
+        "bibcode": "2014ApJ...781...90B"
+      },
+      "teff": {
+        "k": 5331,
+        "n": 79
+      }
     },
     {
+      "id": 9000019,
       "name": "Luyten's Star",
       "simbad": "NAME Luyten's star",
       "raDeg": 111.85207903566794,
       "decDeg": 5.225789303071388,
       "plxMas": 264.1269,
       "spType": "M3.5V",
-      "vmag": 9.872
+      "vmag": 9.872,
+      "diameter": {
+        "ldMas": 0.783,
+        "errMas": 0.01,
+        "band": "H",
+        "bibcode": "2019MNRAS.484.2674R"
+      },
+      "teff": {
+        "k": 3320,
+        "n": 31
+      }
     },
     {
+      "id": 9000020,
       "name": "Teegarden's Star",
       "simbad": "NAME Teegarden's Star",
       "raDeg": 43.253715805170415,
       "decDeg": 16.881286719482496,
       "plxMas": 260.9884,
       "spType": "dM6",
-      "vmag": 15.14
+      "vmag": 15.14,
+      "teff": {
+        "k": 2904,
+        "n": 13
+      }
     },
     {
+      "id": 9000021,
       "name": "Kapteyn's Star",
       "simbad": "NAME Kapteyn's star",
       "raDeg": 77.91912433145708,
       "decDeg": -45.01843381524333,
       "plxMas": 254.1986,
       "spType": "M1VIp",
-      "vmag": 8.853
+      "vmag": 8.853,
+      "diameter": {
+        "ldMas": 0.692,
+        "errMas": 0.06,
+        "band": "K'",
+        "bibcode": "2003A&A...397L...5S"
+      },
+      "teff": {
+        "k": 3683,
+        "n": 12
+      }
     },
     {
+      "id": 9000022,
       "name": "Altair",
       "simbad": "* alf Aql",
       "raDeg": 297.69582729638694,
       "decDeg": 8.868321196436963,
       "plxMas": 194.95,
       "spType": "A7Vn",
-      "vmag": 0.76
+      "vmag": 0.76,
+      "diameter": {
+        "ldMas": 3.309,
+        "errMas": 0.006,
+        "band": "550..850nm",
+        "bibcode": "2018AJ....155...30B"
+      },
+      "teff": {
+        "k": 7550,
+        "n": 7
+      }
     },
     {
+      "id": 9000023,
       "name": "Vega",
       "simbad": "* alf Lyr",
       "raDeg": 279.234734787025,
       "decDeg": 38.783688956244,
       "plxMas": 130.23,
       "spType": "A0V",
-      "vmag": 0.03
+      "vmag": 0.03,
+      "diameter": {
+        "ldMas": 3.28,
+        "errMas": 0.01,
+        "band": "K",
+        "bibcode": "2001ApJ...559.1147C"
+      },
+      "teff": {
+        "k": 9503,
+        "n": 10
+      }
     },
     {
+      "id": 9000024,
       "name": "Fomalhaut",
       "simbad": "* alf PsA",
       "raDeg": 344.4126927211701,
       "decDeg": -29.622237033389442,
       "plxMas": 129.81,
       "spType": "A4V",
-      "vmag": 1.16
+      "vmag": 1.16,
+      "diameter": {
+        "ldMas": 2.223,
+        "errMas": 0.022,
+        "band": "8-13",
+        "bibcode": "2014ApJ...797..119M"
+      },
+      "teff": {
+        "k": 8610,
+        "n": 7
+      }
     },
     {
+      "id": 9000025,
       "name": "Pollux",
       "simbad": "* bet Gem",
       "raDeg": 116.32895777437875,
       "decDeg": 28.02619889009357,
       "plxMas": 96.54,
       "spType": "K0IIIb",
-      "vmag": 1.14
+      "vmag": 1.14,
+      "diameter": {
+        "ldMas": 8.134,
+        "errMas": 0.013,
+        "band": "550..850nm",
+        "bibcode": "2018AJ....155...30B"
+      },
+      "teff": {
+        "k": 4858,
+        "n": 42
+      }
     },
     {
+      "id": 9000026,
       "name": "Arcturus",
       "simbad": "* alf Boo",
       "raDeg": 213.915300294925,
       "decDeg": 19.1824091615312,
       "plxMas": 88.83,
       "spType": "K1.5IIIFe-0.5",
-      "vmag": -0.05
+      "vmag": -0.05,
+      "diameter": {
+        "ldMas": 20.95,
+        "errMas": 0.2,
+        "band": "2.2",
+        "bibcode": "1986A&A...166..204D"
+      },
+      "teff": {
+        "k": 4300,
+        "n": 50
+      }
     },
     {
+      "id": 9000027,
       "name": "Capella",
       "simbad": "* alf Aur",
       "raDeg": 79.17232794433404,
       "decDeg": 45.99799146983673,
       "plxMas": 76.2,
       "spType": "G3III:",
-      "vmag": 0.08
+      "vmag": 0.08,
+      "teff": {
+        "k": 5205,
+        "n": 3
+      }
     },
     {
+      "id": 9000028,
       "name": "Castor",
       "simbad": "* alf Gem",
       "raDeg": 113.64947163976585,
       "decDeg": 31.88828221646326,
       "plxMas": 64.12,
       "spType": "A1V+A2Vm",
-      "vmag": 1.58
+      "vmag": 1.58,
+      "teff": {
+        "k": 9466,
+        "n": 2
+      }
     },
     {
+      "id": 9000029,
       "name": "TRAPPIST-1",
       "simbad": "TRAPPIST-1",
       "raDeg": 346.62236872857875,
       "decDeg": -5.041399250518334,
       "plxMas": 80.2123,
       "spType": "M7.5e",
-      "vmag": 18.798
+      "vmag": 18.798,
+      "teff": {
+        "k": 2475,
+        "n": 2
+      }
     },
     {
+      "id": 9000030,
       "name": "Aldebaran",
       "simbad": "* alf Tau",
       "raDeg": 68.9801627900154,
       "decDeg": 16.5093023507718,
       "plxMas": 48.94,
       "spType": "K5+III",
-      "vmag": 0.86
+      "vmag": 0.86,
+      "diameter": {
+        "ldMas": 21.099,
+        "errMas": 0.211,
+        "band": "800nm",
+        "bibcode": "2003AJ....126.2502M"
+      },
+      "teff": {
+        "k": 3914,
+        "n": 43
+      }
     },
     {
+      "id": 9000031,
       "name": "Regulus",
       "simbad": "* alf Leo",
       "raDeg": 152.09296243828146,
       "decDeg": 11.967208776100023,
       "plxMas": 41.13,
       "spType": "B8IVn",
-      "vmag": 1.4
+      "vmag": 1.4,
+      "diameter": {
+        "ldMas": 1.664,
+        "errMas": 0.037,
+        "band": "550..850nm",
+        "bibcode": "2018AJ....155...30B"
+      },
+      "teff": {
+        "k": 11737,
+        "n": 3
+      }
     }
   ],
   "blackHoles": [
     {
+      "id": 9000901,
       "name": "Gaia BH1",
       "simbad": "Gaia DR3 4373465352415301632",
       "raDeg": 262.1712358858566,
       "decDeg": -0.5809787160997222,
       "plxMas": 2.07,
-      "spType": "G dwarf + black hole (El-Badry et al. 2023)"
+      "spType": "G dwarf + black hole (El-Badry et al. 2023)",
+      "teff": {
+        "k": 5850,
+        "n": 1
+      }
     }
   ]
 }

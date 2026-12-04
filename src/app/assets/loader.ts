@@ -1,6 +1,7 @@
 import satellites from "../../../data/satellites.json";
 import { createEphemeris, type Ephemeris, type EphemerisManifest } from "../../core/ephem/ephemeris";
 import { isMoon } from "../../core/moons";
+import { withNeighbours } from "../../core/neighbours";
 import { launchFrom, satelliteTracks, withSatellites, type SatellitesData } from "../../scene/satellites/satellites";
 import { CATALOG_BY_ID } from "../catalog";
 
@@ -45,15 +46,18 @@ let ephemeris: Promise<Ephemeris> | null = null;
 
 /**
  * The app's ephemeris over public/ephem (its index once, chunks lazily), with the Earth satellites propagated from the
- * bundled GP elements (VN-CAT-007).
+ * bundled GP elements (VN-CAT-007) and the neighbour stars (VN-EXT-032).
  */
 export function loadEphemeris(): Promise<Ephemeris> {
   ephemeris ??= loadAsset("ephem/index.json").then((buf) => {
     const manifest = JSON.parse(new TextDecoder().decode(buf)) as EphemerisManifest;
     const tracks = satelliteTracks(satellites as SatellitesData, launchFrom(CATALOG_BY_ID));
-    return withSatellites(
-      createEphemeris(manifest, (file) => loadAsset(`ephem/${file}`)),
-      tracks,
+    // T-144 (VN-EXT-032): the neighbour stars, fixed around the Sun
+    return withNeighbours(
+      withSatellites(
+        createEphemeris(manifest, (file) => loadAsset(`ephem/${file}`)),
+        tracks,
+      ),
     );
   });
   return ephemeris;
