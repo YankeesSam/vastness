@@ -21,9 +21,10 @@ do_not_read:
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
   - data/exoplanets.json, data/models.json, data/landings.json (generated or long)
 tests: "pass (vitest 902/902; typecheck, prettier clean; full e2e 127/130 then the 3 rerun green: budget and spaceweather specs fixed for the popover, exoplanets timed out under load only)"
-commit: 5786b80
-push: pending
+commit: 512cf7c
+push: ok
 notes:
+  - Nightly green at 512cf7c (v1.0.0-65-g512cf7c-nightly). Web app at http://192.168.1.166:8770/ (200).
   - Batch session (user asked for 3-6 related tasks): T-156, T-159, T-151, T-152 of the redesign order, one commit each; T-153 left for its own session (big).
   - Baselines updated twice with --update-snapshots: T-159 (masked chrome edges moved with the side panel padding and panel surface) and T-151 (the scene is now centred between the panels, D-025). Scene pixels otherwise unchanged.
   - e2e starts as a returning visitor: playwright.config storageState sets vastness.prefs {welcomed:true}; a11y.spec "welcome card" clears it. Specs that write vastness.prefs themselves include welcomed:true.
