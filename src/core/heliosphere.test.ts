@@ -11,7 +11,12 @@ import {
   boundaryMesh,
   boundaryRadiusAu,
   NOSE,
+  OORT_LABEL,
+  OORT_SEED,
+  oortCloud,
+  oortFade,
 } from "./heliosphere";
+import { QUALITY, QUALITY_TIERS } from "./quality";
 import { parseUtc } from "./time/scales";
 
 // T-129 (VN-EXT-025): the heliosphere and the Oort cloud as shells.
@@ -120,5 +125,74 @@ describe("heliosphere and Oort cloud (VN-EXT-025)", () => {
     expect(boundaryLabel(boundary("termination-shock"))).toBe("Termination shock · 89 AU");
     expect(boundaryLabel(boundary("oort-outer"))).toBe("Oort cloud, outer edge (est.) · 100,000 AU (1.6 ly)");
     expect(() => boundary("nope")).toThrow();
+  });
+});
+
+describe("Oort cloud as a population (VN-EXT-028)", () => {
+  const N = 20_000;
+  const pts = oortCloud(N, OORT_SEED);
+  const rAu = (k: number) => Math.hypot(pts[3 * k]!, pts[3 * k + 1]!, pts[3 * k + 2]!) / AU_KM;
+
+  it("VN-EXT-028: seeded and deterministic; a smaller count is a prefix of a larger one", () => {
+    expect(pts.length).toBe(3 * N);
+    expect(oortCloud(N, OORT_SEED)).toEqual(pts);
+    expect(oortCloud(1000, OORT_SEED)).toEqual(pts.subarray(0, 3000));
+    expect(oortCloud(100, OORT_SEED + 1)).not.toEqual(pts.subarray(0, 300));
+  });
+
+  it("VN-EXT-028: every comet lies between the published inner and outer edges", () => {
+    const inner = boundary("oort-inner").noseAu;
+    const outer = boundary("oort-outer").noseAu;
+    for (let k = 0; k < N; k++) {
+      expect(rAu(k)).toBeGreaterThanOrEqual(inner);
+      expect(rAu(k)).toBeLessThanOrEqual(outer);
+    }
+  });
+
+  it("VN-EXT-028: number density falls with distance", () => {
+    // comets per cubic AU in log-spaced shells, each well populated
+    const edges = [2_000, 5_000, 12_000, 30_000, 100_000];
+    const count = new Array<number>(edges.length - 1).fill(0);
+    for (let k = 0; k < N; k++) {
+      const r = rAu(k);
+      for (let i = 0; i < count.length; i++) if (r >= edges[i]! && r < edges[i + 1]!) count[i]!++;
+    }
+    const density = count.map((c, i) => c / (edges[i + 1]! ** 3 - edges[i]! ** 3));
+    for (let i = 1; i < density.length; i++) expect(density[i]!).toBeLessThan(density[i - 1]! / 3);
+    for (const c of count) expect(c).toBeGreaterThan(200);
+  });
+
+  it("VN-EXT-028: the inner (Hills) cloud is flattened toward the ecliptic, the outer cloud round", () => {
+    // mean |sin(ecliptic latitude)|: 0.5 for a round cloud
+    const meanSinLat = (lo: number, hi: number) => {
+      let s = 0;
+      let n = 0;
+      for (let k = 0; k < N; k++) {
+        const r = rAu(k);
+        if (r < lo || r >= hi) continue;
+        s += Math.abs(pts[3 * k + 2]!) / (r * AU_KM);
+        n++;
+      }
+      return s / n;
+    };
+    expect(meanSinLat(2_000, 5_000)).toBeLessThan(0.3);
+    expect(Math.abs(meanSinLat(30_000, 100_000) - 0.5)).toBeLessThan(0.03);
+  });
+
+  it("VN-EXT-028: point count rises with the quality tier and stays within budget", () => {
+    for (let i = 1; i < QUALITY_TIERS.length; i++)
+      expect(QUALITY[QUALITY_TIERS[i]!].oortComets).toBeGreaterThan(QUALITY[QUALITY_TIERS[i - 1]!].oortComets);
+    expect(QUALITY.high.oortComets).toBeLessThanOrEqual(N); // never more than the small-body cloud's prefix logic would draw
+    expect(QUALITY.low.oortComets).toBeGreaterThanOrEqual(2_000);
+  });
+
+  it("VN-EXT-028: fades in with the shells and is labelled as a model", () => {
+    expect(oortFade(30 * AU_KM)).toBe(0);
+    expect(oortFade(1_000 * AU_KM)).toBe(0);
+    expect(oortFade(670_000 * AU_KM)).toBe(1);
+    expect(oortFade(1e15)).toBe(1);
+    expect(oortFade(1e20)).toBe(0);
+    expect(OORT_LABEL).toMatch(/model/i);
+    expect(OORT_LABEL).toMatch(/never observed/i);
   });
 });

@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: ready
-active_task_id: T-143
-active_task: "T-143 \"How vast is it?\" walkthrough to the nearest star"
+status: running
+active_task_id: T-134
+active_task: "T-134 Oort cloud as a population (batch: T-134, T-143, T-108)"
 next_skill: vastness-execute
-session: 44
-updated: 2026-12-04T00:30:00-05:00
+session: 45
+updated: 2026-12-04T09:00:00-05:00
 branch: main
 last_commit: 61c5908
 push: ok

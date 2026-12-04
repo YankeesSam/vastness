@@ -8,11 +8,12 @@ import {
   Group,
   Mesh,
   PerspectiveCamera,
+  Points,
   ShaderMaterial,
 } from "three";
 import { AU_KM } from "../../core/constants";
 import { pixelRadius } from "../../core/labels/declutter";
-import { viewStore } from "../../app/store/view";
+import { useView, viewStore } from "../../app/store/view";
 import { sceneFromEcliptic } from "../../core/frames";
 import {
   BOUNDARIES,
@@ -20,8 +21,13 @@ import {
   boundaryLabel,
   boundaryLabelPoint,
   boundaryMesh,
+  OORT_LABEL,
+  OORT_SEED,
+  oortCloud,
+  oortFade,
   type Boundary,
 } from "../../core/heliosphere";
+import { QUALITY } from "../../core/quality";
 import type { BodyFrame } from "../bodies/Bodies";
 import { pushDeep, type DeepBoard } from "../labels/Deep";
 import { toCamera } from "../origin";
@@ -34,6 +40,9 @@ import { PRIORITY } from "../Scene";
 // once the camera is out past it (boundaryFade) and is labelled on its rim (boundaryLabelPoint). The group sits at Sun - camera in
 // float64 (ADR-0004); the mesh is float32 km from the Sun (about 1e5 km of rounding at the Oort cloud's edge: far
 // below a pixel when it is shown). The canvas carries data-heliosphere with the number of shells drawn.
+// T-134 (VN-EXT-028): the Oort cloud's model comets (oortCloud) as one additive point cloud in the same group, as many
+// as the quality tier allows (a prefix of one seeded set), fading with the cloud's edges (oortFade) and labelled as a
+// model; the canvas carries data-oort with the number drawn.
 
 const SUN = 0;
 const RINGS = 48;
@@ -78,6 +87,62 @@ void main() {
   #include <colorspace_fragment>
 }
 `;
+
+const oortVertex = /* glsl */ `
+#include <common>
+#include <logdepthbuf_pars_vertex>
+uniform float size;
+void main() {
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  gl_PointSize = size;
+  #include <logdepthbuf_vertex>
+}
+`;
+
+const oortFragment = /* glsl */ `
+uniform float opacity;
+#include <logdepthbuf_pars_fragment>
+void main() {
+  #include <logdepthbuf_fragment>
+  vec2 c = gl_PointCoord - 0.5;
+  float a = opacity * (1.0 - smoothstep(0.2, 0.5, length(c)));
+  gl_FragColor = vec4(vec3(0.7, 0.85, 1.0) * a, a);
+  #include <colorspace_fragment>
+}
+`;
+
+/** Comet point size, CSS px, and its peak opacity. */
+const OORT_SIZE_PX = 2;
+const OORT_ALPHA = 0.55;
+/** Where the population's label sits: 30,000 AU out, 40 degrees south of the nose. */
+const OORT_LABEL_AT: Boundary = { ...BOUNDARIES[0]!, noseAu: 30_000, tail: 1, labelDeg: -40 };
+
+function oortPoints(n: number): Points<BufferGeometry, ShaderMaterial> {
+  const ecl = oortCloud(n, OORT_SEED);
+  const pos = new Float32Array(ecl.length);
+  const sc = new Float64Array(3);
+  for (let k = 0; k < n; k++) {
+    sceneFromEcliptic(ecl.subarray(3 * k, 3 * k + 3), sc);
+    pos[3 * k] = sc[0]!;
+    pos[3 * k + 1] = sc[1]!;
+    pos[3 * k + 2] = sc[2]!;
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new BufferAttribute(pos, 3));
+  const mat = new ShaderMaterial({
+    vertexShader: oortVertex,
+    fragmentShader: oortFragment,
+    uniforms: { opacity: { value: 0 }, size: { value: OORT_SIZE_PX } },
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+  });
+  const p = new Points(g, mat);
+  p.name = "oort-cloud";
+  p.frustumCulled = false;
+  p.visible = false;
+  return p;
+}
 
 function shellMesh(b: Boundary): Mesh<BufferGeometry, ShaderMaterial> {
   const m = boundaryMesh(b, RINGS, SEGMENTS);
@@ -131,12 +196,19 @@ export function HeliosphereLayer({ frame, board }: { frame: BodyFrame; board: De
   const canvas = useThree((s) => s.gl.domElement);
   const camera = useThree((s) => s.camera);
   const height = useThree((s) => s.size.height);
+  const dpr = useThree((s) => s.viewport.dpr);
+  const comets = useView((s) => QUALITY[s.quality].oortComets);
   const x = useMemo(
     () => ({
       rel: new Float64Array(3),
       labels: labelPoints(),
       text: BOUNDARIES.map(boundaryLabel),
       colour: BOUNDARIES.map((b) => css(b.colour)),
+      oortLabel: (() => {
+        const out = new Float64Array(3);
+        sceneFromEcliptic(boundaryLabelPoint(OORT_LABEL_AT, new Float64Array(3)), out);
+        return out;
+      })(),
     }),
     [],
   );
@@ -156,6 +228,15 @@ export function HeliosphereLayer({ frame, board }: { frame: BodyFrame; board: De
     },
     [meshes],
   );
+  const oort = useMemo(() => oortPoints(comets), [comets]);
+  useEffect(() => {
+    group.add(oort);
+    return () => {
+      group.remove(oort);
+      oort.geometry.dispose();
+      oort.material.dispose();
+    };
+  }, [group, oort]);
 
   useFrame(() => {
     const st = viewStore.getState();
@@ -188,6 +269,28 @@ export function HeliosphereLayer({ frame, board }: { frame: BodyFrame; board: De
         );
       }
     });
+    const of = on ? oortFade(dSun) : 0;
+    oort.visible = of > 0;
+    if (oort.visible) {
+      oort.material.uniforms.opacity!.value = OORT_ALPHA * of;
+      oort.material.uniforms.size!.value = OORT_SIZE_PX * dpr;
+      const fov = camera instanceof PerspectiveCamera ? (camera.fov * Math.PI) / 180 : 1;
+      if (of > 0.3 && pixelRadius(OORT_LABEL_AT.noseAu * AU_KM, dSun, fov, height) > LABEL_MIN_PX)
+        pushDeep(
+          board,
+          OORT_LABEL,
+          "rgb(190, 220, 240)",
+          x.rel[0]! + x.oortLabel[0]!,
+          x.rel[1]! + x.oortLabel[1]!,
+          x.rel[2]! + x.oortLabel[2]!,
+          4,
+        );
+    }
+    const oTag = oort.visible ? String(comets) : "";
+    if ((canvas.dataset.oort ?? "") !== oTag) {
+      if (oTag) canvas.dataset.oort = oTag;
+      else delete canvas.dataset.oort;
+    }
     const tag = drawn > 0 ? String(drawn) : "";
     if ((canvas.dataset.heliosphere ?? "") !== tag) {
       if (tag) canvas.dataset.heliosphere = tag;

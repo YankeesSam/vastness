@@ -20,12 +20,28 @@ export interface QualitySettings {
   starMagLimit: number;
   /** Small bodies drawn when their layer is on (VN-EXT-010). */
   smallBodies: number;
+  /** Oort cloud model comets drawn when the heliosphere layer shows them (VN-EXT-028). */
+  oortComets: number;
 }
 
 export const QUALITY: Record<QualityTier, QualitySettings> = {
-  low: { maxPixelRatio: 1, textureSize: 1024, trailPoints: 513, starMagLimit: 5, smallBodies: 5000 },
-  medium: { maxPixelRatio: 1.5, textureSize: 2048, trailPoints: 1025, starMagLimit: 6, smallBodies: 20_000 },
-  high: { maxPixelRatio: 2, textureSize: 4096, trailPoints: 2049, starMagLimit: 6.5, smallBodies: 50_000 },
+  low: { maxPixelRatio: 1, textureSize: 1024, trailPoints: 513, starMagLimit: 5, smallBodies: 5000, oortComets: 3000 },
+  medium: {
+    maxPixelRatio: 1.5,
+    textureSize: 2048,
+    trailPoints: 1025,
+    starMagLimit: 6,
+    smallBodies: 20_000,
+    oortComets: 8000,
+  },
+  high: {
+    maxPixelRatio: 2,
+    textureSize: 4096,
+    trailPoints: 2049,
+    starMagLimit: 6.5,
+    smallBodies: 50_000,
+    oortComets: 20_000,
+  },
 };
 
 export interface DeviceInfo {

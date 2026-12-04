@@ -205,3 +205,64 @@ export function boundaryLabelPoint(b: Boundary, out: Float64Array): Float64Array
   for (let i = 0; i < 3; i++) out[i]! *= r;
   return out;
 }
+
+// VN-EXT-028: the Oort cloud as a population of model comets between the edges above. Never observed: the shape
+// follows the simulations of its formation. Number density n(r) ~ r^-3.5 (Duncan, Quinn & Tremaine 1987), so
+// dN/dr ~ r^-1.5 and r = (a^-1/2 - u (a^-1/2 - b^-1/2))^-2 for uniform u. Directions start isotropic; the inner
+// (Hills) cloud is flattened toward the ecliptic (it keeps more of the planetesimal disc's plane: Hills 1981, Kaib &
+// Quinn 2008) by scaling z by 0.25 at the inner edge, rising with log r to 1 (round) at 20,000 AU and beyond.
+// Deterministic (mulberry32, one stream; each comet takes four draws, so a smaller count is a prefix of a larger).
+
+/** The seed the scene uses. */
+export const OORT_SEED = 0x0a7c10d;
+/** The label of the population. */
+export const OORT_LABEL = "Oort cloud comets (model, never observed directly)";
+
+const OORT_FLAT_INNER = 0.25;
+const OORT_ROUND_AU = 20_000;
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** `n` model comets, xyz km from the Sun, ecliptic J2000. */
+export function oortCloud(n: number, seed: number): Float64Array {
+  const inner = boundary("oort-inner").noseAu;
+  const outer = boundary("oort-outer").noseAu;
+  const ia = 1 / Math.sqrt(inner);
+  const ib = 1 / Math.sqrt(outer);
+  const rnd = mulberry32(seed);
+  const out = new Float64Array(3 * n);
+  for (let k = 0; k < n; k++) {
+    const u = rnd();
+    const r = Math.min(outer, Math.max(inner, (ia - u * (ia - ib)) ** -2));
+    const z0 = 2 * rnd() - 1;
+    const ph = 2 * Math.PI * rnd();
+    rnd(); // reserved: keeps four draws per comet
+    const flat =
+      r >= OORT_ROUND_AU
+        ? 1
+        : OORT_FLAT_INNER + ((1 - OORT_FLAT_INNER) * Math.log(r / inner)) / Math.log(OORT_ROUND_AU / inner);
+    const s = Math.sqrt(1 - z0 * z0);
+    const x = s * Math.cos(ph);
+    const y = s * Math.sin(ph);
+    const z = z0 * flat;
+    const l = (r * AU_KM) / Math.hypot(x, y, z);
+    out[3 * k] = x * l;
+    out[3 * k + 1] = y * l;
+    out[3 * k + 2] = z * l;
+  }
+  return out;
+}
+
+/** VN-EXT-028: how much of the population shows for a camera `km` from the Sun: in and out with the cloud's edges. */
+export function oortFade(km: number): number {
+  return Math.max(boundaryFade(boundary("oort-inner"), km), boundaryFade(boundary("oort-outer"), km));
+}
