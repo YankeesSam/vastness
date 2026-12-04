@@ -2,11 +2,11 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: ready
-active_task_id: T-160
-active_task: "T-160 the Sun image on the Sun's sphere, not a camera-facing disc (fix D-031, VN-EXT-009)"
+status: running
+active_task_id: T-145
+active_task: "T-145 sunspots: HMI continuum images, a Sun view switch, SWPC regions and sunspot number (VN-EXT-033)"
 next_skill: vastness-execute
-session: 50
+session: 51
 updated: 2026-12-04T19:30:00-05:00
 branch: main
 last_commit: d58c6cb

@@ -60,6 +60,25 @@ test("VN-EXT-009: up close, the Sun wears the nearest SDO image and the panel na
   await expect(page.getByTestId("sun-image")).toContainText("2024-05-09");
 });
 
+test("VN-EXT-009: the image stays on the hemisphere it shows; from the far side the Sun is plain (T-160, D-031)", async ({
+  page,
+}) => {
+  const canvas = page.locator("canvas");
+  const face: number[] = [];
+  for (const az of [0, 90, 180, 270]) {
+    await page.goto(`./?t=${GANNON}&cam=10,1.2e7,${az},0&still=1&layers=bodies,spaceweather`);
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-sun-face", /^-?\d/, { timeout: 15_000 });
+    face.push(Number(await canvas.getAttribute("data-sun-face")));
+    await page.screenshot({ path: `test-results/sun-az${az}.png` });
+  }
+  // a disc that faces the camera would read 1 from every side
+  expect(Math.max(...face)).toBeGreaterThan(0.6);
+  expect(Math.min(...face)).toBeLessThan(-0.6);
+  expect(Math.abs(face[0]! + face[2]!)).toBeLessThanOrEqual(0.2);
+  expect(Math.abs(face[1]! + face[3]!)).toBeLessThanOrEqual(0.2);
+});
+
 test("VN-EXT-009: from far away the image is not fetched", async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (r) => {
