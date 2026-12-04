@@ -21,8 +21,8 @@ do_not_read:
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
   - data/exoplanets.json, data/models.json, data/landings.json (generated or long)
 tests: "pass (vitest 877/877; typecheck, prettier clean; e2e not run: review only, no code changed; axe clean in light, contrast+large, phone light+large)"
-commit: pending
-push: pending
+commit: 1dff2b9
+push: ok
 notes:
   - T-148 is a review task: docs/ux/REVIEW.md (findings ranked, layout proposal), D-025..D-030, slices T-151..T-158 in Next. No code changed; screenshots not committed.
   - Top finding: Info starts 8,956 px down a 9,021 px side panel (315 object buttons, 160 of them exoplanet hosts), so a choice shows nothing about the object; T-151 (inspector) and T-153 (navigator) address it.
