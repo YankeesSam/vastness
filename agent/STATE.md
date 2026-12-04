@@ -3,13 +3,13 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-141
-active_task: "T-141 fix D-023: Earth satellites get the generic model near the camera"
+active_task_id: T-138
+active_task: "T-138 landing sites: data/landings.json, surface markers, info panel (VN-EXT-029)"
 next_skill: vastness-execute
-session: 45
-updated: 2026-12-04T10:30:00-05:00
+session: 46
+updated: 2026-12-04T13:30:00-05:00
 branch: main
-last_commit: 65dd84d
+last_commit: 9cc761c
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

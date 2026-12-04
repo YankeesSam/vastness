@@ -1,9 +1,8 @@
-# CONTEXT (session 46, T-141)
+# CONTEXT (session 47, T-138)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/scene/spacecraft/Model.tsx
-- src/scene/spacecraft/model.ts
-- src/scene/bodies/positions.ts
-- src/scene/satellites/satellites.ts
-- e2e/satellites.spec.ts
+- src/scene/bodies/orient.ts
+- src/app/info/InfoPanel.tsx
+- src/core/catalog/schema.ts
+- docs/DATA_SOURCES.md
