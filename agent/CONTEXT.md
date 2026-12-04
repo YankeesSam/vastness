@@ -1,10 +1,10 @@
-# CONTEXT (session 48, T-148)
+# CONTEXT (session 49, T-156)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/scale/ScaleControls.tsx
-- src/app/objects/ObjectList.tsx
+- docs/ux/REVIEW.md
 - src/app/shell/Shell.tsx
-- src/app/info/InfoPanel.tsx
+- src/app/shell/Shell.module.css
+- src/app/time/TimeBar.module.css
+- src/app/scale/ScaleBar.module.css
 - e2e/mobile.spec.ts
-- docs/TESTBED.md
