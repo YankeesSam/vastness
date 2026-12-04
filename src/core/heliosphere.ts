@@ -28,7 +28,7 @@ export const NOSE: readonly number[] = [
 ];
 
 /** One light-year, AU (Julian year x c). */
-const LY_AU = (365.25 * 86_400 * 299_792.458) / AU_KM;
+export const LY_AU = (365.25 * 86_400 * 299_792.458) / AU_KM;
 
 export interface Boundary {
   readonly id: string;

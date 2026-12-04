@@ -8,13 +8,46 @@ test("VN-SCL-006: the tour steps by keyboard and Escape puts the view back", asy
   await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 30_000 });
   await page.getByRole("button", { name: "How vast is it?" }).click();
   const tour = page.getByRole("dialog", { name: /how vast is it/i });
-  await expect(tour).toContainText("1 of 4");
+  await expect(tour).toContainText("1 of 8");
   const pulse = page.getByRole("region", { name: "Light pulse" });
   await expect(pulse.getByRole("button", { name: "Stop" })).toBeVisible();
   await expect(tour.getByRole("button", { name: "Next" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  await expect(tour).toContainText("2 of 4");
+  await expect(tour).toContainText("2 of 8");
   await page.keyboard.press("Escape");
   await expect(tour).toHaveCount(0);
   await expect(pulse.getByRole("button", { name: "Stop" })).toHaveCount(0);
+});
+
+// T-143 (VN-SCL-006, VN-EXT-026): on out past the heliopause and the Oort cloud to Proxima Centauri, with the
+// comparison worked out from the ephemeris, and Alpha Centauri last.
+test("VN-SCL-006: the walkthrough reaches Proxima and Alpha Centauri", async ({ page }) => {
+  test.slow(); // several far views in SwiftShader
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("./?t=2026-12-03T00:00:00Z&still=1");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 30_000 });
+  await page.getByRole("button", { name: "How vast is it?" }).click();
+  const tour = page.getByRole("dialog", { name: /how vast is it/i });
+  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+  await expect(tour).toContainText("Past the heliopause");
+  await expect(canvas).toHaveAttribute("data-heliosphere", "3", { timeout: 15_000 });
+  await page.keyboard.press("ArrowRight");
+  await expect(tour).toContainText("The Oort cloud");
+  await expect(canvas).toHaveAttribute("data-oort", /^\d+$/, { timeout: 15_000 });
+  await page.keyboard.press("ArrowRight");
+  await expect(tour).toContainText("The nearest star");
+  await expect(canvas).toHaveAttribute("data-follow", "9000001", { timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: "Proxima Centauri" })).toBeVisible();
+  await expect(tour).toContainText(/Voyager 1, moving out at 16\.9 km\/s, would need about 75,000 years/, {
+    timeout: 15_000,
+  });
+  await page.screenshot({ path: test.info().outputPath("tour-proxima.png") });
+  await page.keyboard.press("ArrowRight");
+  await expect(tour).toContainText("8 of 8");
+  await expect(canvas).toHaveAttribute("data-follow", "9000002", { timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: "Alpha Centauri A" })).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("tour-alpha.png") });
+  expect(errors).toEqual([]);
 });

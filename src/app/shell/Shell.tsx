@@ -33,8 +33,7 @@ import { testParams } from "../testparams";
 import styles from "./Shell.module.css";
 import { SelectionTimeline } from "../time/Timeline";
 import { TimeBar } from "../time/TimeBar";
-import { Tour } from "../tour/Tour";
-import { TOUR_STEPS } from "../tour/steps";
+import { HowVastTour } from "../tour/Tour";
 
 // VN-DOC-004: the user guide loads only when opened
 const UserGuide = lazy(() => import("../help/UserGuide"));
@@ -336,7 +335,7 @@ export function Shell() {
         <SelectionTimeline />
       </TimeBar>
 
-      {tourOpen && <Tour steps={TOUR_STEPS} store={viewStore} onClose={() => setTourOpen(false)} />}
+      {tourOpen && <HowVastTour store={viewStore} onClose={() => setTourOpen(false)} />}
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}

@@ -3,8 +3,8 @@ project: vastness
 milestone: M9
 phase: 9
 status: running
-active_task_id: T-134
-active_task: "T-134 Oort cloud as a population (batch: T-134, T-143, T-108)"
+active_task_id: T-143
+active_task: "T-143 How vast is it walkthrough to the nearest star (batch: T-134 done, T-143, T-108)"
 next_skill: vastness-execute
 session: 45
 updated: 2026-12-04T09:00:00-05:00

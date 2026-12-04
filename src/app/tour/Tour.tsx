@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { StoreApi } from "zustand/vanilla";
 import type { ViewState } from "../store/view";
+import type { Ephemeris } from "../../core/ephem/ephemeris";
+import { journeyFacts, type JourneyFacts } from "../../core/journey";
+import { loadEphemeris } from "../assets/loader";
+import { tourSteps } from "./steps";
 import { applyStep, restoreView, snapshotView, type TourStep } from "./tour";
 import styles from "./Tour.module.css";
 
@@ -28,7 +32,10 @@ export function Tour({
   const last = index === steps.length - 1;
   const step = steps[index]!;
 
-  useEffect(() => applyStep(store, step), [store, step]);
+  // by position, so steps rebuilt with new text (HowVastTour's facts arriving) do not move the view again
+  const stepsRef = useRef(steps);
+  stepsRef.current = steps;
+  useEffect(() => applyStep(store, stepsRef.current[index]!), [store, index]);
 
   const skip = () => {
     restoreView(store, snapshot);
@@ -94,4 +101,39 @@ export function Tour({
       </div>
     </div>
   );
+}
+
+/**
+ * T-143 (VN-SCL-006): the shipped walkthrough. The star steps' comparisons (Voyager 1 and Parker Solar Probe speeds)
+ * are worked out from the ephemeris when the tour opens; until then those steps leave them out.
+ */
+export function HowVastTour({
+  store,
+  onClose,
+  ephemeris,
+}: {
+  store: StoreApi<ViewState>;
+  onClose: () => void;
+  /** The ephemeris; defaults to the app's (tests pass their own). */
+  ephemeris?: Promise<Ephemeris>;
+}) {
+  const [facts, setFacts] = useState<JourneyFacts | null>(null);
+  const [steps, setSteps] = useState(() => tourSteps(null));
+  useEffect(() => {
+    let live = true;
+    const t = store.getState().t;
+    (ephemeris ?? loadEphemeris())
+      .then((eph) => journeyFacts(eph, t))
+      .then((f) => {
+        if (live) setFacts(f);
+      })
+      .catch((err: unknown) => console.error("tour:", err));
+    return () => {
+      live = false;
+    };
+  }, [store, ephemeris]);
+  useEffect(() => {
+    if (facts) setSteps(tourSteps(facts));
+  }, [facts]);
+  return <Tour steps={steps} store={store} onClose={onClose} />;
 }

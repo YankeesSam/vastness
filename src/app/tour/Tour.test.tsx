@@ -1,12 +1,16 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createEphemeris, type EphemerisManifest } from "../../core/ephem/ephemeris";
+import { withNeighbours } from "../../core/neighbours";
+import { parseUtc } from "../../core/time/scales";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createViewStore, type ViewState } from "../store/view";
 import { setCameraSource } from "../store/url-sync";
 import type { FragmentCamera } from "../../core/share/fragment";
 import type { StoreApi } from "zustand/vanilla";
 import { applyStep, restoreView, snapshotView, type TourStep } from "./tour";
-import { Tour } from "./Tour";
-import { TOUR_STEPS } from "./steps";
+import { HowVastTour, Tour } from "./Tour";
+import { TOUR_STEPS, tourSteps } from "./steps";
 
 // VN-SCL-006: the "How vast is it?" overlay engine. Steps drive the camera, time and layers; the tour is skippable
 // (Skip or Escape puts the view back as it was) and keyboard-operable (Tab to its buttons; arrow keys and Page
@@ -170,5 +174,58 @@ describe("tour steps", () => {
     expect(TOUR_STEPS.length).toBeGreaterThan(1);
     expect(new Set(TOUR_STEPS.map((s) => s.id)).size).toBe(TOUR_STEPS.length);
     for (const s of TOUR_STEPS) expect(s.title.length * s.body.length).toBeGreaterThan(0);
+  });
+});
+
+describe("walkthrough to the nearest star (T-143)", () => {
+  const FACTS = { proximaLy: 4.2465, alphaLy: 4.3949, voyagerKmS: 16.92, parkerKmS: 190.77, parkerAt: 7.88e8 };
+  const byId = (id: string, steps = tourSteps(FACTS)) => steps.find((s) => s.id === id)!;
+
+  it("VN-SCL-006: after Voyager's signal the tour goes past the heliopause and the Oort cloud to Proxima and Alpha Centauri", () => {
+    const ids = tourSteps(null).map((s) => s.id);
+    const v = ids.indexOf("voyager-signal");
+    expect(ids.slice(v + 1)).toEqual(["heliopause", "oort-cloud", "proxima", "alpha-centauri"]);
+    expect(byId("heliopause").layers?.heliosphere).toBe(true);
+    expect(byId("oort-cloud").body).toMatch(/2,000 AU to 100,000 AU \(1\.6 light-years\)/);
+    expect(byId("oort-cloud").body).toMatch(/model/);
+    // each step stands farther out than the one before
+    const far = (id: string) => byId(id).camera!.distanceKm;
+    expect(far("oort-cloud")).toBeGreaterThan(far("heliopause"));
+  });
+
+  it("VN-SCL-006, VN-EXT-026: Proxima is the camera target and the selection; distances in light-years from SIMBAD", () => {
+    const p = byId("proxima");
+    expect(p.camera!.target).toBe(9_000_001);
+    expect(p.select).toBe(9_000_001);
+    expect(p.body).toContain("4.25 light-years away: its light takes 4.25 years");
+    expect(byId("alpha-centauri").body).toContain("4.39 light-years away");
+    expect(byId("alpha-centauri").camera!.target).toBe(9_000_002);
+  });
+
+  it("VN-SCL-006: Voyager 1 and Parker Solar Probe compared from their worked-out speeds; left out until known", () => {
+    const p = byId("proxima").body;
+    expect(p).toContain("Voyager 1, moving out at 16.9 km/s, would need about 75,000 years");
+    expect(p).toContain("191 km/s");
+    expect(p).toContain("about 6,700 years");
+    const before = byId("proxima", tourSteps(null)).body;
+    expect(before).not.toContain("Voyager");
+    expect(before).toContain("4.25 light-years");
+  });
+
+  it("VN-SCL-006: the shipped tour works out the comparison from the ephemeris without moving the view again", async () => {
+    const dir = "public/ephem/"; // F3, from the repository root (jsdom's import.meta.url is not a file URL)
+    const manifest = JSON.parse(readFileSync(`${dir}manifest.json`, "utf8")) as EphemerisManifest;
+    const eph = withNeighbours(createEphemeris(manifest, async (file) => readFileSync(dir + file)));
+    store.getState().setTime(parseUtc("2026-12-03T00:00:00Z"));
+    render(<HowVastTour store={store} onClose={() => {}} ephemeris={Promise.resolve(eph)} />);
+    const n = tourSteps(null).length;
+    const next = screen.getByRole("button", { name: "Next" });
+    for (let i = 0; i < n - 2; i++) fireEvent.click(next);
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.textContent).toContain("The nearest star");
+    expect(store.getState().selection).toBe(9_000_001);
+    store.getState().select(null); // the user looks elsewhere; new text must not select Proxima again
+    await waitFor(() => expect(dialog.textContent).toContain("about 75,000 years"), { timeout: 5000 });
+    expect(store.getState().selection).toBeNull();
   });
 });
