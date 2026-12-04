@@ -1,5 +1,5 @@
 // VN-GEN-008: preferences live in localStorage only, under one key: theme, text size, distance units, time zone
-// display, the sky settings and whether the welcome card was dismissed (VN-UI-006). Nothing identifying, no cookies. Only values that differ from the defaults are
+// display, the sky settings, whether the welcome card was dismissed (VN-UI-006) and the open object groups (T-153). Nothing identifying, no cookies. Only values that differ from the defaults are
 // stored; Reset removes the key. Storage that throws or holds junk gives the defaults, field by field.
 // VN-UI-003: the settings the interface offers read and write them through the prefs store.
 
@@ -8,6 +8,7 @@ import { QUALITY_SETTINGS, resolveTier, type DeviceInfo, type QualitySetting } f
 import type { DistanceUnit } from "../../core/readouts";
 import { DEFAULT_SKY, type SkySettings, type ViewState } from "../store/view";
 import type { Zone } from "../time/zone";
+import { GROUPS, type Group } from "../objects/search";
 
 export const PREFS_KEY = "vastness.prefs";
 
@@ -28,6 +29,8 @@ export interface Prefs {
   quality: QualitySetting;
   /** VN-UI-006: the first-launch welcome card was dismissed. */
   welcomed: boolean;
+  /** T-153 (VN-CAT-003): the object groups shown open, in GROUPS order. */
+  openGroups: readonly Group[];
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -38,7 +41,15 @@ export const DEFAULT_PREFS: Prefs = {
   sky: DEFAULT_SKY,
   quality: "auto",
   welcomed: false,
+  openGroups: ["Sun and planets"],
 };
+
+/** The groups in GROUPS order, each once; anything else dropped. */
+export function groupsFrom(raw: unknown): Group[] {
+  return Array.isArray(raw) ? GROUPS.filter((g) => raw.includes(g)) : [...DEFAULT_PREFS.openGroups];
+}
+const sameGroups = (a: readonly Group[], b: readonly Group[]): boolean =>
+  a.length === b.length && a.every((g, i) => g === b[i]);
 
 const THEMES: readonly Theme[] = ["dark", "light", "contrast"];
 const UNITS: readonly DistanceUnit[] = ["km", "au", "mi"];
@@ -71,6 +82,7 @@ export function loadPrefs(): Prefs {
       sky: skyFrom(p?.sky),
       quality: QUALITY_SETTINGS.find((q) => q === p?.quality) ?? DEFAULT_PREFS.quality,
       welcomed: p?.welcomed === true,
+      openGroups: groupsFrom(p?.openGroups),
     };
   } catch {
     return { ...DEFAULT_PREFS };
@@ -87,6 +99,8 @@ export function savePrefs(prefs: Prefs): void {
     if (prefs.zone !== DEFAULT_PREFS.zone) diff.zone = prefs.zone;
     if (prefs.quality !== DEFAULT_PREFS.quality) diff.quality = prefs.quality;
     if (prefs.welcomed !== DEFAULT_PREFS.welcomed) diff.welcomed = prefs.welcomed;
+    const open = groupsFrom(prefs.openGroups);
+    if (!sameGroups(open, DEFAULT_PREFS.openGroups)) diff.openGroups = open;
     const sky: Partial<SkySettings> = {};
     for (const k of SKY_KEYS) if (prefs.sky[k] !== DEFAULT_SKY[k]) sky[k] = prefs.sky[k];
     if (Object.keys(sky).length > 0) diff.sky = sky;

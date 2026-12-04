@@ -73,7 +73,7 @@ test.describe("Named neighbour stars and Gaia BH1", () => {
     await page.goto(`${at("1e14")}`);
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("sirius");
     await expect(page.getByRole("region", { name: "Neighbour stars" }).getByRole("button")).toHaveText(["Sirius"]);
     await search.press("Enter");

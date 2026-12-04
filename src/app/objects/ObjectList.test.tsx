@@ -1,18 +1,32 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CATALOG } from "../catalog";
+import { CATALOG, CATALOG_BY_ID } from "../catalog";
+import { EXO_HOSTS } from "../../core/exoplanets";
 import { ObjectList, ObjectSearch } from "./ObjectList";
-import { firstMatch, fold, matchRank, searchObjects } from "./search";
+import { byParent, firstMatch, fold, matchRank, searchObjects, searchResults, type Group } from "./search";
 
 const ORDER = [10, 199, 299, 399, 301, 499, 599, 699, 799, 899];
 
-function Harness({ onChoose }: { onChoose(id: number): void }) {
+function Harness({ onChoose, onOpen }: { onChoose(id: number): void; onOpen?(g: Group[]): void }) {
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState<Group[]>(["Sun and planets"]);
   return (
     <>
       <ObjectSearch objects={CATALOG.objects} order={ORDER} query={q} onQuery={setQ} onChoose={onChoose} />
-      <ObjectList objects={CATALOG.objects} order={ORDER} query={q} selection={null} onChoose={onChoose} />
+      <ObjectList
+        objects={CATALOG.objects}
+        order={ORDER}
+        query={q}
+        selection={null}
+        onChoose={onChoose}
+        all={CATALOG_BY_ID}
+        openGroups={open}
+        onOpenGroups={(g) => {
+          setOpen(g);
+          onOpen?.(g);
+        }}
+      />
     </>
   );
 }
@@ -80,7 +94,7 @@ describe("object search", () => {
 describe("ObjectList", () => {
   it("VN-CAT-003: type-ahead filters the grouped list as you type", () => {
     render(<Harness onChoose={() => {}} />);
-    const box = screen.getByRole("searchbox", { name: "Search objects" });
+    const box = screen.getByRole("combobox", { name: "Search objects" });
     fireEvent.change(box, { target: { value: "vo" } });
     expect(screen.queryByRole("region", { name: "Sun and planets" })).toBeNull();
     const craft = screen.getByRole("region", { name: "Spacecraft" });
@@ -90,13 +104,13 @@ describe("ObjectList", () => {
         .map((b) => b.textContent),
     ).toEqual(["Voyager 1", "Voyager 2"]);
     fireEvent.change(box, { target: { value: "nothing like it" } });
-    expect(screen.getByText(/No object matches/)).toBeTruthy();
+    expect(screen.getAllByText(/No object matches/).length).toBeGreaterThan(0);
   });
 
   it("VN-CAT-003: Enter selects the best match and flies to it; Escape clears the query", () => {
     const onChoose = vi.fn();
     render(<Harness onChoose={onChoose} />);
-    const box = screen.getByRole("searchbox", { name: "Search objects" }) as HTMLInputElement;
+    const box = screen.getByRole("combobox", { name: "Search objects" }) as HTMLInputElement;
     fireEvent.change(box, { target: { value: "parker" } });
     fireEvent.keyDown(box, { key: "Enter" });
     expect(onChoose).toHaveBeenCalledWith(-96);
@@ -105,7 +119,83 @@ describe("ObjectList", () => {
     expect(onChoose).toHaveBeenLastCalledWith(699);
     fireEvent.keyDown(box, { key: "Escape" });
     expect(box.value).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: /^Spacecraft \d+$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Europa Clipper" }));
     expect(onChoose).toHaveBeenLastCalledWith(-159);
+  });
+
+  it("T-153 VN-CAT-003: groups are disclosures with counts; Sun and planets open, the rest closed until opened", () => {
+    const onOpen = vi.fn();
+    render(<Harness onChoose={() => {}} onOpen={onOpen} />);
+    const planets = screen.getByRole("button", { name: /^Sun and planets \d+$/ });
+    expect(planets.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("region", { name: "Sun and planets" })).toBeTruthy();
+    const moons = screen.getByRole("button", { name: /^Moons \d+$/ });
+    expect(moons.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByRole("region", { name: "Moons" })).toBeNull();
+    const nMoons = CATALOG.objects.filter((o) => o.type === "moon").length;
+    expect(moons.textContent).toContain(String(nMoons));
+    fireEvent.click(moons);
+    expect(onOpen).toHaveBeenLastCalledWith(["Sun and planets", "Moons"]);
+    // moons under their planet
+    const region = screen.getByRole("region", { name: "Moons" });
+    const heads = within(region)
+      .getAllByRole("heading")
+      .map((h) => h.textContent);
+    expect(heads.slice(0, 3)).toEqual(["Earth", "Mars", "Jupiter"]);
+    // a query shows every matching group open
+    fireEvent.change(screen.getByRole("combobox", { name: "Search objects" }), { target: { value: "voy" } });
+    expect(screen.getByRole("region", { name: "Spacecraft" })).toBeTruthy();
+  });
+
+  it("T-153 VN-CAT-003: landing sites under their body; exoplanet hosts nearest first", () => {
+    const sites = searchObjects(CATALOG.objects, "", ORDER).find((g) => g.group === "Landing sites")!.objects;
+    const subs = byParent(sites, CATALOG_BY_ID, [10, 199, 299, 399, 301, 499]);
+    expect(subs.map((s) => s.name)).toContain("Moon");
+    expect(subs.map((s) => s.name)).toContain("Mars");
+    for (const s of subs) for (const o of s.objects) expect(o.parent).toBe(s.parent);
+    const hosts = searchObjects(CATALOG.objects, "", ORDER).find((g) => g.group === "Exoplanet hosts")!.objects;
+    const plx = new Map(EXO_HOSTS.map((h) => [h.id, h.plxMas]));
+    const d = hosts.map((o) => 1000 / plx.get(o.id)!);
+    expect(d).toEqual([...d].sort((a, b) => a - b));
+  });
+
+  it("T-153 VN-ACC-001, VN-ACC-002: the search is a combobox: Arrow keys move through the listbox, Enter picks", () => {
+    const onChoose = vi.fn();
+    render(<Harness onChoose={onChoose} />);
+    const box = screen.getByRole("combobox", { name: "Search objects" });
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.change(box, { target: { value: "ju" } });
+    expect(box.getAttribute("aria-expanded")).toBe("true");
+    const list = screen.getByRole("listbox", { name: "Search results" });
+    expect(
+      within(list)
+        .getAllByRole("option")
+        .map((o) => o.firstChild?.textContent),
+    ).toEqual(searchResults(CATALOG.objects, "ju", ORDER).map((r) => r.object.name));
+    expect(screen.getByRole("status").textContent).toBe("3 matches");
+    expect(box.getAttribute("aria-activedescendant")).toBeNull();
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    const active = document.getElementById(box.getAttribute("aria-activedescendant")!)!;
+    expect(active.getAttribute("aria-selected")).toBe("true");
+    expect(active.firstChild?.textContent).toBe("JUICE");
+    fireEvent.keyDown(box, { key: "ArrowUp" });
+    fireEvent.keyDown(box, { key: "ArrowUp" }); // wraps to the last
+    expect(document.getElementById(box.getAttribute("aria-activedescendant")!)!.firstChild?.textContent).toBe("Juno");
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(onChoose).toHaveBeenLastCalledWith(-61);
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    // Escape closes an open listbox first, then clears the query
+    fireEvent.change(box, { target: { value: "mars" } });
+    fireEvent.keyDown(box, { key: "Escape" });
+    expect(box.getAttribute("aria-expanded")).toBe("false");
+    expect((box as HTMLInputElement).value).toBe("mars");
+    fireEvent.keyDown(box, { key: "Escape" });
+    expect((box as HTMLInputElement).value).toBe("");
+    // a click on an option chooses it
+    fireEvent.change(box, { target: { value: "webb" } });
+    fireEvent.click(screen.getByRole("option", { name: /James Webb/ }));
+    expect(onChoose).toHaveBeenLastCalledWith(-170);
   });
 });

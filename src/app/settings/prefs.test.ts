@@ -42,6 +42,19 @@ describe("preferences", () => {
     expect(loadPrefs()).toEqual({ ...DEFAULT_PREFS, units: "au", sky: { ...DEFAULT_SKY, glowSize: 2 } });
   });
 
+  it("T-153 VN-CAT-003: the open object groups are remembered, in list order; unknown names are dropped", () => {
+    expect(DEFAULT_PREFS.openGroups).toEqual(["Sun and planets"]);
+    savePrefs({ ...DEFAULT_PREFS, openGroups: ["Moons", "Sun and planets"] });
+    expect(stored()).toEqual({ openGroups: ["Sun and planets", "Moons"] });
+    expect(loadPrefs().openGroups).toEqual(["Sun and planets", "Moons"]);
+    savePrefs({ ...DEFAULT_PREFS, openGroups: [] });
+    expect(loadPrefs().openGroups).toEqual([]);
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ openGroups: ["Spacecraft", "Nope", 3] }));
+    expect(loadPrefs().openGroups).toEqual(["Spacecraft"]);
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ openGroups: "Moons" }));
+    expect(loadPrefs().openGroups).toEqual(["Sun and planets"]);
+  });
+
   it("VN-GEN-008: Reset removes every stored preference", () => {
     savePrefs({ ...DEFAULT_PREFS, theme: "contrast", largeText: true });
     expect(resetPrefs()).toEqual(DEFAULT_PREFS);

@@ -22,6 +22,7 @@ test.describe("time control", () => {
     await bar.getByRole("button", { name: "Reverse", exact: true }).click();
     await expect(bar).toContainText("−1 h/s");
 
+    await page.getByRole("button", { name: /^Spacecraft \d+$/ }).click(); // T-153: closed at first
     await page.getByRole("button", { name: "Voyager 2", exact: true }).click();
     await bar.getByRole("button", { name: "Pause", exact: true }).click();
     await bar.getByRole("button", { name: /Uranus flyby, 1986-01-24/ }).click();

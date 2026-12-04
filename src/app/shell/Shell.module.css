@@ -229,3 +229,21 @@
     gap: 0.4rem 1rem;
   }
 }
+
+/* T-153 (VN-ACC-001): skip links, off screen until focused */
+.skip a {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-pop);
+  transform: translateY(-200%);
+}
+
+.skip a:focus {
+  transform: none;
+}

@@ -34,6 +34,7 @@ for (const { id, name } of CASES) {
 
     await page.goto(`./?t=${formatUtc(s.t, 6)}&still=1`);
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await page.getByRole("button", { name: /^Spacecraft \d+$/ }).click(); // T-153: closed at first
     await page.getByRole("button", { name, exact: true }).click();
     const info = page.getByRole("region", { name: "Info" });
     await expect(page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name })).toBeVisible();

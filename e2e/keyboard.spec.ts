@@ -11,7 +11,7 @@ test.describe("keyboard", () => {
   test("VN-ACC-001: search, fly, follow, release, play/pause and help without a mouse", async ({ page }) => {
     const canvas = page.locator("canvas");
     await page.keyboard.press("/");
-    await expect(page.getByRole("searchbox", { name: "Search objects" })).toBeFocused();
+    await expect(page.getByRole("combobox", { name: "Search objects" })).toBeFocused();
     await page.keyboard.type("Mars");
     await page.keyboard.press("Enter");
     await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 6000 });
@@ -20,7 +20,7 @@ test.describe("keyboard", () => {
     await expect(region).toHaveText("Arrived at Mars, following it.", { timeout: 3000 });
     await expect(page.getByRole("img", { name: /following Mars/ })).toHaveCount(1);
 
-    await page.getByRole("searchbox", { name: "Search objects" }).blur();
+    await page.getByRole("combobox", { name: "Search objects" }).blur();
     await page.keyboard.press("Escape");
     await expect(canvas).toHaveAttribute("data-follow", "");
     await page.keyboard.press("f");
@@ -92,8 +92,48 @@ test.describe("keyboard", () => {
   test("VN-CAT-003 (D-028): searching brings the matches into view in a scrolled side panel", async ({ page }) => {
     const panel = page.locator("#side-panel");
     await panel.evaluate((el) => (el.scrollTop = el.scrollHeight));
-    await page.getByRole("searchbox", { name: "Search objects" }).fill("mars");
+    await page.getByRole("combobox", { name: "Search objects" }).fill("mars");
     const first = page.locator("#object-list").getByRole("button", { name: "Mars", exact: true });
     await expect(first).toBeInViewport();
+  });
+
+  test("T-153 VN-ACC-001, VN-ACC-002: the search combobox by keyboard, and skip links", async ({ page }) => {
+    const canvas = page.locator("canvas");
+    await page.keyboard.press("/");
+    const box = page.getByRole("combobox", { name: "Search objects" });
+    await page.keyboard.type("sat");
+    await expect(box).toHaveAttribute("aria-expanded", "true");
+    const list = page.getByRole("listbox", { name: "Search results" });
+    await expect(list).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /match/ })).toHaveText(/^\d+ match(es)?$/);
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    const id = await box.getAttribute("aria-activedescendant");
+    const second = list.getByRole("option").nth(1);
+    await expect(second).toHaveAttribute("id", id!);
+    await expect(second).toHaveAttribute("aria-selected", "true");
+    const name = (await second.locator("span").first().textContent())!;
+    await page.keyboard.press("Enter");
+    await expect(list).toBeHidden();
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1");
+  });
+
+  test("T-153 VN-ACC-001: skip links are the first Tab stops and move focus to the view and the time bar", async ({
+    page,
+  }) => {
+    await page.keyboard.press("Tab");
+    const skipView = page.getByRole("link", { name: "Skip to the view" });
+    await expect(skipView).toBeFocused();
+    await expect(skipView).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#view")).toBeFocused();
+    await page.reload();
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to the time bar" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("contentinfo", { name: "Time" })).toBeFocused();
   });
 });

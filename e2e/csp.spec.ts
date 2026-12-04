@@ -69,7 +69,7 @@ test.describe("content security policy", () => {
     await page.waitForLoadState("networkidle");
 
     // A spacecraft with a 3D model (loaded by the GLTF loader, textures as blobs).
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("Voyager 1");
     await search.press("Enter");
     await page.waitForLoadState("networkidle");

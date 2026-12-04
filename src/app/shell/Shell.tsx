@@ -2,7 +2,7 @@ import { lazy, type RefObject, Suspense, useEffect, useLayoutEffect, useRef, use
 import { useStore } from "zustand";
 import { PRESETS, presetCamera } from "../../core/camera/presets";
 import { DRAWN_BODIES } from "../../scene/bodies/positions";
-import { CATALOG } from "../catalog";
+import { CATALOG, CATALOG_BY_ID } from "../catalog";
 import { OBJECT_LIST_ID, OBJECT_SEARCH_ID, ObjectList, ObjectSearch } from "../objects/ObjectList";
 import { Announcements, DescribedView } from "../a11y/Announcements";
 import { HelpDialog } from "../keys/HelpDialog";
@@ -29,7 +29,7 @@ import { MenuButton } from "./MenuButton";
 import { Section } from "../ui/Section";
 import styles from "./Shell.module.css";
 import { SelectionTimeline } from "../time/Timeline";
-import { TimeBar } from "../time/TimeBar";
+import { TIME_BAR_ID, TimeBar } from "../time/TimeBar";
 import { HowVastTour } from "../tour/Tour";
 import { Welcome } from "../welcome/Welcome";
 
@@ -51,6 +51,17 @@ const FALLBACK_OBJECTS = [
 function chooseObject(id: number): void {
   viewStore.getState().select(id);
   viewStore.getState().setTarget(id);
+}
+
+/** T-153 (VN-ACC-001): the 3D view, a skip link's target. */
+const VIEW_ID = "view";
+
+/** A skip link moves focus to its target (tabindex -1) without changing the URL's hash, which the share link owns. */
+function skipTo(id: string) {
+  return (e: { preventDefault(): void }) => {
+    e.preventDefault();
+    document.getElementById(id)?.focus();
+  };
 }
 
 /** VN-PRF-005: the width under which panels become bottom sheets. */
@@ -189,8 +200,17 @@ export function Shell() {
 
   return (
     <div ref={shellRef} className={styles.shell}>
+      {/* T-153 (VN-ACC-001): skip links, shown when focused */}
+      <nav className={styles.skip} aria-label="Skip links">
+        <a href={`#${webgl2 ? VIEW_ID : OBJECT_LIST_ID}`} onClick={skipTo(webgl2 ? VIEW_ID : OBJECT_LIST_ID)}>
+          Skip to the view
+        </a>
+        <a href={`#${TIME_BAR_ID}`} onClick={skipTo(TIME_BAR_ID)}>
+          Skip to the time bar
+        </a>
+      </nav>
       {webgl2 ? (
-        <DescribedView className={styles.view}>
+        <DescribedView id={VIEW_ID} className={styles.view}>
           <SceneView />
         </DescribedView>
       ) : (
@@ -319,6 +339,9 @@ export function Shell() {
             query={query}
             selection={selection}
             onChoose={chooseObject}
+            all={CATALOG_BY_ID}
+            openGroups={prefs.openGroups}
+            onOpenGroups={(openGroups) => update({ ...prefs, openGroups })}
           />
         </Section>
       </aside>

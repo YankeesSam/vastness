@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import { buildInfo } from "../build-info";
 import { PREFS_KEY } from "../settings/prefs";
+import { GROUPS } from "../objects/search";
 import { viewStore } from "../store/view";
 import { parseUtc } from "../../core/time/scales";
 
@@ -29,11 +30,21 @@ function openLayers(tab: "Layers" | "Sky and quality" = "Layers"): HTMLElement {
 afterEach(() => cleanup());
 
 describe("app shell", () => {
+  it("T-153 VN-ACC-001: skip links move focus to the view and to the time bar", () => {
+    render(<App />);
+    const nav = screen.getByRole("navigation", { name: "Skip links" });
+    fireEvent.click(within(nav).getByRole("link", { name: "Skip to the view" }));
+    expect(document.activeElement).toBe(screen.getByRole("img", { name: /./ }).closest("[tabindex]"));
+    expect(document.activeElement?.id).toBe("view");
+    fireEvent.click(within(nav).getByRole("link", { name: "Skip to the time bar" }));
+    expect(document.activeElement).toBe(screen.getByRole("contentinfo", { name: /time/i }));
+  });
+
   it("VN-UI-001: full-window view, top bar, collapsible side panel and bottom time bar", () => {
     render(<App />);
     expect(screen.getByTestId("scene")).toBeTruthy();
     expect(screen.getByRole("banner")).toBeTruthy();
-    expect(screen.getByRole("searchbox", { name: /search/i })).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "Search objects" })).toBeTruthy();
     expect(screen.getByRole("contentinfo", { name: /time/i })).toBeTruthy();
     expect(screen.getByRole("combobox", { name: /scale/i })).toBeTruthy();
 
@@ -113,6 +124,7 @@ describe("app shell", () => {
   });
 
   it("VN-CAM-002: choosing an object in the list selects it and asks the camera to fly there", () => {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ welcomed: true, openGroups: [...GROUPS] }));
     render(<App />);
     const objects = screen.getByRole("region", { name: "Objects" });
     const group = (name: string) =>
@@ -204,7 +216,7 @@ describe("keyboard shortcuts", () => {
   it("VN-ACC-001: / focuses search, Space toggles play, N returns to now, F follows the selection", () => {
     render(<App />);
     press("/");
-    expect(document.activeElement).toBe(screen.getByRole("searchbox", { name: /search/i }));
+    expect(document.activeElement).toBe(screen.getByRole("combobox", { name: "Search objects" }));
     (document.activeElement as HTMLElement).blur();
 
     const paused = viewStore.getState().paused;
@@ -421,10 +433,10 @@ describe("search (T-156, D-028)", () => {
     Element.prototype.scrollIntoView = scroll;
     try {
       render(<App />);
-      fireEvent.change(screen.getByRole("searchbox", { name: /search/i }), { target: { value: "mars" } });
+      fireEvent.change(screen.getByRole("combobox", { name: "Search objects" }), { target: { value: "mars" } });
       expect(scroll).toHaveBeenCalledTimes(1);
       expect(scroll.mock.contexts[0]).toBe(document.getElementById("object-list"));
-      fireEvent.change(screen.getByRole("searchbox", { name: /search/i }), { target: { value: "mar" } });
+      fireEvent.change(screen.getByRole("combobox", { name: "Search objects" }), { target: { value: "mar" } });
       expect(scroll).toHaveBeenCalledTimes(2);
     } finally {
       Element.prototype.scrollIntoView = before;

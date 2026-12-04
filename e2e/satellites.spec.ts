@@ -16,7 +16,7 @@ test.describe("Earth satellites", () => {
     // Some are behind Earth or give way to higher-priority labels; geostationary ones are always in view here.
     await expect(canvas).toHaveAttribute("data-labels", /GOES-1[89]/);
     await expect(canvas).not.toHaveAttribute("data-illustrative", /International Space Station|GOES/);
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("iss");
     await expect(page.getByRole("region", { name: "Earth satellites" }).getByRole("button")).toHaveText([
       "International Space Station",
@@ -44,8 +44,8 @@ test.describe("Earth satellites", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-illustrative", /International Space Station/);
-    await page.getByRole("searchbox", { name: "Search objects" }).fill("hubble");
-    await page.getByRole("searchbox", { name: "Search objects" }).press("Enter");
+    await page.getByRole("combobox", { name: "Search objects" }).fill("hubble");
+    await page.getByRole("combobox", { name: "Search objects" }).press("Enter");
     await expect(page.getByTestId("no-position")).toContainText(
       "more than 14 days from Hubble Space Telescope's orbital elements (epoch 2026-11-26)",
     );
@@ -62,7 +62,7 @@ test.describe("Earth satellites", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-models", /International Space Station/, { timeout: 10_000 });
     await page.screenshot({ path: test.info().outputPath("iss-model.png") });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("iss");
     await search.press("Enter");
     await expect(page.locator("[data-size]")).toContainText("109 m");

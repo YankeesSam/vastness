@@ -10,7 +10,7 @@ test.describe("command light-time", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).not.toHaveAttribute("data-signal", /./);
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("voyager 1");
     await search.press("Enter");
     const region = page.getByRole("region", { name: "Command and reply" });

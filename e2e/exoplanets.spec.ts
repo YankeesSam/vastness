@@ -31,7 +31,7 @@ test.describe("Exoplanet hosts", () => {
     ).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("exohosts.png") });
 
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("51 peg");
     await expect(page.getByRole("region", { name: "Exoplanet hosts" }).getByRole("button")).toHaveText(["51 Peg"]);
     await search.press("Enter");

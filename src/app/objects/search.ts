@@ -1,5 +1,5 @@
 import type { CatalogObject } from "../../core/catalog/schema";
-import { isExoHostId } from "../../core/exoplanets";
+import { EXO_HOSTS, isExoHostId } from "../../core/exoplanets";
 
 // VN-CAT-003: the object list's groups and its type-ahead. Pure.
 
@@ -68,8 +68,12 @@ export interface GroupedResult {
 
 /**
  * The objects that match, grouped in GROUPS order. Within a group: by match rank, then the given order for the Sun,
- * planets and moons (from the Sun outwards) and by name for spacecraft. Empty groups are left out.
+ * planets and moons (from the Sun outwards), by name for spacecraft and nearest first for exoplanet hosts. Empty
+ * groups are left out.
  */
+/** T-153: exoplanet hosts nearest first (their parallax, largest first). */
+const HOST_RANK = new Map([...EXO_HOSTS].sort((a, b) => b.plxMas - a.plxMas).map((h, i) => [h.id, i]));
+
 export function searchObjects(
   objects: readonly CatalogObject[],
   query: string,
@@ -87,7 +91,9 @@ export function searchObjects(
           a.r - b.r ||
           (group === "Spacecraft"
             ? a.o.name.localeCompare(b.o.name)
-            : (pos.get(a.o.id) ?? 1e9) - (pos.get(b.o.id) ?? 1e9)),
+            : group === "Exoplanet hosts"
+              ? (HOST_RANK.get(a.o.id) ?? 1e9) - (HOST_RANK.get(b.o.id) ?? 1e9)
+              : (pos.get(a.o.id) ?? 1e9) - (pos.get(b.o.id) ?? 1e9)),
       )
       .map((x) => x.o);
     if (hits.length > 0) out.push({ group, objects: hits });
@@ -112,4 +118,49 @@ export function firstMatch(
     }
   }
   return best;
+}
+
+/** T-153 (VN-CAT-003): the combobox's options: every match, best rank first, then in group order. */
+export function searchResults(
+  objects: readonly CatalogObject[],
+  query: string,
+  order: readonly number[],
+): { object: CatalogObject; group: Group }[] {
+  return searchObjects(objects, query, order)
+    .flatMap((g) => g.objects.map((o) => ({ object: o, group: g.group, r: matchRank(o, query) })))
+    .sort((a, b) => a.r - b.r)
+    .map(({ object, group }) => ({ object, group }));
+}
+
+/** The groups whose entries are listed under the body they belong to (T-153). */
+export const BY_PARENT: ReadonlySet<Group> = new Set<Group>(["Moons", "Landing sites"]);
+
+export interface Subgroup {
+  /** Horizons ID of the body. */
+  parent: number;
+  /** Its name, or "Other" when the catalog does not have it. */
+  name: string;
+  objects: CatalogObject[];
+}
+
+/**
+ * T-153: moons under their planet, landing sites under their body. Bodies in the given order (from the Sun outwards),
+ * then by name; entries keep their order.
+ */
+export function byParent(
+  objects: readonly CatalogObject[],
+  all: ReadonlyMap<number, CatalogObject>,
+  order: readonly number[],
+): Subgroup[] {
+  const pos = new Map(order.map((id, i) => [id, i]));
+  const subs = new Map<number, Subgroup>();
+  for (const o of objects) {
+    const parent = o.parent ?? 0;
+    let s = subs.get(parent);
+    if (!s) subs.set(parent, (s = { parent, name: all.get(parent)?.name ?? "Other", objects: [] }));
+    s.objects.push(o);
+  }
+  return [...subs.values()].sort(
+    (a, b) => (pos.get(a.parent) ?? 1e9) - (pos.get(b.parent) ?? 1e9) || a.name.localeCompare(b.name),
+  );
 }

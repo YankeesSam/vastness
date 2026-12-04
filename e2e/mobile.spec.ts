@@ -37,7 +37,25 @@ async function open(page: Page) {
   const cdp = await page.context().newCDPSession(page);
   const box = (await canvas.boundingBox())!;
   // T-151 (D-025): the followed object sits in the centre of the area the bars leave free
-  const [sx, sy] = ((await canvas.getAttribute("data-view-shift")) ?? "0,0").split(",").map(Number);
+  // the shift follows the bars' measured size, which settles a few frames after the scene is ready: wait until it
+  // is the one the top bar and the time bar give (the side sheet is closed)
+  const expected = () =>
+    page.evaluate(() => {
+      const top = document.querySelector("header")!.getBoundingClientRect().bottom;
+      const bottom = innerHeight - document.querySelector("footer")!.getBoundingClientRect().top;
+      return `0,${-Math.round(-(top - bottom) / 2)}`;
+    });
+  let shift = "";
+  await expect
+    .poll(
+      async () => {
+        shift = (await canvas.getAttribute("data-view-shift")) ?? "0,0";
+        return shift === (await expected());
+      },
+      { timeout: 10_000 },
+    )
+    .toBe(true);
+  const [sx, sy] = shift.split(",").map(Number);
   return { canvas, cdp, centre: { x: box.x + box.width / 2 + sx!, y: box.y + box.height / 2 + sy! } };
 }
 

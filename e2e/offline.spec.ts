@@ -46,7 +46,7 @@ test.describe("offline", () => {
     await page.waitForFunction(() => navigator.serviceWorker?.controller !== null, null, { timeout: 20_000 });
 
     // View a spacecraft: its ephemeris chunk and model come through the controlled page, so they are cached.
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("webb");
     await search.press("Enter");
     await page.waitForTimeout(4500); // the fly-to settles (under 4 s, VN-CAM-002) and the fragment holds its end

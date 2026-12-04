@@ -31,7 +31,7 @@ test.describe("spacecraft", () => {
     await page.goto("./?t=2026-01-01T00:00:00Z");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("webb");
     await expect(page.getByRole("region", { name: "Spacecraft" }).getByRole("button")).toHaveText([
       "James Webb Space Telescope",
@@ -48,6 +48,8 @@ test.describe("spacecraft", () => {
     await expect(canvas).toHaveAttribute("data-spacecraft", "6"); // the Voyagers, the Pioneers, Galileo (T-085) and Cassini (T-113)
     // VN-CAT-007: of the satellites, only the ISS and Hubble were in orbit, both on illustrative orbits.
     await expect(canvas).toHaveAttribute("data-satellites", "2");
+    // T-153: the Spacecraft group is closed at first
+    await page.getByRole("button", { name: /^Spacecraft \d+$/ }).click();
     await page.getByRole("button", { name: "James Webb Space Telescope" }).click();
     await expect(page.getByTestId("no-position")).toHaveText(
       "James Webb Space Telescope has not launched yet at this time (launch 2021-12-25).",

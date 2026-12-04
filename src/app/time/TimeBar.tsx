@@ -24,6 +24,9 @@ export interface TimeBarProps {
   onZone?: (zone: Zone) => void;
 }
 
+/** T-153 (VN-ACC-001): the skip link's target. */
+export const TIME_BAR_ID = "time-bar";
+
 export function TimeBar({
   className,
   store = viewStore,
@@ -53,7 +56,7 @@ export function TimeBar({
 
   const index = rateIndex(rate);
   return (
-    <footer className={`${className ?? ""} ${styles.bar}`} aria-label="Time">
+    <footer id={TIME_BAR_ID} tabIndex={-1} className={`${className ?? ""} ${styles.bar}`} aria-label="Time">
       {children}
       <time dateTime={utc + "Z"} className={styles.label}>
         {label}

@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 // date, picked into the info panel with the published coordinates, their frame and source, and the status.
 
 async function choose(page: Page, query: string, name: string) {
-  const search = page.getByRole("searchbox", { name: "Search objects" });
+  const search = page.getByRole("combobox", { name: "Search objects" });
   await search.fill(query);
   await expect(page.getByRole("region", { name: "Landing sites" }).getByRole("button")).toContainText([name]);
   await search.press("Enter");

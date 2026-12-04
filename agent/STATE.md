@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: ready
+status: running
 active_task_id: T-153
 active_task: "T-153 navigator: grouped disclosures with counts, moons under planets, landing sites under bodies, search as a combobox with listbox, skip links (VN-CAT-003, VN-ACC-001, VN-ACC-002)"
 next_skill: vastness-execute
-session: 49
-updated: 2026-12-04T13:30:00-05:00
+session: 50
+updated: 2026-12-04T15:00:00-05:00
 branch: main
 last_commit: 512cf7c
 push: ok

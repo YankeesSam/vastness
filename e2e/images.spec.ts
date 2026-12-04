@@ -13,7 +13,7 @@ test("VN-EXT-021: Cassini's panel shows its images, each loaded and credited wit
   await page.goto("./?t=2010-01-01T00:00:00Z&still=1");
   await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
   expect(files).toEqual([]); // nothing until a spacecraft is chosen
-  const search = page.getByRole("searchbox", { name: "Search objects" });
+  const search = page.getByRole("combobox", { name: "Search objects" });
   await search.fill("cassini");
   await search.press("Enter");
   const fig = page.locator("[data-images]");

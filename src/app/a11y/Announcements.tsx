@@ -33,7 +33,16 @@ export function Announcements() {
 }
 
 /** Wraps the 3D canvas as an image whose name describes the view (date to the day, so it changes rarely). */
-export function DescribedView({ className, children }: { className?: string | undefined; children: ReactNode }) {
+export function DescribedView({
+  className,
+  id,
+  children,
+}: {
+  className?: string | undefined;
+  /** T-153 (VN-ACC-001): a skip link's target; focusable from script only. */
+  id?: string | undefined;
+  children: ReactNode;
+}) {
   const dateUtc = useView((s) => utcDate(s.t));
   const following = useView((s) => s.following);
   const selection = useView((s) => s.selection);
@@ -42,7 +51,7 @@ export function DescribedView({ className, children }: { className?: string | un
   const paused = useView((s) => s.paused);
   const label = describeView({ dateUtc, following, selection, scale, rate, paused }, nameOf);
   return (
-    <div className={className} role="img" aria-label={label}>
+    <div id={id} tabIndex={id ? -1 : undefined} className={className} role="img" aria-label={label}>
       {children}
     </div>
   );

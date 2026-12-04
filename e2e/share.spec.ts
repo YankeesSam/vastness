@@ -18,6 +18,7 @@ test.describe("share", () => {
     await picker.fill("2015-07-14T11:00:00");
     await picker.press("Enter");
     await bar.getByRole("button", { name: "Faster", exact: true }).click();
+    await page.getByRole("button", { name: /^Spacecraft \d+$/ }).click(); // T-153: closed at first
     await page.getByRole("button", { name: "New Horizons", exact: true }).click();
     await expect(canvas).toHaveAttribute("data-follow", "-98", { timeout: 10_000 });
     const distance = await canvas.getAttribute("data-camera-distance");

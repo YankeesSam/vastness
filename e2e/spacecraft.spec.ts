@@ -15,7 +15,7 @@ test.describe("spacecraft model", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-models", "");
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("webb");
     await search.press("Enter");
     await expect(canvas).toHaveAttribute("data-models", "James Webb Space Telescope", { timeout: 10_000 });
@@ -35,7 +35,7 @@ test.describe("spacecraft model", () => {
     await page.goto("./?t=2026-01-01T00:00:00Z");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("clipper");
     await search.press("Enter");
     await expect(canvas).toHaveAttribute("data-real-models", "Europa Clipper", { timeout: 20_000 });
@@ -61,7 +61,7 @@ test.describe("spacecraft model", () => {
     await page.goto("./?t=2026-01-01T00:00:00Z");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("voyager 1");
     await search.press("Enter");
     await expect(canvas).toHaveAttribute("data-real-models", "Voyager 1", { timeout: 20_000 });
@@ -85,7 +85,7 @@ test.describe("illustrative orbit", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-illustrative", /CAPSTONE/, { timeout: 10_000 });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("CAPSTONE");
     await search.press("Enter");
     await expect(page.getByTestId("no-position")).toContainText("illustrative orbit", { timeout: 10_000 });

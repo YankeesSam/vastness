@@ -16,7 +16,7 @@ test.describe("measured on board", () => {
     await page.goto("./?t=2012-08-25T12:00:00Z&still=1");
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     expect(files).toEqual([]); // nothing until a spacecraft with measurements is chosen
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("voyager 1");
     await search.press("Enter");
     const region = page.getByRole("region", { name: "Measured on board" });
@@ -37,7 +37,7 @@ test.describe("measured on board", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("./?t=1993-08-28T15:00:00Z&still=1");
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    const search = page.getByRole("searchbox", { name: "Search objects" });
+    const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("galileo");
     await search.press("Enter");
     const region = page.getByRole("region", { name: "Measured on board" });
