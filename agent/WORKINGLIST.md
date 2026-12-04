@@ -49,3 +49,5 @@ Answers to open items: `- [x] W-002 → OI-1 Apache-2.0, VN-GEN-007, T-010 kind:
 - [x] W-034 → D-023, T-141 kind:defect Also defect to more, earth satellites are all empty models (session 41 chat)
 - [x] W-035 → VN-CAT-008, T-142 kind:feature Ideally have real 3d models, if available and able to use (session 41 chat, for the Earth satellites)
 - [x] W-036 → VN-SCL-006, T-143 kind:feature Let's add also to the tour of how vast is it? A walkthrough of the closest star (session 41 chat)
+- [x] W-037 → VN-EXT-032, T-144 kind:feature neighbor stars should ideally be selectable and also have their own models (session 41 chat)
+- [x] W-038 → VN-EXT-033, T-145 kind:feature I think we also had a task to add sunspots data to sun to more accurately represent its look? (session 41 chat; there was none: the Sun shows SDO/AIA 171 EUV images, T-104)
