@@ -27,5 +27,6 @@ notes:
   - D-005: VN-CAM-006 now timed in the page (pointerdown to data-follow); 1.5 s bound unchanged.
   - D-008: scale-modes part-way check is a MutationObserver set before the switch; local Playwright workers 4 -> 2 (e2e ~5.3 min).
   - T-143's plan line names docs/content/tour.md, which does not exist: the tour texts live in src/app/tour/steps.ts.
+  - Nightly green at 0e5dce1 (v1.0.0-43-g0e5dce1-nightly). Web app served at http://192.168.1.166:8770/ (200) from 0e5dce1.
 open_defects_blocking: []
 optimizations_applied: []
