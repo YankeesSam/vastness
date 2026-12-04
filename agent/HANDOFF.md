@@ -24,6 +24,7 @@ tests: "pass (vitest 877/877; typecheck, prettier clean; e2e not run: review onl
 commit: 1dff2b9
 push: ok
 notes:
+  - Nightly green at f697caf (v1.0.0-58-gf697caf-nightly). Web app at http://192.168.1.166:8770/ (200).
   - T-148 is a review task: docs/ux/REVIEW.md (findings ranked, layout proposal), D-025..D-030, slices T-151..T-158 in Next. No code changed; screenshots not committed.
   - Top finding: Info starts 8,956 px down a 9,021 px side panel (315 object buttons, 160 of them exoplanet hosts), so a choice shows nothing about the object; T-151 (inspector) and T-153 (navigator) address it.
   - D-026 detail: e2e/mobile.spec checks document scrollWidth, which the fixed shell hides; measure the Now button's and the scale bar's rects instead.
