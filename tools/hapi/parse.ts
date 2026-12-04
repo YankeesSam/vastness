@@ -2,24 +2,54 @@
 // is asked for over its span in requests of a few years, its parameters in the dataset's own order (HAPI refuses
 // others); rows are UTC time then one column per parameter, the dataset's fill value marking a missing measurement.
 // Each series is the mean of the measurements in each bin (UTC, bin_hours long), to 3 significant figures.
+// T-115..T-117: each entry names its HAPI server (data/insitu.json `servers`: CDAWeb, NASA PDS PPI, CDPP AMDA);
+// HAPI 3 servers are asked with dataset/start/stop, HAPI 2 with id/time.min/time.max. Each parameter keeps its own
+// fill value; a vector parameter (size [3]) is read as its magnitude. An entry may add `more` datasets whose
+// parameters feed the same series (Galileo: cruise averages, then the Jupiter magnetospheric survey).
 
 import type { InsituEvent, InsituFile, InsituSeries } from "../../src/core/insitu/types.ts";
+
+export interface HapiServer {
+  url: string;
+  /** Major HAPI version: "2" or "3". */
+  hapi: string;
+  name: string;
+  credit: string;
+}
+
+export interface MoreDataset {
+  server?: string;
+  dataset: string;
+  start: string;
+  stop: string;
+  chunk_days?: number;
+  /** Series key to this dataset's parameter. */
+  params: Record<string, string>;
+}
 
 export interface InsituChoice {
   craft: number;
   file: string;
+  /** Key in `servers`; CDAWeb when absent. */
+  server?: string;
+  /** Overrides the server's credit line. */
+  credit?: string;
+  /** Request span; four years when absent. */
+  chunk_days?: number;
+  more?: MoreDataset[];
   dataset: string;
   /** UTC dates, stop exclusive. */
   start: string;
   stop: string;
   bin_hours: number;
   window_days: number;
-  series: Array<{ param: string; label: string; units: string; log: boolean }>;
+  /** drop_zero: a reading of exactly 0 is below the dataset's resolution, so missing (Pioneer densities, 0.1 cm⁻³). */
+  series: Array<{ param: string; label: string; units: string; log: boolean; drop_zero?: boolean }>;
   events: InsituEvent[];
 }
 
 export interface HapiInfo {
-  parameters: Array<{ name: string; fill?: string | null }>;
+  parameters: Array<{ name: string; fill?: string | null; size?: number[] }>;
 }
 
 /** The wanted parameters in the dataset's order. */
@@ -36,37 +66,69 @@ export interface HapiRow {
   v: number[];
 }
 
-export function parseHapiCsv(text: string, nParams: number, fill: number): HapiRow[] {
+/** The parameters' CSV column counts and fill values (NaN where none), in the given order. */
+export function columns(info: HapiInfo, params: readonly string[]): { widths: number[]; fills: number[] } {
+  const ps = params.map((n) => info.parameters.find((p) => p.name === n)!);
+  return {
+    widths: ps.map((p) => (p.size ?? [1]).reduce((a, b) => a * b, 1)),
+    fills: ps.map((p) => (p.fill === null || p.fill === undefined ? NaN : Number(p.fill))),
+  };
+}
+
+/** One value per parameter: a vector's magnitude, NaN where any component is missing. */
+export function parseHapiCsv(text: string, widths: readonly number[], fills: readonly number[]): HapiRow[] {
+  const want = 1 + widths.reduce((a, b) => a + b, 0);
+  // A HAPI CSV body ends with a newline; one cut off mid-row (PDS PPI stops long responses) is not data.
+  if (text !== "" && !text.endsWith("\n")) throw new Error(`HAPI response is cut off: ...${text.slice(-60)}`);
   const out: HapiRow[] = [];
   for (const line of text.split("\n")) {
     if (line.trim() === "") continue;
     const cells = line.split(",");
     const t = Date.parse(cells[0]!);
-    if (cells.length !== nParams + 1 || !Number.isFinite(t)) {
-      throw new Error(`HAPI response is not ${nParams}-parameter CSV: ${line.slice(0, 120)}`);
+    if (cells.length !== want || !Number.isFinite(t)) {
+      throw new Error(`HAPI response is not ${widths.length}-parameter CSV: ${line.slice(0, 120)}`);
     }
-    out.push({
-      t,
-      v: cells.slice(1).map((c) => {
-        const x = Number(c);
-        return !Number.isFinite(x) || x === fill || x <= -1e30 ? NaN : x;
-      }),
+    const v: number[] = [];
+    let c = 1;
+    widths.forEach((w, k) => {
+      let sq = 0;
+      for (let j = 0; j < w; j++) {
+        const x = cells[c + j]!.trim() === "" ? NaN : Number(cells[c + j]);
+        const missing = !Number.isFinite(x) || x === fills[k] || x <= -1e30;
+        sq = missing ? NaN : w === 1 ? x : sq + x * x;
+      }
+      v.push(w === 1 ? sq : Math.sqrt(sq));
+      c += w;
     });
+    out.push({ t, v });
   }
   return out;
 }
 
-/** Mean of column `col` per bin of `binHours` from `startMs`, n bins; null where a bin has no measurement. */
+/** Mean per bin of `binHours` from `startMs`, n bins, of column `col` (or of several [rows, col] sources together);
+ * null where a bin has no measurement. */
 export function binMeans(rows: readonly HapiRow[], startMs: number, binHours: number, n: number, col: number) {
+  return binMeansOf([[rows, col]], startMs, binHours, n);
+}
+
+export function binMeansOf(
+  sources: ReadonlyArray<readonly [readonly HapiRow[], number]>,
+  startMs: number,
+  binHours: number,
+  n: number,
+  dropZero = false,
+): Array<number | null> {
   const sum = new Float64Array(n);
   const count = new Uint32Array(n);
   const step = binHours * 3_600_000;
-  for (const r of rows) {
-    const i = Math.floor((r.t - startMs) / step);
-    const x = r.v[col]!;
-    if (i < 0 || i >= n || Number.isNaN(x)) continue;
-    sum[i] = sum[i]! + x;
-    count[i] = count[i]! + 1;
+  for (const [rows, col] of sources) {
+    for (const r of rows) {
+      const i = Math.floor((r.t - startMs) / step);
+      const x = r.v[col]!;
+      if (i < 0 || i >= n || Number.isNaN(x) || (dropZero && x === 0)) continue;
+      sum[i] = sum[i]! + x;
+      count[i] = count[i]! + 1;
+    }
   }
   return Array.from(sum, (s, i) => (count[i]! > 0 ? s / count[i]! : null));
 }
@@ -77,22 +139,46 @@ export function round3(x: number): number {
 
 const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
 
-/** [start, stop) split into requests of at most `years` years, as HAPI time strings. */
-export function chunks(start: string, stop: string, years: number): Array<[string, string]> {
+/** [start, stop) split into requests of at most `years` years (or `days` days), as HAPI time strings. */
+export function chunks(start: string, stop: string, years: number, days?: number): Array<[string, string]> {
   const out: Array<[string, string]> = [];
   let a = Date.parse(`${start}T00:00:00Z`);
   const end = Date.parse(`${stop}T00:00:00Z`);
   while (a < end) {
     const d = new Date(a);
-    const b = Math.min(end, Date.UTC(d.getUTCFullYear() + years, d.getUTCMonth(), d.getUTCDate()));
+    const next = days ? a + days * 86_400_000 : Date.UTC(d.getUTCFullYear() + years, d.getUTCMonth(), d.getUTCDate());
+    const b = Math.min(end, next);
     out.push([iso(a), iso(b)]);
     a = b;
   }
   return out;
 }
 
-export function hapiDataUrl(base: string, dataset: string, params: readonly string[], span: [string, string]): string {
-  return `${base}/data?id=${dataset}&time.min=${span[0]}&time.max=${span[1]}&parameters=${params.join(",")}&format=csv`;
+/** HAPI 3 asks with dataset/start/stop, HAPI 2 with id/time.min/time.max; parameter names are URL-encoded. */
+export function hapiDataUrl(
+  base: string,
+  dataset: string,
+  params: readonly string[],
+  span: [string, string],
+  hapi = "2",
+): string {
+  const p = params.map(encodeURIComponent).join(",");
+  if (hapi.startsWith("3")) {
+    return `${base}/data?dataset=${dataset}&start=${span[0]}&stop=${span[1]}&parameters=${p}&format=csv`;
+  }
+  return `${base}/data?id=${dataset}&time.min=${span[0]}&time.max=${span[1]}&parameters=${p}&format=csv`;
+}
+
+export function hapiInfoUrl(base: string, dataset: string, hapi = "2"): string {
+  return hapi.startsWith("3") ? `${base}/info?dataset=${dataset}` : `${base}/info?id=${dataset}`;
+}
+
+/** One dataset's responses: its /info and its CSV chunks, for the parameters it feeds. */
+export interface DatasetResponses {
+  info: HapiInfo;
+  csv: readonly string[];
+  /** Series key to parameter name. */
+  params: Record<string, string>;
 }
 
 export function buildInsitu(
@@ -100,32 +186,37 @@ export function buildInsitu(
   info: HapiInfo,
   csvChunks: readonly string[],
   meta: { retrieved: string; credit: string; source: string },
+  more: readonly DatasetResponses[] = [],
 ): InsituFile {
-  const params = orderedParams(
-    info,
-    c.series.map((s) => s.param),
-  );
-  const fills = params.map((p) => Number(info.parameters.find((q) => q.name === p)!.fill ?? NaN));
-  const fill = fills[0]!;
-  if (fills.some((f) => f !== fill && !(Number.isNaN(f) && Number.isNaN(fill)))) {
-    throw new Error(`${c.dataset}: parameters with different fill values`);
-  }
-  const rows = csvChunks.flatMap((text) => parseHapiCsv(text, params.length, fill));
+  const own: Record<string, string> = Object.fromEntries(c.series.map((s) => [s.param, s.param]));
+  const all: DatasetResponses[] = [{ info, csv: csvChunks, params: own }, ...more];
+  const parsed = all.map((d) => {
+    const params = orderedParams(d.info, Object.values(d.params));
+    const { widths, fills } = columns(d.info, params);
+    return { d, params, rows: d.csv.flatMap((text) => parseHapiCsv(text, widths, fills)) };
+  });
   const startMs = Date.parse(`${c.start}T00:00:00Z`);
+  const stopMs = Math.max(
+    Date.parse(`${c.stop}T00:00:00Z`),
+    ...(c.more ?? []).map((m) => Date.parse(`${m.stop}T00:00:00Z`)),
+  );
   const stepMs = c.bin_hours * 3_600_000;
-  const n = Math.ceil((Date.parse(`${c.stop}T00:00:00Z`) - startMs) / stepMs);
-  const series: InsituSeries[] = c.series.map((s) => ({
-    key: s.param,
-    label: s.label,
-    units: s.units,
-    log: s.log,
-    values: binMeans(rows, startMs, c.bin_hours, n, params.indexOf(s.param)).map((v) =>
-      v === null ? null : round3(v),
-    ),
-  }));
+  const n = Math.ceil((stopMs - startMs) / stepMs);
+  const series: InsituSeries[] = c.series.map((s) => {
+    const sources = parsed
+      .filter((p) => p.d.params[s.param] !== undefined)
+      .map((p) => [p.rows, p.params.indexOf(p.d.params[s.param]!)] as const);
+    return {
+      key: s.param,
+      label: s.label,
+      units: s.units,
+      log: s.log,
+      values: binMeansOf(sources, startMs, c.bin_hours, n, s.drop_zero).map((v) => (v === null ? null : round3(v))),
+    };
+  });
   return {
     craft: c.craft,
-    dataset: c.dataset,
+    dataset: [c.dataset, ...(c.more ?? []).map((m) => m.dataset)].join(", "),
     ...meta,
     start: iso(startMs),
     stepS: c.bin_hours * 3600,

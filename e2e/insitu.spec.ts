@@ -29,4 +29,23 @@ test.describe("measured on board", () => {
     expect(files).toEqual(["voyager-1.json"]);
     expect(errors).toEqual([]);
   });
+
+  test("VN-EXT-013: Galileo at asteroid Ida (T-117): field strength from NASA PDS PPI, credited to PDS PPI", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("./?t=1993-08-28T15:00:00Z&still=1");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("searchbox", { name: "Search objects" });
+    await search.fill("galileo");
+    await search.press("Enter");
+    const region = page.getByRole("region", { name: "Measured on board" });
+    await expect(region).toContainText(/Magnetic field strength \(log scale\): [\d.]+ nT, 6-hour mean from 1993-08-28/);
+    await expect(region.getByRole("img")).toHaveCount(1);
+    await expect(region).toContainText("NASA Planetary Data System, Planetary Plasma Interactions node");
+    await expect(region).toContainText("1993-08-28: Asteroid Ida flyby");
+    await expect(region).toContainText("dataset urn:nasa:pds:galileo-mag-prejup-calibrated:data-cruise-avg-rtn,");
+    expect(errors).toEqual([]);
+  });
 });

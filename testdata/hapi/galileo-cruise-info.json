@@ -1,0 +1,35 @@
+{
+ "HAPI": "3.1",
+ "status": {
+  "code": 1200,
+  "message": "OK"
+ },
+ "startDate": "1989-12-31T00:14:12.369Z",
+ "stopDate": "1989-12-31T00:14:12.369Z",
+ "citation": "https://doi.org/10.17189/9ea2-jp68",
+ "contact": "Kivelson, M.G.; Khurana, K.K.; Russell, C.T.; Walker, R.J.; Joy, S.P.; Green, J.",
+ "parameters": [
+  {
+   "name": "TIME",
+   "length": 24,
+   "description": "Spacecraft event time at which the spacecraft sampled the magnetometer instrument memory in order to generate the packetized data. Time is given in PDS format: yyyy-mm-ddThh:mm:ss.sssZ. The individual elements of the time field can be read using the format (i4,4(1x,i2),1x,f6.3) yr, mon, day, hr, min, sec.",
+   "units": null,
+   "type": "string",
+   "fill": null
+  },
+  {
+   "name": "BR",
+   "description": "Magnetic field radial component in RTN coordinates <nT>.",
+   "units": "nT",
+   "type": "double",
+   "fill": null
+  },
+  {
+   "name": "BMAG",
+   "description": "|B| Magnitude of B <nT>.",
+   "units": "nT",
+   "type": "double",
+   "fill": null
+  }
+ ]
+}

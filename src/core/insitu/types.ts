@@ -1,5 +1,6 @@
-// T-109 (VN-EXT-013): public/insitu/<file>.json, in-situ measurements from NASA CDAWeb's HAPI service, binned at
-// build time (tools/hapi; the choices are in data/insitu.json). The app never asks CDAWeb itself (ADR-0005).
+// T-109 (VN-EXT-013): public/insitu/<file>.json, in-situ measurements from HAPI services (NASA CDAWeb; from T-117
+// also NASA PDS PPI and CDPP AMDA), binned at build time (tools/hapi; the choices are in data/insitu.json). The app
+// never asks those servers itself (ADR-0005).
 
 export interface InsituSeries {
   /** The HAPI parameter name. */
@@ -20,6 +21,7 @@ export interface InsituEvent {
 
 export interface InsituFile {
   craft: number;
+  /** The HAPI dataset, or several joined by ", " when more than one feeds the series. */
   dataset: string;
   credit: string;
   source: string;

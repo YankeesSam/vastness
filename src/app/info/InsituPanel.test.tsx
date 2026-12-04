@@ -36,8 +36,9 @@ const file: InsituFile = {
 afterEach(cleanup);
 
 describe("in-situ panel", () => {
-  it("VN-EXT-013: Voyager 1, Voyager 2 and Parker Solar Probe have measurements", () => {
-    expect([...INSITU_CRAFT.keys()].sort((a, b) => a - b)).toEqual([-96, -32, -31]);
+  it("VN-EXT-013: Voyager 1 and 2, Parker, Pioneer 10 and 11, Cassini, New Horizons and Galileo have measurements", () => {
+    // T-115 Pioneer -23 -24, T-116 Cassini -82 and New Horizons -98, T-117 Galileo -77 (PDS PPI)
+    expect([...INSITU_CRAFT.keys()].sort((a, b) => a - b)).toEqual([-98, -96, -82, -77, -32, -31, -24, -23]);
   });
 
   it("VN-EXT-013: each series plotted around the time shown, with its value then and the events in view", () => {

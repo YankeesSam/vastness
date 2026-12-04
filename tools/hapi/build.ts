@@ -1,54 +1,105 @@
-// T-109 (VN-EXT-013): fetches the in-situ datasets data/insitu.json chooses from NASA CDAWeb's HAPI service and
+// T-109 (VN-EXT-013): fetches the in-situ datasets data/insitu.json chooses from HAPI servers (NASA CDAWeb; from
+// T-117 also NASA PDS PPI and CDPP AMDA) and
 // writes binned means to public/insitu/<file>.json:
 //   node --experimental-strip-types --no-warnings tools/hapi/build.ts [--offline] [--refresh] [--only <file>]
-// Per dataset one /info request and one /data request per four years, through the polite client, cached in
+// Per dataset one /info request and one /data request per four years (or per chunk_days), through the polite client, cached in
 // .cache/hapi (a rebuild from the cache is byte-identical). The app never asks CDAWeb itself (ADR-0005).
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { recordsJson } from "../net/json.ts";
 import { PoliteClient } from "../net/polite.ts";
-import { buildInsitu, chunks, hapiDataUrl, orderedParams, type HapiInfo, type InsituChoice } from "./parse.ts";
+import {
+  buildInsitu,
+  chunks,
+  hapiDataUrl,
+  hapiInfoUrl,
+  orderedParams,
+  type DatasetResponses,
+  type HapiInfo,
+  type HapiServer,
+  type InsituChoice,
+} from "./parse.ts";
 
 const YEARS_PER_REQUEST = 4;
 
 async function main(): Promise<void> {
   const path = (p: string): string => fileURLToPath(new URL(`../../${p}`, import.meta.url));
   const config = JSON.parse(readFileSync(path("data/insitu.json"), "utf8")) as {
-    source: string;
-    credit: string;
+    servers: Record<string, HapiServer>;
     spacecraft: InsituChoice[];
   };
   const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
-  const client = new PoliteClient({
-    cacheDir: path(".cache/hapi"),
-    name: "CDAWeb HAPI",
-    offline: process.argv.includes("--offline"),
-    refresh: process.argv.includes("--refresh"),
-    budget: 80,
-    timeoutMs: 120_000,
-  });
+  // One polite client per server: one request in flight to each, 1 s apart.
+  const clients = new Map<string, PoliteClient>();
+  const client = (key: string): PoliteClient => {
+    let c = clients.get(key);
+    if (!c) {
+      c = new PoliteClient({
+        cacheDir: path(".cache/hapi"),
+        name: config.servers[key]!.name,
+        offline: process.argv.includes("--offline"),
+        refresh: process.argv.includes("--refresh"),
+        budget: 200,
+        timeoutMs: 180_000,
+      });
+      clients.set(key, c);
+    }
+    return c;
+  };
   mkdirSync(path("public/insitu"), { recursive: true });
-  for (const c of config.spacecraft) {
-    if (only && c.file !== only) continue;
-    const info = await client.get(`${config.source}/info?id=${c.dataset}`);
+
+  async function fetchDataset(
+    serverKey: string,
+    d: { dataset: string; start: string; stop: string; chunk_days?: number },
+    wanted: string[],
+  ): Promise<{ info: HapiInfo; csv: string[]; retrieved: string }> {
+    const server = config.servers[serverKey];
+    if (!server) throw new Error(`data/insitu.json: no server ${serverKey}`);
+    const info = await client(serverKey).get(hapiInfoUrl(server.url, d.dataset, server.hapi));
     const parsed = JSON.parse(info.body) as HapiInfo;
-    const params = orderedParams(
-      parsed,
-      c.series.map((s) => s.param),
-    );
-    const bodies: string[] = [];
+    const params = orderedParams(parsed, wanted);
+    const csv: string[] = [];
     let retrieved = info.retrieved;
-    for (const span of chunks(c.start, c.stop, YEARS_PER_REQUEST)) {
-      const r = await client.get(hapiDataUrl(config.source, c.dataset, params, span));
-      bodies.push(r.body);
+    for (const span of chunks(d.start, d.stop, YEARS_PER_REQUEST, d.chunk_days)) {
+      const r = await client(serverKey).get(hapiDataUrl(server.url, d.dataset, params, span, server.hapi));
+      csv.push(r.body);
       if (r.retrieved > retrieved) retrieved = r.retrieved;
     }
-    const file = buildInsitu(c, parsed, bodies, {
-      retrieved: retrieved.slice(0, 10),
-      credit: config.credit,
-      source: `${config.source}/data?id=${c.dataset}`,
-    });
+    return { info: parsed, csv, retrieved };
+  }
+
+  for (const c of config.spacecraft) {
+    if (only && c.file !== only) continue;
+    const key = c.server ?? "cdaweb";
+    const main = await fetchDataset(
+      key,
+      c,
+      c.series.map((s) => s.param),
+    );
+    let retrieved = main.retrieved;
+    const more: DatasetResponses[] = [];
+    const credits = [c.credit ?? config.servers[key]!.credit];
+    for (const m of c.more ?? []) {
+      const mk = m.server ?? key;
+      const r = await fetchDataset(mk, m, Object.values(m.params));
+      more.push({ info: r.info, csv: r.csv, params: m.params });
+      if (r.retrieved > retrieved) retrieved = r.retrieved;
+      const credit = config.servers[mk]!.credit;
+      if (!credits.includes(credit)) credits.push(credit);
+    }
+    const server = config.servers[key]!;
+    const file = buildInsitu(
+      c,
+      main.info,
+      main.csv,
+      {
+        retrieved: retrieved.slice(0, 10),
+        credit: credits.join("; "),
+        source: `${server.url}/data?${server.hapi.startsWith("3") ? "dataset" : "id"}=${c.dataset}`,
+      },
+      more,
+    );
     const out = recordsJson(file as unknown as Record<string, unknown>);
     writeFileSync(path(`public/insitu/${c.file}.json`), out);
     const have = file.series.map((s) => `${s.key} ${s.values.filter((v) => v !== null).length}`).join(", ");

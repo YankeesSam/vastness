@@ -4,6 +4,7 @@ Open then closed. Do not delete rows.
 
 ## Open
 
+- [ ] D-020 sev:low type:test task:unplanned src:session-40  `npm test` reports 1 unhandled error, `[vitest-worker]: Timeout calling "onTaskUpdate"`, while every test passes (760/760); it also happens at HEAD 60e7886 without this session's changes; tests/nightly-build.test.ts runs about 73 s in one worker, the likely cause (the RPC times out while that worker is busy); the run still exits non-zero
 - [ ] D-019 sev:low type:data task:unplanned src:session-34  GIBS day 2025-11-12 (Kp 8.67 storm, public/earth/gibs/20251112.jpg, 229 KB) has VIIRS SNPP data over only the western half of the globe; the base map fills the rest; fix: in tools/gibs fall back to VIIRS_NOAA20_CorrectedReflectance_TrueColor when the SNPP day is mostly no data (measure the black fraction, not just bytes)
 - [ ] D-014 sev:low type:test task:unplanned src:session-31  vitest src/core/ephem/elements.test.ts VN-EPH-005 (element segment allocates nothing in steady state) failed once in a full `npm test` run (session 31, no ephemeris change); 3 of 3 alone and the full rerun pass (698/698); same GC-under-load cause as D-012; apply D-012's best-of-three fix to this check
 - [ ] D-001 sev:low type:env task:unplanned src:test  npm audit: vitest 3.2.7 (matched to Escapement per ADR-0001) pulls tinypool <=2.1.1 with two critical advisories (GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr); dev-only, nothing ships; fix is vitest 5 (breaking), best done with Escapement

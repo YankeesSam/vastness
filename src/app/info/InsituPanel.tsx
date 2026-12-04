@@ -7,8 +7,8 @@ import { loadInsitu } from "../assets/insitu";
 import { useView } from "../store/view";
 import styles from "./InfoPanel.module.css";
 
-// T-109 (VN-EXT-013): "Measured on board": for Voyager 1 and 2 and Parker Solar Probe, each measurement (CDAWeb
-// HAPI, binned at build time) plotted around the time shown as a small single-hue line with a mark at now, the
+// T-109 (VN-EXT-013): "Measured on board": for Voyager 1 and 2 and Parker Solar Probe (from T-115..T-117 also
+// Pioneer 10 and 11, Cassini, New Horizons and Galileo), each measurement (HAPI, binned at build time) plotted around the time shown as a small single-hue line with a mark at now, the
 // value at now (or under the pointer) written out, and the events in view listed. Gaps stay gaps.
 
 /** Spacecraft with an in-situ file, and its name in public/insitu. */
@@ -135,7 +135,7 @@ export function InsituPanel({ craft, file }: { craft: number; file?: InsituFile 
         </ul>
       )}
       <p className={styles.note}>
-        {f.credit}, dataset {f.dataset}, fetched {f.retrieved}.
+        {f.credit}, {f.dataset.includes(", ") ? "datasets" : "dataset"} {f.dataset}, fetched {f.retrieved}.
       </p>
     </section>
   );

@@ -1,6 +1,24 @@
 {
-  "source": "https://cdaweb.gsfc.nasa.gov/hapi",
-  "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data",
+  "servers": {
+    "amda": {
+      "url": "https://amda.irap.omp.eu/service/hapi",
+      "hapi": "2",
+      "name": "CDPP AMDA HAPI",
+      "credit": "Data from CDPP AMDA (IRAP, CNES)"
+    },
+    "cdaweb": {
+      "url": "https://cdaweb.gsfc.nasa.gov/hapi",
+      "hapi": "2",
+      "name": "CDAWeb HAPI",
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC)"
+    },
+    "pds-ppi": {
+      "url": "https://pds-ppi.igpp.ucla.edu/hapi",
+      "hapi": "3",
+      "name": "PDS PPI HAPI",
+      "credit": "NASA Planetary Data System, Planetary Plasma Interactions node (UCLA)"
+    }
+  },
   "spacecraft": [
     {
       "craft": -31,
@@ -11,20 +29,42 @@
       "bin_hours": 24,
       "window_days": 1095,
       "series": [
-        { "param": "ABS_B", "label": "Magnetic field strength", "units": "nT", "log": false },
+        {
+          "param": "ABS_B",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": false
+        },
         {
           "param": "protonFlux1_LECP",
           "label": "Low-energy protons, 0.57 to 1.78 MeV (LECP)",
           "units": "per cm² s sr MeV",
           "log": true
         },
-        { "param": "V", "label": "Solar wind speed", "units": "km/s", "log": false },
-        { "param": "protonDensity", "label": "Proton density", "units": "per cm³", "log": true }
+        {
+          "param": "V",
+          "label": "Solar wind speed",
+          "units": "km/s",
+          "log": false
+        },
+        {
+          "param": "protonDensity",
+          "label": "Proton density",
+          "units": "per cm³",
+          "log": true
+        }
       ],
       "events": [
-        { "date": "2004-12-16", "text": "Termination shock: the solar wind slows below the speed of sound" },
-        { "date": "2012-08-25", "text": "Heliopause: Voyager 1 enters interstellar space" }
-      ]
+        {
+          "date": "2004-12-16",
+          "text": "Termination shock: the solar wind slows below the speed of sound"
+        },
+        {
+          "date": "2012-08-25",
+          "text": "Heliopause: Voyager 1 enters interstellar space"
+        }
+      ],
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data"
     },
     {
       "craft": -32,
@@ -35,20 +75,42 @@
       "bin_hours": 24,
       "window_days": 1095,
       "series": [
-        { "param": "ABS_B", "label": "Magnetic field strength", "units": "nT", "log": false },
+        {
+          "param": "ABS_B",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": false
+        },
         {
           "param": "protonFlux1_LECP",
           "label": "Low-energy protons, 0.52 to 1.45 MeV (LECP)",
           "units": "per cm² s sr MeV",
           "log": true
         },
-        { "param": "V", "label": "Solar wind speed", "units": "km/s", "log": false },
-        { "param": "protonDensity", "label": "Proton density", "units": "per cm³", "log": true }
+        {
+          "param": "V",
+          "label": "Solar wind speed",
+          "units": "km/s",
+          "log": false
+        },
+        {
+          "param": "protonDensity",
+          "label": "Proton density",
+          "units": "per cm³",
+          "log": true
+        }
       ],
       "events": [
-        { "date": "2007-08-30", "text": "Termination shock: the solar wind slows below the speed of sound" },
-        { "date": "2018-11-05", "text": "Heliopause: Voyager 2 enters interstellar space" }
-      ]
+        {
+          "date": "2007-08-30",
+          "text": "Termination shock: the solar wind slows below the speed of sound"
+        },
+        {
+          "date": "2018-11-05",
+          "text": "Heliopause: Voyager 2 enters interstellar space"
+        }
+      ],
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data"
     },
     {
       "craft": -96,
@@ -59,11 +121,221 @@
       "bin_hours": 6,
       "window_days": 30,
       "series": [
-        { "param": "B", "label": "Magnetic field strength", "units": "nT", "log": true },
-        { "param": "ProtonSpeed", "label": "Solar wind speed", "units": "km/s", "log": false },
-        { "param": "protonDensity", "label": "Proton density", "units": "per cm³", "log": true }
+        {
+          "param": "B",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        },
+        {
+          "param": "ProtonSpeed",
+          "label": "Solar wind speed",
+          "units": "km/s",
+          "log": false
+        },
+        {
+          "param": "protonDensity",
+          "label": "Proton density",
+          "units": "per cm³",
+          "log": true
+        }
       ],
-      "events": [{ "date": "2024-12-24", "text": "Closest approach: 6.1 million km from the Sun's surface" }]
+      "events": [
+        {
+          "date": "2024-12-24",
+          "text": "Closest approach: 6.1 million km from the Sun's surface"
+        }
+      ],
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data"
+    },
+    {
+      "craft": -23,
+      "file": "pioneer-10",
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data",
+      "dataset": "PIONEER10_COHO1HR_MERGED_MAG_PLASMA",
+      "start": "1972-03-03",
+      "stop": "1995-09-08",
+      "bin_hours": 24,
+      "window_days": 365,
+      "series": [
+        {
+          "param": "B",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        },
+        {
+          "param": "protonFlux1_CRT",
+          "label": "Protons, 3.45 to 5.15 MeV (CRT)",
+          "units": "per cm² s sr MeV",
+          "log": true
+        },
+        {
+          "param": "flowSpeed",
+          "label": "Solar wind speed",
+          "units": "km/s",
+          "log": false
+        },
+        {
+          "param": "protonDensity",
+          "label": "Proton density",
+          "units": "per cm³",
+          "log": true,
+          "drop_zero": true
+        }
+      ],
+      "events": [
+        {
+          "date": "1973-12-04",
+          "text": "Jupiter flyby: 130,000 km above the cloud tops, through the radiation belts"
+        }
+      ]
+    },
+    {
+      "craft": -24,
+      "file": "pioneer-11",
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), COHOWeb merged hourly data",
+      "dataset": "PIONEER11_COHO1HR_MERGED_MAG_PLASMA",
+      "start": "1973-04-06",
+      "stop": "1995-01-01",
+      "bin_hours": 24,
+      "window_days": 365,
+      "series": [
+        {
+          "param": "B",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        },
+        {
+          "param": "protonFlux1_CRT",
+          "label": "Protons, 3.45 to 5.15 MeV (CRT)",
+          "units": "per cm² s sr MeV",
+          "log": true
+        },
+        {
+          "param": "flowSpeed",
+          "label": "Solar wind speed",
+          "units": "km/s",
+          "log": false
+        },
+        {
+          "param": "protonDensity",
+          "label": "Proton density",
+          "units": "per cm³",
+          "log": true,
+          "drop_zero": true
+        }
+      ],
+      "events": [
+        {
+          "date": "1974-12-03",
+          "text": "Jupiter flyby: 43,000 km above the cloud tops"
+        },
+        {
+          "date": "1979-09-01",
+          "text": "Saturn flyby: the first spacecraft at Saturn"
+        }
+      ]
+    },
+    {
+      "craft": -82,
+      "file": "cassini",
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), Cassini MAG (M. Dougherty, Imperial College London)",
+      "dataset": "CASSINI_MAG_1MIN_MAGNETIC_FIELD",
+      "start": "2000-01-20",
+      "stop": "2004-06-27",
+      "chunk_days": 90,
+      "bin_hours": 1,
+      "window_days": 30,
+      "series": [
+        {
+          "param": "B_mag",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-12-30",
+          "text": "Jupiter flyby: closest approach, 9.7 million km"
+        }
+      ]
+    },
+    {
+      "craft": -98,
+      "file": "new-horizons",
+      "credit": "In-situ measurements from NASA CDAWeb (Space Physics Data Facility, NASA GSFC), New Horizons PEPSSI (R. McNutt, Johns Hopkins APL)",
+      "dataset": "NEW-HORIZONS_PEPSSI_COSMIC-RAY-CORRECTED-COUNT-RATE-CRCPS",
+      "start": "2012-01-28",
+      "stop": "2025-07-31",
+      "bin_hours": 24,
+      "window_days": 365,
+      "series": [
+        {
+          "param": "R01SSUM",
+          "label": "Energetic particles, 19 to 193 keV, all sectors (PEPSSI R1, cosmic-ray corrected)",
+          "units": "counts/s",
+          "log": true
+        }
+      ],
+      "events": [
+        {
+          "date": "2015-07-14",
+          "text": "Pluto flyby"
+        },
+        {
+          "date": "2019-01-01",
+          "text": "Arrokoth flyby: the most distant world yet visited"
+        }
+      ]
+    },
+    {
+      "craft": -77,
+      "file": "galileo",
+      "server": "pds-ppi",
+      "credit": "NASA Planetary Data System, Planetary Plasma Interactions node (UCLA): Galileo MAG, Kivelson et al., doi:10.17189/9ea2-jp68",
+      "dataset": "urn:nasa:pds:galileo-mag-prejup-calibrated:data-cruise-avg-rtn",
+      "start": "1989-12-31",
+      "stop": "1995-12-07",
+      "bin_hours": 6,
+      "window_days": 30,
+      "series": [
+        {
+          "param": "BMAG",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        }
+      ],
+      "events": [
+        {
+          "date": "1990-02-10",
+          "text": "Venus flyby"
+        },
+        {
+          "date": "1990-12-08",
+          "text": "First Earth flyby"
+        },
+        {
+          "date": "1991-10-29",
+          "text": "Asteroid Gaspra flyby"
+        },
+        {
+          "date": "1992-12-08",
+          "text": "Second Earth flyby"
+        },
+        {
+          "date": "1993-08-28",
+          "text": "Asteroid Ida flyby"
+        },
+        {
+          "date": "1995-12-07",
+          "text": "Arrives at Jupiter; its probe enters the atmosphere (the cruise data end here)"
+        }
+      ],
+      "chunk_days": 2200
     }
   ]
 }
