@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: ready
+status: running
 active_task_id: T-156
 active_task: "T-156 UX fixes that survive the redesign: ⋮ menu keyboard model (D-027), search scrolls results into view (D-028) (VN-ACC-001, VN-CAT-003)"
 next_skill: vastness-execute
-session: 48
-updated: 2026-12-04T11:45:00-05:00
+session: 49
+updated: 2026-12-04T12:00:00-05:00
 branch: main
 last_commit: 1dff2b9
 push: ok

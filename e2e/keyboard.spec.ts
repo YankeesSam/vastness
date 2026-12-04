@@ -62,4 +62,38 @@ test.describe("keyboard", () => {
     }
     expect([...seen].sort()).toEqual(["side", "time", "top"]);
   });
+
+  test("VN-ACC-001 (D-027): the ⋮ menu by keyboard; Escape closes it and keeps the follow", async ({ page }) => {
+    const canvas = page.locator("canvas");
+    await page.keyboard.press("/");
+    await page.keyboard.type("Mars");
+    await page.keyboard.press("Enter");
+    await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 6000 });
+    const menuButton = page.getByRole("button", { name: "Menu" });
+    await menuButton.focus();
+    await page.keyboard.press("Enter");
+    const menu = page.getByRole("menu", { name: "Menu" });
+    const items = menu.locator("[role^=menuitem]");
+    await expect(items.first()).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(items.nth(1)).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(items.last()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(menuButton).toBeFocused();
+    await expect(canvas).toHaveAttribute("data-follow", "499");
+    await menuButton.click();
+    await expect(menu).toBeVisible();
+    await canvas.click({ position: { x: 600, y: 400 } });
+    await expect(menu).toBeHidden();
+  });
+
+  test("VN-CAT-003 (D-028): searching brings the matches into view in a scrolled side panel", async ({ page }) => {
+    const panel = page.locator("#side-panel");
+    await panel.evaluate((el) => (el.scrollTop = el.scrollHeight));
+    await page.getByRole("searchbox", { name: "Search objects" }).fill("mars");
+    const first = page.locator("#object-list").getByRole("button", { name: "Mars", exact: true });
+    await expect(first).toBeInViewport();
+  });
 });

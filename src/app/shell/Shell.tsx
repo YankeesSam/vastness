@@ -1,10 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useStore } from "zustand";
 import { PRESETS, presetCamera } from "../../core/camera/presets";
 import { TRAIL_RANGES_DAYS, TRAIL_WHOLE } from "../../core/trails/sample";
 import { DRAWN_BODIES } from "../../scene/bodies/positions";
 import { CATALOG } from "../catalog";
-import { OBJECT_SEARCH_ID, ObjectList, ObjectSearch } from "../objects/ObjectList";
+import { OBJECT_LIST_ID, OBJECT_SEARCH_ID, ObjectList, ObjectSearch } from "../objects/ObjectList";
 import { Announcements, DescribedView } from "../a11y/Announcements";
 import { HelpDialog } from "../keys/HelpDialog";
 import { useShortcuts } from "../keys/useShortcuts";
@@ -30,6 +30,7 @@ import { bindQualityPrefs, bindSkyPrefs, createPrefsStore, type Prefs } from "..
 import { StatsOverlay } from "../stats/StatsOverlay";
 import { useView, viewStore } from "../store/view";
 import { testParams } from "../testparams";
+import { MenuButton } from "./MenuButton";
 import styles from "./Shell.module.css";
 import { SelectionTimeline } from "../time/Timeline";
 import { TimeBar } from "../time/TimeBar";
@@ -96,8 +97,6 @@ export function Shell() {
   // VN-PRF-005: on a narrow screen the panel is a bottom sheet, closed at first so the view shows
   const [panelOpen, setPanelOpen] = useState(() => !narrow());
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLButtonElement>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -132,11 +131,10 @@ export function Shell() {
   }, [prefs.largeText]);
 
   const update = (next: Prefs) => prefsStore.getState().update(next);
-  const choose = (action: () => void) => () => {
-    setMenuOpen(false);
-    menuRef.current?.focus(); // the item goes away with the menu; a dialog it opens returns focus here
-    action();
-  };
+  // VN-CAT-003 (D-028): each query change brings the matching objects into view in the side panel
+  useEffect(() => {
+    if (query !== "") document.getElementById(OBJECT_LIST_ID)?.scrollIntoView?.({ block: "start" });
+  }, [query]);
 
   return (
     <div className={styles.shell}>
@@ -179,24 +177,14 @@ export function Shell() {
           </button>
         )}
         <Share />
-        <div className={styles.menuWrap}>
-          <button
-            ref={menuRef}
-            type="button"
-            aria-label="Menu"
-            aria-haspopup="menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            ⋮
-          </button>
-          {menuOpen && (
-            <ul className={styles.menu} role="menu">
+        <MenuButton label="Menu" icon="⋮" className={styles.menuWrap} menuClassName={styles.menu}>
+          {(api) => (
+            <>
               <li role="none">
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={choose(() => update({ ...prefs, theme: prefs.theme === "light" ? "dark" : "light" }))}
+                  onClick={api.choose(() => update({ ...prefs, theme: prefs.theme === "light" ? "dark" : "light" }))}
                 >
                   {prefs.theme === "light" ? "Dark theme" : "Light theme"}
                 </button>
@@ -206,7 +194,9 @@ export function Shell() {
                   type="button"
                   role="menuitemcheckbox"
                   aria-checked={prefs.theme === "contrast"}
-                  onClick={choose(() => update({ ...prefs, theme: prefs.theme === "contrast" ? "dark" : "contrast" }))}
+                  onClick={api.choose(() =>
+                    update({ ...prefs, theme: prefs.theme === "contrast" ? "dark" : "contrast" }),
+                  )}
                 >
                   High contrast
                 </button>
@@ -216,34 +206,34 @@ export function Shell() {
                   type="button"
                   role="menuitemcheckbox"
                   aria-checked={prefs.largeText}
-                  onClick={choose(() => update({ ...prefs, largeText: !prefs.largeText }))}
+                  onClick={api.choose(() => update({ ...prefs, largeText: !prefs.largeText }))}
                 >
                   Large text
                 </button>
               </li>
               <li role="none">
-                <button type="button" role="menuitem" onClick={choose(() => prefsStore.getState().reset())}>
+                <button type="button" role="menuitem" onClick={api.choose(() => prefsStore.getState().reset())}>
                   Reset preferences
                 </button>
               </li>
               <li role="none">
-                <button type="button" role="menuitem" onClick={choose(() => setGuideOpen(true))}>
+                <button type="button" role="menuitem" onClick={api.choose(() => setGuideOpen(true))}>
                   User guide
                 </button>
               </li>
               <li role="none">
-                <button type="button" role="menuitem" onClick={choose(() => setHelpOpen(true))}>
+                <button type="button" role="menuitem" onClick={api.choose(() => setHelpOpen(true))}>
                   Keyboard shortcuts
                 </button>
               </li>
               <li role="none">
-                <button type="button" role="menuitem" onClick={choose(() => setAboutOpen(true))}>
+                <button type="button" role="menuitem" onClick={api.choose(() => setAboutOpen(true))}>
                   About Vastness
                 </button>
               </li>
-            </ul>
+            </>
           )}
-        </div>
+        </MenuButton>
       </header>
 
       <aside id="side-panel" className={styles.side} aria-label="Side panel" hidden={!panelOpen}>

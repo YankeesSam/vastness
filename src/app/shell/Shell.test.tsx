@@ -225,6 +225,75 @@ describe("keyboard shortcuts", () => {
   });
 });
 
+describe("menu button (T-156, D-027)", () => {
+  const key = (key: string) =>
+    act(() => {
+      fireEvent.keyDown(document.activeElement ?? document.body, { key });
+    });
+
+  it("VN-ACC-001: opening the menu focuses its first item; arrows, Home and End move; Escape closes it and returns focus without releasing follow", () => {
+    render(<App />);
+    act(() => {
+      viewStore.getState().select(499);
+      viewStore.getState().setTarget(499);
+    });
+    const button = screen.getByRole("button", { name: /menu/i });
+    fireEvent.click(button);
+    const items = [...screen.getByRole("menu").querySelectorAll<HTMLElement>("[role^=menuitem]")];
+    expect(document.activeElement).toBe(items[0]);
+    key("ArrowDown");
+    expect(document.activeElement).toBe(items[1]);
+    key("ArrowUp");
+    key("ArrowUp"); // wraps to the last
+    expect(document.activeElement).toBe(items[items.length - 1]);
+    key("Home");
+    expect(document.activeElement).toBe(items[0]);
+    key("End");
+    expect(document.activeElement).toBe(items[items.length - 1]);
+    const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    act(() => {
+      document.activeElement!.dispatchEvent(escape);
+    });
+    expect(escape.defaultPrevented).toBe(true); // the camera's Controls leave a handled Escape alone
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(document.activeElement).toBe(button);
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("VN-ACC-001: ArrowDown on the closed button opens the menu; a click outside closes it", () => {
+    render(<App />);
+    const button = screen.getByRole("button", { name: /menu/i });
+    button.focus();
+    key("ArrowDown");
+    expect(screen.getByRole("menu")).toBeTruthy();
+    expect(document.activeElement).toBe(
+      [...screen.getByRole("menu").querySelectorAll<HTMLElement>("[role^=menuitem]")][0],
+    );
+    act(() => {
+      fireEvent.pointerDown(screen.getByTestId("scene"));
+    });
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+});
+
+describe("search (T-156, D-028)", () => {
+  it("VN-CAT-003: each query change scrolls the object list into view", () => {
+    const scroll = vi.fn();
+    const before = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scroll;
+    try {
+      render(<App />);
+      fireEvent.change(screen.getByRole("searchbox", { name: /search/i }), { target: { value: "mars" } });
+      expect(scroll).toHaveBeenCalledTimes(1);
+      expect(scroll.mock.contexts[0]).toBe(document.getElementById("object-list"));
+      fireEvent.change(screen.getByRole("searchbox", { name: /search/i }), { target: { value: "mar" } });
+      expect(scroll).toHaveBeenCalledTimes(2);
+    } finally {
+      Element.prototype.scrollIntoView = before;
+    }
+  });
+});
+
 describe("screen readers", () => {
   it("VN-ACC-002: a selection is announced in a polite live region; the view has a text alternative", async () => {
     render(<App />);

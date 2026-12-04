@@ -221,7 +221,7 @@ describe("user guide (T-082)", () => {
   });
 
   it("VN-DOC-004: the Help menu opens the guide, which the app loads from the same file", () => {
-    expect(shell).toMatch(/role="menuitem"[^>]*onClick=\{choose\(\(\) => setGuideOpen\(true\)\)\}>\s*User guide/);
+    expect(shell).toMatch(/role="menuitem"[^>]*onClick=\{api\.choose\(\(\) => setGuideOpen\(true\)\)\}>\s*User guide/);
     expect(read("src/app/help/UserGuide.tsx")).toContain('"../../../docs/USER_GUIDE.md?raw"');
   });
 });
