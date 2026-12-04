@@ -3,6 +3,7 @@
 // only) and CAPSTONE on 2026-12-01: those keep the generic model.
 
 import type { Axis, Target } from "./build.ts";
+import type { Part } from "./glb.ts";
 
 export interface ModelSource {
   /** Output name, public/models/<file>.glb. */
@@ -20,6 +21,10 @@ export interface ModelSource {
   secondary: { axis: Axis; target: Target };
   /** Materials of coplanar solar cells to draw as one sheet per side. */
   cells?: RegExp;
+  /** T-142: what the model is when it stands in for another (a sister spacecraft's model). */
+  note?: string;
+  /** T-142: source parts to leave out (stray objects away from the spacecraft). */
+  drop?: (p: Part) => boolean;
   /** Linear RGB in place of a source material's colour. */
   recolour?: Record<string, Axis>;
 }
@@ -46,6 +51,11 @@ const on = (axis: Axis, target: Target) => ({ axis, target });
 const X: Axis = [1, 0, 0];
 const Y: Axis = [0, 1, 0];
 const Z: Axis = [0, 0, 1];
+const minY = (p: Part): number => {
+  let m = Infinity;
+  for (let i = 1; i < p.position.length; i += 3) m = Math.min(m, p.position[i]!);
+  return m;
+};
 const minus = (a: Axis): Axis => a.map((x) => 0 - x) as Axis;
 const OSIRIS =
   "Origins, Spectral Interpretation, Resource Identification, and Security - Regolith Explorer (OSIRIS-REx)";
@@ -161,5 +171,70 @@ export const SOURCES: ModelSource[] = [
     size: "32 m across the solar arrays",
     primary: on(Z, "sun"),
     secondary: on(Y, "north"),
+  },
+  // T-142 (VN-CAT-008): Earth satellites. Nadir-pointing ones hold their Earth-facing side on Earth.
+  {
+    file: "iss",
+    ids: [-125544],
+    ...github("International Space Station (ISS) (B)/International Space Station (ISS) (B).glb"),
+    metres: 109 / 45.54,
+    size: "109 m end to end across the arrays (z); modules along y, nadir -x",
+    // seven 5 m discs floating 25 m beyond the modules in the source
+    drop: (p) => p.material === "bendedtruss_bli1.001" && minY(p) > 40,
+    primary: on(minus(X), "earth"),
+    secondary: on(Z, "north"),
+  },
+  {
+    file: "hubble",
+    ids: [-120580],
+    ...github("Hubble Space Telescope (A)/Hubble Space Telescope (A).glb"),
+    metres: 13.2 / 525.49,
+    size: "13.2 m long (y, aperture +y); solar array wings along x",
+    primary: on(Z, "sun"),
+    secondary: on(X, "north"),
+  },
+  {
+    file: "goes",
+    ids: [-151850, -160133],
+    ...github(
+      "Geostationary Operational Environmental Satellites/Geostationary Operational Environmental Satellites.glb",
+    ),
+    metres: 6.858 / 0.05912,
+    size: "solar array of five 4.5 ft (1.37 m) panels, 6.86 m long; body then 5.7 m (published 6.1 x 5.6 x 3.9 m)",
+    note: "the GOES-R series model (GOES-16 to 19 share the design)",
+    primary: on(Y, "earth"),
+    secondary: on(X, "north"),
+  },
+  {
+    file: "tdrs",
+    ids: [-142915],
+    ...github("Tracking and Data Relay Satellites (TDRS) (B)/Tracking and Data Relay Satellites (TDRS) (B).glb"),
+    metres: 1,
+    size: "21.1 m across the solar arrays (x, published 21 m); antennas on +y",
+    note: "the second-generation TDRS model (TDRS-H to J), the design TDRS-K to M were built to",
+    primary: on(Y, "earth"),
+    secondary: on(X, "north"),
+  },
+  {
+    file: "landsat",
+    ids: [-149260],
+    ...github("Landsat 8/Landsat 8.glb"),
+    metres: 1,
+    size: "solar panel 9.8 m",
+    note: "Landsat 8's model, standing in for Landsat 9 (the same design)",
+    primary: on(Y, "earth"),
+    secondary: on(Z, "north"),
+  },
+  {
+    file: "suomi-npp",
+    ids: [-143013],
+    ...github(
+      "Suomi National Polar-orbiting Partnership (Suomi NPP)/Suomi National Polar-orbiting Partnership (Suomi NPP).glb",
+    ),
+    metres: 1,
+    size: "10.4 m deployed (JPSS-1)",
+    note: "Suomi NPP's model, standing in for NOAA-20 (JPSS-1, built to the same design)",
+    primary: on(Y, "earth"),
+    secondary: on(Z, "north"),
   },
 ];

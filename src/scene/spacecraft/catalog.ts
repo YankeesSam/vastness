@@ -10,6 +10,8 @@ export interface CraftModel {
   /** Path below the app's base. */
   path: string;
   radiusKm: number;
+  /** T-142: what the model is when it stands in for another spacecraft. */
+  note?: string;
   primary: { axis: number[]; target: Target };
   secondary: { axis: number[]; target: Target };
 }
@@ -20,6 +22,7 @@ export const CRAFT_MODELS: ReadonlyMap<number, CraftModel> = new Map(
       key,
       path: `models/${e.file}`,
       radiusKm: e.radius_m / 1000,
+      ...("note" in e && typeof e.note === "string" ? { note: e.note } : {}),
       primary: e.primary as CraftModel["primary"],
       secondary: e.secondary as CraftModel["secondary"],
     };

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { markerShown, pixelRadius } from "../../core/labels/declutter";
 import { drawnRadiusKm, MODEL_ICON_RADIUS_PX, MODEL_RANGE_KM, modelShown } from "./model";
 import { SCENE_OBJECTS, SPACECRAFT_RADIUS_KM } from "../bodies/positions";
+import { CRAFT_MODELS } from "./catalog";
 
 const FOV = (50 * Math.PI) / 180;
 const H = 800;
@@ -40,10 +41,11 @@ describe("spacecraft model sizing", () => {
     expect(drawnRadiusKm(0.02, FOV, H)).toBe(SPACECRAFT_RADIUS_KM); // the fly-to framing distance
   });
 
-  it("VN-CAT-008: an Earth satellite's true radius is half its published size", () => {
-    const iss = SCENE_OBJECTS.find((o) => o.id === -125544)!;
-    expect(iss.kind).toBe("satellite");
-    expect(iss.radiusKm).toBeCloseTo(0.0545, 9);
-    expect(SCENE_OBJECTS.find((o) => o.id === -120580)!.radiusKm).toBeCloseTo(0.0066, 9);
+  it("VN-CAT-008: an Earth satellite without a model has half its published size as radius; with one, the model's", () => {
+    const at = (id: number) => SCENE_OBJECTS.find((o) => o.id === id)!;
+    expect(at(-148274).kind).toBe("satellite");
+    expect(at(-148274).radiusKm).toBeCloseTo(0.0278, 9); // Tiangong, 55.6 m
+    expect(at(-149155).radiusKm).toBeCloseTo(0.0055, 9); // Starlink v1.5, 11 m
+    expect(at(-125544).radiusKm).toBe(CRAFT_MODELS.get(-125544)!.radiusKm); // the ISS model
   });
 });

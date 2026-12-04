@@ -109,6 +109,116 @@
       "triangles": 13401,
       "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Galileo/Galileo.glb"
     },
+    "goes": {
+      "bytes": 798920,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "goes.glb",
+      "ids": [
+        -151850,
+        -160133
+      ],
+      "note": "the GOES-R series model (GOES-16 to 19 share the design)",
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Geostationary%20Operational%20Environmental%20Satellites",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 14.864,
+      "retrieved": "2026-12-04",
+      "secondary": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "79dac2ca4a03fa0947c8b5dbd7ba0e2819de1967b63318fbbbccd32553fc2982",
+      "size_m": [
+        15.595,
+        14.148,
+        12.918
+      ],
+      "source_sha256": "e2f690d3d59e101d6a75a8b0bdcbe1cf9f58a058d01eaceede8557460a6e9101",
+      "triangles": 29946,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Geostationary%20Operational%20Environmental%20Satellites/Geostationary%20Operational%20Environmental%20Satellites.glb"
+    },
+    "hubble": {
+      "bytes": 361312,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "hubble.glb",
+      "ids": [
+        -120580
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Hubble%20Space%20Telescope%20(A)",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "sun"
+      },
+      "radius_m": 8.69,
+      "retrieved": "2026-12-04",
+      "secondary": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "6875ec4c5e5f3917c3a3d91d154d7823e4ec00526d506d31d85a33bf7104dc73",
+      "size_m": [
+        11.511,
+        13.2,
+        12.592
+      ],
+      "source_sha256": "e5ba4de15c7d359ac8fa1ab7e286aff42dec09c0fadae3db99252587f39fa384",
+      "triangles": 7656,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Hubble%20Space%20Telescope%20(A)/Hubble%20Space%20Telescope%20(A).glb"
+    },
+    "iss": {
+      "bytes": 791388,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "iss.glb",
+      "ids": [
+        -125544
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/International%20Space%20Station%20(ISS)%20(B)",
+      "primary": {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 66.55,
+      "retrieved": "2026-12-04",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "7b8e838c7563481ddc60673ddecb53533f6d07ce9c1c43d056f81b5c7764a1d4",
+      "size_m": [
+        14.644,
+        71.662,
+        109.01
+      ],
+      "source_sha256": "2ba4427413b0dd89a33d2acaf962dea8a96a3b1d8dceda05cc7aad547ffd3d16",
+      "triangles": 29971,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/International%20Space%20Station%20(ISS)%20(B)/International%20Space%20Station%20(ISS)%20(B).glb"
+    },
     "juno": {
       "bytes": 874116,
       "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
@@ -180,6 +290,43 @@
       "source_sha256": "4958e61e5a564f2efcc32cd516b9d36ea0b9bc644f64dbcfe182ce8a422ae526",
       "triangles": 29994,
       "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/James%20Webb%20Space%20Telescope%20(B)/James%20Webb%20Space%20Telescope%20(B).glb"
+    },
+    "landsat": {
+      "bytes": 998828,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "landsat.glb",
+      "ids": [
+        -149260
+      ],
+      "note": "Landsat 8's model, standing in for Landsat 9 (the same design)",
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Landsat%208",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 9.862,
+      "retrieved": "2026-12-04",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "b40661b14211ebbedf57b713e03a33839d58d15e6ba39cda9d5d6a6af7364893",
+      "size_m": [
+        4.97,
+        10.037,
+        12.259
+      ],
+      "source_sha256": "8b599e867be20589cd35e55ed1d46da104299b430b1827b548a25d3fad0a314d",
+      "triangles": 29990,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Landsat%208/Landsat%208.glb"
     },
     "lro": {
       "bytes": 331984,
@@ -397,6 +544,80 @@
       "source_sha256": "92b3a6a2a24b4fce0ea1ba1ecc9b47d699a396422d096ef9e21b9ba97a5125c4",
       "triangles": 17418,
       "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Rosetta/Rosetta.glb"
+    },
+    "suomi-npp": {
+      "bytes": 197200,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "suomi-npp.glb",
+      "ids": [
+        -143013
+      ],
+      "note": "Suomi NPP's model, standing in for NOAA-20 (JPSS-1, built to the same design)",
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Suomi%20National%20Polar-orbiting%20Partnership%20(Suomi%20NPP)",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 6.701,
+      "retrieved": "2026-12-04",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "c93580800f24fbfa23bcdb0a7a63d792b937047dd818e3cd96e9d6ba6db22868",
+      "size_m": [
+        2.569,
+        4.183,
+        8.959
+      ],
+      "source_sha256": "885278277ed8fa864368803b7da2046292754bff01033055d56fe86e8b951ee4",
+      "triangles": 4016,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Suomi%20National%20Polar-orbiting%20Partnership%20(Suomi%20NPP)/Suomi%20National%20Polar-orbiting%20Partnership%20(Suomi%20NPP).glb"
+    },
+    "tdrs": {
+      "bytes": 700968,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "tdrs.glb",
+      "ids": [
+        -142915
+      ],
+      "note": "the second-generation TDRS model (TDRS-H to J), the design TDRS-K to M were built to",
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B)",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 10.73,
+      "retrieved": "2026-12-04",
+      "secondary": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "0b79bb21fccf1e9c62cad18cf5a83234b9ba2ee0d16a4b8c2b8086da89a21040",
+      "size_m": [
+        21.121,
+        5.759,
+        13.11
+      ],
+      "source_sha256": "ece0a822767ff7f4cde2a2c5cc5042fa4740528bdbb59095a32b049377f70f30",
+      "triangles": 20010,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B).glb"
     },
     "voyager": {
       "bytes": 877280,

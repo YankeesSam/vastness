@@ -52,7 +52,7 @@ test.describe("Earth satellites", () => {
     await expect(page.getByTestId("no-position")).toContainText("illustrative orbit");
   });
 
-  test("VN-CAT-008: near the ISS it is drawn as a model at its published size; the panel says which model", async ({
+  test("VN-CAT-008: near the ISS it is drawn as its NASA model at true size; the panel says which model", async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -66,7 +66,15 @@ test.describe("Earth satellites", () => {
     await search.fill("iss");
     await search.press("Enter");
     await expect(page.locator("[data-size]")).toContainText("109 m");
+    // T-142: its own NASA model replaces the generic one once loaded; a satellite without one stays generic
+    await expect(canvas).toHaveAttribute("data-real-models", /International Space Station/, { timeout: 20_000 });
+    await expect(page.locator("[data-model]")).toContainText("Its own model from NASA 3D Resources");
+    await search.fill("starlink-3060");
+    await search.press("Enter");
     await expect(page.locator("[data-model]")).toContainText("Generic satellite model");
+    await search.fill("landsat 9");
+    await search.press("Enter");
+    await expect(page.locator("[data-model]")).toContainText("Landsat 8's model, standing in for Landsat 9");
     expect(errors).toEqual([]);
   });
 });

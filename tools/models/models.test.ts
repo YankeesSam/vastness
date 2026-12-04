@@ -130,13 +130,41 @@ describe("spacecraft models (T-096)", () => {
     expect(widest("europa-clipper")).toBeCloseTo(30.5, 1);
     expect(widest("rosetta")).toBeCloseTo(32, 0);
     expect(widest("osiris-apex")).toBeCloseTo(6.2, 1);
+    // T-142 (VN-CAT-008): Earth satellites, against the catalog's published sizes
+    expect(widest("iss")).toBeCloseTo(109, -1);
+    expect(widest("hubble")).toBeCloseTo(13.2, 0);
+    expect(widest("tdrs")).toBeCloseTo(21, 0);
+  });
+
+  it("VN-CAT-008: the Earth satellites with a NASA model; a stand-in says what it is", () => {
+    const sats = catalog.objects.filter((o) => o.type === "satellite");
+    const by = new Map(models.flatMap(([k, e]) => e.ids.map((id) => [id, { k, e }] as const)));
+    // ISS, Hubble, GOES-18, GOES-19, TDRS-13, Landsat 9 (Landsat 8's model), NOAA-20 (Suomi NPP's)
+    expect(
+      sats
+        .filter((o) => by.has(o.id))
+        .map((o) => o.name)
+        .sort(),
+    ).toEqual([
+      "GOES-18",
+      "GOES-19",
+      "Hubble Space Telescope",
+      "International Space Station",
+      "Landsat 9",
+      "NOAA-20",
+      "TDRS-13",
+    ]);
+    expect(by.get(-149260)!.e.note).toMatch(/Landsat 8/);
+    expect(by.get(-143013)!.e.note).toMatch(/Suomi NPP/);
+    expect(by.get(-125544)!.e.note).toBeUndefined();
   });
 
   it("VN-CAT-006: every model is for catalog spacecraft, each in one model, with unit perpendicular axes", () => {
+    const all = catalog.objects.filter((o) => o.type === "spacecraft" || o.type === "satellite").map((o) => o.id);
     const craft = catalog.objects.filter((o) => o.type === "spacecraft").map((o) => o.id);
     const ids = models.flatMap(([, e]) => e.ids);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(craft).toContain(id);
+    for (const id of ids) expect(all).toContain(id);
     expect([...CRAFT_MODELS.keys()].sort()).toEqual([...ids].sort());
     // none published with stated terms: JUICE, Lucy, Psyche, CAPSTONE keep the generic model
     expect(craft.filter((id) => !ids.includes(id)).sort((a, b) => a - b)).toEqual([-1176, -255, -49, -28]);

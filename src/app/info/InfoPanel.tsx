@@ -127,9 +127,9 @@ export function attitudeText(index: AttitudeIndexFile | null, id: number, t: num
 
 /** T-141 (VN-CAT-008): which model an Earth satellite is drawn with near the camera. */
 export function modelText(o: CatalogObject): string {
-  return CRAFT_MODELS.has(o.id)
-    ? "Its published model (NASA 3D Resources), at true size"
-    : "Generic satellite model at the published size, panels to the Sun (no public model used)";
+  const m = CRAFT_MODELS.get(o.id);
+  if (!m) return "Generic satellite model at the published size, panels to the Sun (no public model found)";
+  return `${m.note ? `NASA 3D Resources: ${m.note}` : "Its own model from NASA 3D Resources"}, at true size, conventional attitude`;
 }
 
 function Mission({ o, attitude }: { o: CatalogObject; attitude: { text: string; note?: string } | null }) {

@@ -39,6 +39,8 @@ export interface ModelEntry {
   primary: { axis: Axis; target: Target };
   secondary: { axis: Axis; target: Target };
   credit: string;
+  /** T-142: set where the model stands in for another spacecraft. */
+  note?: string;
   page: string;
   url: string;
   source_sha256: string;
@@ -134,7 +136,7 @@ async function main(): Promise<void> {
       if (known && old!.models[s.file]!.url === s.url && known !== sha(src))
         throw new Error(`${s.file}: the source changed (${sha(src)}, recorded ${known})`);
       const source = await readGlb(src);
-      let parts = source.parts.filter((p) => !isDefaultCube(p));
+      let parts = source.parts.filter((p) => !isDefaultCube(p) && !s.drop?.(p));
       if (s.cells) {
         const cells = parts.filter((p) => s.cells!.test(p.material));
         parts = [...parts.filter((p) => !s.cells!.test(p.material)), ...cellSheets(cells, 0.02 / s.metres)];
@@ -170,6 +172,7 @@ async function main(): Promise<void> {
           primary: s.primary,
           secondary: s.secondary,
           credit: s.credit,
+          ...(s.note ? { note: s.note } : {}),
           page: s.page,
           url: s.url,
           source_sha256: sha(src),
