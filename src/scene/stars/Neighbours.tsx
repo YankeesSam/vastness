@@ -67,7 +67,7 @@ void main() {
 }
 `;
 
-interface Rings {
+export interface Rings {
   points: Points<BufferGeometry, ShaderMaterial>;
   /** Scene positions from the Sun, km, float64 (for the labels). */
   at: Float64Array;
@@ -80,7 +80,7 @@ interface Rings {
   radius: Float64Array;
 }
 
-function rings(
+export function rings(
   list: readonly Neighbour[],
   label: (s: Neighbour) => string,
   priority: (s: Neighbour) => number,
@@ -121,7 +121,7 @@ function rings(
  * Draws the rings and pushes their labels. `pxPerKmAtSun` turns a distance from the Sun (across the line of sight) into
  * pixels; a label is pushed only for a ring at least `clearPx` from the Sun at that scale (0: always).
  */
-function show(
+export function show(
   r: Rings,
   fade: number,
   rel: Float64Array,
@@ -130,6 +130,7 @@ function show(
   clearPx: number,
   fov: number,
   height: number,
+  inView?: (x: number, y: number, z: number) => boolean,
 ): void {
   r.points.visible = fade > 0;
   if (!r.points.visible) return;
@@ -154,6 +155,7 @@ function show(
   for (let i = 0; i < r.text.length; i++) {
     if (r.r[i]! * pxPerKmAtSun < clearPx) continue;
     const o = 3 * i;
+    if (inView && !inView(rel[0]! + r.at[o]!, rel[1]! + r.at[o + 1]!, rel[2]! + r.at[o + 2]!)) continue;
     pushDeep(
       board,
       r.text[i]!,
@@ -166,7 +168,7 @@ function show(
   }
 }
 
-function tag(canvas: HTMLElement, key: string, value: string): void {
+export function tag(canvas: HTMLElement, key: string, value: string): void {
   if ((canvas.dataset[key] ?? "") === value) return;
   if (value) canvas.dataset[key] = value;
   else delete canvas.dataset[key];

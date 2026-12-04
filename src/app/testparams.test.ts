@@ -33,6 +33,7 @@ describe("test params (F5)", () => {
       dsn: false,
       hazard: false,
       heliosphere: false,
+      exoplanets: false,
     });
   });
 
@@ -75,6 +76,7 @@ describe("test params (F5)", () => {
       dsn: false,
       hazard: false,
       heliosphere: false,
+      exoplanets: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));

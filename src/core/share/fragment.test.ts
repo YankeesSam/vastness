@@ -32,6 +32,7 @@ const view: ViewFragment = {
     dsn: false,
     hazard: false,
     heliosphere: false,
+    exoplanets: false,
   },
 };
 
@@ -69,7 +70,7 @@ describe("view fragment", () => {
   });
 
   it("VN-UI-002: every field is validated on its own; bad ones are dropped, good ones kept", () => {
-    const d = decodeFragment("v=1&t=2026-02-30T00:00:00Z&r=1e99&p=yes&s=12345&c=399,-5,0,0&l=bxz&extra=1", known);
+    const d = decodeFragment("v=1&t=2026-02-30T00:00:00Z&r=1e99&p=yes&s=12345&c=399,-5,0,0&l=bqz&extra=1", known);
     expect(d).toEqual({
       layers: {
         bodies: true,
@@ -90,6 +91,7 @@ describe("view fragment", () => {
         dsn: false,
         hazard: false,
         heliosphere: false,
+        exoplanets: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -115,6 +117,7 @@ describe("view fragment", () => {
       dsn: false,
       hazard: false,
       heliosphere: false,
+      exoplanets: false,
     });
   });
 
@@ -130,6 +133,13 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-z]*r/);
     expect(decodeFragment(text, known).layers!.dsn).toBe(true);
     expect(decodeFragment("v=1&l=bmowa", known).layers!.dsn).toBe(false);
+  });
+
+  it("VN-EXT-014: the exoplanet hosts layer is x; links made before it open with it off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, exoplanets: true } });
+    expect(text).toMatch(/l=[a-z]*x/);
+    expect(decodeFragment(text, known).layers!.exoplanets).toBe(true);
+    expect(decodeFragment("v=1&l=bmowar", known).layers!.exoplanets).toBe(false);
   });
 
   it("VN-EXT-025: the heliosphere layer is e; links made before it open with it off", () => {

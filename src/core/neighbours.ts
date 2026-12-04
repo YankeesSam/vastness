@@ -10,6 +10,7 @@ import { AU_KM } from "./constants.ts";
 import type { Ephemeris, EvalStatus } from "./ephem/ephemeris.ts";
 import { eclipticFromEquatorial } from "./frames.ts";
 import { PC_KM } from "./sky/gaia.ts";
+import { EXO_HOSTS } from "./exoplanets.ts";
 
 /** Light-years per parsec (IAU: 1 pc = 648000/pi AU; 1 ly = Julian year x c). */
 export const LY_PC = 3.261_563_777;
@@ -37,6 +38,8 @@ export interface Neighbour {
   };
   /** T-144: effective temperature, the median of SIMBAD's values published since 2000, and how many. */
   readonly teff?: { readonly k: number; readonly n: number };
+  /** T-108: a star-field exoplanet host (src/core/exoplanets.ts): distance and temperature from the NASA Exoplanet Archive. */
+  readonly exoHost?: true;
 }
 
 /** Nearest first. */
@@ -93,7 +96,10 @@ export const NEIGHBOUR_ID_MAX = 9_000_999;
 
 export const isNeighbourId = (id: number): boolean => id >= NEIGHBOUR_ID_MIN && id <= NEIGHBOUR_ID_MAX;
 
-const BY_ID: ReadonlyMap<number, Neighbour> = new Map([...NEIGHBOURS, ...BLACK_HOLES].map((s) => [s.id, s]));
+// T-108: and the star-field exoplanet hosts (src/core/exoplanets.ts)
+const BY_ID: ReadonlyMap<number, Neighbour> = new Map(
+  [...NEIGHBOURS, ...BLACK_HOLES, ...EXO_HOSTS].map((s) => [s.id, s]),
+);
 
 export const neighbourById = (id: number): Neighbour | undefined => BY_ID.get(id);
 

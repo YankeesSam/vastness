@@ -4,6 +4,7 @@ Open then closed. Do not delete rows.
 
 ## Open
 
+- [ ] D-024 sev:low type:test task:unplanned src:session-45  e2e/perf.spec.ts VN-PRF-004 first render on fast 4G measured 3,567 ms (limit 3,000) once in a full `npm run e2e` (session 45, after T-108); two further full runs 1,641 and 1,609 ms; likely CPU contention from the parallel worker, as D-008; watch it, and consider running the timed project alone after the others
 - [ ] D-023 sev:med type:ui task:T-141 src:inbox(W-034)  Earth satellites (the 13 of data/satellites.json: Hubble, ISS, Tiangong, GOES-18/19, ...) show no model when the camera is near, only the marker: src/scene/spacecraft/Model.tsx builds meshes only for SCENE_OBJECTS of kind "spacecraft", and satellites are kind "satellite" (seen in code, session 41; not yet confirmed in the app)
 - [ ] D-022 sev:low type:data task:T-136 src:T-127  Deimos shape (Thomas 1993, PDS SBN m2deimos.tab) gives longitudes as "planetocentric" without saying east or west, and Thomas's Viking-era work used west; a mirrored Deimos would pass every size check, so it is not shipped until the sense is shown (a landmark, or the paper)
 - [ ] D-019 sev:low type:data task:unplanned src:session-34  GIBS day 2025-11-12 (Kp 8.67 storm, public/earth/gibs/20251112.jpg, 229 KB) has VIIRS SNPP data over only the western half of the globe; the base map fills the rest; fix: in tools/gibs fall back to VIIRS_NOAA20_CorrectedReflectance_TrueColor when the SNPP day is mostly no data (measure the black fraction, not just bytes)

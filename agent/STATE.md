@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M9
 phase: 9
-status: running
-active_task_id: T-143
-active_task: "T-143 How vast is it walkthrough to the nearest star (batch: T-134 done, T-143, T-108)"
+status: ready
+active_task_id: T-141
+active_task: "T-141 fix D-023: Earth satellites get the generic model near the camera"
 next_skill: vastness-execute
 session: 45
-updated: 2026-12-04T09:00:00-05:00
+updated: 2026-12-04T10:30:00-05:00
 branch: main
 last_commit: 61c5908
 push: ok

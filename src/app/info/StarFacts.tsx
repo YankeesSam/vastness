@@ -7,23 +7,35 @@ import {
   neighbourRadiusKm,
   type Neighbour,
 } from "../../core/neighbours";
+import {
+  archiveUrl,
+  discoveryText,
+  exoHostObjects,
+  EXOPLANETS_RETRIEVED,
+  periodText,
+  planetsOf,
+  sizeText,
+} from "../../core/exoplanets";
 import styles from "./InfoPanel.module.css";
 
 // T-144 (VN-EXT-032): the info panel's facts for a neighbour star (or Gaia BH1): spectral type and distance (SIMBAD),
 // radius from the measured angular diameter (JMDC) and the parallax, effective temperature (median of SIMBAD's
 // values since 2000), luminosity from the two, and the sources linked. In place of the solar-system read-outs.
+// T-108 (VN-EXT-014): a star with known planets lists them (NASA Exoplanet Archive); a star-field host's distance and
+// temperature come from the archive too.
 
 const R_SUN_KM = 695_700;
 const SIG3 = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 3, minimumSignificantDigits: 3 });
 const WHOLE = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const KM = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 3 });
 
-const SOURCES = new Map(neighbourObjects().map((o) => [o.id, o.sources]));
+const SOURCES = new Map([...neighbourObjects(), ...exoHostObjects()].map((o) => [o.id, o.sources]));
 
 export function StarFacts({ star }: { star: Neighbour }) {
   const r = neighbourRadiusKm(star);
   const l = neighbourLuminosity(star);
   const links = (SOURCES.get(star.id) ?? []).filter((s) => isSafeUrl(s.url));
+  const planets = planetsOf(star.id);
   return (
     <>
       <dl className={styles.readouts} aria-label="Star facts">
@@ -32,7 +44,11 @@ export function StarFacts({ star }: { star: Neighbour }) {
         <dt>Distance from the Sun</dt>
         <dd>
           {neighbourDistance(star)}
-          <small className={styles.note}>From its parallax, {star.plxMas} mas (SIMBAD).</small>
+          <small className={styles.note}>
+            {star.exoHost
+              ? "From the NASA Exoplanet Archive (its adopted distance, mostly from Gaia)."
+              : `From its parallax, ${star.plxMas} mas (SIMBAD).`}
+          </small>
         </dd>
         {isBlackHole(star) && (
           <>
@@ -56,7 +72,7 @@ export function StarFacts({ star }: { star: Neighbour }) {
             </>
           ) : (
             <>
-              Unknown here: no measured diameter in the JMMC catalogue
+              {star.exoHost ? "Not given here" : "Unknown here: no measured diameter in the JMMC catalogue"}
               <small className={styles.note}>The marker shows where it is; no sphere is drawn.</small>
             </>
           )}
@@ -67,8 +83,9 @@ export function StarFacts({ star }: { star: Neighbour }) {
             <dd>
               {WHOLE.format(star.teff.k)} K
               <small className={styles.note}>
-                The median of {star.teff.n} published value{star.teff.n === 1 ? "" : "s"} since 2000 (SIMBAD); it sets
-                the colour the star is drawn in.
+                {star.exoHost
+                  ? "From the NASA Exoplanet Archive."
+                  : `The median of ${star.teff.n} published value${star.teff.n === 1 ? "" : "s"} since 2000 (SIMBAD); it sets the colour the star is drawn in.`}
               </small>
             </dd>
           </>
@@ -83,6 +100,30 @@ export function StarFacts({ star }: { star: Neighbour }) {
           </>
         )}
       </dl>
+      {planets && (
+        <>
+          <h4 id="star-planets-heading" className={styles.section}>
+            Planets ({planets.planets.length})
+          </h4>
+          <ul className={styles.list} aria-labelledby="star-planets-heading">
+            {planets.planets.map((p) => (
+              <li key={p.name}>
+                <strong>{p.name}</strong>
+                {": "}
+                {[periodText(p.periodDays), sizeText(p), discoveryText(p)].filter((x) => x !== null).join(" · ")}
+              </li>
+            ))}
+          </ul>
+          <small className={styles.note}>
+            NASA Exoplanet Archive (
+            <a href={archiveUrl(planets.host)} target="_blank" rel="noopener noreferrer">
+              {planets.host}
+            </a>
+            ), as of {EXOPLANETS_RETRIEVED}. Orbit periods; a size where a transit measured it, else the mass (at least
+            that, from radial velocity).
+          </small>
+        </>
+      )}
       {links.length > 0 && (
         <>
           <h4 id="star-sources-heading" className={styles.section}>

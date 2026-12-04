@@ -1,9 +1,17 @@
 import type { CatalogObject } from "../../core/catalog/schema";
+import { isExoHostId } from "../../core/exoplanets";
 
 // VN-CAT-003: the object list's groups and its type-ahead. Pure.
 
 export type Group =
-  "Sun and planets" | "Dwarf planets" | "Moons" | "Comets" | "Spacecraft" | "Earth satellites" | "Neighbour stars";
+  | "Sun and planets"
+  | "Dwarf planets"
+  | "Moons"
+  | "Comets"
+  | "Spacecraft"
+  | "Earth satellites"
+  | "Neighbour stars"
+  | "Exoplanet hosts";
 export const GROUPS: readonly Group[] = [
   "Sun and planets",
   "Dwarf planets",
@@ -12,10 +20,12 @@ export const GROUPS: readonly Group[] = [
   "Spacecraft",
   "Earth satellites",
   "Neighbour stars",
+  "Exoplanet hosts",
 ];
 
-export function groupOf(o: Pick<CatalogObject, "type">): Group {
+export function groupOf(o: Pick<CatalogObject, "type" | "id">): Group {
   if (o.type === "satellite") return "Earth satellites";
+  if (o.type === "neighbour" && isExoHostId(o.id)) return "Exoplanet hosts"; // VN-EXT-014
   if (o.type === "neighbour") return "Neighbour stars"; // VN-EXT-032
   if (o.type === "comet") return "Comets"; // VN-EXT-015
   if (o.type === "dwarf") return "Dwarf planets"; // VN-SCN-008

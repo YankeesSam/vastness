@@ -48,6 +48,7 @@ describe("object search", () => {
       "Spacecraft",
       "Earth satellites",
       "Neighbour stars",
+      "Exoplanet hosts",
     ]);
     expect(g[0]!.objects.map((o) => o.id)).toEqual([10, 199, 299, 399, 499, 599, 699, 799, 899]);
     const craft = g[4]!.objects.map((o) => o.name);
@@ -64,6 +65,14 @@ describe("object search", () => {
     expect(g.objects.map((o) => o.name)).toContain("Gaia BH1");
     expect(firstMatch(CATALOG.objects, "proxima", ORDER)?.name).toBe("Proxima Centauri");
     expect(firstMatch(CATALOG.objects, "alf cma", ORDER)?.name).toBe("Sirius");
+  });
+
+  it("VN-EXT-014: the star field's exoplanet hosts are a group of their own, found by name, HD or HR number", () => {
+    const g = searchObjects(CATALOG.objects, "", ORDER).find((x) => x.group === "Exoplanet hosts")!;
+    expect(g.objects.length).toBeGreaterThan(100);
+    expect(firstMatch(CATALOG.objects, "51 peg", ORDER)?.name).toBe("51 Peg");
+    expect(firstMatch(CATALOG.objects, "HD 217014", ORDER)?.name).toBe("51 Peg");
+    expect(firstMatch(CATALOG.objects, "HR 8729", ORDER)?.name).toBe("51 Peg");
   });
 });
 

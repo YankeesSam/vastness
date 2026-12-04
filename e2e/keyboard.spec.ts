@@ -42,8 +42,12 @@ test.describe("keyboard", () => {
 
   test("VN-ACC-001: Tab reaches the top bar, side panel and time bar", async ({ page }) => {
     const seen = new Set<string>();
-    // 160: the side panel lists every object (comets and dwarf planets since T-107, T-084)
-    for (let i = 0; i < 160; i++) {
+    // as many presses as the page has focusable elements: the side panel lists every object (comets and dwarf planets
+    // since T-107, T-084; the exoplanet hosts since T-108)
+    const stops = await page.evaluate(
+      () => document.querySelectorAll("button, input, select, textarea, a[href], [tabindex]").length,
+    );
+    for (let i = 0; i < stops + 10; i++) {
       await page.keyboard.press("Tab");
       const where = await page.evaluate(() => {
         const a = document.activeElement;

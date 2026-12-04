@@ -22,6 +22,7 @@ import {
 import type { BodyFrame } from "../bodies/Bodies";
 import { CATALOG_BY_ID } from "../../app/catalog";
 import { SCENE_OBJECTS, objectIndex } from "../bodies/positions";
+import { isExoHostId, planetsOf } from "../../core/exoplanets";
 import { satelliteShown } from "../satellites/satellites";
 import { cameraFade } from "../stars/Gaia";
 import { drawnRadiusKm } from "../spacecraft/model";
@@ -35,6 +36,8 @@ import type { ScreenFrame } from "./screen";
 // see, and the label layout: project each body, declutter by priority, move the DOM labels. Runs after the camera.
 // T-144 (VN-EXT-032): the neighbour stars are placed for picking only while their rings show (the stars layer, the
 // camera out past the heliopause); their rings and labels are drawn by NeighbourStars, so here they get neither.
+// T-108 (VN-EXT-014): with the exoplanets layer on, the exoplanet hosts are placed too, at any distance (ExoHosts draws
+// their rings); the star field's hosts only then.
 
 /** Marker diameter, px. */
 export const MARKER_SIZE_PX = 7;
@@ -102,6 +105,10 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       labels: "",
       sun: new Float64Array(3),
       star: Uint8Array.from(SCENE_OBJECTS, (b) => (b.kind === "star" ? 1 : 0)),
+      // 1 a named star with planets, 2 a star-field exoplanet host (VN-EXT-014)
+      host: Uint8Array.from(SCENE_OBJECTS, (b) =>
+        b.kind !== "star" ? 0 : isExoHostId(b.id) ? 2 : planetsOf(b.id) ? 1 : 0,
+      ),
       placed: new Uint8Array(n),
     }),
     [n],
@@ -145,7 +152,11 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       // VN-EXT-015: comets are a layer; a selected comet is shown anyway
       if (b.kind === "comet" && !st.layers.comets && st.selection !== b.id) continue;
       if (b.kind === "dwarf" && !st.layers.dwarfs && st.selection !== b.id) continue; // VN-SCN-008
-      if (b.kind === "star" && !stars) continue;
+      if (b.kind === "star") {
+        const h = scratch.host[i]!;
+        const exo = st.layers.exoplanets && h > 0;
+        if (h === 2 ? !exo : !(stars || exo)) continue;
+      }
       toCamera(frame.world, rig.cam, rel, 3 * i, 3 * i);
       const x = rel[3 * i]!;
       const y = rel[3 * i + 1]!;

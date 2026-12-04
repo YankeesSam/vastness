@@ -47,7 +47,8 @@
     "epic": "node --experimental-strip-types --no-warnings tools/epic/build.ts",
     "nasaimages": "node --experimental-strip-types --no-warnings tools/nasaimages/build.ts",
     "shapes": "node --experimental-strip-types --no-warnings tools/shapes/build.ts",
-    "neighbours": "node --experimental-strip-types --no-warnings tools/neighbours/build.ts"
+    "neighbours": "node --experimental-strip-types --no-warnings tools/neighbours/build.ts",
+    "exoplanets": "node --experimental-strip-types --no-warnings tools/exoplanets/build.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

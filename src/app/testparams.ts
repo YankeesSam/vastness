@@ -51,6 +51,7 @@ const LAYERS: readonly Layer[] = [
   "dsn",
   "hazard",
   "heliosphere",
+  "exoplanets",
 ];
 const DEG = Math.PI / 180;
 
@@ -98,6 +99,7 @@ export function parseTestParams(search: string): TestParams {
       dsn: false,
       hazard: false,
       heliosphere: false,
+      exoplanets: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }

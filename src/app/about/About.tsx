@@ -62,8 +62,10 @@ export function About({ onClose }: { onClose: () => void }) {
           Consortium (DPAC); funding for the DPAC has been provided by national institutions, in particular the
           institutions participating in the Gaia Multilateral Agreement. Named neighbour stars: this research has made
           use of the SIMBAD database, operated at CDS, Strasbourg, France; their angular diameters from the JMMC
-          Measured Stellar Diameters Catalogue (Duvert 2016) through the VizieR catalogue access tool, CDS.
-          Saturn&apos;s rings from the NASA NSSDCA Saturnian Rings Fact Sheet.
+          Measured Stellar Diameters Catalogue (Duvert 2016) through the VizieR catalogue access tool, CDS. Exoplanets:
+          this research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of
+          Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet
+          Exploration Program. Saturn&apos;s rings from the NASA NSSDCA Saturnian Rings Fact Sheet.
         </p>
         <p>
           Planet textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>{" "}

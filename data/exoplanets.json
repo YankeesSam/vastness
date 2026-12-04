@@ -1,0 +1,4828 @@
+{
+  "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync (pscomppars)",
+  "query": "select pl_name,hostname,hd_name,hip_name,ra,dec,sy_dist,sy_vmag,st_spectype,st_teff,pl_orbper,pl_rade,pl_bmasse,pl_bmassprov,disc_year,discoverymethod from pscomppars where sy_vmag <= 7 or sy_dist <= 15",
+  "retrieved": "2026-12-04",
+  "neighbours": {
+    "9000001": {
+      "host": "Proxima Cen",
+      "planets": [
+        {
+          "name": "Proxima Cen d",
+          "periodDays": 5.123,
+          "radiusEarth": 0.692,
+          "massEarth": 0.26,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "Proxima Cen b",
+          "periodDays": 11.18,
+          "radiusEarth": 1.02,
+          "massEarth": 1.05,
+          "massKind": "msini",
+          "year": 2016,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000004": {
+      "host": "Barnard's star",
+      "planets": [
+        {
+          "name": "Barnard d",
+          "periodDays": 2.34,
+          "radiusEarth": 0.694,
+          "massEarth": 0.263,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "Barnard b",
+          "periodDays": 3.154,
+          "radiusEarth": 0.72,
+          "massEarth": 0.299,
+          "massKind": "msini",
+          "year": 2024,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "Barnard c",
+          "periodDays": 4.124,
+          "radiusEarth": 0.743,
+          "massEarth": 0.335,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "Barnard e",
+          "periodDays": 6.739,
+          "radiusEarth": 0.637,
+          "massEarth": 0.193,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000008": {
+      "host": "GJ 411",
+      "planets": [
+        {
+          "name": "GJ 411 b",
+          "periodDays": 12.94,
+          "radiusEarth": 1.45,
+          "massEarth": 2.69,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 95735 c",
+          "periodDays": 2946,
+          "radiusEarth": 3.76,
+          "massEarth": 13.6,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000012": {
+      "host": "eps Eri",
+      "planets": [
+        {
+          "name": "eps Eri b",
+          "periodDays": 2680,
+          "radiusEarth": 13.8,
+          "massEarth": 318,
+          "massKind": "mass",
+          "year": 2000,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000013": {
+      "host": "GJ 887",
+      "planets": [
+        {
+          "name": "GJ 887 e",
+          "periodDays": 4.425,
+          "radiusEarth": 1.12,
+          "massEarth": 1.46,
+          "massKind": "msini",
+          "year": 2026,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "GJ 887 b",
+          "periodDays": 9.262,
+          "radiusEarth": 1.8,
+          "massEarth": 3.9,
+          "massKind": "msini",
+          "year": 2020,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "GJ 887 c",
+          "periodDays": 21.78,
+          "radiusEarth": 2.43,
+          "massEarth": 6.5,
+          "massKind": "msini",
+          "year": 2020,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "GJ 887 d",
+          "periodDays": 50.77,
+          "radiusEarth": 2.34,
+          "massEarth": 6.1,
+          "massKind": "msini",
+          "year": 2026,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000014": {
+      "host": "Ross 128",
+      "planets": [
+        {
+          "name": "Ross 128 b",
+          "periodDays": 9.866,
+          "radiusEarth": 1.11,
+          "massEarth": 1.4,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000017": {
+      "host": "eps Ind A",
+      "planets": [
+        {
+          "name": "eps Ind A b",
+          "periodDays": 25450,
+          "radiusEarth": 12.7,
+          "massEarth": 2070,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000018": {
+      "host": "tau Cet",
+      "planets": [
+        {
+          "name": "tau Cet g",
+          "periodDays": 20,
+          "radiusEarth": 1.18,
+          "massEarth": 1.75,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "tau Cet h",
+          "periodDays": 49.41,
+          "radiusEarth": 1.19,
+          "massEarth": 1.83,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "tau Cet f",
+          "periodDays": 636.1,
+          "radiusEarth": 1.81,
+          "massEarth": 3.93,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000019": {
+      "host": "GJ 273",
+      "planets": [
+        {
+          "name": "GJ 273 c",
+          "periodDays": 4.723,
+          "radiusEarth": 1.06,
+          "massEarth": 1.18,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "GJ 273 b",
+          "periodDays": 18.65,
+          "radiusEarth": 1.51,
+          "massEarth": 2.89,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000020": {
+      "host": "Teegarden's Star",
+      "planets": [
+        {
+          "name": "Teegarden's Star b",
+          "periodDays": 4.906,
+          "radiusEarth": 1.05,
+          "massEarth": 1.16,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "Teegarden's Star c",
+          "periodDays": 11.42,
+          "radiusEarth": 1.02,
+          "massEarth": 1.05,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "Teegarden's Star d",
+          "periodDays": 26.13,
+          "radiusEarth": 0.954,
+          "massEarth": 0.82,
+          "massKind": "msini",
+          "year": 2024,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000021": {
+      "host": "Kapteyn",
+      "planets": [
+        {
+          "name": "Kapteyn c",
+          "periodDays": 121.5,
+          "radiusEarth": 2.54,
+          "massEarth": 7,
+          "massKind": "msini",
+          "year": 2014,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000025": {
+      "host": "HD 62509",
+      "planets": [
+        {
+          "name": "HD 62509 b",
+          "periodDays": 589.6,
+          "radiusEarth": 13.3,
+          "massEarth": 731,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        }
+      ]
+    },
+    "9000029": {
+      "host": "TRAPPIST-1",
+      "planets": [
+        {
+          "name": "TRAPPIST-1 b",
+          "periodDays": 1.511,
+          "radiusEarth": 1.12,
+          "massEarth": 1.37,
+          "massKind": "mass",
+          "year": 2016,
+          "method": "Transit"
+        },
+        {
+          "name": "TRAPPIST-1 c",
+          "periodDays": 2.422,
+          "radiusEarth": 1.1,
+          "massEarth": 1.31,
+          "massKind": "mass",
+          "year": 2016,
+          "method": "Transit"
+        },
+        {
+          "name": "TRAPPIST-1 d",
+          "periodDays": 4.049,
+          "radiusEarth": 0.788,
+          "massEarth": 0.388,
+          "massKind": "mass",
+          "year": 2016,
+          "method": "Transit"
+        },
+        {
+          "name": "TRAPPIST-1 e",
+          "periodDays": 6.101,
+          "radiusEarth": 0.92,
+          "massEarth": 0.692,
+          "massKind": "mass",
+          "year": 2017,
+          "method": "Transit"
+        },
+        {
+          "name": "TRAPPIST-1 f",
+          "periodDays": 9.208,
+          "radiusEarth": 1.04,
+          "massEarth": 1.04,
+          "massKind": "mass",
+          "year": 2017,
+          "method": "Transit"
+        },
+        {
+          "name": "TRAPPIST-1 g",
+          "periodDays": 12.35,
+          "radiusEarth": 1.13,
+          "massEarth": 1.32,
+          "massKind": "mass",
+          "year": 2017,
+          "method": "Transit"
+        },
+        {
+          "name": "TRAPPIST-1 h",
+          "periodDays": 18.77,
+          "radiusEarth": 0.755,
+          "massEarth": 0.326,
+          "massKind": "mass",
+          "year": 2017,
+          "method": "Transit"
+        }
+      ]
+    },
+    "9000030": {
+      "host": "alf Tau",
+      "planets": [
+        {
+          "name": "alf Tau b",
+          "periodDays": 629,
+          "radiusEarth": 12.7,
+          "massEarth": 2060,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        }
+      ]
+    }
+  },
+  "hosts": [
+    {
+      "name": "HD 142",
+      "hd": "HD 142",
+      "hip": "HIP 522",
+      "raDeg": 1.5836771,
+      "decDeg": -49.0753625,
+      "distPc": 26.19,
+      "vmag": 5.7,
+      "spType": "F7V",
+      "teffK": 6245,
+      "planets": [
+        {
+          "name": "HD 142 A d",
+          "periodDays": 108.5,
+          "radiusEarth": 10.9,
+          "massEarth": 82.6,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 142 b",
+          "periodDays": 351.4,
+          "radiusEarth": 12.7,
+          "massEarth": 2260,
+          "massKind": "mass",
+          "year": 2001,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 142 c",
+          "periodDays": 10160,
+          "radiusEarth": 12.4,
+          "massEarth": 3460,
+          "massKind": "mass",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100006,
+      "hr": 6
+    },
+    {
+      "name": "HD 360",
+      "hd": "HD 360",
+      "hip": null,
+      "raDeg": 2.072903,
+      "decDeg": -8.8242618,
+      "distPc": 111.5,
+      "vmag": 5.99,
+      "spType": "G8 III",
+      "teffK": 4770,
+      "planets": [
+        {
+          "name": "HD 360 b",
+          "periodDays": 273.1,
+          "radiusEarth": 14,
+          "massEarth": 238,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100016,
+      "hr": 16
+    },
+    {
+      "name": "HD 1461",
+      "hd": "HD 1461",
+      "hip": "HIP 1499",
+      "raDeg": 4.6762645,
+      "decDeg": -8.0536206,
+      "distPc": 23.45,
+      "vmag": 6.48,
+      "spType": "G0 V",
+      "teffK": 5765,
+      "planets": [
+        {
+          "name": "HD 1461 b",
+          "periodDays": 5.772,
+          "radiusEarth": 2.42,
+          "massEarth": 6.44,
+          "massKind": "msini",
+          "year": 2010,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 1461 c",
+          "periodDays": 13.51,
+          "radiusEarth": 2.23,
+          "massEarth": 5.59,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100072,
+      "hr": 72
+    },
+    {
+      "name": "HD 2952",
+      "hd": "HD 2952",
+      "hip": "HIP 2611",
+      "raDeg": 8.2938367,
+      "decDeg": 54.8948177,
+      "distPc": 110.1,
+      "vmag": 5.93,
+      "spType": "K0 III",
+      "teffK": 4853,
+      "planets": [
+        {
+          "name": "HD 2952 b",
+          "periodDays": 312.1,
+          "radiusEarth": 13.9,
+          "massEarth": 285,
+          "massKind": "msini",
+          "year": 2013,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100135,
+      "hr": 135
+    },
+    {
+      "name": "HD 3651",
+      "hd": "HD 3651",
+      "hip": "HIP 3093",
+      "raDeg": 9.8387218,
+      "decDeg": 21.2488844,
+      "distPc": 11.13,
+      "vmag": 5.88,
+      "spType": "K0 V",
+      "teffK": 5221,
+      "planets": [
+        {
+          "name": "HD 3651 b",
+          "periodDays": 62.25,
+          "radiusEarth": 10.1,
+          "massEarth": 72.5,
+          "massKind": "msini",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100166,
+      "hr": 166
+    },
+    {
+      "name": "HD 4732",
+      "hd": "HD 4732",
+      "hip": "HIP 3834",
+      "raDeg": 12.3085089,
+      "decDeg": -24.1369079,
+      "distPc": 54.78,
+      "vmag": 5.9,
+      "spType": "K0 IV",
+      "teffK": 4898,
+      "planets": [
+        {
+          "name": "HD 4732 b",
+          "periodDays": 371.7,
+          "radiusEarth": 13.4,
+          "massEarth": 631,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 4732 c",
+          "periodDays": 3184,
+          "radiusEarth": 13.1,
+          "massEarth": 1070,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100228,
+      "hr": 228
+    },
+    {
+      "name": "HD 5608",
+      "hd": "HD 5608",
+      "hip": "HIP 4552",
+      "raDeg": 14.5594349,
+      "decDeg": 33.9505774,
+      "distPc": 58.11,
+      "vmag": 6,
+      "spType": "K0 IV",
+      "teffK": 4807,
+      "planets": [
+        {
+          "name": "HD 5608 b",
+          "periodDays": 768.7,
+          "radiusEarth": 13.7,
+          "massEarth": 371,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100275,
+      "hr": 275
+    },
+    {
+      "name": "HD 6860",
+      "hd": "HD 6860",
+      "hip": "HIP 5447",
+      "raDeg": 17.432979,
+      "decDeg": 35.620499,
+      "distPc": 61.12,
+      "vmag": 2.07,
+      "spType": "M0 III",
+      "teffK": 3802,
+      "planets": [
+        {
+          "name": "HD 6860 b",
+          "periodDays": 663.9,
+          "radiusEarth": 11.9,
+          "massEarth": 8980,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100337,
+      "hr": 337
+    },
+    {
+      "name": "HD 8673",
+      "hd": "HD 8673",
+      "hip": "HIP 6702",
+      "raDeg": 21.5378455,
+      "decDeg": 34.5793389,
+      "distPc": 37.86,
+      "vmag": 6.33,
+      "spType": "F5",
+      "teffK": 6389,
+      "planets": [
+        {
+          "name": "HD 8673 b",
+          "periodDays": 1645,
+          "radiusEarth": 12.3,
+          "massEarth": 4210,
+          "massKind": "mass",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100410,
+      "hr": 410
+    },
+    {
+      "name": "ups And",
+      "hd": "HD 9826",
+      "hip": "HIP 7513",
+      "raDeg": 24.1983534,
+      "decDeg": 41.4038147,
+      "distPc": 13.41,
+      "vmag": 4.1,
+      "spType": "F8 V",
+      "teffK": 6157,
+      "planets": [
+        {
+          "name": "ups And b",
+          "periodDays": 4.617,
+          "radiusEarth": 14,
+          "massEarth": 219,
+          "massKind": "msini",
+          "year": 1996,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "ups And c",
+          "periodDays": 241.3,
+          "radiusEarth": 12.3,
+          "massEarth": 4440,
+          "massKind": "mass",
+          "year": 1999,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "ups And d",
+          "periodDays": 1276,
+          "radiusEarth": 12.5,
+          "massEarth": 3260,
+          "massKind": "mass",
+          "year": 1999,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100458,
+      "hr": 458
+    },
+    {
+      "name": "HD 10647",
+      "hd": "HD 10647",
+      "hip": "HIP 7978",
+      "raDeg": 25.6233526,
+      "decDeg": -53.7412852,
+      "distPc": 17.34,
+      "vmag": 5.52,
+      "spType": "F9 V",
+      "teffK": 6218,
+      "planets": [
+        {
+          "name": "HD 10647 b",
+          "periodDays": 989.2,
+          "radiusEarth": 13.8,
+          "massEarth": 299,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100506,
+      "hr": 506
+    },
+    {
+      "name": "HD 10697",
+      "hd": "HD 10697",
+      "hip": "HIP 8159",
+      "raDeg": 26.2324076,
+      "decDeg": 20.0826974,
+      "distPc": 33.12,
+      "vmag": 6.28,
+      "spType": "G3 V",
+      "teffK": 5641,
+      "planets": [
+        {
+          "name": "HD 10697 b",
+          "periodDays": 1075,
+          "radiusEarth": 12.8,
+          "massEarth": 1830,
+          "massKind": "mass",
+          "year": 1999,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100508,
+      "hr": 508
+    },
+    {
+      "name": "HD 10975",
+      "hd": "HD 10975",
+      "hip": null,
+      "raDeg": 27.1628025,
+      "decDeg": 37.9527542,
+      "distPc": 116.5,
+      "vmag": 5.94,
+      "spType": "K0 III",
+      "teffK": 4840,
+      "planets": [
+        {
+          "name": "HD 10975 b",
+          "periodDays": 283.8,
+          "radiusEarth": 14.3,
+          "massEarth": 143,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100521,
+      "hr": 521
+    },
+    {
+      "name": "HD 11977",
+      "hd": "HD 11977",
+      "hip": "HIP 8928",
+      "raDeg": 28.7347403,
+      "decDeg": -67.6469871,
+      "distPc": 67.93,
+      "vmag": 4.68,
+      "spType": "G8 III/IV",
+      "teffK": 4970,
+      "planets": [
+        {
+          "name": "HD 11977 b",
+          "periodDays": 711,
+          "radiusEarth": 12.7,
+          "massEarth": 2080,
+          "massKind": "msini",
+          "year": 2005,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100570,
+      "hr": 570
+    },
+    {
+      "name": "HD 12235",
+      "hd": "HD 12235",
+      "hip": null,
+      "raDeg": 30.0391601,
+      "decDeg": 3.0959098,
+      "distPc": 31.76,
+      "vmag": 5.88,
+      "spType": null,
+      "teffK": 5986,
+      "planets": [
+        {
+          "name": "HD 12235 b",
+          "periodDays": 4.363,
+          "radiusEarth": 3.23,
+          "massEarth": 10.5,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 12235 c",
+          "periodDays": 36340,
+          "radiusEarth": 12.5,
+          "massEarth": 3140,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100582,
+      "hr": 582
+    },
+    {
+      "name": "alf Ari",
+      "hd": "HD 12929",
+      "hip": "HIP 9884",
+      "raDeg": 31.793286,
+      "decDeg": 23.462421,
+      "distPc": 20.21,
+      "vmag": 2.01,
+      "spType": "K2III",
+      "teffK": 4553,
+      "planets": [
+        {
+          "name": "alf Ari b",
+          "periodDays": 380.8,
+          "radiusEarth": 13.4,
+          "massEarth": 572,
+          "massKind": "msini",
+          "year": 2010,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100617,
+      "hr": 617
+    },
+    {
+      "name": "GJ 86",
+      "hd": "HD 13445",
+      "hip": "HIP 10138",
+      "raDeg": 32.6224785,
+      "decDeg": -50.8209945,
+      "distPc": 10.78,
+      "vmag": 6.12,
+      "spType": "K1V",
+      "teffK": 5182,
+      "planets": [
+        {
+          "name": "GJ 86 b",
+          "periodDays": 15.76,
+          "radiusEarth": 12.9,
+          "massEarth": 1400,
+          "massKind": "msini",
+          "year": 1999,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100637,
+      "hr": 637
+    },
+    {
+      "name": "75 Cet",
+      "hd": "HD 15779",
+      "hip": "HIP 11791",
+      "raDeg": 38.0391598,
+      "decDeg": -1.0350269,
+      "distPc": 82.96,
+      "vmag": 5.35,
+      "spType": "G3 III",
+      "teffK": 4809,
+      "planets": [
+        {
+          "name": "75 Cet b",
+          "periodDays": 696.6,
+          "radiusEarth": 13.3,
+          "massEarth": 788,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "75 Cet c",
+          "periodDays": 2052,
+          "radiusEarth": 13.9,
+          "massEarth": 290,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100739,
+      "hr": 739
+    },
+    {
+      "name": "81 Cet",
+      "hd": "HD 16400",
+      "hip": "HIP 12247",
+      "raDeg": 39.4243555,
+      "decDeg": -3.3963607,
+      "distPc": 101.3,
+      "vmag": 5.64,
+      "spType": "G5 III",
+      "teffK": 4734,
+      "planets": [
+        {
+          "name": "81 Cet b",
+          "periodDays": 1006,
+          "radiusEarth": 13.1,
+          "massEarth": 1050,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100771,
+      "hr": 771
+    },
+    {
+      "name": "HD 16417",
+      "hd": "HD 16417",
+      "hip": "HIP 12186",
+      "raDeg": 39.2441029,
+      "decDeg": -34.5790905,
+      "distPc": 25.39,
+      "vmag": 5.78,
+      "spType": "G1 V",
+      "teffK": 5841,
+      "planets": [
+        {
+          "name": "HD 16417 b",
+          "periodDays": 17.24,
+          "radiusEarth": 5,
+          "massEarth": 22.1,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100772,
+      "hr": 772
+    },
+    {
+      "name": "HR 810",
+      "hd": "HD 17051",
+      "hip": "HIP 12653",
+      "raDeg": 40.6417178,
+      "decDeg": -50.7993484,
+      "distPc": 17.32,
+      "vmag": 5.4,
+      "spType": "G0V",
+      "teffK": 6167,
+      "planets": [
+        {
+          "name": "HR 810 b",
+          "periodDays": 302.8,
+          "radiusEarth": 12.7,
+          "massEarth": 1970,
+          "massKind": "mass",
+          "year": 1999,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100810,
+      "hr": 810
+    },
+    {
+      "name": "HR 858",
+      "hd": "HD 17926",
+      "hip": "HIP 13363",
+      "raDeg": 42.9849779,
+      "decDeg": -30.8140609,
+      "distPc": 31.96,
+      "vmag": 6.38,
+      "spType": "F6 V",
+      "teffK": 6354,
+      "planets": [
+        {
+          "name": "HR 858 b",
+          "periodDays": 3.585,
+          "radiusEarth": 2,
+          "massEarth": 3.55,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Transit"
+        },
+        {
+          "name": "HR 858 c",
+          "periodDays": 5.974,
+          "radiusEarth": 1.98,
+          "massEarth": 3.8,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Transit"
+        },
+        {
+          "name": "HR 858 d",
+          "periodDays": 11.23,
+          "radiusEarth": 2,
+          "massEarth": 7.1,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Transit"
+        }
+      ],
+      "id": 9100858,
+      "hr": 858
+    },
+    {
+      "name": "HD 18438",
+      "hd": "HD 18438",
+      "hip": "HIP 14417",
+      "raDeg": 46.5318358,
+      "decDeg": 79.41858,
+      "distPc": 224.1,
+      "vmag": 5.5,
+      "spType": "M2.5 III",
+      "teffK": 3860,
+      "planets": [
+        {
+          "name": "HD 18438 b",
+          "periodDays": 803,
+          "radiusEarth": 12.1,
+          "massEarth": 6670,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100881,
+      "hr": 881
+    },
+    {
+      "name": "HD 19994",
+      "hd": "HD 19994",
+      "hip": "HIP 14954",
+      "raDeg": 48.1943193,
+      "decDeg": -1.1963955,
+      "distPc": 22.52,
+      "vmag": 5.06,
+      "spType": "F8 V",
+      "teffK": 6188,
+      "planets": [
+        {
+          "name": "HD 19994 b",
+          "periodDays": 466.2,
+          "radiusEarth": 13.6,
+          "massEarth": 435,
+          "massKind": "msini",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9100962,
+      "hr": 962
+    },
+    {
+      "name": "HD 20794",
+      "hd": "HD 20794",
+      "hip": "HIP 15510",
+      "raDeg": 49.9997666,
+      "decDeg": -43.0666533,
+      "distPc": 6.003,
+      "vmag": 4.26,
+      "spType": "G8",
+      "teffK": 5401,
+      "planets": [
+        {
+          "name": "HD 20794 b",
+          "periodDays": 18.31,
+          "radiusEarth": 1.45,
+          "massEarth": 2.7,
+          "massKind": "mass",
+          "year": 2011,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 20794 d",
+          "periodDays": 89.68,
+          "radiusEarth": 2.04,
+          "massEarth": 4.8,
+          "massKind": "mass",
+          "year": 2011,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 20794 e",
+          "periodDays": 147,
+          "radiusEarth": 2.03,
+          "massEarth": 4.77,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 20794 f",
+          "periodDays": 647.6,
+          "radiusEarth": 2.28,
+          "massEarth": 5.82,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101008,
+      "hr": 1008
+    },
+    {
+      "name": "GJ 2030",
+      "hd": null,
+      "hip": null,
+      "raDeg": 50.8237604,
+      "decDeg": -7.7950429,
+      "distPc": 37.08,
+      "vmag": 6.21,
+      "spType": null,
+      "teffK": 5485,
+      "planets": [
+        {
+          "name": "GJ 2030 b",
+          "periodDays": 2.381,
+          "radiusEarth": 2.03,
+          "massEarth": 4.77,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "GJ 2030 c",
+          "periodDays": 25530,
+          "radiusEarth": 12.3,
+          "massEarth": 4070,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101024,
+      "hr": 1024
+    },
+    {
+      "name": "HIP 18606",
+      "hd": null,
+      "hip": "HIP 18606",
+      "raDeg": 59.7181058,
+      "decDeg": -5.4706979,
+      "distPc": 47.03,
+      "vmag": 5.83,
+      "spType": "K0/1 III",
+      "teffK": 4860,
+      "planets": [
+        {
+          "name": "HIP 18606 b",
+          "periodDays": 674.9,
+          "radiusEarth": 14,
+          "massEarth": 245,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101232,
+      "hr": 1232
+    },
+    {
+      "name": "HD 25723",
+      "hd": "HD 25723",
+      "hip": "HIP 19011",
+      "raDeg": 61.0947182,
+      "decDeg": -12.7922241,
+      "distPc": 114.8,
+      "vmag": 5.6,
+      "spType": "K1 III",
+      "teffK": 4766,
+      "planets": [
+        {
+          "name": "HD 25723 b",
+          "periodDays": 457,
+          "radiusEarth": 13.3,
+          "massEarth": 795,
+          "massKind": "msini",
+          "year": 2020,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101265,
+      "hr": 1265
+    },
+    {
+      "name": "HD 27442",
+      "hd": "HD 27442",
+      "hip": "HIP 19921",
+      "raDeg": 64.1205476,
+      "decDeg": -59.3028771,
+      "distPc": 18.27,
+      "vmag": 4.44,
+      "spType": "K1/2III",
+      "teffK": 4846,
+      "planets": [
+        {
+          "name": "HD 27442 b",
+          "periodDays": 428.1,
+          "radiusEarth": 13.5,
+          "massEarth": 496,
+          "massKind": "msini",
+          "year": 2000,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101355,
+      "hr": 1355
+    },
+    {
+      "name": "eps Tau",
+      "hd": "HD 28305",
+      "hip": "HIP 20889",
+      "raDeg": 67.1546573,
+      "decDeg": 19.1802782,
+      "distPc": 47.53,
+      "vmag": 3.52,
+      "spType": "K0 III",
+      "teffK": 4877,
+      "planets": [
+        {
+          "name": "eps Tau b",
+          "periodDays": 585.8,
+          "radiusEarth": 12.7,
+          "massEarth": 2290,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101409,
+      "hr": 1409
+    },
+    {
+      "name": "HIP 21152",
+      "hd": "HD 28736",
+      "hip": "HIP 21152",
+      "raDeg": 68.0205209,
+      "decDeg": 5.4100745,
+      "distPc": 43.41,
+      "vmag": 6.37,
+      "spType": "F5 V",
+      "teffK": 6655,
+      "planets": [
+        {
+          "name": "HIP 21152 b",
+          "periodDays": 22000,
+          "radiusEarth": 12,
+          "massEarth": 7630,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9101436,
+      "hr": 1436
+    },
+    {
+      "name": "51 Eri",
+      "hd": "HD 29391",
+      "hip": "HIP 21547",
+      "raDeg": 69.4007424,
+      "decDeg": -2.4738245,
+      "distPc": 29.76,
+      "vmag": 5.21,
+      "spType": "F0 IV",
+      "teffK": 7422,
+      "planets": [
+        {
+          "name": "51 Eri b",
+          "periodDays": 9100,
+          "radiusEarth": null,
+          "massEarth": 3460,
+          "massKind": "mass",
+          "year": 2015,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9101474,
+      "hr": 1474
+    },
+    {
+      "name": "HD 29399",
+      "hd": "HD 29399",
+      "hip": null,
+      "raDeg": 68.3903471,
+      "decDeg": -62.8237576,
+      "distPc": 44.15,
+      "vmag": 5.79,
+      "spType": "K1 III",
+      "teffK": 4845,
+      "planets": [
+        {
+          "name": "HD 29399 b",
+          "periodDays": 892.7,
+          "radiusEarth": 13.5,
+          "massEarth": 499,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101475,
+      "hr": 1475
+    },
+    {
+      "name": "HD 30562",
+      "hd": "HD 30562",
+      "hip": "HIP 22336",
+      "raDeg": 72.1529519,
+      "decDeg": -5.6751152,
+      "distPc": 26.16,
+      "vmag": 5.77,
+      "spType": "G2 IV",
+      "teffK": 5882,
+      "planets": [
+        {
+          "name": "HD 30562 b",
+          "periodDays": 1157,
+          "radiusEarth": 13.6,
+          "massEarth": 467,
+          "massKind": "mass",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101536,
+      "hr": 1536
+    },
+    {
+      "name": "HD 32518",
+      "hd": "HD 32518",
+      "hip": "HIP 24003",
+      "raDeg": 77.4037569,
+      "decDeg": 69.6391355,
+      "distPc": 122.1,
+      "vmag": 6.43,
+      "spType": "K1 III",
+      "teffK": 4580,
+      "planets": [
+        {
+          "name": "HD 32518 b",
+          "periodDays": 157.3,
+          "radiusEarth": 13.2,
+          "massEarth": 905,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101636,
+      "hr": 1636
+    },
+    {
+      "name": "HD 33564",
+      "hd": "HD 33564",
+      "hip": "HIP 25110",
+      "raDeg": 80.6378979,
+      "decDeg": 79.2318488,
+      "distPc": 20.95,
+      "vmag": 5.1,
+      "spType": "F6 V",
+      "teffK": 6250,
+      "planets": [
+        {
+          "name": "HD 33564 b",
+          "periodDays": 388,
+          "radiusEarth": 12.5,
+          "massEarth": 2890,
+          "massKind": "msini",
+          "year": 2005,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101686,
+      "hr": 1686
+    },
+    {
+      "name": "AF Lep",
+      "hd": "HD 35850",
+      "hip": "HIP 25486",
+      "raDeg": 81.7699216,
+      "decDeg": -11.9011752,
+      "distPc": 26.86,
+      "vmag": 6.33,
+      "spType": "F8",
+      "teffK": 6140,
+      "planets": [
+        {
+          "name": "AF Lep b",
+          "periodDays": 8905,
+          "radiusEarth": 13,
+          "massEarth": 1150,
+          "massKind": "mass",
+          "year": 2023,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9101817,
+      "hr": 1817
+    },
+    {
+      "name": "HD 36384",
+      "hd": "HD 36384",
+      "hip": "HIP 26638",
+      "raDeg": 84.9319998,
+      "decDeg": 75.0439884,
+      "distPc": 209.3,
+      "vmag": 6.19,
+      "spType": "M0 III",
+      "teffK": 3940,
+      "planets": [
+        {
+          "name": "HD 36384 b",
+          "periodDays": 490,
+          "radiusEarth": 12.7,
+          "massEarth": 2100,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101844,
+      "hr": 1844
+    },
+    {
+      "name": "HD 38529",
+      "hd": "HD 38529",
+      "hip": "HIP 27253",
+      "raDeg": 86.6451363,
+      "decDeg": 1.1675866,
+      "distPc": 42.35,
+      "vmag": 5.93,
+      "spType": "G4 IV",
+      "teffK": 5697,
+      "planets": [
+        {
+          "name": "HD 38529 b",
+          "periodDays": 14.31,
+          "radiusEarth": 14.1,
+          "massEarth": 207,
+          "massKind": "msini",
+          "year": 2000,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 38529 c",
+          "periodDays": 2128,
+          "radiusEarth": 12.5,
+          "massEarth": 3300,
+          "massKind": "mass",
+          "year": 2000,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9101988,
+      "hr": 1988
+    },
+    {
+      "name": "bet Pic",
+      "hd": "HD 39060",
+      "hip": "HIP 27321",
+      "raDeg": 86.8212337,
+      "decDeg": -51.066148,
+      "distPc": 19.74,
+      "vmag": 3.85,
+      "spType": "A6 V",
+      "teffK": 8039,
+      "planets": [
+        {
+          "name": "bet Pic c",
+          "periodDays": 1202,
+          "radiusEarth": 12.5,
+          "massEarth": 2770,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "bet Pic b",
+          "periodDays": 8682,
+          "radiusEarth": 18.5,
+          "massEarth": 2770,
+          "massKind": "mass",
+          "year": 2008,
+          "method": "Imaging"
+        },
+        {
+          "name": "bet Pic d",
+          "periodDays": 33200,
+          "radiusEarth": 14.1,
+          "massEarth": 763,
+          "massKind": "mass",
+          "year": 2026,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9102020,
+      "hr": 2020
+    },
+    {
+      "name": "HD 39091",
+      "hd": "HD 39091",
+      "hip": "HIP 26394",
+      "raDeg": 84.2992798,
+      "decDeg": -80.4646041,
+      "distPc": 18.27,
+      "vmag": 5.65,
+      "spType": "G0 V",
+      "teffK": 5998,
+      "planets": [
+        {
+          "name": "pi Men c",
+          "periodDays": 6.268,
+          "radiusEarth": 2.11,
+          "massEarth": 3.5,
+          "massKind": "mass",
+          "year": 2018,
+          "method": "Transit"
+        },
+        {
+          "name": "pi Men d",
+          "periodDays": 123.1,
+          "radiusEarth": 3.72,
+          "massEarth": 13.4,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 39091 b",
+          "periodDays": 2089,
+          "radiusEarth": 12.4,
+          "massEarth": 3940,
+          "massKind": "mass",
+          "year": 2001,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102022,
+      "hr": 2022
+    },
+    {
+      "name": "HD 40956",
+      "hd": "HD 40956",
+      "hip": "HIP 28951",
+      "raDeg": 91.6628015,
+      "decDeg": 63.453875,
+      "distPc": 116.6,
+      "vmag": 6.43,
+      "spType": "K0",
+      "teffK": 4869,
+      "planets": [
+        {
+          "name": "HD 40956 b",
+          "periodDays": 578.6,
+          "radiusEarth": 13.2,
+          "massEarth": 858,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102126,
+      "hr": 2126
+    },
+    {
+      "name": "HD 45184",
+      "hd": "HD 45184",
+      "hip": "HIP 30503",
+      "raDeg": 96.1820205,
+      "decDeg": -28.7806402,
+      "distPc": 21.95,
+      "vmag": 6.38,
+      "spType": "G1.5 V",
+      "teffK": 5869,
+      "planets": [
+        {
+          "name": "HD 45184 b",
+          "periodDays": 5.885,
+          "radiusEarth": 3.52,
+          "massEarth": 12.2,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 45184 c",
+          "periodDays": 13.14,
+          "radiusEarth": 2.91,
+          "massEarth": 8.81,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102318,
+      "hr": 2318
+    },
+    {
+      "name": "6 Lyn",
+      "hd": "HD 45410",
+      "hip": "HIP 31039",
+      "raDeg": 97.6960311,
+      "decDeg": 58.1611753,
+      "distPc": 54.66,
+      "vmag": 5.87,
+      "spType": "K0 IV",
+      "teffK": 4941,
+      "planets": [
+        {
+          "name": "6 Lyn b",
+          "periodDays": 919.9,
+          "radiusEarth": 13.4,
+          "massEarth": 598,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102331,
+      "hr": 2331
+    },
+    {
+      "name": "7 CMa",
+      "hd": "HD 47205",
+      "hip": "HIP 31592",
+      "raDeg": 99.171276,
+      "decDeg": -19.2561808,
+      "distPc": 19.81,
+      "vmag": 3.95,
+      "spType": "K1III(+M)",
+      "teffK": 4826,
+      "planets": [
+        {
+          "name": "7 CMa b",
+          "periodDays": 735.1,
+          "radiusEarth": 13.4,
+          "massEarth": 588,
+          "massKind": "mass",
+          "year": 2011,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "7 CMa c",
+          "periodDays": 996,
+          "radiusEarth": 13.9,
+          "massEarth": 277,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102429,
+      "hr": 2429
+    },
+    {
+      "name": "HD 47366",
+      "hd": "HD 47366",
+      "hip": "HIP 31674",
+      "raDeg": 99.4200181,
+      "decDeg": -12.9856593,
+      "distPc": 84.36,
+      "vmag": 6.11,
+      "spType": "K1 III",
+      "teffK": 4866,
+      "planets": [
+        {
+          "name": "HD 47366 b",
+          "periodDays": 360.1,
+          "radiusEarth": 13.4,
+          "massEarth": 662,
+          "massKind": "msini",
+          "year": 2016,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 47366 c",
+          "periodDays": 677.5,
+          "radiusEarth": 13.5,
+          "massEarth": 484,
+          "massKind": "msini",
+          "year": 2016,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102437,
+      "hr": 2437
+    },
+    {
+      "name": "HD 47536",
+      "hd": "HD 47536",
+      "hip": "HIP 31688",
+      "raDeg": 99.448958,
+      "decDeg": -32.3394531,
+      "distPc": 122.5,
+      "vmag": 5.25,
+      "spType": "K1 III",
+      "teffK": 4380,
+      "planets": [
+        {
+          "name": "HD 47536 b",
+          "periodDays": 712.1,
+          "radiusEarth": 12.6,
+          "massEarth": 2330,
+          "massKind": "msini",
+          "year": 2002,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102447,
+      "hr": 2447
+    },
+    {
+      "name": "HR 2562",
+      "hd": "HD 50571",
+      "hip": "HIP 32775",
+      "raDeg": 102.5042716,
+      "decDeg": -60.2486775,
+      "distPc": 34.01,
+      "vmag": 6.11,
+      "spType": "F5 V",
+      "teffK": 6597,
+      "planets": [
+        {
+          "name": "HR 2562 b",
+          "periodDays": null,
+          "radiusEarth": 12.4,
+          "massEarth": 6990,
+          "massKind": "mass",
+          "year": 2016,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9102562,
+      "hr": 2562
+    },
+    {
+      "name": "HD 52265",
+      "hd": "HD 52265",
+      "hip": "HIP 33719",
+      "raDeg": 105.0746449,
+      "decDeg": -5.3668142,
+      "distPc": 29.98,
+      "vmag": 6.29,
+      "spType": "G0V",
+      "teffK": 6136,
+      "planets": [
+        {
+          "name": "HD 52265 b",
+          "periodDays": 119.3,
+          "radiusEarth": 13.7,
+          "massEarth": 385,
+          "massKind": "msini",
+          "year": 2000,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102622,
+      "hr": 2622
+    },
+    {
+      "name": "tau Gem",
+      "hd": "HD 54719",
+      "hip": "HIP 34693",
+      "raDeg": 107.7847232,
+      "decDeg": 30.2449545,
+      "distPc": 112.5,
+      "vmag": 4.38,
+      "spType": "K2 III",
+      "teffK": 4388,
+      "planets": [
+        {
+          "name": "tau Gem b",
+          "periodDays": 305.5,
+          "radiusEarth": 12.1,
+          "massEarth": 6550,
+          "massKind": "msini",
+          "year": 2013,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102697,
+      "hr": 2697
+    },
+    {
+      "name": "HD 59686 A",
+      "hd": "HD 59686 A",
+      "hip": "HIP 36616",
+      "raDeg": 112.9518629,
+      "decDeg": 17.0857195,
+      "distPc": 89.27,
+      "vmag": 5.44,
+      "spType": "K2 III",
+      "teffK": 4658,
+      "planets": [
+        {
+          "name": "HD 59686 A b",
+          "periodDays": 299.4,
+          "radiusEarth": 12.7,
+          "massEarth": 2200,
+          "massKind": "msini",
+          "year": 2016,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102877,
+      "hr": 2877
+    },
+    {
+      "name": "HD 60532",
+      "hd": "HD 60532",
+      "hip": "HIP 36795",
+      "raDeg": 113.5130656,
+      "decDeg": -22.2958661,
+      "distPc": 25.97,
+      "vmag": 4.44,
+      "spType": "F6 IV",
+      "teffK": 6245,
+      "planets": [
+        {
+          "name": "HD 60532 b",
+          "periodDays": 201.9,
+          "radiusEarth": 13.8,
+          "massEarth": 337,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 60532 c",
+          "periodDays": 600.1,
+          "radiusEarth": 13.3,
+          "massEarth": 798,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9102906,
+      "hr": 2906
+    },
+    {
+      "name": "HD 66141",
+      "hd": "HD 66141",
+      "hip": "HIP 39311",
+      "raDeg": 120.5662825,
+      "decDeg": 2.3350265,
+      "distPc": 68.15,
+      "vmag": 4.38,
+      "spType": "K2 III",
+      "teffK": 4323,
+      "planets": [
+        {
+          "name": "HD 66141 b",
+          "periodDays": 480.5,
+          "radiusEarth": 12.8,
+          "massEarth": 1910,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103145,
+      "hr": 3145
+    },
+    {
+      "name": "HD 69123",
+      "hd": "HD 69123",
+      "hip": "HIP 40344",
+      "raDeg": 123.55499,
+      "decDeg": -35.4899246,
+      "distPc": 75.12,
+      "vmag": 5.77,
+      "spType": "K1 III",
+      "teffK": 4842,
+      "planets": [
+        {
+          "name": "HD 69123 b",
+          "periodDays": 1193,
+          "radiusEarth": 13.1,
+          "massEarth": 982,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103242,
+      "hr": 3242
+    },
+    {
+      "name": "bet Cnc",
+      "hd": "HD 69267",
+      "hip": "HIP 40526",
+      "raDeg": 124.1286379,
+      "decDeg": 9.1853306,
+      "distPc": 89.05,
+      "vmag": 3.51,
+      "spType": "K4 III",
+      "teffK": 4092,
+      "planets": [
+        {
+          "name": "bet Cnc b",
+          "periodDays": 605.2,
+          "radiusEarth": 12.6,
+          "massEarth": 2480,
+          "massKind": "msini",
+          "year": 2014,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103249,
+      "hr": 3249
+    },
+    {
+      "name": "HD 69830",
+      "hd": "HD 69830",
+      "hip": "HIP 40693",
+      "raDeg": 124.6010091,
+      "decDeg": -12.6364246,
+      "distPc": 12.56,
+      "vmag": 5.96,
+      "spType": "K0V",
+      "teffK": 5385,
+      "planets": [
+        {
+          "name": "HD 69830 b",
+          "periodDays": 8.667,
+          "radiusEarth": 3.17,
+          "massEarth": 10.2,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 69830 c",
+          "periodDays": 31.56,
+          "radiusEarth": 3.46,
+          "massEarth": 11.8,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 69830 d",
+          "periodDays": 197,
+          "radiusEarth": 4.45,
+          "massEarth": 18.1,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103259,
+      "hr": 3259
+    },
+    {
+      "name": "omi UMa",
+      "hd": "HD 71369",
+      "hip": "HIP 41704",
+      "raDeg": 127.5649503,
+      "decDeg": 60.7177048,
+      "distPc": 54.91,
+      "vmag": 3.35,
+      "spType": "G4 II-III",
+      "teffK": 5075,
+      "planets": [
+        {
+          "name": "omi UMa b",
+          "periodDays": 1570,
+          "radiusEarth": 13,
+          "massEarth": 1160,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103323,
+      "hr": 3323
+    },
+    {
+      "name": "4 UMa",
+      "hd": "HD 73108",
+      "hip": "HIP 42527",
+      "raDeg": 130.0528099,
+      "decDeg": 64.3280504,
+      "distPc": 73.46,
+      "vmag": 4.58,
+      "spType": "K1 III",
+      "teffK": 4415,
+      "planets": [
+        {
+          "name": "4 UMa b",
+          "periodDays": 270.3,
+          "radiusEarth": 12.6,
+          "massEarth": 2510,
+          "massKind": "msini",
+          "year": 2006,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103403,
+      "hr": 3403
+    },
+    {
+      "name": "HD 75289",
+      "hd": "HD 75289",
+      "hip": "HIP 43177",
+      "raDeg": 131.9181715,
+      "decDeg": -41.7377748,
+      "distPc": 29.12,
+      "vmag": 6.35,
+      "spType": "G0",
+      "teffK": 6117,
+      "planets": [
+        {
+          "name": "HD 75289 b",
+          "periodDays": 3.509,
+          "radiusEarth": 14.2,
+          "massEarth": 156,
+          "massKind": "msini",
+          "year": 1999,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103497,
+      "hr": 3497
+    },
+    {
+      "name": "55 Cnc",
+      "hd": "HD 75732",
+      "hip": "HIP 43587",
+      "raDeg": 133.1468373,
+      "decDeg": 28.3298154,
+      "distPc": 12.59,
+      "vmag": 5.95,
+      "spType": "G8 V",
+      "teffK": 5198,
+      "planets": [
+        {
+          "name": "55 Cnc e",
+          "periodDays": 0.7365,
+          "radiusEarth": 1.88,
+          "massEarth": 7.99,
+          "massKind": "mass",
+          "year": 2004,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "55 Cnc b",
+          "periodDays": 14.65,
+          "radiusEarth": 13.9,
+          "massEarth": 264,
+          "massKind": "mass",
+          "year": 1996,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "55 Cnc c",
+          "periodDays": 44.39,
+          "radiusEarth": 8.51,
+          "massEarth": 54.5,
+          "massKind": "mass",
+          "year": 2004,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "55 Cnc f",
+          "periodDays": 260.6,
+          "radiusEarth": 7.59,
+          "massEarth": 44.8,
+          "massKind": "mass",
+          "year": 2007,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "55 Cnc d",
+          "periodDays": 4799,
+          "radiusEarth": 13,
+          "massEarth": 1230,
+          "massKind": "mass",
+          "year": 2002,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103522,
+      "hr": 3522
+    },
+    {
+      "name": "HD 79181",
+      "hd": "HD 79181",
+      "hip": null,
+      "raDeg": 137.9944736,
+      "decDeg": -19.7474341,
+      "distPc": 103.3,
+      "vmag": 5.72,
+      "spType": "G8 III",
+      "teffK": 4862,
+      "planets": [
+        {
+          "name": "HD 79181 b",
+          "periodDays": 273.1,
+          "radiusEarth": 14.1,
+          "massEarth": 203,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103653,
+      "hr": 3653
+    },
+    {
+      "name": "HD 81688",
+      "hd": "HD 81688",
+      "hip": "HIP 46471",
+      "raDeg": 142.1665753,
+      "decDeg": 45.6009241,
+      "distPc": 85.72,
+      "vmag": 5.4,
+      "spType": "K0 III-IV",
+      "teffK": 4797,
+      "planets": [
+        {
+          "name": "HD 81688 b",
+          "periodDays": 183.9,
+          "radiusEarth": 13.5,
+          "massEarth": 526,
+          "massKind": "msini",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103743,
+      "hr": 3743
+    },
+    {
+      "name": "HD 81817",
+      "hd": "HD 81817",
+      "hip": "HIP 47193",
+      "raDeg": 144.2715659,
+      "decDeg": 81.3263096,
+      "distPc": 269.1,
+      "vmag": 4.26,
+      "spType": "K3 III",
+      "teffK": 4140,
+      "planets": [
+        {
+          "name": "HD 81817 c",
+          "periodDays": 623,
+          "radiusEarth": 12,
+          "massEarth": 7190,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 81817 b",
+          "periodDays": 1021,
+          "radiusEarth": 12,
+          "massEarth": 7670,
+          "massKind": "mass",
+          "year": 2020,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103751,
+      "hr": 3751
+    },
+    {
+      "name": "mu Leo",
+      "hd": "HD 85503",
+      "hip": "HIP 48455",
+      "raDeg": 148.1898673,
+      "decDeg": 26.0067142,
+      "distPc": 32.61,
+      "vmag": 3.87,
+      "spType": "K2 III",
+      "teffK": 4538,
+      "planets": [
+        {
+          "name": "mu Leo b",
+          "periodDays": 357.8,
+          "radiusEarth": 13.3,
+          "massEarth": 763,
+          "massKind": "msini",
+          "year": 2014,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103905,
+      "hr": 3905
+    },
+    {
+      "name": "HD 86728",
+      "hd": "HD 86728",
+      "hip": "HIP 49081",
+      "raDeg": 150.250054,
+      "decDeg": 31.9218216,
+      "distPc": 14.92,
+      "vmag": 5.38,
+      "spType": "G1V",
+      "teffK": 5610,
+      "planets": [
+        {
+          "name": "HD 86728 b",
+          "periodDays": 31.15,
+          "radiusEarth": 3.03,
+          "massEarth": 9.43,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9103951,
+      "hr": 3951
+    },
+    {
+      "name": "HD 88986",
+      "hd": "HD 88986",
+      "hip": "HIP 50316",
+      "raDeg": 154.1166869,
+      "decDeg": 28.6820708,
+      "distPc": 33.27,
+      "vmag": 6.47,
+      "spType": "G2 V",
+      "teffK": 5861,
+      "planets": [
+        {
+          "name": "HD 88986 b",
+          "periodDays": 146.1,
+          "radiusEarth": 2.49,
+          "massEarth": 17.2,
+          "massKind": "mass",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104027,
+      "hr": 4027
+    },
+    {
+      "name": "gam1 Leo",
+      "hd": "HD 89484",
+      "hip": "HIP 50583 A",
+      "raDeg": 154.993208,
+      "decDeg": 19.841389,
+      "distPc": 39.89,
+      "vmag": 2,
+      "spType": "K1 IIIb Fe-0.5",
+      "teffK": 4330,
+      "planets": [
+        {
+          "name": "gam1 Leo b",
+          "periodDays": 428.5,
+          "radiusEarth": 12.5,
+          "massEarth": 2790,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104057,
+      "hr": 4057
+    },
+    {
+      "name": "HD 89744",
+      "hd": "HD 89744",
+      "hip": "HIP 50786",
+      "raDeg": 155.5433193,
+      "decDeg": 41.2289354,
+      "distPc": 38.64,
+      "vmag": 5.73,
+      "spType": "F7 V",
+      "teffK": 6291,
+      "planets": [
+        {
+          "name": "HD 89744 b",
+          "periodDays": 256.8,
+          "radiusEarth": 12.6,
+          "massEarth": 2650,
+          "massKind": "msini",
+          "year": 1999,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104067,
+      "hr": 4067
+    },
+    {
+      "name": "HD 94890",
+      "hd": "HD 94890",
+      "hip": "HIP 53502",
+      "raDeg": 164.1797804,
+      "decDeg": -37.1383035,
+      "distPc": 61.7,
+      "vmag": 4.6,
+      "spType": "K0 III",
+      "teffK": 4867,
+      "planets": [
+        {
+          "name": "HD 94890 b",
+          "periodDays": 824.6,
+          "radiusEarth": 13.3,
+          "massEarth": 677,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 94890 c",
+          "periodDays": 2492,
+          "radiusEarth": 12.5,
+          "massEarth": 2830,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104273,
+      "hr": 4273
+    },
+    {
+      "name": "47 UMa",
+      "hd": "HD 95128",
+      "hip": "HIP 53721",
+      "raDeg": 164.8647611,
+      "decDeg": 40.4304931,
+      "distPc": 13.8,
+      "vmag": 5.03,
+      "spType": "G0V",
+      "teffK": 5872,
+      "planets": [
+        {
+          "name": "47 UMa b",
+          "periodDays": 1078,
+          "radiusEarth": 13.2,
+          "massEarth": 804,
+          "massKind": "msini",
+          "year": 1996,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "47 UMa c",
+          "periodDays": 2391,
+          "radiusEarth": 14.2,
+          "massEarth": 172,
+          "massKind": "msini",
+          "year": 2001,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "47 UMa d",
+          "periodDays": 14000,
+          "radiusEarth": 13.5,
+          "massEarth": 521,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104277,
+      "hr": 4277
+    },
+    {
+      "name": "HD 99283",
+      "hd": "HD 99283",
+      "hip": null,
+      "raDeg": 171.4874082,
+      "decDeg": 55.8506653,
+      "distPc": 111.1,
+      "vmag": 5.73,
+      "spType": "K0 III",
+      "teffK": 4886,
+      "planets": [
+        {
+          "name": "HD 99283 b",
+          "periodDays": 310.4,
+          "radiusEarth": 13.8,
+          "massEarth": 308,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104407,
+      "hr": 4407
+    },
+    {
+      "name": "HD 100655",
+      "hd": "HD 100655",
+      "hip": "HIP 56508",
+      "raDeg": 173.7653631,
+      "decDeg": 20.441541,
+      "distPc": 137.2,
+      "vmag": 6.44,
+      "spType": "G9 III",
+      "teffK": 4891,
+      "planets": [
+        {
+          "name": "HD 100655 b",
+          "periodDays": 157.6,
+          "radiusEarth": 13.5,
+          "massEarth": 512,
+          "massKind": "msini",
+          "year": 2011,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104459,
+      "hr": 4459
+    },
+    {
+      "name": "ups Leo",
+      "hd": null,
+      "hip": null,
+      "raDeg": 174.2372188,
+      "decDeg": -0.8235643,
+      "distPc": 52.6,
+      "vmag": 4.3,
+      "spType": "G9 III",
+      "teffK": 4836,
+      "planets": [
+        {
+          "name": "ups Leo b",
+          "periodDays": 385.2,
+          "radiusEarth": 14.2,
+          "massEarth": 162,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104471,
+      "hr": 4471
+    },
+    {
+      "name": "HD 102888",
+      "hd": "HD 102888",
+      "hip": "HIP 57749",
+      "raDeg": 177.6545263,
+      "decDeg": -27.2779074,
+      "distPc": 126.5,
+      "vmag": 6.48,
+      "spType": "G8 III",
+      "teffK": 4990,
+      "planets": [
+        {
+          "name": "HD 102888 b",
+          "periodDays": 252.1,
+          "radiusEarth": 12.8,
+          "massEarth": 1810,
+          "massKind": "msini",
+          "year": 2025,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104542,
+      "hr": 4542
+    },
+    {
+      "name": "HD 104985",
+      "hd": "HD 104985",
+      "hip": "HIP 58952",
+      "raDeg": 181.3157854,
+      "decDeg": 76.9053359,
+      "distPc": 100.6,
+      "vmag": 5.79,
+      "spType": "G9 III",
+      "teffK": 4738,
+      "planets": [
+        {
+          "name": "HD 104985 b",
+          "periodDays": 199.7,
+          "radiusEarth": 12.8,
+          "massEarth": 1770,
+          "massKind": "msini",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104609,
+      "hr": 4609
+    },
+    {
+      "name": "11 Com",
+      "hd": "HD 107383",
+      "hip": "HIP 60202",
+      "raDeg": 185.1787793,
+      "decDeg": 17.7932516,
+      "distPc": 93.18,
+      "vmag": 4.72,
+      "spType": "G8 III",
+      "teffK": 4874,
+      "planets": [
+        {
+          "name": "11 Com b",
+          "periodDays": 323.2,
+          "radiusEarth": 12.2,
+          "massEarth": 4910,
+          "massKind": "msini",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104697,
+      "hr": 4697
+    },
+    {
+      "name": "HD 110014",
+      "hd": "HD 110014",
+      "hip": "HIP 61740",
+      "raDeg": 189.8111935,
+      "decDeg": -7.9956702,
+      "distPc": 100.8,
+      "vmag": 4.65,
+      "spType": "K2 III",
+      "teffK": 4445,
+      "planets": [
+        {
+          "name": "HD 110014 b",
+          "periodDays": 835.5,
+          "radiusEarth": 12.4,
+          "massEarth": 3520,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104813,
+      "hr": 4813
+    },
+    {
+      "name": "HD 111591",
+      "hd": "HD 111591",
+      "hip": "HIP 62653",
+      "raDeg": 192.5725483,
+      "decDeg": 22.8631285,
+      "distPc": 114.2,
+      "vmag": 6.42,
+      "spType": "K0 III",
+      "teffK": 4884,
+      "planets": [
+        {
+          "name": "HD 111591 b",
+          "periodDays": 1056,
+          "radiusEarth": 12.9,
+          "massEarth": 1400,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104873,
+      "hr": 4873
+    },
+    {
+      "name": "HD 111998",
+      "hd": "HD 111998",
+      "hip": "HIP 62875",
+      "raDeg": 193.2953521,
+      "decDeg": -3.5531133,
+      "distPc": 33.22,
+      "vmag": 6.11,
+      "spType": "F6 V",
+      "teffK": 6557,
+      "planets": [
+        {
+          "name": "HD 111998 b",
+          "periodDays": 810,
+          "radiusEarth": 12.9,
+          "massEarth": 1530,
+          "massKind": "mass",
+          "year": 2016,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104891,
+      "hr": 4891
+    },
+    {
+      "name": "HD 112300",
+      "hd": "HD 112300",
+      "hip": "HIP 63090",
+      "raDeg": 193.8988441,
+      "decDeg": 3.3972376,
+      "distPc": 62.07,
+      "vmag": 3.4,
+      "spType": "M1 III",
+      "teffK": 3657,
+      "planets": [
+        {
+          "name": "HD 112300 b",
+          "periodDays": 466.6,
+          "radiusEarth": 12.2,
+          "massEarth": 5030,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104910,
+      "hr": 4910
+    },
+    {
+      "name": "HD 112570",
+      "hd": "HD 112570",
+      "hip": "HIP 63211",
+      "raDeg": 194.2824262,
+      "decDeg": 46.1765638,
+      "distPc": 101.2,
+      "vmag": 6.11,
+      "spType": "K0 III",
+      "teffK": 4750,
+      "planets": [
+        {
+          "name": "HD 112570 b",
+          "periodDays": 2615,
+          "radiusEarth": 13.1,
+          "massEarth": 1090,
+          "massKind": "mass",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104919,
+      "hr": 4919
+    },
+    {
+      "name": "HD 113337",
+      "hd": "HD 113337",
+      "hip": "HIP 63584",
+      "raDeg": 195.4438496,
+      "decDeg": 63.610328,
+      "distPc": 36.18,
+      "vmag": 6.02,
+      "spType": "F6 V",
+      "teffK": 6774,
+      "planets": [
+        {
+          "name": "HD 113337 b",
+          "periodDays": 317.6,
+          "radiusEarth": 13.1,
+          "massEarth": 1040,
+          "massKind": "msini",
+          "year": 2013,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 113337 c",
+          "periodDays": 5430,
+          "radiusEarth": 12.1,
+          "massEarth": 6300,
+          "massKind": "mass",
+          "year": 2020,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104934,
+      "hr": 4934
+    },
+    {
+      "name": "HD 113996",
+      "hd": "HD 113996",
+      "hip": "HIP 64022",
+      "raDeg": 196.794874,
+      "decDeg": 27.6244384,
+      "distPc": 116.3,
+      "vmag": 4.77,
+      "spType": "K5 III",
+      "teffK": 4181,
+      "planets": [
+        {
+          "name": "HD 113996 b",
+          "periodDays": 610.2,
+          "radiusEarth": 12.7,
+          "massEarth": 2000,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9104954,
+      "hr": 4954
+    },
+    {
+      "name": "GJ 504",
+      "hd": "HD 115383",
+      "hip": "HIP 64792",
+      "raDeg": 199.192348,
+      "decDeg": 9.4249781,
+      "distPc": 17.53,
+      "vmag": 5.19,
+      "spType": "G0 V",
+      "teffK": 6234,
+      "planets": [
+        {
+          "name": "GJ 504 b",
+          "periodDays": null,
+          "radiusEarth": 12.1,
+          "massEarth": 1270,
+          "massKind": "mass",
+          "year": 2013,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9105011,
+      "hr": 5011
+    },
+    {
+      "name": "61 Vir",
+      "hd": "HD 115617",
+      "hip": "HIP 64924",
+      "raDeg": 199.596455,
+      "decDeg": -18.3157745,
+      "distPc": 8.503,
+      "vmag": 4.7,
+      "spType": "G5 V",
+      "teffK": 5577,
+      "planets": [
+        {
+          "name": "61 Vir b",
+          "periodDays": 4.215,
+          "radiusEarth": 2.11,
+          "massEarth": 5.1,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "61 Vir c",
+          "periodDays": 38.02,
+          "radiusEarth": 4.46,
+          "massEarth": 18.2,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "61 Vir d",
+          "periodDays": 123,
+          "radiusEarth": 5.11,
+          "massEarth": 22.9,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105019,
+      "hr": 5019
+    },
+    {
+      "name": "70 Vir",
+      "hd": "HD 117176",
+      "hip": "HIP 65721",
+      "raDeg": 202.1064898,
+      "decDeg": 13.7763085,
+      "distPc": 17.9,
+      "vmag": 4.97,
+      "spType": "G5V",
+      "teffK": 5495,
+      "planets": [
+        {
+          "name": "70 Vir b",
+          "periodDays": 116.7,
+          "radiusEarth": 12.6,
+          "massEarth": 2380,
+          "massKind": "mass",
+          "year": 1996,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105072,
+      "hr": 5072
+    },
+    {
+      "name": "HR 5183",
+      "hd": "HD 120066",
+      "hip": "HIP 67246",
+      "raDeg": 206.7357992,
+      "decDeg": 6.3498994,
+      "distPc": 31.46,
+      "vmag": 6.33,
+      "spType": "G0 V",
+      "teffK": 5794,
+      "planets": [
+        {
+          "name": "HR 5183 b",
+          "periodDays": 27000,
+          "radiusEarth": 13.1,
+          "massEarth": 1050,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105183,
+      "hr": 5183
+    },
+    {
+      "name": "HD 120084",
+      "hd": "HD 120084",
+      "hip": "HIP 66903",
+      "raDeg": 205.661989,
+      "decDeg": 78.0646376,
+      "distPc": 103,
+      "vmag": 5.91,
+      "spType": "G7 III",
+      "teffK": 4879,
+      "planets": [
+        {
+          "name": "HD 120084 b",
+          "periodDays": 2142,
+          "radiusEarth": 12.7,
+          "massEarth": 2030,
+          "massKind": "mass",
+          "year": 2013,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105184,
+      "hr": 5184
+    },
+    {
+      "name": "tau Boo",
+      "hd": "HD 120136",
+      "hip": "HIP 67275",
+      "raDeg": 206.8134593,
+      "decDeg": 17.4571647,
+      "distPc": 15.65,
+      "vmag": 4.49,
+      "spType": "F7 V",
+      "teffK": 6466,
+      "planets": [
+        {
+          "name": "tau Boo b",
+          "periodDays": 3.312,
+          "radiusEarth": 12.8,
+          "massEarth": 1890,
+          "massKind": "mass",
+          "year": 1996,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105185,
+      "hr": 5185
+    },
+    {
+      "name": "HIP 67537",
+      "hd": "HD 120457",
+      "hip": "HIP 67537",
+      "raDeg": 207.5808445,
+      "decDeg": -39.9008996,
+      "distPc": 116,
+      "vmag": 6.43,
+      "spType": "K1 III",
+      "teffK": 4985,
+      "planets": [
+        {
+          "name": "HIP 67537 b",
+          "periodDays": 2524,
+          "radiusEarth": 12.3,
+          "massEarth": 4310,
+          "massKind": "mass",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105198,
+      "hr": 5198
+    },
+    {
+      "name": "HIP 67851",
+      "hd": "HD 121056",
+      "hip": "HIP 67851",
+      "raDeg": 208.465364,
+      "decDeg": -35.3146536,
+      "distPc": 64.12,
+      "vmag": 6.17,
+      "spType": "K0 III",
+      "teffK": 4840,
+      "planets": [
+        {
+          "name": "HIP 67851 b",
+          "periodDays": 89.23,
+          "radiusEarth": 13.7,
+          "massEarth": 366,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HIP 67851 c",
+          "periodDays": 3128,
+          "radiusEarth": 12.7,
+          "massEarth": 2200,
+          "massKind": "mass",
+          "year": 2015,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105224,
+      "hr": 5224
+    },
+    {
+      "name": "24 Boo",
+      "hd": "HD 127243",
+      "hip": "HIP 70791",
+      "raDeg": 217.1555242,
+      "decDeg": 49.8446488,
+      "distPc": 95.99,
+      "vmag": 5.59,
+      "spType": "G3 IV",
+      "teffK": 4816,
+      "planets": [
+        {
+          "name": "24 Boo b",
+          "periodDays": 30.33,
+          "radiusEarth": 13.9,
+          "massEarth": 281,
+          "massKind": "msini",
+          "year": 2018,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105420,
+      "hr": 5420
+    },
+    {
+      "name": "b Cen A",
+      "hd": null,
+      "hip": null,
+      "raDeg": 220.4897992,
+      "decDeg": -37.7936323,
+      "distPc": 98.09,
+      "vmag": 4.01,
+      "spType": "B2.5 V",
+      "teffK": null,
+      "planets": [
+        {
+          "name": "b Cen AB b",
+          "periodDays": 1790000,
+          "radiusEarth": 12.4,
+          "massEarth": 3460,
+          "massKind": "mass",
+          "year": 2021,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9105471,
+      "hr": 5471
+    },
+    {
+      "name": "bet UMi",
+      "hd": "HD 131873",
+      "hip": "HIP 72607",
+      "raDeg": 222.676495,
+      "decDeg": 74.155548,
+      "distPc": 38.77,
+      "vmag": 2.06,
+      "spType": "K4 III",
+      "teffK": 4126,
+      "planets": [
+        {
+          "name": "bet UMi b",
+          "periodDays": 522.3,
+          "radiusEarth": 12.7,
+          "massEarth": 1940,
+          "massKind": "msini",
+          "year": 2014,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105563,
+      "hr": 5563
+    },
+    {
+      "name": "HD 134060",
+      "hd": "HD 134060",
+      "hip": "HIP 74273",
+      "raDeg": 227.6847587,
+      "decDeg": -61.4223747,
+      "distPc": 24.01,
+      "vmag": 6.29,
+      "spType": "G3 IV",
+      "teffK": 5966,
+      "planets": [
+        {
+          "name": "HD 134060 b",
+          "periodDays": 3.27,
+          "radiusEarth": 3.16,
+          "massEarth": 10.1,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 134060 c",
+          "periodDays": 1292,
+          "radiusEarth": 5.91,
+          "massEarth": 29.3,
+          "massKind": "msini",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105632,
+      "hr": 5632
+    },
+    {
+      "name": "HD 134987",
+      "hd": "HD 134987",
+      "hip": "HIP 74500",
+      "raDeg": 228.3675397,
+      "decDeg": -25.3096721,
+      "distPc": 26.18,
+      "vmag": 6.47,
+      "spType": "G5 V",
+      "teffK": 5736,
+      "planets": [
+        {
+          "name": "HD 134987 b",
+          "periodDays": 258.2,
+          "radiusEarth": 13.5,
+          "massEarth": 512,
+          "massKind": "msini",
+          "year": 1999,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 134987 c",
+          "periodDays": 5000,
+          "radiusEarth": 13.9,
+          "massEarth": 260,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105657,
+      "hr": 5657
+    },
+    {
+      "name": "HD 136352",
+      "hd": "HD 136352",
+      "hip": "HIP 75181",
+      "raDeg": 230.4401147,
+      "decDeg": -48.3188174,
+      "distPc": 14.68,
+      "vmag": 5.65,
+      "spType": "G4 V",
+      "teffK": 5664,
+      "planets": [
+        {
+          "name": "HD 136352 b",
+          "periodDays": 11.58,
+          "radiusEarth": 1.66,
+          "massEarth": 4.72,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 136352 c",
+          "periodDays": 27.59,
+          "radiusEarth": 2.92,
+          "massEarth": 11.2,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 136352 d",
+          "periodDays": 107.2,
+          "radiusEarth": 2.56,
+          "massEarth": 8.82,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105699,
+      "hr": 5699
+    },
+    {
+      "name": "omi CrB",
+      "hd": "HD 136512",
+      "hip": "HIP 75049",
+      "raDeg": 230.0350768,
+      "decDeg": 29.6160222,
+      "distPc": 84.79,
+      "vmag": 5.51,
+      "spType": "K0 III",
+      "teffK": 4769,
+      "planets": [
+        {
+          "name": "omi CrB b",
+          "periodDays": 187,
+          "radiusEarth": 13.7,
+          "massEarth": 356,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105709,
+      "hr": 5709
+    },
+    {
+      "name": "11 UMi",
+      "hd": "HD 136726",
+      "hip": "HIP 74793",
+      "raDeg": 229.2745954,
+      "decDeg": 71.8239428,
+      "distPc": 125.3,
+      "vmag": 5.01,
+      "spType": "K4 III",
+      "teffK": 4213,
+      "planets": [
+        {
+          "name": "11 UMi b",
+          "periodDays": 516.2,
+          "radiusEarth": 12.3,
+          "massEarth": 4680,
+          "massKind": "msini",
+          "year": 2009,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105714,
+      "hr": 5714
+    },
+    {
+      "name": "iot Dra",
+      "hd": "HD 137759",
+      "hip": "HIP 75458",
+      "raDeg": 231.2323227,
+      "decDeg": 58.9661403,
+      "distPc": 31.33,
+      "vmag": 3.3,
+      "spType": "K2 III",
+      "teffK": 4504,
+      "planets": [
+        {
+          "name": "iot Dra b",
+          "periodDays": 510.9,
+          "radiusEarth": 12.4,
+          "massEarth": 3760,
+          "massKind": "msini",
+          "year": 2002,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "iot Dra c",
+          "periodDays": 25000,
+          "radiusEarth": 12.2,
+          "massEarth": 4960,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105744,
+      "hr": 5744
+    },
+    {
+      "name": "gam Lib",
+      "hd": "HD 138905",
+      "hip": "HIP 76333",
+      "raDeg": 233.8818636,
+      "decDeg": -14.789502,
+      "distPc": 47.4,
+      "vmag": 3.91,
+      "spType": "K0 III",
+      "teffK": 4879,
+      "planets": [
+        {
+          "name": "gam Lib b",
+          "periodDays": 414.9,
+          "radiusEarth": 13.7,
+          "massEarth": 358,
+          "massKind": "msini",
+          "year": 2018,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "gam Lib c",
+          "periodDays": 966.5,
+          "radiusEarth": 12.8,
+          "massEarth": 1660,
+          "massKind": "msini",
+          "year": 2018,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105787,
+      "hr": 5787
+    },
+    {
+      "name": "HD 139357",
+      "hd": "HD 139357",
+      "hip": "HIP 76311",
+      "raDeg": 233.8173564,
+      "decDeg": 53.9221505,
+      "distPc": 112.1,
+      "vmag": 5.97,
+      "spType": "K4 III",
+      "teffK": 4700,
+      "planets": [
+        {
+          "name": "HD 139357 b",
+          "periodDays": 1125,
+          "radiusEarth": 12.1,
+          "massEarth": 6320,
+          "massKind": "mass",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105811,
+      "hr": 5811
+    },
+    {
+      "name": "HD 140901",
+      "hd": "HD 140901",
+      "hip": "HIP 77358",
+      "raDeg": 236.8689866,
+      "decDeg": -37.9172333,
+      "distPc": 15.25,
+      "vmag": 6.01,
+      "spType": "G7 IV",
+      "teffK": 5610,
+      "planets": [
+        {
+          "name": "HD 140901 b",
+          "periodDays": 9.024,
+          "radiusEarth": 4.07,
+          "massEarth": 15.6,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 140901 c",
+          "periodDays": 14390,
+          "radiusEarth": 13.4,
+          "massEarth": 572,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105864,
+      "hr": 5864
+    },
+    {
+      "name": "HD 141004",
+      "hd": "HD 141004",
+      "hip": "HIP 77257",
+      "raDeg": 236.6099205,
+      "decDeg": 7.3527684,
+      "distPc": 11.81,
+      "vmag": 4.42,
+      "spType": "G0Vvar",
+      "teffK": 5885,
+      "planets": [
+        {
+          "name": "HD 141004 b",
+          "periodDays": 15.51,
+          "radiusEarth": 3.77,
+          "massEarth": 13.6,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105868,
+      "hr": 5868
+    },
+    {
+      "name": "ome Ser",
+      "hd": "HD 141680",
+      "hip": "HIP 77578",
+      "raDeg": 237.5732422,
+      "decDeg": 2.196304,
+      "distPc": 76.76,
+      "vmag": 5.22,
+      "spType": "G8 III",
+      "teffK": 4724,
+      "planets": [
+        {
+          "name": "ome Ser b",
+          "periodDays": 278.6,
+          "radiusEarth": 14,
+          "massEarth": 234,
+          "massKind": "msini",
+          "year": 2013,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105888,
+      "hr": 5888
+    },
+    {
+      "name": "kap CrB",
+      "hd": "HD 142091",
+      "hip": "HIP 77655",
+      "raDeg": 237.8080012,
+      "decDeg": 35.6558818,
+      "distPc": 30.07,
+      "vmag": 4.8,
+      "spType": "K0 III-IV",
+      "teffK": 4840,
+      "planets": [
+        {
+          "name": "kap CrB b",
+          "periodDays": 1254,
+          "radiusEarth": 13.4,
+          "massEarth": 591,
+          "massKind": "mass",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105901,
+      "hr": 5901
+    },
+    {
+      "name": "HIP 77900",
+      "hd": null,
+      "hip": "HIP 77900",
+      "raDeg": 238.6253901,
+      "decDeg": -27.3387434,
+      "distPc": 150.9,
+      "vmag": 6.15,
+      "spType": null,
+      "teffK": 13646,
+      "planets": [
+        {
+          "name": "HIP 77900 b",
+          "periodDays": null,
+          "radiusEarth": 12.1,
+          "massEarth": 6670,
+          "massKind": "mass",
+          "year": 2024,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9105910,
+      "hr": 5910
+    },
+    {
+      "name": "eps CrB",
+      "hd": "HD 143107",
+      "hip": "HIP 78159",
+      "raDeg": 239.3965057,
+      "decDeg": 26.8776171,
+      "distPc": 69.87,
+      "vmag": 4.13,
+      "spType": "K2 III",
+      "teffK": 4406,
+      "planets": [
+        {
+          "name": "eps CrB b",
+          "periodDays": 417.9,
+          "radiusEarth": 12.7,
+          "massEarth": 2130,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105947,
+      "hr": 5947
+    },
+    {
+      "name": "rho CrB",
+      "hd": "HD 143761",
+      "hip": "HIP 78459",
+      "raDeg": 240.2600639,
+      "decDeg": 33.3001861,
+      "distPc": 17.47,
+      "vmag": 5.41,
+      "spType": "G0",
+      "teffK": 5817,
+      "planets": [
+        {
+          "name": "rho CrB e",
+          "periodDays": 12.9,
+          "radiusEarth": 1.75,
+          "massEarth": 3.71,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "rho CrB b",
+          "periodDays": 39.85,
+          "radiusEarth": 13.7,
+          "massEarth": 348,
+          "massKind": "msini",
+          "year": 1997,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "rho CrB c",
+          "periodDays": 102,
+          "radiusEarth": 5.68,
+          "massEarth": 27.4,
+          "massKind": "msini",
+          "year": 2016,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9105968,
+      "hr": 5968
+    },
+    {
+      "name": "HIP 79098 AB",
+      "hd": "HD 144844",
+      "hip": "HIP 79098 AB",
+      "raDeg": 242.1821202,
+      "decDeg": -23.6855244,
+      "distPc": 145.8,
+      "vmag": 5.86,
+      "spType": "B9 V",
+      "teffK": 9194,
+      "planets": [
+        {
+          "name": "HIP 79098 AB b",
+          "periodDays": null,
+          "radiusEarth": 12.1,
+          "massEarth": 6520,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9106003,
+      "hr": 6003
+    },
+    {
+      "name": "17 Sco",
+      "hd": null,
+      "hip": "HIP 79540",
+      "raDeg": 243.4620874,
+      "decDeg": -11.8377905,
+      "distPc": 125,
+      "vmag": 5.23,
+      "spType": "K3 III",
+      "teffK": 4157,
+      "planets": [
+        {
+          "name": "17 Sco b",
+          "periodDays": 578.4,
+          "radiusEarth": 12.9,
+          "massEarth": 1370,
+          "massKind": "msini",
+          "year": 2020,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106048,
+      "hr": 6048
+    },
+    {
+      "name": "HD 147513",
+      "hd": "HD 147513",
+      "hip": "HIP 80337",
+      "raDeg": 246.0057894,
+      "decDeg": -39.1929661,
+      "distPc": 12.9,
+      "vmag": 5.37,
+      "spType": "G3/5V",
+      "teffK": 5883,
+      "planets": [
+        {
+          "name": "HD 147513 b",
+          "periodDays": 528.4,
+          "radiusEarth": 13.7,
+          "massEarth": 385,
+          "massKind": "msini",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106094,
+      "hr": 6094
+    },
+    {
+      "name": "HD 150010",
+      "hd": "HD 150010",
+      "hip": null,
+      "raDeg": 247.8670682,
+      "decDeg": 72.6125804,
+      "distPc": 144.5,
+      "vmag": 6.29,
+      "spType": "K2 III",
+      "teffK": 4153,
+      "planets": [
+        {
+          "name": "HD 150010 b",
+          "periodDays": 562,
+          "radiusEarth": 13.3,
+          "massEarth": 763,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106180,
+      "hr": 6180
+    },
+    {
+      "name": "HD 154391",
+      "hd": "HD 154391",
+      "hip": "HIP 83289",
+      "raDeg": 255.3201345,
+      "decDeg": 60.6489226,
+      "distPc": 100.9,
+      "vmag": 6.16,
+      "spType": "K1 III",
+      "teffK": 4909,
+      "planets": [
+        {
+          "name": "HD 154391 b",
+          "periodDays": 5163,
+          "radiusEarth": 12.5,
+          "massEarth": 2890,
+          "massKind": "mass",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106348,
+      "hr": 6348
+    },
+    {
+      "name": "HD 156098",
+      "hd": "HD 156098",
+      "hip": null,
+      "raDeg": 259.264687,
+      "decDeg": -32.6630768,
+      "distPc": 48.25,
+      "vmag": 5.53,
+      "spType": null,
+      "teffK": 6419,
+      "planets": [
+        {
+          "name": "HD 156098 b",
+          "periodDays": 21.86,
+          "radiusEarth": 4.12,
+          "massEarth": 15.9,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 156098 c",
+          "periodDays": 7842,
+          "radiusEarth": 12.8,
+          "massEarth": 1660,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106409,
+      "hr": 6409
+    },
+    {
+      "name": "HD 158996",
+      "hd": "HD 158996",
+      "hip": "HIP 84769",
+      "raDeg": 259.9051092,
+      "decDeg": 80.1364033,
+      "distPc": 283.7,
+      "vmag": 5.72,
+      "spType": "K5 III",
+      "teffK": 4069,
+      "planets": [
+        {
+          "name": "HD 158996 b",
+          "periodDays": 820.2,
+          "radiusEarth": 12.3,
+          "massEarth": 4450,
+          "massKind": "msini",
+          "year": 2018,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106529,
+      "hr": 6529
+    },
+    {
+      "name": "HD 160691",
+      "hd": "HD 160691",
+      "hip": "HIP 86796",
+      "raDeg": 266.0361585,
+      "decDeg": -51.8348751,
+      "distPc": 15.6,
+      "vmag": 5.12,
+      "spType": "G3 IV-V",
+      "teffK": 5773,
+      "planets": [
+        {
+          "name": "HD 160691 d",
+          "periodDays": 9.639,
+          "radiusEarth": 3.23,
+          "massEarth": 10.5,
+          "massKind": "msini",
+          "year": 2004,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 160691 e",
+          "periodDays": 307.9,
+          "radiusEarth": null,
+          "massEarth": 2220,
+          "massKind": "mass",
+          "year": 2006,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 160691 b",
+          "periodDays": 645,
+          "radiusEarth": null,
+          "massEarth": 1370,
+          "massKind": "mass",
+          "year": 2000,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 160691 c",
+          "periodDays": 3947,
+          "radiusEarth": null,
+          "massEarth": 1400,
+          "massKind": "mass",
+          "year": 2004,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106585,
+      "hr": 6585
+    },
+    {
+      "name": "HD 161178",
+      "hd": "HD 161178",
+      "hip": null,
+      "raDeg": 264.2873565,
+      "decDeg": 72.455859,
+      "distPc": 107.2,
+      "vmag": 5.88,
+      "spType": "G9 III",
+      "teffK": 4786,
+      "planets": [
+        {
+          "name": "HD 161178 b",
+          "periodDays": 279.3,
+          "radiusEarth": 14.1,
+          "massEarth": 181,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106606,
+      "hr": 6606
+    },
+    {
+      "name": "psi1 Dra B",
+      "hd": "HD 162004",
+      "hip": "HIP 86620",
+      "raDeg": 265.4925754,
+      "decDeg": 72.1557114,
+      "distPc": 22.72,
+      "vmag": 5.81,
+      "spType": "G0 V",
+      "teffK": 6212,
+      "planets": [
+        {
+          "name": "psi1 Dra B b",
+          "periodDays": 3117,
+          "radiusEarth": 13.5,
+          "massEarth": 486,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106637,
+      "hr": 6637
+    },
+    {
+      "name": "nu Oph",
+      "hd": "HD 163917",
+      "hip": "HIP 88048",
+      "raDeg": 269.7566013,
+      "decDeg": -9.7741342,
+      "distPc": 46.21,
+      "vmag": 3.31,
+      "spType": "K0 III",
+      "teffK": 4887,
+      "planets": [
+        {
+          "name": "nu Oph b",
+          "periodDays": 529.9,
+          "radiusEarth": 12,
+          "massEarth": 7060,
+          "massKind": "mass",
+          "year": 2012,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "nu Oph c",
+          "periodDays": 3181,
+          "radiusEarth": 12,
+          "massEarth": 7840,
+          "massKind": "mass",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106698,
+      "hr": 6698
+    },
+    {
+      "name": "HD 167042",
+      "hd": "HD 167042",
+      "hip": "HIP 89047",
+      "raDeg": 272.6326268,
+      "decDeg": 54.2876184,
+      "distPc": 49.66,
+      "vmag": 5.99,
+      "spType": "K1 IV",
+      "teffK": 4919,
+      "planets": [
+        {
+          "name": "HD 167042 b",
+          "periodDays": 417.7,
+          "radiusEarth": 13.6,
+          "massEarth": 444,
+          "massKind": "msini",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106817,
+      "hr": 6817
+    },
+    {
+      "name": "HD 167768",
+      "hd": "HD 167768",
+      "hip": null,
+      "raDeg": 274.2213308,
+      "decDeg": -3.0085807,
+      "distPc": 107.2,
+      "vmag": 5.99,
+      "spType": "G8 III",
+      "teffK": 4851,
+      "planets": [
+        {
+          "name": "HD 167768 b",
+          "periodDays": 20.65,
+          "radiusEarth": 13.9,
+          "massEarth": 270,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106840,
+      "hr": 6840
+    },
+    {
+      "name": "HD 168009",
+      "hd": "HD 168009",
+      "hip": "HIP 89474",
+      "raDeg": 273.8847918,
+      "decDeg": 45.2088229,
+      "distPc": 23.3,
+      "vmag": 6.29,
+      "spType": "G2V",
+      "teffK": 5778,
+      "planets": [
+        {
+          "name": "HD 168009 b",
+          "periodDays": 15.15,
+          "radiusEarth": 3.05,
+          "massEarth": 9.53,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106847,
+      "hr": 6847
+    },
+    {
+      "name": "HD 169830",
+      "hd": "HD 169830",
+      "hip": "HIP 90485",
+      "raDeg": 276.9561859,
+      "decDeg": -29.8167919,
+      "distPc": 37.6,
+      "vmag": 5.9,
+      "spType": "F7 V",
+      "teffK": 6300,
+      "planets": [
+        {
+          "name": "HD 169830 b",
+          "periodDays": 225.7,
+          "radiusEarth": 13.2,
+          "massEarth": 804,
+          "massKind": "msini",
+          "year": 2000,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 169830 c",
+          "periodDays": 1819,
+          "radiusEarth": 12.6,
+          "massEarth": 2440,
+          "massKind": "mass",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9106907,
+      "hr": 6907
+    },
+    {
+      "name": "HD 173416",
+      "hd": "HD 173416",
+      "hip": "HIP 91852",
+      "raDeg": 280.9005676,
+      "decDeg": 36.556857,
+      "distPc": 132.2,
+      "vmag": 6.04,
+      "spType": "G8",
+      "teffK": 4683,
+      "planets": [
+        {
+          "name": "HD 173416 b",
+          "periodDays": 322,
+          "radiusEarth": 13.4,
+          "massEarth": 585,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107043,
+      "hr": 7043
+    },
+    {
+      "name": "HD 174205",
+      "hd": "HD 174205",
+      "hip": null,
+      "raDeg": 280.7932014,
+      "decDeg": 70.7928237,
+      "distPc": 234,
+      "vmag": 6.28,
+      "spType": "K2",
+      "teffK": 4308,
+      "planets": [
+        {
+          "name": "HD 174205 b",
+          "periodDays": 582,
+          "radiusEarth": 13,
+          "massEarth": 1330,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107082,
+      "hr": 7082
+    },
+    {
+      "name": "HD 177565",
+      "hd": "HD 177565",
+      "hip": "HIP 93858",
+      "raDeg": 286.7175787,
+      "decDeg": -37.8122394,
+      "distPc": 16.92,
+      "vmag": 6.15,
+      "spType": "G8V",
+      "teffK": 5627,
+      "planets": [
+        {
+          "name": "HD 177565 b",
+          "periodDays": 44.51,
+          "radiusEarth": 4,
+          "massEarth": 15.1,
+          "massKind": "msini",
+          "year": 2017,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107232,
+      "hr": 7232
+    },
+    {
+      "name": "HD 179949",
+      "hd": "HD 179949",
+      "hip": "HIP 94645",
+      "raDeg": 288.8890182,
+      "decDeg": -24.1797939,
+      "distPc": 27.46,
+      "vmag": 6.25,
+      "spType": "F8 V",
+      "teffK": 6168,
+      "planets": [
+        {
+          "name": "HD 179949 b",
+          "periodDays": 3.093,
+          "radiusEarth": 13.9,
+          "massEarth": 291,
+          "massKind": "msini",
+          "year": 2000,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107291,
+      "hr": 7291
+    },
+    {
+      "name": "HD 184010",
+      "hd": "HD 184010",
+      "hip": null,
+      "raDeg": 292.8401421,
+      "decDeg": 26.6172796,
+      "distPc": 60.8,
+      "vmag": 5.89,
+      "spType": "K0 III-IV",
+      "teffK": 4971,
+      "planets": [
+        {
+          "name": "HD 184010 b",
+          "periodDays": 286.6,
+          "radiusEarth": 12.1,
+          "massEarth": 98.5,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 184010 c",
+          "periodDays": 484.3,
+          "radiusEarth": 11.8,
+          "massEarth": 95.3,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 184010 d",
+          "periodDays": 836.4,
+          "radiusEarth": 14.3,
+          "massEarth": 143,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107421,
+      "hr": 7421
+    },
+    {
+      "name": "DMPP-4",
+      "hd": "HD 184960",
+      "hip": "HIP 96258",
+      "raDeg": 293.5826648,
+      "decDeg": 51.2358069,
+      "distPc": 25.33,
+      "vmag": 5.73,
+      "spType": "F5-F8 V",
+      "teffK": 6400,
+      "planets": [
+        {
+          "name": "DMPP-4 b",
+          "periodDays": 3.498,
+          "radiusEarth": 3.53,
+          "massEarth": 12.2,
+          "massKind": "msini",
+          "year": 2023,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107451,
+      "hr": 7451
+    },
+    {
+      "name": "16 Cyg B",
+      "hd": "HD 186427",
+      "hip": "HIP 96901",
+      "raDeg": 295.4656422,
+      "decDeg": 50.5168243,
+      "distPc": 21.14,
+      "vmag": 6.21,
+      "spType": "G3 V",
+      "teffK": 5750,
+      "planets": [
+        {
+          "name": "16 Cyg B b",
+          "periodDays": 798.5,
+          "radiusEarth": 13.5,
+          "massEarth": 566,
+          "massKind": "msini",
+          "year": 1996,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107504,
+      "hr": 7504
+    },
+    {
+      "name": "xi Aql",
+      "hd": "HD 188310",
+      "hip": "HIP 97938",
+      "raDeg": 298.5624491,
+      "decDeg": 8.4611051,
+      "distPc": 56.19,
+      "vmag": 4.71,
+      "spType": "K0 III",
+      "teffK": 4841,
+      "planets": [
+        {
+          "name": "xi Aql b",
+          "periodDays": 137,
+          "radiusEarth": 13.4,
+          "massEarth": 617,
+          "massKind": "msini",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107595,
+      "hr": 7595
+    },
+    {
+      "name": "HD 189567",
+      "hd": "HD 189567",
+      "hip": "HIP 98959",
+      "raDeg": 301.3959616,
+      "decDeg": -67.3237992,
+      "distPc": 17.91,
+      "vmag": 6.07,
+      "spType": "G3 V",
+      "teffK": 5726,
+      "planets": [
+        {
+          "name": "HD 189567 b",
+          "periodDays": 14.29,
+          "radiusEarth": 2.85,
+          "massEarth": 8.5,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 189567 c",
+          "periodDays": 33.69,
+          "radiusEarth": 2.54,
+          "massEarth": 7,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107644,
+      "hr": 7644
+    },
+    {
+      "name": "HD 190360",
+      "hd": "HD 190360",
+      "hip": "HIP 98767",
+      "raDeg": 300.9092476,
+      "decDeg": 29.894541,
+      "distPc": 16.01,
+      "vmag": 5.74,
+      "spType": "G7 IV-V",
+      "teffK": 5560,
+      "planets": [
+        {
+          "name": "HD 190360 c",
+          "periodDays": 17.12,
+          "radiusEarth": 5.53,
+          "massEarth": 26.2,
+          "massKind": "mass",
+          "year": 2005,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 190360 d",
+          "periodDays": 88.69,
+          "radiusEarth": 3.48,
+          "massEarth": 11.9,
+          "massKind": "mass",
+          "year": 2026,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 190360 b",
+          "periodDays": 2888,
+          "radiusEarth": 13.5,
+          "massEarth": 537,
+          "massKind": "mass",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107670,
+      "hr": 7670
+    },
+    {
+      "name": "HD 192310",
+      "hd": "HD 192310",
+      "hip": "HIP 99825",
+      "raDeg": 303.8284712,
+      "decDeg": -27.0337556,
+      "distPc": 8.797,
+      "vmag": 5.73,
+      "spType": "K3V",
+      "teffK": 5166,
+      "planets": [
+        {
+          "name": "HD 192310 b",
+          "periodDays": 74.72,
+          "radiusEarth": 4.27,
+          "massEarth": 16.9,
+          "massKind": "mass",
+          "year": 2011,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 192310 c",
+          "periodDays": 525.8,
+          "radiusEarth": 5.25,
+          "massEarth": 24,
+          "massKind": "mass",
+          "year": 2011,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107722,
+      "hr": 7722
+    },
+    {
+      "name": "HIP 99770",
+      "hd": null,
+      "hip": "HIP 99770",
+      "raDeg": 303.6338344,
+      "decDeg": 36.8066046,
+      "distPc": 40.08,
+      "vmag": 4.94,
+      "spType": "A5-A6",
+      "teffK": 8000,
+      "planets": [
+        {
+          "name": "HIP 99770 b",
+          "periodDays": 18600,
+          "radiusEarth": 12.2,
+          "massEarth": 5400,
+          "massKind": "mass",
+          "year": 2023,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9107736,
+      "hr": 7736
+    },
+    {
+      "name": "HD 196885 A",
+      "hd": "HD 196885 A",
+      "hip": "HIP 101966",
+      "raDeg": 309.9664609,
+      "decDeg": 11.2500236,
+      "distPc": 34.17,
+      "vmag": 6.4,
+      "spType": "F8 V",
+      "teffK": 6254,
+      "planets": [
+        {
+          "name": "HD 196885 A b",
+          "periodDays": 1333,
+          "radiusEarth": 13.2,
+          "massEarth": 820,
+          "massKind": "msini",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9107907,
+      "hr": 7907
+    },
+    {
+      "name": "18 Del",
+      "hd": "HD 199665",
+      "hip": "HIP 103527",
+      "raDeg": 314.6078375,
+      "decDeg": 10.8391378,
+      "distPc": 76.22,
+      "vmag": 5.51,
+      "spType": "G6 III",
+      "teffK": 4980,
+      "planets": [
+        {
+          "name": "18 Del b",
+          "periodDays": 982.9,
+          "radiusEarth": 12.5,
+          "massEarth": 2930,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108030,
+      "hr": 8030
+    },
+    {
+      "name": "HD 203387",
+      "hd": "HD 203387",
+      "hip": null,
+      "raDeg": 320.561782,
+      "decDeg": -16.8345229,
+      "distPc": 61.75,
+      "vmag": 4.28,
+      "spType": null,
+      "teffK": 5174,
+      "planets": [
+        {
+          "name": "HD 203387 b",
+          "periodDays": 512.5,
+          "radiusEarth": 13.1,
+          "massEarth": 1110,
+          "massKind": "msini",
+          "year": 2022,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 203387 c",
+          "periodDays": 2481,
+          "radiusEarth": 12.6,
+          "massEarth": 2380,
+          "massKind": "mass",
+          "year": 2022,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108167,
+      "hr": 8167
+    },
+    {
+      "name": "HIP 105854",
+      "hd": "HD 203949",
+      "hip": "HIP 105854",
+      "raDeg": 321.5962275,
+      "decDeg": -37.8294782,
+      "distPc": 78.64,
+      "vmag": 5.64,
+      "spType": "K2 III",
+      "teffK": 4780,
+      "planets": [
+        {
+          "name": "HIP 105854 b",
+          "periodDays": 184.2,
+          "radiusEarth": 12.6,
+          "massEarth": 2610,
+          "massKind": "msini",
+          "year": 2014,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108200,
+      "hr": 8200
+    },
+    {
+      "name": "nu Oct A",
+      "hd": "HD 205478",
+      "hip": "HIP 107089",
+      "raDeg": 325.3702792,
+      "decDeg": -77.3910853,
+      "distPc": 21.2,
+      "vmag": 3.73,
+      "spType": "K1 IV",
+      "teffK": 4910,
+      "planets": [
+        {
+          "name": "nu Oct A b",
+          "periodDays": 402.4,
+          "radiusEarth": 13.3,
+          "massEarth": 696,
+          "massKind": "mass",
+          "year": 2016,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108254,
+      "hr": 8254
+    },
+    {
+      "name": "HN Peg",
+      "hd": "HD 206860",
+      "hip": "HIP 107350",
+      "raDeg": 326.1315705,
+      "decDeg": 14.7714524,
+      "distPc": 18.12,
+      "vmag": 5.98,
+      "spType": "G0 V",
+      "teffK": 6186,
+      "planets": [
+        {
+          "name": "HN Peg b",
+          "periodDays": null,
+          "radiusEarth": 11.8,
+          "massEarth": 6990,
+          "massKind": "mass",
+          "year": 2006,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9108314,
+      "hr": 8314
+    },
+    {
+      "name": "HIP 107773",
+      "hd": "HD 207229",
+      "hip": "HIP 107773",
+      "raDeg": 327.5005089,
+      "decDeg": -64.7126993,
+      "distPc": 105.2,
+      "vmag": 5.62,
+      "spType": "K1 III",
+      "teffK": 4945,
+      "planets": [
+        {
+          "name": "HIP 107773 b",
+          "periodDays": 144.3,
+          "radiusEarth": 13.4,
+          "massEarth": 629,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108331,
+      "hr": 8331
+    },
+    {
+      "name": "HD 208527",
+      "hd": "HD 208527",
+      "hip": "HIP 108296",
+      "raDeg": 329.0999413,
+      "decDeg": 21.239922,
+      "distPc": 312.2,
+      "vmag": 6.39,
+      "spType": "M1 III",
+      "teffK": 4035,
+      "planets": [
+        {
+          "name": "HD 208527 b",
+          "periodDays": 875.5,
+          "radiusEarth": 12.5,
+          "massEarth": 3150,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108372,
+      "hr": 8372
+    },
+    {
+      "name": "HD 210702",
+      "hd": "HD 210702",
+      "hip": "HIP 109577",
+      "raDeg": 332.9638643,
+      "decDeg": 16.0404806,
+      "distPc": 54.2,
+      "vmag": 5.93,
+      "spType": "K1 IV",
+      "teffK": 4912,
+      "planets": [
+        {
+          "name": "HD 210702 b",
+          "periodDays": 355.5,
+          "radiusEarth": 13.6,
+          "massEarth": 482,
+          "massKind": "msini",
+          "year": 2007,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108461,
+      "hr": 8461
+    },
+    {
+      "name": "HD 216435",
+      "hd": "HD 216435",
+      "hip": "HIP 113044",
+      "raDeg": 343.4094703,
+      "decDeg": -48.5986332,
+      "distPc": 32.98,
+      "vmag": 6.03,
+      "spType": "G0 V",
+      "teffK": 5999,
+      "planets": [
+        {
+          "name": "HD 216435 b",
+          "periodDays": 1311,
+          "radiusEarth": 13.7,
+          "massEarth": 400,
+          "massKind": "msini",
+          "year": 2002,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108700,
+      "hr": 8700
+    },
+    {
+      "name": "HD 216437",
+      "hd": "HD 216437",
+      "hip": "HIP 113137",
+      "raDeg": 343.6639631,
+      "decDeg": -70.0733957,
+      "distPc": 26.69,
+      "vmag": 6.04,
+      "spType": "G1 V",
+      "teffK": 5909,
+      "planets": [
+        {
+          "name": "HD 216437 b",
+          "periodDays": 1359,
+          "radiusEarth": 13,
+          "massEarth": 1330,
+          "massKind": "mass",
+          "year": 2002,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108701,
+      "hr": 8701
+    },
+    {
+      "name": "51 Peg",
+      "hd": "HD 217014",
+      "hip": "HIP 113357",
+      "raDeg": 344.3675399,
+      "decDeg": 20.7690958,
+      "distPc": 15.46,
+      "vmag": 5.45,
+      "spType": "G5V",
+      "teffK": 5761,
+      "planets": [
+        {
+          "name": "51 Peg b",
+          "periodDays": 4.231,
+          "radiusEarth": 14.1,
+          "massEarth": 194,
+          "massKind": "mass",
+          "year": 1995,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108729,
+      "hr": 8729
+    },
+    {
+      "name": "HD 217107",
+      "hd": "HD 217107",
+      "hip": "HIP 113421",
+      "raDeg": 344.5647243,
+      "decDeg": -2.3954489,
+      "distPc": 20.06,
+      "vmag": 6.16,
+      "spType": "G",
+      "teffK": 5622,
+      "planets": [
+        {
+          "name": "HD 217107 b",
+          "periodDays": 7.127,
+          "radiusEarth": 13.6,
+          "massEarth": 460,
+          "massKind": "mass",
+          "year": 1998,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 217107 c",
+          "periodDays": 5139,
+          "radiusEarth": 12.9,
+          "massEarth": 1390,
+          "massKind": "mass",
+          "year": 2005,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108734,
+      "hr": 8734
+    },
+    {
+      "name": "HR 8799",
+      "hd": "HD 218396",
+      "hip": "HIP 114189",
+      "raDeg": 346.8701486,
+      "decDeg": 21.1340376,
+      "distPc": 41.24,
+      "vmag": 5.98,
+      "spType": "A5 V",
+      "teffK": 7205,
+      "planets": [
+        {
+          "name": "HR 8799 e",
+          "periodDays": 20820,
+          "radiusEarth": 13.1,
+          "massEarth": 3180,
+          "massKind": "mass",
+          "year": 2010,
+          "method": "Imaging"
+        },
+        {
+          "name": "HR 8799 d",
+          "periodDays": 37000,
+          "radiusEarth": 13,
+          "massEarth": 3000,
+          "massKind": "mass",
+          "year": 2008,
+          "method": "Imaging"
+        },
+        {
+          "name": "HR 8799 c",
+          "periodDays": 69000,
+          "radiusEarth": 13,
+          "massEarth": 3000,
+          "massKind": "mass",
+          "year": 2008,
+          "method": "Imaging"
+        },
+        {
+          "name": "HR 8799 b",
+          "periodDays": 170000,
+          "radiusEarth": 13,
+          "massEarth": 2000,
+          "massKind": "mass",
+          "year": 2008,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9108799,
+      "hr": 8799
+    },
+    {
+      "name": "HD 219077",
+      "hd": "HD 219077",
+      "hip": "HIP 114699",
+      "raDeg": 348.5319387,
+      "decDeg": -62.7018297,
+      "distPc": 29.19,
+      "vmag": 6.12,
+      "spType": "G8 V+",
+      "teffK": 5362,
+      "planets": [
+        {
+          "name": "HD 219077 b",
+          "periodDays": 5479,
+          "radiusEarth": 12.5,
+          "massEarth": 3060,
+          "massKind": "mass",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108829,
+      "hr": 8829
+    },
+    {
+      "name": "HD 219134",
+      "hd": "HD 219134",
+      "hip": "HIP 114622",
+      "raDeg": 348.3372026,
+      "decDeg": 57.1696255,
+      "distPc": 6.531,
+      "vmag": 5.57,
+      "spType": "K3 V",
+      "teffK": 4798,
+      "planets": [
+        {
+          "name": "HD 219134 b",
+          "periodDays": 3.093,
+          "radiusEarth": 1.55,
+          "massEarth": 4.61,
+          "massKind": "mass",
+          "year": 2015,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 219134 c",
+          "periodDays": 6.765,
+          "radiusEarth": 1.47,
+          "massEarth": 4.24,
+          "massKind": "mass",
+          "year": 2015,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 219134 f",
+          "periodDays": 22.72,
+          "radiusEarth": 1.26,
+          "massEarth": 7.3,
+          "massKind": "mass",
+          "year": 2015,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 219134 d",
+          "periodDays": 46.86,
+          "radiusEarth": 1.55,
+          "massEarth": 16.2,
+          "massKind": "mass",
+          "year": 2015,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 219134 g",
+          "periodDays": 94.2,
+          "radiusEarth": 3.28,
+          "massEarth": 10.8,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        },
+        {
+          "name": "HD 219134 h",
+          "periodDays": 2247,
+          "radiusEarth": 12.7,
+          "massEarth": 108,
+          "massKind": "msini",
+          "year": 2015,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108832,
+      "hr": 8832
+    },
+    {
+      "name": "HD 219139",
+      "hd": "HD 219139",
+      "hip": null,
+      "raDeg": 348.3604055,
+      "decDeg": 11.0649832,
+      "distPc": 104.9,
+      "vmag": 5.85,
+      "spType": "G5 III",
+      "teffK": 4831,
+      "planets": [
+        {
+          "name": "HD 219139 b",
+          "periodDays": 275.5,
+          "radiusEarth": 14,
+          "massEarth": 248,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108833,
+      "hr": 8833
+    },
+    {
+      "name": "91 Aqr",
+      "hd": "HD 219449",
+      "hip": "HIP 114855",
+      "raDeg": 348.9745031,
+      "decDeg": -9.0878076,
+      "distPc": 44.03,
+      "vmag": 4.24,
+      "spType": "K0 III",
+      "teffK": 4665,
+      "planets": [
+        {
+          "name": "91 Aqr b",
+          "periodDays": 181.4,
+          "radiusEarth": 13.1,
+          "massEarth": 1020,
+          "massKind": "msini",
+          "year": 2013,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108841,
+      "hr": 8841
+    },
+    {
+      "name": "gam Psc",
+      "hd": null,
+      "hip": null,
+      "raDeg": 349.2946794,
+      "decDeg": 3.2823664,
+      "distPc": 41.31,
+      "vmag": 3.69,
+      "spType": "G7 III",
+      "teffK": 4742,
+      "planets": [
+        {
+          "name": "gam Psc b",
+          "periodDays": 555.1,
+          "radiusEarth": 13.6,
+          "massEarth": 426,
+          "massKind": "msini",
+          "year": 2021,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108852,
+      "hr": 8852
+    },
+    {
+      "name": "HD 220074",
+      "hd": "HD 220074",
+      "hip": "HIP 115218",
+      "raDeg": 350.0599827,
+      "decDeg": 61.9701062,
+      "distPc": 324.5,
+      "vmag": 6.41,
+      "spType": "M2 III",
+      "teffK": 3787,
+      "planets": [
+        {
+          "name": "HD 220074 b",
+          "periodDays": 672.1,
+          "radiusEarth": 12.2,
+          "massEarth": 5290,
+          "massKind": "msini",
+          "year": 2012,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108881,
+      "hr": 8881
+    },
+    {
+      "name": "14 And",
+      "hd": "HD 221345",
+      "hip": "HIP 116076",
+      "raDeg": 352.82415,
+      "decDeg": 39.2358367,
+      "distPc": 75.44,
+      "vmag": 5.23,
+      "spType": "K0 III",
+      "teffK": 4888,
+      "planets": [
+        {
+          "name": "14 And b",
+          "periodDays": 186.8,
+          "radiusEarth": 13.1,
+          "massEarth": 1130,
+          "massKind": "msini",
+          "year": 2008,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108930,
+      "hr": 8930
+    },
+    {
+      "name": "HD 221420",
+      "hd": "HD 221420",
+      "hip": "HIP 116250",
+      "raDeg": 353.3319001,
+      "decDeg": -77.3853286,
+      "distPc": 31.14,
+      "vmag": 5.82,
+      "spType": "G2 IV-V",
+      "teffK": 5847,
+      "planets": [
+        {
+          "name": "HD 221420 b",
+          "periodDays": 10090,
+          "radiusEarth": 12,
+          "massEarth": 7280,
+          "massKind": "mass",
+          "year": 2019,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108935,
+      "hr": 8935
+    },
+    {
+      "name": "gam Cep",
+      "hd": "HD 222404",
+      "hip": "HIP 116727",
+      "raDeg": 354.8358233,
+      "decDeg": 77.6331009,
+      "distPc": 14.1,
+      "vmag": 3.23,
+      "spType": "K1 III-IV",
+      "teffK": 4775,
+      "planets": [
+        {
+          "name": "gam Cep b",
+          "periodDays": 904,
+          "radiusEarth": 12.5,
+          "massEarth": 2990,
+          "massKind": "mass",
+          "year": 2003,
+          "method": "Radial Velocity"
+        }
+      ],
+      "id": 9108974,
+      "hr": 8974
+    },
+    {
+      "name": "kap And",
+      "hd": "HD 222439",
+      "hip": "HIP 116805",
+      "raDeg": 355.1025974,
+      "decDeg": 44.3338511,
+      "distPc": 50.02,
+      "vmag": 4.14,
+      "spType": "B9 IVn",
+      "teffK": 11327,
+      "planets": [
+        {
+          "name": "kap And b",
+          "periodDays": null,
+          "radiusEarth": 15.9,
+          "massEarth": 5500,
+          "massKind": "mass",
+          "year": 2012,
+          "method": "Imaging"
+        }
+      ],
+      "id": 9108976,
+      "hr": 8976
+    }
+  ]
+}

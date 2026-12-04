@@ -38,6 +38,7 @@ import { SaturnRings } from "./bodies/Rings";
 import { Stars } from "./stars/Stars";
 import { GaiaStars } from "./stars/Gaia";
 import { NeighbourStars } from "./stars/Neighbours";
+import { ExoHosts } from "./stars/ExoHosts";
 import { StarSpheres } from "./stars/Spheres";
 import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
@@ -210,6 +211,7 @@ export function SceneView() {
           <NeighbourStars frame={frame} board={deep} />
           <StarSpheres frame={frame} />
           <HeliosphereLayer frame={frame} board={deep} />
+          <ExoHosts frame={frame} board={deep} />
           <Bodies frame={frame} />
           <SmallBodies frame={frame} />
           <SaturnRings frame={frame} />

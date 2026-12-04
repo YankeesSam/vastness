@@ -1,9 +1,9 @@
-# CONTEXT (session 45, T-143)
+# CONTEXT (session 46, T-141)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/tour/steps.ts
-- src/app/tour/tour.ts
-- src/core/neighbours.ts
-- src/app/tour/Tour.test.tsx
-- e2e/tour.spec.ts
+- src/scene/spacecraft/Model.tsx
+- src/scene/spacecraft/model.ts
+- src/scene/bodies/positions.ts
+- src/scene/satellites/satellites.ts
+- e2e/satellites.spec.ts

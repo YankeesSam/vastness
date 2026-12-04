@@ -75,6 +75,7 @@ describe("view store", () => {
       dsn: false,
       hazard: false,
       heliosphere: true,
+      exoplanets: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);
