@@ -1,4 +1,4 @@
-// T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints (tools/traverse/parse.ts) and writes
+// T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints or PDS MER traverse zip (tools/traverse/parse.ts) and writes
 // public/traverse/<site>.json. Run by hand: `npm run traverse [-- --offline]`. Through the polite client, cached in
 // .cache/traverse by URL, so a rebuild on the same cache is byte-identical; the answers are recorded, trimmed, in
 // testdata/traverse/ for the tests.
@@ -7,13 +7,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { stableStringify } from "../ephem/main.ts";
 import { PoliteClient } from "../net/polite.ts";
-import { parseWaypoints, ROVERS, toTraverse } from "./parse.ts";
+import { parseMerZip, parseWaypoints, ROVERS, toTraverse } from "./parse.ts";
 
 async function main(): Promise<void> {
   const path = (p: string): string => fileURLToPath(new URL(`../../${p}`, import.meta.url));
   const client = new PoliteClient({
     cacheDir: path(".cache/traverse"),
-    name: "MMGIS",
+    name: "traverse",
     offline: process.argv.includes("--offline"),
     budget: 8,
     timeoutMs: 120_000,
@@ -21,8 +21,12 @@ async function main(): Promise<void> {
   const dir = path("public/traverse");
   mkdirSync(dir, { recursive: true });
   for (const r of ROVERS) {
-    const res = await client.get(r.url);
-    const track = toTraverse(r, parseWaypoints(JSON.parse(res.body)), res.retrieved.slice(0, 10));
+    const mer = r.format === "mer";
+    const res = await client.get(r.url, {}, mer);
+    const wps = mer
+      ? parseMerZip(new Uint8Array(Buffer.from(res.body, "base64")))
+      : parseWaypoints(JSON.parse(res.body));
+    const track = toTraverse(r, wps, res.retrieved.slice(0, 10));
     // sorted keys, one line: the points are most of it and nobody reads them by eye
     const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;
     writeFileSync(`${dir}/${r.site}.json`, text);

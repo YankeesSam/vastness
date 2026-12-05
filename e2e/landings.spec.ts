@@ -102,14 +102,23 @@ test.describe("landing sites", () => {
     await page.goto("./?t=2016-01-01T00:00:00Z&cam=499,30000,0,10");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    await expect(canvas).toHaveAttribute("data-traverse", /^Curiosity:\d+$/);
-    const early = Number((await canvas.getAttribute("data-traverse"))!.split(":")[1]);
+    // Spirit's path ends at its last published sol (2209, 2010); Opportunity is still driving
+    await expect(canvas).toHaveAttribute("data-traverse", /^Spirit:\d+,Opportunity:\d+,Curiosity:\d+$/);
+    const early = Number((await canvas.getAttribute("data-traverse"))!.match(/Curiosity:(\d+)/)![1]);
     await choose(page, "curiosity", "Curiosity");
     await expect(page.locator("[data-driven]")).toContainText(/^1\d\.\d\d km by sol 1209\./);
+    // T-149: MER counts the landing sol as sol 1; 2016-01-01 is Opportunity's sol 4243
+    await choose(page, "opportunity", "Opportunity");
+    await expect(page.locator("[data-driven]")).toContainText(/^4\d\.\d\d km by sol 4243\./);
+    await choose(page, "spirit", "Spirit");
+    await expect(page.locator("[data-driven]")).toContainText(/^7\.09 km by sol 2209, the latest published waypoint/);
     // later both rovers are on the map, Curiosity further along
     await page.goto("./?t=2025-01-01T00:00:00Z&cam=499,30000,0,10");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    await expect(canvas).toHaveAttribute("data-traverse", /^Curiosity:\d+,Perseverance:\d+$/);
+    await expect(canvas).toHaveAttribute(
+      "data-traverse",
+      /^Spirit:\d+,Opportunity:\d+,Curiosity:\d+,Perseverance:\d+$/,
+    );
     const later = Number((await canvas.getAttribute("data-traverse"))!.match(/Curiosity:(\d+)/)![1]);
     expect(later).toBeGreaterThan(early);
   });

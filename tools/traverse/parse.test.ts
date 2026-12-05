@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import landings from "../../data/landings.json";
-import { parseWaypoints, ROVERS, SOL_SECONDS, toTraverse } from "./parse.ts";
+import { parseMerZip, parseWaypoints, ROVERS, SOL_SECONDS, toTraverse } from "./parse.ts";
 
 const fixture = (f: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../testdata/traverse/${f}`, import.meta.url), "utf8"));
@@ -22,7 +22,7 @@ describe("rover traverses (VN-EXT-031)", () => {
   });
 
   it("VN-EXT-031: the track keeps drive order, rounds, merges repeated spots and names its source", () => {
-    const rover = ROVERS[0]!;
+    const rover = ROVERS.find((r) => r.name === "Curiosity")!;
     const t = toTraverse(rover, parseWaypoints(fixture("msl-waypoints.json")), "2026-12-04");
     expect(t).toMatchObject({ site: 8000044, name: "Curiosity", solSeconds: SOL_SECONDS, retrieved: "2026-12-04" });
     // sols 3 and 5 are the same spot at 0 m: merged into one point at sol 5
@@ -31,11 +31,43 @@ describe("rover traverses (VN-EXT-031)", () => {
     expect(t.source).toMatch(/^https:\/\/mars\.nasa\.gov\/mmgis-maps\/MSL\//);
   });
 
+  it("VN-EXT-031: reads Spirit's PDS Geosciences traverse (recorded excerpt): end sol, Mars 2000 sphere, path length", () => {
+    const zip = new Uint8Array(
+      readFileSync(new URL("../../testdata/traverse/mera-traverse-excerpt.zip", import.meta.url)),
+    );
+    const w = parseMerZip(zip);
+    expect(w).toHaveLength(15);
+    expect(w[0]).toEqual({ sol: 1, lat: -14.565828, lon: 175.475837, distM: 0 });
+    // 1e-6 degree of latitude on the 3,396.19 km sphere is 5.93 cm
+    expect(w[6]!.distM).toBeCloseTo(0.0593, 4);
+    expect(w.at(-1)).toMatchObject({ sol: 2209, lat: -14.600366, lon: 175.525377 });
+    const spirit = ROVERS.find((r) => r.name === "Spirit")!;
+    const t = toTraverse(spirit, w, "2026-12-04");
+    expect(t.landingSol).toBe(1); // MER counts the landing sol as sol 1
+    expect(t.points.slice(0, 3)).toEqual([
+      [6, -14.565828, 175.475837, 0],
+      [10, -14.565827, 175.475837, 0.1],
+      [10, -14.565822, 175.475837, 0.4],
+    ]);
+    expect(t.points).toHaveLength(4);
+    expect(t.points.at(-1)![0]).toBe(2209);
+    expect(() => parseMerZip(new Uint8Array(30))).toThrow(/zip/);
+  });
+
   it("VN-EXT-031: each rover is a landing site, and its first waypoint is near the published landing point", () => {
+    const first: Record<number, { lat: number; lon: number }> = {
+      8000041: parseMerZip(
+        new Uint8Array(readFileSync(new URL("../../testdata/traverse/mera-traverse-excerpt.zip", import.meta.url))),
+      )[0]!,
+      8000044: parseWaypoints(fixture("msl-waypoints.json"))[0]!,
+      8000046: parseWaypoints(fixture("m2020-waypoints.json"))[0]!,
+    };
+    expect(ROVERS.map((r) => r.name)).toEqual(["Spirit", "Opportunity", "Curiosity", "Perseverance"]);
     for (const r of ROVERS) {
       const site = landings.sites.find((s) => s.id === r.site)!;
       expect(site.name).toBe(r.name);
-      const w = parseWaypoints(fixture(r.site === 8000044 ? "msl-waypoints.json" : "m2020-waypoints.json"))[0]!;
+      const w = first[r.site];
+      if (!w) continue; // Opportunity: its built file is checked in src/core/traverse.test.ts
       // within 0.01 degree (600 m on Mars) of data/landings.json
       expect(Math.abs(w.lat - site.lat)).toBeLessThan(0.01);
       expect(Math.abs(w.lon - site.lon)).toBeLessThan(0.01);

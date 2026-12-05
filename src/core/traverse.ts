@@ -1,13 +1,13 @@
 import { parseUtc } from "./time/scales";
 
 // VN-EXT-031: a rover's traverse (public/traverse/<site>.json, written by tools/traverse from the mission's MMGIS
-// waypoints): dated waypoints in drive order, each with planetocentric latitude, east longitude and the total distance
+// waypoints, or Spirit's and Opportunity's PDS Geosciences traverses): dated waypoints in drive order, each with planetocentric latitude, east longitude and the total distance
 // driven. A waypoint's time is the landing instant plus its sol count in Mars solar days, so it is the time of day
 // the rover landed on that sol (within half a sol of the drive's end). Between waypoints the rover is interpolated;
 // before the first it stands at the first, after the last at the last. Pure; no allocation per call.
 
 /** Landing sites with a published traverse (tools/traverse/parse.ts ROVERS). */
-export const TRAVERSE_SITES: readonly number[] = [8000044, 8000046];
+export const TRAVERSE_SITES: readonly number[] = [8000041, 8000042, 8000044, 8000046];
 
 export interface TraverseFile {
   site: number;
@@ -17,6 +17,8 @@ export interface TraverseFile {
   retrieved: string;
   landingUtc: string;
   solSeconds: number;
+  /** The landing sol's number: 0 for MSL and Mars 2020, 1 for MER. Absent means 0. */
+  landingSol?: number;
   /** [sol, lat, lon, distance m] in drive order. */
   points: number[][];
 }
@@ -30,6 +32,7 @@ export interface Traverse {
   /** Landing, TDB seconds since J2000. */
   landing: number;
   solSeconds: number;
+  landingSol: number;
   /** Per waypoint: TDB time, sol, latitude and east longitude (degrees), total distance (m). */
   t: Float64Array;
   sol: Float64Array;
@@ -43,6 +46,8 @@ export function readTraverse(f: TraverseFile): Traverse {
   const n = f.points?.length ?? 0;
   if (n < 2) throw new Error(`traverse ${f.site}: fewer than 2 points`);
   if (!(f.solSeconds > 0)) throw new Error(`traverse ${f.site}: bad solSeconds`);
+  const landingSol = f.landingSol ?? 0;
+  if (!Number.isInteger(landingSol)) throw new Error(`traverse ${f.site}: bad landingSol`);
   const landing = parseUtc(f.landingUtc.replace(/Z$/, ""));
   const tr: Traverse = {
     site: f.site,
@@ -52,6 +57,7 @@ export function readTraverse(f: TraverseFile): Traverse {
     retrieved: f.retrieved,
     landing,
     solSeconds: f.solSeconds,
+    landingSol,
     t: new Float64Array(n),
     sol: new Float64Array(n),
     lat: new Float64Array(n),
@@ -68,7 +74,7 @@ export function readTraverse(f: TraverseFile): Traverse {
     tr.lat[i] = lat;
     tr.lon[i] = lon;
     tr.dist[i] = d;
-    tr.t[i] = landing + sol * f.solSeconds;
+    tr.t[i] = landing + (sol - landingSol) * f.solSeconds;
   });
   return tr;
 }
@@ -79,7 +85,7 @@ export interface RoverState {
   lat: number;
   lon: number;
   distM: number;
-  /** Sol at t (whole sols since landing). */
+  /** Sol at t, in the mission's own count (whole sols since landing plus the landing sol's number). */
   sol: number;
   /** After the last published waypoint. */
   beyond: boolean;
@@ -101,7 +107,8 @@ function lastAt(tr: Traverse, t: number): number {
 
 /** The rover at TDB time t into out; index -1 (and nothing else meaningful) before the landing. */
 export function roverAt(tr: Traverse, t: number, out: RoverState): RoverState {
-  out.sol = Math.floor((t - tr.landing) / tr.solSeconds + 1e-9); // an exact sol boundary is that sol
+  // an exact sol boundary is that sol
+  out.sol = Math.floor((t - tr.landing) / tr.solSeconds + 1e-9) + tr.landingSol;
   out.beyond = false;
   if (t < tr.landing) {
     out.index = -1;

@@ -64,6 +64,22 @@ describe("rover traverse (VN-EXT-031)", () => {
     expect(distanceText(420.4)).toBe("420 m");
   });
 
+  it("VN-EXT-031: a mission that counts the landing sol as sol 1 (MER) dates its waypoints from that", () => {
+    const mer = readTraverse({
+      ...file([
+        [1, -14.5, 175.4, 0],
+        [11, -14.6, 175.5, 100],
+      ]),
+      landingSol: 1,
+    });
+    expect(mer.t[0]).toBe(landing);
+    expect(mer.t[1]).toBe(landing + 10 * SOL);
+    const s = roverAt(mer, landing + 5.5 * SOL, createRoverState());
+    expect(s.sol).toBe(6);
+    expect(s.distM).toBeCloseTo(55, 9);
+    expect(roverAt(tr, landing + 5.5 * SOL, createRoverState()).sol).toBe(5); // MSL: landing sol is sol 0
+  });
+
   it("VN-EXT-031: malformed files are refused", () => {
     expect(() => readTraverse(file([[1, 0, 0, 0]]))).toThrow(/fewer than 2/);
     expect(() =>
@@ -101,7 +117,7 @@ describe("rover traverse (VN-EXT-031)", () => {
       expect(t.name).toBe(site.name);
       expect(Math.abs(t.lat[0]! - site.lat)).toBeLessThan(0.01);
       expect(Math.abs(t.lon[0]! - site.lon)).toBeLessThan(0.01);
-      expect(t.dist[t.dist.length - 1]).toBeGreaterThan(30_000); // both have driven more than 30 km
+      expect(t.dist[t.dist.length - 1]).toBeGreaterThan(5_000); // each has driven more than 5 km
     }
   });
 });

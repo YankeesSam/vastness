@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-149
-active_task: "T-149 the other rover traverses (VN-EXT-031): Opportunity, Spirit, Zhurong, Yutu-2, Lunokhod 1 and 2, Apollo LRV"
+active_task_id: T-170
+active_task: "T-170 the remaining rover traverses (VN-EXT-031): Apollo 15-17 LRV, Lunokhod 1 and 2, Yutu-2, Zhurong, from published tables"
 next_skill: vastness-execute
-session: 54
-updated: 2026-12-04T22:00:00-05:00
+session: 55
+updated: 2026-12-04T23:30:00-05:00
 branch: main
 last_commit: 6f4cb3a
 push: ok
