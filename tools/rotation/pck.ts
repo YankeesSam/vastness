@@ -11,9 +11,13 @@ import { fileURLToPath } from "node:url";
 import { PoliteClient } from "../net/polite.ts";
 
 export const PCK_URL = "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc";
-/** The moons that carry a map (T-126), and Phobos and Deimos with their shapes (T-127). */
+/**
+ * The moons that carry a map (T-126), Phobos and Deimos with their shapes (T-127), and (T-168) the small moons with
+ * measured shapes: Amalthea, Thebe, Phoebe, Janus, Epimetheus, Prometheus, Pandora, Larissa, Proteus.
+ */
 export const MOON_IDS = [
-  401, 402, 501, 502, 503, 504, 601, 602, 603, 604, 605, 606, 608, 701, 702, 703, 704, 705, 801, 901,
+  401, 402, 501, 502, 503, 504, 505, 514, 601, 602, 603, 604, 605, 606, 608, 609, 610, 611, 616, 617, 701, 702, 703,
+  704, 705, 801, 807, 808, 901,
 ];
 /**
  * T-163: Pluto, Ceres and comet 67P (with its measured shape), app (Horizons) ID -> the
@@ -24,10 +28,19 @@ export const MOON_IDS = [
  * model's pole and meridian nor pck00011's 2015 ones (T-166).
  */
 export const DAWN_CERES_URL = "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/pck/dawn_ceres_v06.tpc";
+/**
+ * T-168: Vesta takes the model of Park et al. 2025 (Nature Astronomy, "A small core in Vesta inferred by Dawn's
+ * observations") from NAIF's dawn_vesta_grv221108_v1.tpc: a moving pole, a quadratic spin and periodic terms on its own
+ * angles. Horizons uses it (its radii, 284.62 x 277.24 x 226.33 km, are this kernel's); pck00011's IAU 2015 model
+ * drifts from it by 1.9 degrees over 2000-2028.
+ */
+export const DAWN_VESTA_URL = "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/pck/dawn_vesta_grv221108_v1.tpc";
 export const SMALL_IDS: Readonly<Record<number, { naif: number; kernel: string }>> = {
   999: { naif: 999, kernel: PCK_URL },
   20000001: { naif: 2000001, kernel: DAWN_CERES_URL },
   1000012: { naif: 1000012, kernel: PCK_URL },
+  // T-168: Vesta
+  20000004: { naif: 2000004, kernel: DAWN_VESTA_URL },
 };
 
 const J2000_JD = 2451545.0;
@@ -84,7 +97,8 @@ export function moonModel(vars: Map<string, number[]>, id: number): Model {
   const system = Math.floor(id / 100);
   const degree = vars.get(`BODY${system}_MAX_PHASE_DEGREE`)?.[0] ?? 1;
   if (degree !== 1 && degree !== 2) throw new Error(`BODY${system}: phase degree ${degree} not supported`);
-  const angles = vars.get(`BODY${system}_NUT_PREC_ANGLES`) ?? [];
+  // T-168: a body may carry its own angles (Vesta in Dawn's gravity kernel), used before its system's
+  const angles = vars.get(`BODY${id}_NUT_PREC_ANGLES`) ?? vars.get(`BODY${system}_NUT_PREC_ANGLES`) ?? [];
   const n = degree + 1;
   const quantity = (c: number[], key: string): Quantity => {
     const coef = vars.get(`BODY${id}_${key}`) ?? [];
@@ -123,10 +137,11 @@ async function main(): Promise<void> {
     cacheDir: path(".cache/naif"),
     name: "NAIF",
     offline: process.argv.includes("--offline"),
-    budget: 3,
+    budget: 4,
   });
   const kernels = new Map<string, Map<string, number[]>>();
-  for (const url of [PCK_URL, DAWN_CERES_URL]) kernels.set(url, parseKernel((await client.get(url)).body));
+  for (const url of new Set([PCK_URL, ...Object.values(SMALL_IDS).map((k) => k.kernel)]))
+    kernels.set(url, parseKernel((await client.get(url)).body));
   const vars = kernels.get(PCK_URL)!;
   const file = path("data/rotation.json");
   const rot = JSON.parse(readFileSync(file, "utf8")) as { source: string; bodies: Record<string, Model> };

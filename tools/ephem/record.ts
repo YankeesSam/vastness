@@ -66,6 +66,8 @@ export const LOOKUP_FIXTURES = [
 const ROTATION_COMMANDS: Record<string, string> = {
   "20000001": "1;",
   "1000012": "DES=67P;CAP;NOFRAG",
+  "20000004": "4;",
+  "1000093": "DES=9P;CAP;NOFRAG",
 };
 
 /**
@@ -82,6 +84,10 @@ export const ROTATION_FIXTURES: Record<string, VectorQuery> = Object.fromEntries
     ...["701", "702", "703", "704", "705", "801", "901"],
     // T-163 (VN-SCN-009): Pluto, Ceres and comet 67P with its shape (VN-EXT-024)
     ...["999", "20000001", "1000012"],
+    // T-168 (VN-SCN-009, VN-EXT-024): the small moons with measured shapes, and Vesta
+    ...["505", "514", "609", "610", "611", "616", "617", "807", "808", "20000004"],
+    // T-166: comet 9P/Tempel 1 with its Deep Impact shape
+    ...["1000093"],
   ].flatMap((id) => {
     const center = id === "10" ? "500@399" : "500@10";
     const command = ROTATION_COMMANDS[id] ?? id;

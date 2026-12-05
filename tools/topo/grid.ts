@@ -117,6 +117,8 @@ export interface TiffInfo {
   offset: number;
   /** Bytes per sample: 2 (signed) or 1 (unsigned). */
   bytes: 1 | 2;
+  /** Bands: 1, or 3 (8-bit, planar: all of band 0's rows, then band 1's, then band 2's). */
+  samples: 1 | 3;
 }
 
 /** An uncompressed little-endian GeoTIFF of one signed 16-bit band with contiguous rows (what the USGS mosaics are). */
@@ -140,15 +142,24 @@ export function readTiff(read: (at: number, n: number) => Uint8Array): TiffInfo 
       if (fallback === undefined) throw new Error(`TIFF tag ${tag} missing`);
       return fallback;
     }
-    return u(t.at, t.type === 3 ? 2 : 4);
+    const size = t.type === 3 ? 2 : 4;
+    // a value that does not fit the entry's 4 bytes is stored elsewhere; the first is read (bands share it)
+    return u(t.count * size > 4 ? u(t.at, 4) : t.at, size);
   };
   const width = value(256);
   const height = value(257);
   // T-164: also one unsigned 8-bit band (the USGS image mosaics)
   const bits = value(258);
   const format = value(339, 1);
-  if (!((bits === 16 && format === 2) || (bits === 8 && format === 1)) || value(259, 1) !== 1 || value(277, 1) !== 1)
+  const samples = value(277, 1);
+  if (
+    !((bits === 16 && format === 2) || (bits === 8 && format === 1)) ||
+    value(259, 1) !== 1 ||
+    ![1, 3].includes(samples)
+  )
     throw new Error("TIFF is not one uncompressed signed 16-bit or unsigned 8-bit band");
+  // T-167: three 8-bit bands, planar (Triton's colour mosaic)
+  if (samples === 3 && (bits !== 8 || value(284, 1) !== 2)) throw new Error("TIFF bands are not 8-bit and planar");
   const bytes = bits / 8;
   const strips = tags.get(273)!;
   const rows = value(278, height);
@@ -156,7 +167,7 @@ export function readTiff(read: (at: number, n: number) => Uint8Array): TiffInfo 
   const offset = u(table, 4);
   for (let k = 1; k < strips.count; k++)
     if (u(table + 4 * k, 4) !== offset + k * rows * width * bytes) throw new Error("TIFF strips are not contiguous");
-  return { width, height, offset, bytes: bytes as 1 | 2 };
+  return { width, height, offset, bytes: bytes as 1 | 2, samples: samples as 1 | 3 };
 }
 
 export type Stop = readonly [metres: number, r: number, g: number, b: number];

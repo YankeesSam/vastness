@@ -7,7 +7,11 @@ import {
   MAX_BYTES,
   MAX_TRIANGLES,
   meanRadius,
+  checkAgainstRadii,
+  gridSense,
+  parsePlateTable,
   parsePlateVrml,
+  parseRadiusGrid,
   parseVertexFacet,
   toReduced,
   verifyShape,
@@ -145,5 +149,134 @@ describe("shape models (T-165)", () => {
     expect(span[0]!).toBeLessThan(5.5);
     const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
     expect(sources).toContain(e.credit);
+  });
+
+  it("VN-EXT-024: a 5-degree radius grid (Stooke, Thomas) becomes a closed mesh; west longitudes turn east (T-168)", () => {
+    // a sphere of 10 km with one bump of 12 km at 0 N, 90 W (= 270 E), rows "lon lat radius" with lon 0..360
+    const rows: string[] = [];
+    for (let lon = 0; lon <= 360; lon += 5)
+      for (let lat = -90; lat <= 90; lat += 5) rows.push(`${lon} ${lat} ${lon === 90 && lat === 0 ? 12 : 10}`);
+    const west = parseRadiusGrid(rows.join("\r\n"), "west");
+    expect(west.position.length / 3).toBe(72 * 35 + 2);
+    expect(west.index.length / 3).toBe(2 * 72 * 35);
+    // closed and outward: the volume of a sphere of 10 km within the inscribed polyhedron's shortfall
+    const v = volume(west);
+    expect(v).toBeGreaterThan(0.98 * (4 / 3) * Math.PI * 1000);
+    expect(v).toBeLessThan((4 / 3) * Math.PI * 1000 * 1.01);
+    // every triangle faces outward, the polar caps too
+    const p = west.position;
+    for (let t = 0; t < west.index.length; t += 3) {
+      const [a, b, c] = [0, 1, 2].map((k) => 3 * west.index[t + k]!) as [number, number, number];
+      const u = [0, 1, 2].map((k) => p[b + k]! - p[a + k]!);
+      const w = [0, 1, 2].map((k) => p[c + k]! - p[a + k]!);
+      const n = [u[1]! * w[2]! - u[2]! * w[1]!, u[2]! * w[0]! - u[0]! * w[2]!, u[0]! * w[1]! - u[1]! * w[0]!];
+      expect(
+        n[0]! * (p[a]! + p[b]! + p[c]!) +
+          n[1]! * (p[a + 1]! + p[b + 1]! + p[c + 1]!) +
+          n[2]! * (p[a + 2]! + p[b + 2]! + p[c + 2]!),
+      ).toBeGreaterThan(0);
+    }
+    const bump = (s: Shape) => {
+      for (let i = 0; i < s.position.length; i += 3)
+        if (Math.hypot(s.position[i]!, s.position[i + 1]!, s.position[i + 2]!) > 11)
+          return [...s.position.subarray(i, i + 3)].map((x) => Math.round(x * 1e6) / 1e6 + 0);
+      return null;
+    };
+    // body-fixed x toward 0, y toward 90 E: 90 W is -y
+    expect(bump(west)).toEqual([0, -12, 0]);
+    expect(bump(parseRadiusGrid(rows.join("\n"), "east"))).toEqual([0, 12, 0]);
+    expect(() => parseRadiusGrid(rows.filter((_, k) => k !== 100).join("\n"), "east")).toThrow(/grid/);
+  });
+
+  it("VN-EXT-024: reads a PDS4 plate table (Cassini small moons), 1-based, and turns inward plates outward (T-168)", () => {
+    const rows = OCTA.trim().split("\n");
+    const verts = rows.slice(1, 7).map((l) => l.split(" ").slice(1).join(" "));
+    // the plates wound the other way: inward
+    const plates = rows.slice(7).map((l) => {
+      const [, a, b, c] = l.split(" ");
+      return `${a} ${c} ${b}`;
+    });
+    const s = parsePlateTable(["    6    8", ...verts, ...plates].join("\r\n"));
+    expect(volume(s)).toBeCloseTo((4 / 3) * 8, 9);
+    expect(s.index[0]).toBe(0);
+    expect(() => parsePlateTable(["6 8", ...verts, ...plates.slice(1)].join("\n"))).toThrow(/does not match/);
+    expect(() => parsePlateTable(["6 8", ...verts, ...plates.slice(1), "1 2 7"].join("\n"))).toThrow(/bad plate/);
+    // Janus's table counts from 0
+    const zero = plates.map((l) =>
+      l
+        .split(" ")
+        .map((x) => Number(x) - 1)
+        .join(" "),
+    );
+    expect(parsePlateTable(["6 8", ...verts, ...zero].join("\n")).index).toEqual(s.index);
+    expect(() => parsePlateTable(["6 8", ...verts, ...zero.slice(1), "0 1 6"].join("\n"))).toThrow(/bad plate/);
+  });
+
+  it("VN-EXT-024: a shape is checked against the IAU radii: size, and the long axis on the prime meridian (T-168)", () => {
+    // an ellipsoid 30 x 20 x 15 km as a 5-degree grid, long axis toward 0 E; and the same turned 90 degrees
+    const grid = (turn: number) => {
+      const rows: string[] = [];
+      for (let lon = 0; lon <= 360; lon += 5)
+        for (let lat = -90; lat <= 90; lat += 5) {
+          const [cl, sl] = [Math.cos(((lon + turn) * Math.PI) / 180), Math.sin(((lon + turn) * Math.PI) / 180)];
+          const [cb, sb] = [Math.cos((lat * Math.PI) / 180), Math.sin((lat * Math.PI) / 180)];
+          rows.push(`${lon} ${lat} ${1 / Math.hypot((cb * cl) / 30, (cb * sl) / 20, sb / 15)}`);
+        }
+      return parseRadiusGrid(rows.join("\n"), "east");
+    };
+    expect(checkAgainstRadii(grid(0), [30, 20, 15])).toEqual([]);
+    expect(checkAgainstRadii(grid(90), [30, 20, 15])).toEqual([expect.stringMatching(/long axis/)]);
+    expect(checkAgainstRadii(grid(0), [36, 24, 18])).toEqual([expect.stringMatching(/mean radius/)]);
+    // a round equator is not tested for its axis
+    expect(checkAgainstRadii(grid(90), [26, 25, 13.85])).toEqual([]);
+  });
+
+  it("VN-EXT-024: reads the PDS4 vertex-facet layout, each count above its own rows (Gaskell Phoebe, T-168)", () => {
+    const rows = OCTA.trim().split("\n");
+    const s = parseVertexFacet(["6", ...rows.slice(1, 7), "8", ...rows.slice(7)].join("\r\n"));
+    expect(volume(s)).toBeCloseTo((4 / 3) * 8, 9);
+    expect(() => parseVertexFacet(["6", ...rows.slice(1, 7), "9", ...rows.slice(7)].join("\n"))).toThrow(
+      /vertex-facet/,
+    );
+  });
+
+  it("VN-DOC-002, VN-EXT-024: the small moons ship at the IAU size, long axis on the prime meridian (T-168)", () => {
+    if (!existsSync(new URL("data/shapes.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/shapes.json", root), "utf8")) as ShapesManifest;
+    const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
+    // T-136: Deimos too, its sense from Thomas's Phobos against Gaskell's (D-022)
+    const moons = [402, 505, 514, 609, 610, 611, 616, 617, 807, 808];
+    for (const id of moons) {
+      const e = m.bodies[String(id)]!;
+      const bytes = new Uint8Array(readFileSync(new URL(`public/shapes/${e.file}`, root)));
+      expect(verifyShape(e, bytes)).toEqual([]);
+      // the radii Horizons lists for the body (F1)
+      const fixture = JSON.parse(readFileSync(new URL(`testdata/horizons/rotation-${id}.json`, root), "utf8")) as {
+        result: string;
+      };
+      const r = /Target radii\s*:\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(fixture.result)!.slice(1).map(Number);
+      expect(checkAgainstRadii(decoded(bytes), r as [number, number, number]), e.name).toEqual([]);
+      expect(sources).toContain(e.credit);
+    }
+  });
+
+  it("VN-EXT-024, D-022: a grid's longitude sense is the one that matches a reference shape of the body (T-136)", () => {
+    // a lopsided body: 10 km with a 13 km bulge toward 60 E, as a reference mesh (east grid) and as a "lat lon r" grid
+    // written west-positive
+    const r = (eastLon: number, lat: number) =>
+      10 + 3 * Math.max(0, Math.cos(((eastLon - 60) * Math.PI) / 180)) ** 4 * Math.cos((lat * Math.PI) / 180);
+    const rows = (sense: "west" | "east") => {
+      const out: string[] = [];
+      for (let lon = 0; lon <= 360; lon += 5)
+        for (let lat = -90; lat <= 90; lat += 5)
+          out.push(`${lat} ${lon} ${r(sense === "west" ? 360 - lon : lon, lat)}`);
+      return out.join("\n");
+    };
+    const reference = parseRadiusGrid(rows("east"), "east", "lat-lon");
+    const w = gridSense(rows("west"), "lat-lon", reference);
+    expect(w.sense).toBe("west");
+    expect(w.rms.west).toBeLessThan(1e-9);
+    expect(w.rms.east).toBeGreaterThan(0.5);
+    expect(gridSense(rows("east"), "lat-lon", reference).sense).toBe("east");
   });
 });

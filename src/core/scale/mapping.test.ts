@@ -233,7 +233,7 @@ describe("scale mapping", () => {
     const index = JSON.parse(readFileSync(new URL("index.json", dir), "utf8")) as EphemerisManifest;
     const eph = createEphemeris(index, async (file) => readFileSync(new URL(file, dir)));
     const moons = CATALOG.filter((o) => o.type === "moon" && o.parent !== 399);
-    expect(moons).toHaveLength(20);
+    expect(moons).toHaveLength(29); // T-168: and the nine small moons
     const rand = rng(20261201);
     const st = new Float64Array(6);
     for (const parent of [499, 599, 699, 799, 899] as const) {

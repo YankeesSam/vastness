@@ -56,7 +56,7 @@ describe("topography grids (T-111)", () => {
   });
 
   it("VN-SCN-006: reads an uncompressed 16-bit TIFF header and refuses others", () => {
-    const make = (compression: number, gap = 0, bits = 16, format = 2): Uint8Array => {
+    const make = (compression: number, gap = 0, bits = 16, format = 2, samples = 1, planar = 1): Uint8Array => {
       const b = new Uint8Array(400);
       const dv = new DataView(b.buffer);
       dv.setUint16(0, 0x4949, true);
@@ -65,13 +65,19 @@ describe("topography grids (T-111)", () => {
       const tags: [number, number, number, number][] = [
         [256, 3, 1, 8],
         [257, 3, 1, 2],
-        [258, 3, 1, bits],
+        // three bands give a count of 3 and the values elsewhere, as Triton's mosaic
+        [258, 3, samples, samples === 3 ? 380 : bits],
         [259, 3, 1, compression],
         [273, 4, 2, 200],
-        [277, 3, 1, 1],
+        [277, 3, 1, samples],
         [278, 3, 1, 1],
-        [339, 3, 1, format],
+        [284, 3, 1, planar],
+        [339, 3, samples, samples === 3 ? 390 : format],
       ];
+      for (let k = 0; k < 3; k++) {
+        dv.setUint16(380 + 2 * k, bits, true);
+        dv.setUint16(390 + 2 * k, format, true);
+      }
       dv.setUint16(8, tags.length, true);
       tags.forEach(([t, ty, c, v], i) => {
         dv.setUint16(10 + 12 * i, t, true);
@@ -84,9 +90,13 @@ describe("topography grids (T-111)", () => {
       return b;
     };
     const info = (b: Uint8Array) => readTiff((at, n) => b.subarray(at, at + n));
-    expect(info(make(1))).toEqual({ width: 8, height: 2, offset: 300, bytes: 2 });
+    expect(info(make(1))).toEqual({ width: 8, height: 2, offset: 300, bytes: 2, samples: 1 });
     // T-164: one unsigned 8-bit band (the USGS image mosaics); not a signed 8-bit one
-    expect(info(make(1, 0, 8, 1))).toEqual({ width: 8, height: 2, offset: 300, bytes: 1 });
+    expect(info(make(1, 0, 8, 1))).toEqual({ width: 8, height: 2, offset: 300, bytes: 1, samples: 1 });
+    // T-167: three 8-bit bands stored one after another (Triton's colour mosaic); not interleaved
+    expect(info(make(1, 0, 8, 1, 3, 2))).toEqual({ width: 8, height: 2, offset: 300, bytes: 1, samples: 3 });
+    expect(() => info(make(1, 0, 8, 1, 3, 1))).toThrow(/planar/);
+    expect(() => info(make(1, 0, 16, 2, 3, 2))).toThrow(/planar/);
     expect(() => info(make(1, 0, 8, 2))).toThrow(/unsigned 8-bit/);
     expect(() => info(make(5))).toThrow(/uncompressed/);
     expect(() => info(make(1, 4))).toThrow(/contiguous/);

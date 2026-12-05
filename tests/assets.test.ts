@@ -11,11 +11,16 @@ const manifest = JSON.parse(readFileSync(new URL("data/textures.json", root), "u
 const entries = Object.entries(manifest.bodies);
 /** Download budget: per texture and for all of them (they load only when a body is near, after the first frame). */
 const MAX_BYTES = 1_100_000;
-const MAX_TOTAL = 12_000_000;
+// 13 MB (T-167; 12 MB before): a guard of this suite, not a requirement (VN-PRF-004 asks that textures load after
+// the first frame, each only when its body is near)
+const MAX_TOTAL = 13_000_000;
 /** T-126: the moons with a map (VN-EXT-023). */
 const MOONS = [501, 502, 503, 504, 601, 602, 603, 604, 605, 606, 608];
-/** T-164: maps built by tools/maps from USGS mosaics (Pluto, Charon, Ceres; tested in tools/maps/maps.test.ts). */
-const BUILT = [901, 999, 20000001];
+/**
+ * T-164: maps built by tools/maps from USGS mosaics (Pluto, Charon, Ceres; T-167: Triton and the Uranian moons;
+ * tested in tools/maps/maps.test.ts).
+ */
+const BUILT = [701, 702, 703, 704, 705, 801, 901, 999, 20000001];
 
 describe("body textures", () => {
   it("VN-SCN-006: the planets (not the Sun) and the Moon each have a 2k equirectangular map", () => {
@@ -27,8 +32,8 @@ describe("body textures", () => {
   });
 
   it("VN-EXT-023: the large moons of Jupiter and Saturn have equirectangular maps, each with its own credit", () => {
-    // T-126: NASA 3D Resources has no larger copy (1440x720; Titan's haze 720x360). Left plain, and why: Triton
-    // and Uranus's moons are 60 to 80 percent unimaged (Voyager 2 saw one hemisphere), Charon's map is painted
+    // T-126: NASA 3D Resources has no larger copy (1440x720; Titan's haze 720x360). Not used from it: Triton and
+    // Uranus's moons (black where unimaged; T-167 builds them from USGS with the gaps plain) and Charon's painted map
     // (T-164 builds Charon's from the New Horizons mosaic instead).
     const moons = entries.filter(([id]) => MOONS.includes(Number(id)));
     expect(moons.map(([id]) => Number(id)).sort((a, b) => a - b)).toEqual(MOONS);
@@ -48,7 +53,7 @@ describe("body textures", () => {
       expect(verify(e, readFileSync(new URL(`public/textures/${e.file}`, root)))).toEqual([]);
   });
 
-  it("VN-PRF-004: each texture is under 1.1 MB and all under 12 MB (each loads only when its body is near)", () => {
+  it("VN-PRF-004: each texture is under 1.1 MB and all under 13 MB (each loads only when its body is near)", () => {
     let total = 0;
     for (const [, e] of entries) {
       expect(e.bytes).toBeLessThanOrEqual(MAX_BYTES);

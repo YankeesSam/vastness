@@ -1,5 +1,7 @@
 // T-164 (VN-EXT-023): global albedo maps of Pluto, Charon and Ceres from the USGS Astrogeology mosaics (New Horizons
-// LORRI and MVIC; Dawn FC), which are single 8-bit bands. Pure: the source list, the tint that gives a grey mosaic the
+// LORRI and MVIC; Dawn FC), which are single 8-bit bands. T-167: Triton from USGS's Voyager 2 colour mosaic (three
+// planar bands, taken as luminance) and the five Uranian moons from the USGS Voyager maps JPL's Solar System Simulator
+// serves (1440 x 720, LZW). Pure: the source list, the tint that gives a grey mosaic the
 // body's catalogue colour, the plain fill of unimaged cells, and the landmark checks run before anything is written.
 // The download, the row-by-row reduction (tools/topo/grid.ts) and the JPEG encoding are tools/maps/build.ts.
 
@@ -17,12 +19,26 @@ export interface MapSource {
   url: string;
   /** Longitude of column 0 in the source: 0 (0..360 east) or -180. */
   west: 0 | -180;
+  /**
+   * `mosaic`: a large uncompressed TIFF, one 8-bit band (or three planar ones, taken as luminance), read by offset;
+   * `small`: a whole LZW TIFF of one band (tools/maps/lzw.ts).
+   */
+  format: "mosaic" | "small";
+  /** Output size; WIDTH x HEIGHT unless the source is smaller. */
+  size?: [width: number, height: number];
+  /**
+   * T-167: scale the grey so the imaged mean is the catalogue colour's brightest channel, so the map is on average the
+   * colour the body was drawn with (the Voyager maps are each stretched to their own range: Umbriel's would be as
+   * bright as Ariel's).
+   */
+  level?: true;
   credit: string;
   /**
    * Known places, latitude and east longitude (degrees), and how their tone compares with the map's imaged mean: a
-   * bright one at least `ratio` times it, a dark one at most `ratio` times it.
+   * bright one at least `ratio` times it, a dark one at most `ratio` times it; `radius` in cells (default: peakNear's
+   * and meanNear's).
    */
-  anchors: [what: string, lat: number, lon: number, kind: "bright" | "dark", ratio: number][];
+  anchors: [what: string, lat: number, lon: number, kind: "bright" | "dark", ratio: number, radius?: number][];
 }
 
 export const SOURCES: MapSource[] = [
@@ -31,6 +47,7 @@ export const SOURCES: MapSource[] = [
     name: "pluto",
     url: `${USGS}/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
     west: 0,
+    format: "mosaic",
     credit:
       "Pluto map: NASA/JHUAPL/SwRI New Horizons LORRI and MVIC global mosaic (300 m, July 2017), USGS Astrogeology Science Center",
     anchors: [
@@ -43,6 +60,7 @@ export const SOURCES: MapSource[] = [
     name: "charon",
     url: `${USGS}/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
     west: -180,
+    format: "mosaic",
     credit:
       "Charon map: NASA/JHUAPL/SwRI New Horizons LORRI and MVIC global mosaic (300 m, July 2017), USGS Astrogeology Science Center",
     anchors: [["Mordor Macula", 85, 0, "dark", 0.8]],
@@ -52,11 +70,53 @@ export const SOURCES: MapSource[] = [
     name: "ceres",
     url: `${USGS}/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif`,
     west: 0,
+    format: "mosaic",
     credit:
       "Ceres map: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA Dawn Framing Camera global mosaic (20 px/degree, DLR, October 2015), USGS Astrogeology Science Center",
     anchors: [["Occator's Cerealia Facula", 19.8, 239.3, "bright", 1.5]],
   },
+  // T-167: landmarks from the IAU Gazetteer of Planetary Nomenclature (planetocentric, east, 0..360); each was checked
+  // against its mirror image (the same latitude at the opposite longitude), which fails or is unimaged
+  {
+    id: 801,
+    name: "triton",
+    url: `${USGS}/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif`,
+    west: -180,
+    format: "mosaic",
+    level: true,
+    credit:
+      "Triton map: NASA/JPL Voyager 2 global colour mosaic (600 m, gaps filled from lower-resolution images), USGS Astrogeology Science Center",
+    // Zin Maculae, a dark core about a degree across in a bright halo (so a small radius): 0.87 of the mean at the
+    // gazetteer point, its mirror 1.08
+    anchors: [["Zin Maculae", -24.5, 68, "dark", 0.93, 2]],
+  },
+  ...(
+    [
+      [701, "ariel", 1, [["Ataksak, a bright rayed crater", -53.1, 224.3, "bright", 1.2]]],
+      [702, "umbriel", 2, [["Wunda's bright floor", -7.9, 273.6, "bright", 1.15]]],
+      [703, "titania", 3, [["Ursula", -12.4, 45.2, "bright", 1.3]]],
+      [704, "oberon", 4, [["Othello's dark floor", -66, 42.9, "dark", 0.85, 6]]],
+      [705, "miranda", 5, [["Elsinore Corona", -24.8, 257.1, "bright", 1.4]]],
+    ] as const
+  ).map(([id, name, n, anchors]): MapSource => ({
+    id,
+    name,
+    url: `https://space.jpl.nasa.gov/tmaps/pix/ura${n}vuu2.tif`,
+    west: -180,
+    format: "small",
+    size: [1440, 720],
+    level: true,
+    credit: `${name[0]!.toUpperCase()}${name.slice(1)} map: NASA/JPL Voyager 2 images mosaicked by the USGS Astrogeology Science Center (T. Becker), from JPL's Solar System Simulator`,
+    anchors: anchors.map((a) => [...a]),
+  })),
 ];
+
+/** T-167: multiplies a grey grid so its imaged `mean` becomes the brightest channel of `colour`. */
+export function level(g: Grid, mean: number, colour: string): void {
+  const top = Math.max(...[1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16)));
+  const k = top / mean;
+  for (let i = 0; i < g.data.length; i++) g.data[i] = g.data[i]! * k;
+}
 
 /** The mean of a grid's known (not NaN) cells and the share of cells that are known. */
 export function imaged(g: Grid): { mean: number; share: number } {
@@ -106,8 +166,8 @@ export function meanNear(g: Grid, lat: number, lon: number, radius = 8): number 
 
 /** Problems with a map's landmarks against its imaged mean; empty when every one holds. */
 export function checkAnchors(src: MapSource, g: Grid, mean: number): string[] {
-  return src.anchors.flatMap(([what, lat, lon, kind, ratio]) => {
-    const v = kind === "bright" ? peakNear(g, lat, lon) : meanNear(g, lat, lon);
+  return src.anchors.flatMap(([what, lat, lon, kind, ratio, radius]) => {
+    const v = kind === "bright" ? peakNear(g, lat, lon, radius) : meanNear(g, lat, lon, radius);
     const ok = kind === "bright" ? v >= ratio * mean : v <= ratio * mean;
     return ok
       ? []

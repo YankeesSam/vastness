@@ -13,6 +13,136 @@
       "url": "https://sbnarchive.psi.edu/pds4/non_mission/gaskell.phobos.shape-model/data/phobos_ver64q.tab",
       "volumeKm3": 5754.3
     },
+    "402": {
+      "bytes": 71808,
+      "credit": "Deimos shape: P. C. Thomas, Ast-Sat Thomas Shape Models V1.0 (Thomas 1993, Icarus 105, from Viking images), NASA Planetary Data System (Small Bodies Node)",
+      "file": "deimos.glb",
+      "meanRadiusKm": 6.231,
+      "name": "deimos",
+      "sha256": "a88b69198ab35d1ac64f7469e266928a49a8954aaa8d96645fdd354a5e82a379",
+      "sourceTriangles": 5040,
+      "sourceVertices": 2522,
+      "triangles": 5040,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/ast-sat.thomas.shape-models_V1_0/data/m2deimos.tab",
+      "volumeKm3": 1013.5
+    },
+    "505": {
+      "bytes": 71812,
+      "credit": "Amalthea shape: P. J. Stooke, The Geology of Amalthea, Earth, Moon and Planets 64 (1994), corrected, Stooke Small Bodies Shape Models, NASA Planetary Data System (Small Bodies Node)",
+      "file": "amalthea.glb",
+      "meanRadiusKm": 81.676,
+      "name": "amalthea",
+      "sha256": "0bc26c754207b066ca7ab896b1b5881d9fb3993b2f9a4ab8f710b0dc30b28baf",
+      "sourceTriangles": 5040,
+      "sourceVertices": 2522,
+      "triangles": 5040,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.shape-models/data/j5amalthea.tab",
+      "volumeKm3": 2282276.1
+    },
+    "514": {
+      "bytes": 71804,
+      "credit": "Thebe shape: P. J. Stooke, from Galileo images oriented by P. Thomas, Stooke Small Bodies Shape Models, NASA Planetary Data System (Small Bodies Node)",
+      "file": "thebe.glb",
+      "meanRadiusKm": 45.546,
+      "name": "thebe",
+      "sha256": "485250958ab53b9e756b1448fe699567d4fb60d649e09ea16978b1930ad5224a",
+      "sourceTriangles": 5040,
+      "sourceVertices": 2522,
+      "triangles": 5040,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.shape-models/data/j14thebe.tab",
+      "volumeKm3": 395772.8
+    },
+    "609": {
+      "bytes": 113284,
+      "credit": "Phoebe shape: R. W. Gaskell, Gaskell Phoebe Shape Model V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)",
+      "file": "phoebe.glb",
+      "meanRadiusKm": 106.546,
+      "name": "phoebe",
+      "sha256": "2e65722bc12bd0e8ab4ef2984c85b0fbb2ff6dd1b875989b8a12fb401890fb5e",
+      "sourceTriangles": 49152,
+      "sourceVertices": 25350,
+      "triangles": 8000,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/gaskell.phoebe.shape-model/data/phoebe_ver64q.tab",
+      "volumeKm3": 5066465.7
+    },
+    "610": {
+      "bytes": 113284,
+      "credit": "Janus shape: P. C. Thomas, Saturn Small Moon Shape Models V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)",
+      "file": "janus.glb",
+      "meanRadiusKm": 88.965,
+      "name": "janus",
+      "sha256": "7a3deec3a02e2bcbbc761f14cf1d77d74ca9003db25f35822e51500753c0f26c",
+      "sourceTriangles": 26758,
+      "sourceVertices": 13381,
+      "triangles": 8000,
+      "url": "https://sbnarchive.psi.edu/pds4/cassini/saturn_satellite_shape_models_V1_0/data/janus_30k_plt.tab",
+      "volumeKm3": 2949504.6
+    },
+    "611": {
+      "bytes": 113280,
+      "credit": "Epimetheus shape: P. C. Thomas, Saturn Small Moon Shape Models V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)",
+      "file": "epimetheus.glb",
+      "meanRadiusKm": 58.576,
+      "name": "epimetheus",
+      "sha256": "b88708ae0a2b00dfc60cc4aef5d5d4a512f1deafa550907564f5dde2933d4a0a",
+      "sourceTriangles": 27826,
+      "sourceVertices": 13915,
+      "triangles": 8000,
+      "url": "https://sbnarchive.psi.edu/pds4/cassini/saturn_satellite_shape_models_V1_0/data/epimetheus_30k_plt.tab",
+      "volumeKm3": 841873
+    },
+    "616": {
+      "bytes": 113280,
+      "credit": "Prometheus shape: P. C. Thomas, Saturn Small Moon Shape Models V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)",
+      "file": "prometheus.glb",
+      "meanRadiusKm": 42.755,
+      "name": "prometheus",
+      "sha256": "3eccd6ea9b2f53b6b75bc281623a0ee7053aadcd75f22351542b87a83b3b66ff",
+      "sourceTriangles": 28362,
+      "sourceVertices": 14183,
+      "triangles": 8000,
+      "url": "https://sbnarchive.psi.edu/pds4/cassini/saturn_satellite_shape_models_V1_0/data/prometheus_30k_plt.tab",
+      "volumeKm3": 327375.9
+    },
+    "617": {
+      "bytes": 113280,
+      "credit": "Pandora shape: P. C. Thomas, Saturn Small Moon Shape Models V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)",
+      "file": "pandora.glb",
+      "meanRadiusKm": 40.027,
+      "name": "pandora",
+      "sha256": "7c04d9dc640d635b4761c5d57cc0106e51e03b6db243c2d57b0564de954899f4",
+      "sourceTriangles": 27124,
+      "sourceVertices": 13564,
+      "triangles": 8000,
+      "url": "https://sbnarchive.psi.edu/pds4/cassini/saturn_satellite_shape_models_V1_0/data/pandora_30k_plt.tab",
+      "volumeKm3": 268634.6
+    },
+    "807": {
+      "bytes": 71844,
+      "credit": "Larissa shape: P. J. Stooke, The Surfaces of Larissa and Proteus, Earth, Moon and Planets 65 (1994) (fit to one Voyager 2 image), Stooke Small Bodies Shape Models, NASA Planetary Data System (Small Bodies Node)",
+      "file": "larissa.glb",
+      "meanRadiusKm": 94.564,
+      "name": "larissa",
+      "sha256": "cea6f8427540d18536a0bc0b3d3b18c232618b9faf838d027a0ef731e6c8aa52",
+      "sourceTriangles": 5040,
+      "sourceVertices": 2522,
+      "triangles": 5040,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.shape-models/data/n7larissa.tab",
+      "volumeKm3": 3542177.2
+    },
+    "808": {
+      "bytes": 71808,
+      "credit": "Proteus shape: P. J. Stooke, The Surfaces of Larissa and Proteus, Earth, Moon and Planets 65 (1994), Stooke Small Bodies Shape Models, NASA Planetary Data System (Small Bodies Node)",
+      "file": "proteus.glb",
+      "meanRadiusKm": 201.002,
+      "name": "proteus",
+      "sha256": "8cbdc2ec2b07c0c3cbf66afa5843bafda9e4fd0f8fbfaaf8193cc52d06ce9079",
+      "sourceTriangles": 5040,
+      "sourceVertices": 2522,
+      "triangles": 5040,
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.shape-models/data/n8proteus.tab",
+      "volumeKm3": 34016331.6
+    },
     "1000012": {
       "bytes": 113284,
       "credit": "67P shape: R. Gaskell, L. Jorda, C. Capanna, S. Hviid and P. Gutierrez, SPC SHAP5 cartesian plate model for comet 67P/C-G (RO-C-MULTI-5-67P-SHAPE-V2.0), ESA/Rosetta/OSIRIS, NASA Planetary Data System and ESA Planetary Science Archive",
@@ -28,5 +158,5 @@
     }
   },
   "retrieved": "2026-12-04",
-  "source": "PDS Small Bodies Node vertex-facet shape models (https://sbnarchive.psi.edu/pds4/non_mission), decimated with meshoptimizer"
+  "source": "PDS Small Bodies Node shape models (vertex-facet and plate models, radius grids; https://sbnarchive.psi.edu/pds4/non_mission), decimated with meshoptimizer"
 }

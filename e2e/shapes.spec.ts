@@ -33,3 +33,24 @@ test("VN-EXT-024: close to comet 67P its measured nucleus replaces the sphere", 
   await page.screenshot({ path: test.info().outputPath("67p-shape.png") });
   expect(errors).toEqual([]);
 });
+
+// T-136, T-168 (VN-EXT-024): Deimos and the small moons (Thomas, Stooke, Gaskell) with their measured shapes.
+for (const [name, id, km] of [
+  ["Deimos", 402, 40],
+  ["Amalthea", 505, 600],
+  ["Phoebe", 609, 700],
+  ["Prometheus", 616, 300],
+  ["Proteus", 808, 1300],
+] as const) {
+  test(`VN-EXT-024: close to ${name} its measured shape replaces the sphere`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`./?t=2026-06-21T12:00:00Z&cam=${id},${km},30,20&still=1&layers=bodies,moons`);
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-shapes", new RegExp(`(^|,)${id}(,|$)`), { timeout: 15_000 });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: test.info().outputPath(`${name.toLowerCase()}-shape.png`) });
+    expect(errors).toEqual([]);
+  });
+}

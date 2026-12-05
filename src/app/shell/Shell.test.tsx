@@ -149,7 +149,8 @@ describe("app shell", () => {
       "Uranus",
       "Neptune",
     ]);
-    expect(group("Moons")).toHaveLength(21); // T-114: the Moon and the 20 major moons, from the Sun outwards
+    // T-114: the Moon and the 20 major moons, from the Sun outwards; T-168: nine small moons with measured shapes
+    expect(group("Moons")).toHaveLength(30);
     expect(group("Moons").slice(0, 4)).toEqual(["Moon", "Phobos", "Deimos", "Io"]);
     expect(group("Spacecraft")).toHaveLength(18); // T-085: Cassini, Galileo, Rosetta, Pioneer 10 and 11
     expect(group("Comets")).toHaveLength(9); // T-107

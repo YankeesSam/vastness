@@ -11,9 +11,13 @@ import { stableStringify } from "../ephem/main.ts";
 import { writeGlb } from "../models/reduce.ts";
 import { PoliteClient } from "../net/polite.ts";
 import {
+  checkAgainstRadii,
+  gridSense,
   MAX_TRIANGLES,
   meanRadius,
+  parsePlateTable,
   parsePlateVrml,
+  parseRadiusGrid,
   parseVertexFacet,
   toReduced,
   verifyShape,
@@ -27,10 +31,40 @@ const SBN = "https://sbnarchive.psi.edu/pds4/non_mission";
 
 const ROSETTA_SHAPE = "https://pds-smallbodies.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/data/triplate";
 
-export const SOURCES: Record<
-  number,
-  { name: string; url: string; credit: string; volumeKm3: number; format?: "vertex-facet" | "plate-vrml" }
-> = {
+const STOOKE = "https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.shape-models/data";
+const CASSINI = "https://sbnarchive.psi.edu/pds4/cassini/saturn_satellite_shape_models_V1_0/data";
+
+export interface ShapeSource {
+  name: string;
+  url: string;
+  credit: string;
+  /** A published volume, km^3, the source's within 2 percent; or (T-168) the IAU radii Horizons uses (checkAgainstRadii). */
+  volumeKm3?: number;
+  radii?: [number, number, number];
+  format?: "vertex-facet" | "plate-vrml" | "plate-table" | "grid-west" | "grid-thomas";
+}
+
+const THOMAS = "https://sbnarchive.psi.edu/pds4/non_mission/ast-sat.thomas.shape-models_V1_0/data";
+/** T-136 (D-022): Thomas's Phobos grid, read against Gaskell's Phobos to show the collection's longitude sense. */
+const THOMAS_PHOBOS = `${THOMAS}/m1phobos.tab`;
+
+const stooke = (name: string, file: string, cite: string, radii: [number, number, number], note = ""): ShapeSource => ({
+  name: name.toLowerCase(),
+  url: `${STOOKE}/${file}.tab`,
+  credit: `${name} shape: P. J. Stooke, ${cite}${note}, Stooke Small Bodies Shape Models, NASA Planetary Data System (Small Bodies Node)`,
+  radii,
+  format: "grid-west",
+});
+
+const thomas = (name: string, radii: [number, number, number]): ShapeSource => ({
+  name: name.toLowerCase(),
+  url: `${CASSINI}/${name.toLowerCase()}_30k_plt.tab`,
+  credit: `${name} shape: P. C. Thomas, Saturn Small Moon Shape Models V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)`,
+  radii,
+  format: "plate-table",
+});
+
+export const SOURCES: Record<number, ShapeSource> = {
   401: {
     name: "phobos",
     url: `${SBN}/gaskell.phobos.shape-model/data/phobos_ver64q.tab`,
@@ -50,6 +84,50 @@ export const SOURCES: Record<
     volumeKm3: 18.8,
     format: "plate-vrml",
   },
+  // T-136: Thomas's 5-degree Deimos grid ("latitude longitude radius"); its labels say "planetocentric" only, so the
+  // build reads his Phobos grid both ways against Gaskell's Phobos and takes the sense that matches (west, D-022)
+  402: {
+    name: "deimos",
+    url: `${THOMAS}/m2deimos.tab`,
+    credit:
+      "Deimos shape: P. C. Thomas, Ast-Sat Thomas Shape Models V1.0 (Thomas 1993, Icarus 105, from Viking images), NASA Planetary Data System (Small Bodies Node)",
+    radii: [7.8, 6.0, 5.1],
+    format: "grid-thomas",
+  },
+  // T-168 (VN-EXT-024): the small moons. Radii are the IAU ones Horizons lists (testdata/horizons/rotation-<id>.json).
+  // Stooke's grids give longitude west for satellites, as their labels state; Thebe's is fit to Galileo images, the
+  // others to Voyager's. Saturn's four from Cassini (P. Thomas), in the frame with +x toward Saturn and +z the pole.
+  505: stooke(
+    "Amalthea",
+    "j5amalthea",
+    "The Geology of Amalthea, Earth, Moon and Planets 64 (1994), corrected",
+    [125, 73, 64],
+  ),
+  514: stooke("Thebe", "j14thebe", "from Galileo images oriented by P. Thomas", [58, 49, 42]),
+  609: {
+    name: "phoebe",
+    url: `${SBN}/gaskell.phoebe.shape-model/data/phoebe_ver64q.tab`,
+    credit:
+      "Phoebe shape: R. W. Gaskell, Gaskell Phoebe Shape Model V1.0 (Cassini ISS), NASA Planetary Data System (Small Bodies Node)",
+    radii: [109.4, 108.5, 101.8],
+  },
+  610: thomas("Janus", [101.7, 93.0, 76.3]),
+  611: thomas("Epimetheus", [64.9, 57.3, 53.0]),
+  616: thomas("Prometheus", [68.2, 41.6, 28.2]),
+  617: thomas("Pandora", [52.2, 40.8, 31.5]),
+  807: stooke(
+    "Larissa",
+    "n7larissa",
+    "The Surfaces of Larissa and Proteus, Earth, Moon and Planets 65 (1994)",
+    [96, 96, 96],
+    " (fit to one Voyager 2 image)",
+  ),
+  808: stooke(
+    "Proteus",
+    "n8proteus",
+    "The Surfaces of Larissa and Proteus, Earth, Moon and Planets 65 (1994)",
+    [218, 208, 201],
+  ),
 };
 
 const hex = (c: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as never;
@@ -70,6 +148,21 @@ async function decimate(s: Shape, target: number): Promise<Shape> {
   return { position, index: Uint32Array.from(out) };
 }
 
+/** The sense of Thomas's grids: his Phobos against Gaskell's, which must agree clearly one way (D-022). */
+async function thomasSense(client: PoliteClient): Promise<"west" | "east"> {
+  const reference = parseVertexFacet((await client.get(SOURCES[401]!.url)).body);
+  const { sense, rms } = gridSense((await client.get(THOMAS_PHOBOS)).body, "lat-lon", reference);
+  const other = sense === "west" ? rms.east : rms.west;
+  if (rms[sense] > other / 2)
+    throw new Error(
+      `Thomas grids: Phobos fits ${rms.west.toFixed(3)} km west, ${rms.east.toFixed(3)} km east: unclear`,
+    );
+  console.log(
+    `Thomas grids: ${sense} (Phobos against Gaskell's: ${rms[sense].toFixed(3)} km, the other way ${other.toFixed(3)} km)`,
+  );
+  return sense;
+}
+
 async function main(): Promise<void> {
   const path = (p: string): string => fileURLToPath(new URL(`../../${p}`, import.meta.url));
   if (process.argv.includes("--check")) {
@@ -86,7 +179,7 @@ async function main(): Promise<void> {
     cacheDir: path(".cache/shapes"),
     name: "PDS SBN",
     offline: process.argv.includes("--offline"),
-    budget: 10,
+    budget: 20,
   });
   mkdirSync(path("public/shapes"), { recursive: true });
   const bodies: Record<string, ShapeEntry> = {};
@@ -94,11 +187,23 @@ async function main(): Promise<void> {
   for (const [id, src] of Object.entries(SOURCES)) {
     const res = await client.get(src.url);
     retrieved.push(res.retrieved.slice(0, 10));
-    const full = src.format === "plate-vrml" ? parsePlateVrml(res.body) : parseVertexFacet(res.body);
+    const full =
+      src.format === "plate-vrml"
+        ? parsePlateVrml(res.body)
+        : src.format === "plate-table"
+          ? parsePlateTable(res.body)
+          : src.format === "grid-west"
+            ? parseRadiusGrid(res.body, "west")
+            : src.format === "grid-thomas"
+              ? parseRadiusGrid(res.body, await thomasSense(client), "lat-lon")
+              : parseVertexFacet(res.body);
     const v0 = volume(full);
-    if (Math.abs(v0 / src.volumeKm3 - 1) > 0.02)
+    if (src.volumeKm3 !== undefined && Math.abs(v0 / src.volumeKm3 - 1) > 0.02)
       throw new Error(`${src.name}: volume ${v0} km^3, published ${src.volumeKm3}`);
-    const shape = await decimate(full, MAX_TRIANGLES);
+    const off = src.radii ? checkAgainstRadii(full, src.radii) : [];
+    if (off.length) throw new Error(`${src.name}: ${off.join("; ")}`);
+    // meshoptimizer asserts on a target above the source (the 5-degree grids have 5,040 triangles)
+    const shape = full.index.length / 3 > MAX_TRIANGLES ? await decimate(full, MAX_TRIANGLES) : full;
     const v = volume(shape);
     if (Math.abs(v / v0 - 1) > 0.01) throw new Error(`${src.name}: decimated volume ${v} vs ${v0} km^3`);
     const catalog = JSON.parse(readFileSync(path("data/catalog.json"), "utf8")) as {
@@ -128,7 +233,7 @@ async function main(): Promise<void> {
     );
   }
   const manifest: ShapesManifest = {
-    source: `PDS Small Bodies Node vertex-facet shape models (${SBN}), decimated with meshoptimizer`,
+    source: `PDS Small Bodies Node shape models (vertex-facet and plate models, radius grids; ${SBN}), decimated with meshoptimizer`,
     retrieved: retrieved.sort().at(-1) ?? "",
     bodies,
   };

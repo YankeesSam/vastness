@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { verify, type TextureManifest } from "../textures/fetch.ts";
-import { checkAnchors, fillPlain, HEIGHT, imaged, meanNear, peakNear, SOURCES, tint, WIDTH } from "./maps.ts";
+import { checkAnchors, fillPlain, HEIGHT, imaged, level, meanNear, peakNear, SOURCES, tint, WIDTH } from "./maps.ts";
 import type { Grid } from "../topo/grid.ts";
 
 const root = new URL("../../", import.meta.url);
@@ -42,13 +42,25 @@ describe("global maps (T-164)", () => {
     expect([...tint(g, "#d8c4a8")]).toEqual([200, Math.round((200 * 0xc4) / 0xd8), Math.round((200 * 0xa8) / 0xd8)]);
   });
 
-  it("VN-DOC-002, VN-EXT-023: Pluto, Charon and Ceres ship as built, credited, within the size", () => {
+  it("VN-EXT-023: levelling puts the imaged mean at the catalogue colour's brightest channel (T-167)", () => {
+    const g: Grid = { width: 2, height: 1, data: Float32Array.of(50, 150) };
+    level(g, 100, "#7d7f80");
+    expect([...g.data]).toEqual([64, 192]);
+  });
+
+  it("VN-EXT-023: Triton and the five Uranian moons are mapped, each with a landmark (T-167)", () => {
+    const ids = SOURCES.filter((s) => s.level).map((s) => s.id);
+    expect(ids).toEqual([801, 701, 702, 703, 704, 705]);
+    for (const s of SOURCES) expect(s.anchors.length).toBeGreaterThan(0);
+  });
+
+  it("VN-DOC-002, VN-EXT-023: Pluto, Charon, Ceres, Triton and the Uranian moons ship as built, credited, within the size", () => {
     const m = JSON.parse(readFileSync(new URL("data/textures.json", root), "utf8")) as TextureManifest;
     const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
     for (const s of SOURCES) {
       const e = m.bodies[String(s.id)]!;
       expect(e.built).toMatch(/^tools\/maps/);
-      expect([e.width, e.height]).toEqual([WIDTH, HEIGHT]);
+      expect([e.width, e.height]).toEqual(s.size ?? [WIDTH, HEIGHT]);
       expect(e.bytes).toBeLessThan(1_000_000);
       expect(sources).toContain(e.credit!);
       const file = new URL(`public/textures/${e.file}`, root);

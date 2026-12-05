@@ -57,3 +57,28 @@ describe("pck constants epoch", () => {
     expect(m.ra.c).toEqual([255, 0]);
   });
 });
+
+describe("pck body angles", () => {
+  it("VN-SCN-009, T-168: a body's own NUT_PREC_ANGLES (Vesta's Dawn gravity kernel) are used before its system's", () => {
+    const vars = parseKernel(String.raw`
+\begindata
+        BODY2000004_POLE_RA  = ( 309.06 -0.225 0.000298 )
+        BODY2000004_POLE_DEC = ( 42.23 -0.052 0.000112 )
+        BODY2000004_PM       = ( 284.64 1617.33 5.2e-12 )
+        BODY2000004_NUT_PREC_ANGLES = ( 26.5 19838.8  168.0 9919.2 )
+        BODY2000004_NUT_PREC_RA  = ( 0.000658 0.000377 )
+        BODY2000004_NUT_PREC_DEC = ( 0. 0. )
+        BODY2000004_NUT_PREC_PM  = ( 0. 0.000252 )
+\begintext`);
+    const m = moonModel(vars, 2000004);
+    expect(m.ra).toEqual({
+      c: [309.06, -0.225, 0.000298],
+      terms: [
+        [0.000658, 26.5, 19838.8, "T"],
+        [0.000377, 168.0, 9919.2, "T"],
+      ],
+    });
+    expect(m.dec).toEqual({ c: [42.23, -0.052, 0.000112] });
+    expect(m.w).toEqual({ c: [284.64, 1617.33, 5.2e-12], terms: [[0.000252, 168.0, 9919.2, "T"]] });
+  });
+});

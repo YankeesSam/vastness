@@ -155,12 +155,72 @@
       "url": "https://www.solarsystemscope.com/textures/download/2k_saturn.jpg",
       "width": 2048
     },
+    "701": {
+      "built": "tools/maps (retrieved 2026-12-04; 39 percent imaged, the rest the imaged mean; levelled to and tinted #b9bcbd)",
+      "bytes": 87250,
+      "credit": "Ariel map: NASA/JPL Voyager 2 images mosaicked by the USGS Astrogeology Science Center (T. Becker), from JPL's Solar System Simulator",
+      "file": "ariel.jpg",
+      "height": 720,
+      "sha256": "6025ee0663d259615fd43f039a46abbe8163790375f5df4f5a0bb512ff46be77",
+      "url": "https://space.jpl.nasa.gov/tmaps/pix/ura1vuu2.tif",
+      "width": 1440
+    },
+    "702": {
+      "built": "tools/maps (retrieved 2026-12-04; 41 percent imaged, the rest the imaged mean; levelled to and tinted #7d7f80)",
+      "bytes": 48390,
+      "credit": "Umbriel map: NASA/JPL Voyager 2 images mosaicked by the USGS Astrogeology Science Center (T. Becker), from JPL's Solar System Simulator",
+      "file": "umbriel.jpg",
+      "height": 720,
+      "sha256": "6eba9fc7adb1c4aaafdd6e08fd2dbe1d8a17a29f48561d7b962ea9344e0dbe59",
+      "url": "https://space.jpl.nasa.gov/tmaps/pix/ura2vuu2.tif",
+      "width": 1440
+    },
+    "703": {
+      "built": "tools/maps (retrieved 2026-12-04; 38 percent imaged, the rest the imaged mean; levelled to and tinted #a9a39b)",
+      "bytes": 92387,
+      "credit": "Titania map: NASA/JPL Voyager 2 images mosaicked by the USGS Astrogeology Science Center (T. Becker), from JPL's Solar System Simulator",
+      "file": "titania.jpg",
+      "height": 720,
+      "sha256": "452df338a5da4757d964c23d2580b76992c5b06645faebdcf00b8ba46da0b0fe",
+      "url": "https://space.jpl.nasa.gov/tmaps/pix/ura3vuu2.tif",
+      "width": 1440
+    },
+    "704": {
+      "built": "tools/maps (retrieved 2026-12-04; 39 percent imaged, the rest the imaged mean; levelled to and tinted #978f87)",
+      "bytes": 77227,
+      "credit": "Oberon map: NASA/JPL Voyager 2 images mosaicked by the USGS Astrogeology Science Center (T. Becker), from JPL's Solar System Simulator",
+      "file": "oberon.jpg",
+      "height": 720,
+      "sha256": "b11e459b6e3490ce809ee1cc1f77d92c912b786189a8c09dafe63de67c3b8b29",
+      "url": "https://space.jpl.nasa.gov/tmaps/pix/ura4vuu2.tif",
+      "width": 1440
+    },
+    "705": {
+      "built": "tools/maps (retrieved 2026-12-04; 43 percent imaged, the rest the imaged mean; levelled to and tinted #b1b3b4)",
+      "bytes": 125263,
+      "credit": "Miranda map: NASA/JPL Voyager 2 images mosaicked by the USGS Astrogeology Science Center (T. Becker), from JPL's Solar System Simulator",
+      "file": "miranda.jpg",
+      "height": 720,
+      "sha256": "fd92036c216693dc260d06a13975ec9a7440fd8d35dc9ad9f0dd1580961121f0",
+      "url": "https://space.jpl.nasa.gov/tmaps/pix/ura5vuu2.tif",
+      "width": 1440
+    },
     "799": {
       "bytes": 77751,
       "file": "uranus.jpg",
       "height": 1024,
       "sha256": "d15239d46f82d3ea13d2b260b5b29b2a382f42f2916dae0694d0387b1204a09d",
       "url": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+      "width": 2048
+    },
+    "801": {
+      "built": "tools/maps (retrieved 2026-12-04; 61 percent imaged, the rest the imaged mean; levelled to and tinted #c9b7ab)",
+      "bytes": 216491,
+      "credit": "Triton map: NASA/JPL Voyager 2 global colour mosaic (600 m, gaps filled from lower-resolution images), USGS Astrogeology Science Center",
+      "file": "triton.jpg",
+      "height": 1024,
+      "sha256": "68569b08be6568911c0e96b048bb49e6c615843c69ad19365f7cc1a444112d8f",
+      "url": "https://planetarymaps.usgs.gov/mosaic/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif",
       "width": 2048
     },
     "899": {

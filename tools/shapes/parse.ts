@@ -39,10 +39,17 @@ export interface ShapesManifest {
   bodies: Record<string, ShapeEntry>;
 }
 
-/** A PDS vertex-facet table: a "nv nf" line, nv lines "i x y z", nf lines "i a b c" (1-based). */
+/**
+ * A PDS vertex-facet table: a "nv nf" line, nv lines "i x y z", nf lines "i a b c" (1-based); or (T-168, the PDS4
+ * layout of Gaskell's Phoebe) an "nv" line, the vertices, an "nf" line, the facets.
+ */
 export function parseVertexFacet(text: string): Shape {
-  const lines = text.split(/\r?\n/).filter((l) => l.trim());
-  const [nv, nf] = lines[0]!.trim().split(/\s+/).map(Number);
+  let lines = text.split(/\r?\n/).filter((l) => l.trim());
+  let [nv, nf] = lines[0]!.trim().split(/\s+/).map(Number);
+  if (nf === undefined && Number.isInteger(nv)) {
+    nf = Number(lines[1 + nv!]?.trim());
+    lines = [`${nv} ${nf}`, ...lines.slice(1, 1 + nv!), ...lines.slice(2 + nv!)];
+  }
   if (!Number.isInteger(nv) || !Number.isInteger(nf) || lines.length < 1 + nv! + nf!)
     throw new Error(`vertex-facet: header ${lines[0]!.trim()} does not match ${lines.length - 1} rows`);
   const position = new Float64Array(3 * nv!);
@@ -95,6 +102,99 @@ export function parsePlateVrml(text: string): Shape {
   return shape;
 }
 
+/**
+ * T-168: a PDS4 plate table (the Cassini ISS shape models of Saturn's small moons by P. Thomas): an "nv nf" line, nv
+ * lines "x y z" (km), nf lines "a b c", 1-based or (Janus's) 0-based: 0-based when any index is 0. Triangles facing
+ * inward are turned outward.
+ */
+export function parsePlateTable(text: string): Shape {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim());
+  const [nv, nf] = lines[0]!.trim().split(/\s+/).map(Number) as [number, number];
+  if (!Number.isInteger(nv) || !Number.isInteger(nf) || lines.length !== 1 + nv + nf)
+    throw new Error(`plate table: header ${lines[0]!.trim()} does not match ${lines.length - 1} rows`);
+  const position = new Float64Array(3 * nv);
+  for (let i = 0; i < nv; i++) {
+    const f = lines[1 + i]!.trim().split(/\s+/).map(Number);
+    if (f.length !== 3 || f.some((x) => !Number.isFinite(x))) throw new Error(`plate table: bad vertex row ${i + 1}`);
+    position.set(f, 3 * i);
+  }
+  const plates = lines.slice(1 + nv).map((l) => l.trim().split(/\s+/).map(Number));
+  const base = plates.some((f) => f.includes(0)) ? 0 : 1;
+  const index = new Uint32Array(3 * nf);
+  plates.forEach((f, i) => {
+    if (f.length !== 3 || f.some((x) => !Number.isInteger(x) || x < base || x >= nv + base))
+      throw new Error(`plate table: bad plate row ${i + 1}`);
+    index.set(
+      f.map((x) => x - base),
+      3 * i,
+    );
+  });
+  const shape = { position, index };
+  if (volume(shape) < 0)
+    for (let t = 0; t < index.length; t += 3) [index[t + 1], index[t + 2]] = [index[t + 2]!, index[t + 1]!];
+  return shape;
+}
+
+/**
+ * T-168 (and T-136): a radius grid (PDS SBN Stooke and Thomas models): rows "longitude latitude radius" (Stooke) or
+ * "latitude longitude radius" (Thomas, `order` "lat-lon") (degrees, km) every `step` degrees, longitude 0..360 (360 repeating 0) and latitude -90..90. Longitudes are `west` positive for
+ * planetary satellites (the IAU convention the labels state) or `east`; the mesh is body-fixed with x toward 0 E and
+ * y toward 90 E. One vertex per pole (the mean of its row), triangles counter-clockwise from outside.
+ */
+export function parseRadiusGrid(text: string, sense: "west" | "east", order: "lon-lat" | "lat-lon" = "lon-lat"): Shape {
+  const cells = new Map<string, number>();
+  const lons = new Set<number>();
+  const lats = new Set<number>();
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const f = line.trim().split(/\s+/).map(Number);
+    if (f.length !== 3 || f.some((x) => !Number.isFinite(x))) throw new Error(`radius grid: bad row "${line.trim()}"`);
+    if (order === "lat-lon") [f[0], f[1]] = [f[1]!, f[0]!];
+    const east = (((sense === "west" ? -f[0]! : f[0]!) % 360) + 360) % 360;
+    cells.set(`${east} ${f[1]}`, f[2]!);
+    lons.add(east);
+    lats.add(f[1]!);
+  }
+  const lon = [...lons].sort((a, b) => a - b);
+  const lat = [...lats].sort((a, b) => a - b);
+  const step = lon[1]! - lon[0]!;
+  if (
+    lon.some((x, k) => x !== k * step) ||
+    lon.length * step !== 360 ||
+    lat[0] !== -90 ||
+    lat.some((x, k) => x !== -90 + k * step) ||
+    lat.at(-1) !== 90 ||
+    [...lon].some((x) => lat.some((y) => !cells.has(`${x} ${y}`)))
+  )
+    throw new Error(`radius grid: not a full ${step}-degree grid (${lon.length} longitudes, ${lat.length} latitudes)`);
+  const nLon = lon.length;
+  const rings = lat.slice(1, -1);
+  const position = new Float64Array(3 * (nLon * rings.length + 2));
+  const D = Math.PI / 180;
+  const put = (k: number, la: number, lo: number, r: number): void => {
+    position.set(
+      [r * Math.cos(la * D) * Math.cos(lo * D), r * Math.cos(la * D) * Math.sin(lo * D), r * Math.sin(la * D)],
+      3 * k,
+    );
+  };
+  const pole = (la: number): number => lon.reduce((s, x) => s + cells.get(`${x} ${la}`)!, 0) / nLon;
+  rings.forEach((la, j) => lon.forEach((lo, i) => put(j * nLon + i, la, lo, cells.get(`${lo} ${la}`)!)));
+  const south = nLon * rings.length;
+  const north = south + 1;
+  put(south, -90, 0, pole(-90));
+  put(north, 90, 0, pole(90));
+  const v = (j: number, i: number): number => j * nLon + (i % nLon);
+  const index: number[] = [];
+  for (let i = 0; i < nLon; i++) {
+    // east x north points outward: (here, east, north) is counter-clockwise from outside
+    index.push(south, v(0, i + 1), v(0, i));
+    for (let j = 0; j + 1 < rings.length; j++)
+      index.push(v(j, i), v(j, i + 1), v(j + 1, i + 1), v(j, i), v(j + 1, i + 1), v(j + 1, i));
+    index.push(v(rings.length - 1, i), v(rings.length - 1, i + 1), north);
+  }
+  return { position, index: Uint32Array.from(index) };
+}
+
 /** Enclosed volume, km^3 (positive for outward-facing triangles). */
 export function volume(s: Shape): number {
   let v = 0;
@@ -125,6 +225,52 @@ export function equatorProfile(s: Shape, step = 10, band = 12): number[] {
     n[k]!++;
   }
   return sum.map((v, k) => v / n[k]!);
+}
+
+/**
+ * T-168 (VN-EXT-024: at true size, oriented by the IAU model): problems with a shape against the IAU triaxial radii
+ * Horizons uses (a along the prime meridian, c along the pole), empty when it holds. The mean radius (of the sphere of
+ * the shape's volume) within 10 percent of the radii's geometric mean guards scale and units (the ellipsoid is not the
+ * shape, and Voyager-era grids differ from it by a few percent); where a exceeds b by 5 percent, the equator must reach
+ * further toward 0 and 180 E than toward 90 and 270 E, so a model in another frame (a long axis turned) fails.
+ */
+export function checkAgainstRadii(s: Shape, radii: readonly [number, number, number]): string[] {
+  const out: string[] = [];
+  const r = meanRadius(volume(s));
+  const ref = Math.cbrt(radii[0] * radii[1] * radii[2]);
+  if (Math.abs(r / ref - 1) > 0.1) out.push(`mean radius ${r.toFixed(2)} km, the IAU radii give ${ref.toFixed(2)}`);
+  if (radii[0] > 1.05 * radii[1]) {
+    const p = equatorProfile(s, 10, 15);
+    const near = (lon: number): number => (p[(lon / 10 + 35) % 36]! + p[lon / 10]! + p[(lon / 10 + 1) % 36]!) / 3;
+    const along = (near(0) + near(180)) / 2;
+    const across = (near(90) + near(270)) / 2;
+    if (!(along > across))
+      out.push(
+        `equator ${along.toFixed(1)} km toward 0/180 E, ${across.toFixed(1)} km toward 90/270 E: long axis not on the prime meridian`,
+      );
+  }
+  return out;
+}
+
+/**
+ * T-136 (D-022): which longitude sense makes a radius grid agree with a reference shape of the same body: the RMS of
+ * their equatorial radius profiles (10-degree bins within 12 degrees of the equator), each sense. Thomas's collection
+ * labels its grids "planetocentric" only; its Phobos grid against Gaskell's Phobos (whose frame is shown by Stickney)
+ * settles the sense for its Deimos too.
+ */
+export function gridSense(
+  grid: string,
+  order: "lon-lat" | "lat-lon",
+  reference: Shape,
+): { sense: "west" | "east"; rms: Record<"west" | "east", number> } {
+  const ref = equatorProfile(reference, 10, 12);
+  const rms = Object.fromEntries(
+    (["west", "east"] as const).map((sense) => {
+      const p = equatorProfile(parseRadiusGrid(grid, sense, order), 10, 12);
+      return [sense, Math.sqrt(p.reduce((a, v, k) => a + (v - ref[k]!) ** 2, 0) / p.length)];
+    }),
+  ) as Record<"west" | "east", number>;
+  return { sense: rms.west <= rms.east ? "west" : "east", rms };
 }
 
 /** Area-weighted vertex normals, unit length. */

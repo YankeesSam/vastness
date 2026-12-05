@@ -237,6 +237,50 @@
       "radius_km": 2410.3
     },
     {
+      "id": 505,
+      "name": "Amalthea",
+      "aliases": [],
+      "type": "moon",
+      "parent": 599,
+      "summary": "An elongated inner moon of Jupiter about 250 km long, found by Edward Emerson Barnard in 1892, the last moon discovered by eye at a telescope. It circles Jupiter in half a day inside Io's orbit, is one of the reddest bodies in the solar system and is so porous that it may be a loose pile of rubble.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Amalthea",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/amalthea/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#a0644c",
+      "priority": 35,
+      "radius_km": 83.59
+    },
+    {
+      "id": 514,
+      "name": "Thebe",
+      "aliases": [],
+      "type": "moon",
+      "parent": 599,
+      "summary": "A small irregular moon of Jupiter about 100 km across, found by Stephen Synnott in Voyager 1 images in 1979. It orbits just outside Amalthea, and dust knocked off it by impacts spreads into the faint Thebe gossamer ring.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Thebe",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/thebe/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#8c7c6c",
+      "priority": 35,
+      "radius_km": 49.24
+    },
+    {
       "id": 601,
       "name": "Mimas",
       "aliases": [],
@@ -391,6 +435,116 @@
       "radius_km": 734.3
     },
     {
+      "id": 609,
+      "name": "Phoebe",
+      "aliases": [],
+      "type": "moon",
+      "parent": 699,
+      "summary": "A dark moon of Saturn about 210 km across, found by William Pickering in 1899, the first moon discovered on photographs. It orbits far out and backwards, probably a captured body from the outer solar system; dust from it forms Saturn's largest ring and darkens one face of Iapetus. Cassini flew past in 2004.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Phoebe",
+          "url": "https://science.nasa.gov/saturn/moons/phoebe/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#5c5852",
+      "priority": 35,
+      "radius_km": 106.51
+    },
+    {
+      "id": 610,
+      "name": "Janus",
+      "aliases": [],
+      "type": "moon",
+      "parent": 699,
+      "summary": "A potato-shaped moon of Saturn about 180 km across, found by Audouin Dollfus in 1966. It shares its orbit with Epimetheus: every four years the two draw close and swap places, the inner one moving out and the outer one in.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Janus",
+          "url": "https://science.nasa.gov/saturn/moons/janus/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#b8b4ac",
+      "priority": 35,
+      "radius_km": 89.7
+    },
+    {
+      "id": 611,
+      "name": "Epimetheus",
+      "aliases": [],
+      "type": "moon",
+      "parent": 699,
+      "summary": "A small moon of Saturn about 116 km across, seen in 1966 and confirmed by Voyager 1 in 1980. It shares an orbit with Janus, trading places with it every four years, and is pocked with craters.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Epimetheus",
+          "url": "https://science.nasa.gov/saturn/moons/epimetheus/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#bcb8b0",
+      "priority": 35,
+      "radius_km": 58.2
+    },
+    {
+      "id": 616,
+      "name": "Prometheus",
+      "aliases": [],
+      "type": "moon",
+      "parent": 699,
+      "summary": "An elongated moon of Saturn about 136 km long, found in Voyager 1 images in 1980. It orbits just inside the narrow F ring and with Pandora shepherds it, its gravity pulling streamers and channels out of the ring every orbit.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Prometheus",
+          "url": "https://science.nasa.gov/saturn/moons/prometheus/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#c4c0b8",
+      "priority": 35,
+      "radius_km": 43.09
+    },
+    {
+      "id": 617,
+      "name": "Pandora",
+      "aliases": [],
+      "type": "moon",
+      "parent": 699,
+      "summary": "A small moon of Saturn about 104 km across, found in Voyager 1 images in 1980. It orbits just outside the F ring and, with Prometheus inside it, helps keep the ring narrow; its surface is covered in fine dust that softens its craters.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Pandora",
+          "url": "https://science.nasa.gov/saturn/moons/pandora/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#c0bcb4",
+      "priority": 35,
+      "radius_km": 40.63
+    },
+    {
       "id": 701,
       "name": "Ariel",
       "aliases": [],
@@ -521,6 +675,50 @@
       "colour": "#c9b7ab",
       "priority": 45,
       "radius_km": 1352.6
+    },
+    {
+      "id": 807,
+      "name": "Larissa",
+      "aliases": [],
+      "type": "moon",
+      "parent": 899,
+      "summary": "A small dark moon of Neptune about 190 km across, first noticed in 1981 when it passed in front of a star and confirmed by Voyager 2 in 1989. It orbits inside the synchronous distance, so tides are slowly drawing it in toward Neptune.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Larissa",
+          "url": "https://science.nasa.gov/neptune/moons/larissa/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#6e6a66",
+      "priority": 35,
+      "radius_km": 96.0
+    },
+    {
+      "id": 808,
+      "name": "Proteus",
+      "aliases": [],
+      "type": "moon",
+      "parent": 899,
+      "summary": "The second largest moon of Neptune, about 420 km across, found by Voyager 2 in 1989; it is so dark and close to Neptune's glare that telescopes on Earth had missed it. It is about as large as a body can be without its own gravity pulling it round.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "NASA Science: Proteus",
+          "url": "https://science.nasa.gov/neptune/moons/proteus/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#67635f",
+      "priority": 35,
+      "radius_km": 208.88
     },
     {
       "id": 901,

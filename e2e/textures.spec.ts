@@ -90,16 +90,20 @@ test("VN-EXT-023: close to Io its map loads; from Jupiter's distance none does",
   expect(errors).toEqual([]);
 });
 
-// T-164 (VN-EXT-023): Pluto, Charon and Ceres wear their New Horizons and Dawn maps once drawn large.
-for (const [name, id, km, layers] of [
+// T-164, T-167 (VN-EXT-023): Pluto, Charon, Ceres, Triton and Miranda wear their New Horizons and Dawn maps once drawn large.
+for (const [name, id, km, layers, t = "2015-07-14T12:00:00Z", lat = 10] of [
   ["Pluto", 999, 6000, "bodies,textures,moons,dwarfs"],
   ["Charon", 901, 3000, "bodies,textures,moons,dwarfs"],
   ["Ceres", 20000001, 2500, "bodies,textures,dwarfs"],
+  // T-167: Voyager 2's Triton and Uranian moons
+  // (the Uranian and Neptunian moons are stored over the years around the build; seen from the south Voyager imaged)
+  ["Triton", 801, 4000, "bodies,textures,moons", "2026-06-01T00:00:00Z", -50],
+  ["Miranda", 705, 800, "bodies,textures,moons", "2026-06-01T00:00:00Z", -50],
 ] as const) {
   test(`VN-EXT-023: close to ${name} its map loads`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`./?t=2015-07-14T12:00:00Z&cam=${id},${km},0,10&still=1&layers=${layers}`);
+    await page.goto(`./?t=${t}&cam=${id},${km},0,${lat}&still=1&layers=${layers}`);
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-moon-maps", new RegExp(`(^|,)${id}(,|$)`), { timeout: 15_000 });
