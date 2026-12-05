@@ -43,6 +43,7 @@
     "dsn": "node --experimental-strip-types --no-warnings tools/dsn/build.ts",
     "hapi": "node --experimental-strip-types --no-warnings tools/hapi/build.ts",
     "attitude": "node --experimental-strip-types --no-warnings tools/spice/build.ts",
+    "srs": "node --experimental-strip-types --no-warnings tools/swpc/srs-build.ts",
     "sun": "node --experimental-strip-types --no-warnings tools/helioviewer/build.ts",
     "gibs": "node --experimental-strip-types --no-warnings tools/gibs/build.ts",
     "epic": "node --experimental-strip-types --no-warnings tools/epic/build.ts",

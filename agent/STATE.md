@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-162
-active_task: "T-162 SWPC solar regions on the disc and the daily sunspot number (VN-EXT-033, split from T-145)"
+active_task_id: T-149
+active_task: "T-149 the other rover traverses (VN-EXT-031): Opportunity, Spirit, Zhurong, Yutu-2, Lunokhod 1 and 2, Apollo LRV"
 next_skill: vastness-execute
-session: 53
-updated: 2026-12-04T20:30:00-05:00
+session: 54
+updated: 2026-12-04T22:00:00-05:00
 branch: main
 last_commit: 7227561
 push: ok

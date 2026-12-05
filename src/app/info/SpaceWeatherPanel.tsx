@@ -19,7 +19,10 @@ import type { Flare, SolarWindHour } from "../../core/spaceweather/types";
 import { formatUtc } from "../../core/time/scales";
 import { ensureSpaceWeather, spaceWeatherCache } from "../assets/spaceweather";
 import { useView, viewStore } from "../store/view";
-import { MIN_PX, SUN_IMAGES, SUN_VISIBLE, sunImageAt, sunViewUsed } from "../../scene/sun/SunImage";
+import { MIN_PX, SUN_IMAGES, SUN_VISIBLE, sunImageAt, sunViewUsed, visibleSrsAt } from "../../scene/sun/SunImage";
+import { HMI_NEAR_DAYS } from "../../core/spaceweather/srs";
+import { onSrsLoaded, SRS_CREDIT, SRS_SPAN, srsDayAt } from "../assets/srs";
+import type { SrsRegion } from "../../core/spaceweather/types";
 
 const SUN_IMAGE_COUNT = SUN_IMAGES.length;
 // T-145 (VN-EXT-033): what each Sun view shows
@@ -158,6 +161,7 @@ export function SpaceWeatherPanel() {
           Planetary Kp {now.kp.kp} ({minute(now.kp.iso)}, NOAA SWPC)
         </p>
       ) : null}
+      <SunspotNumber t={now.t} />
       <h3 className={styles.name}>CMEs in flight ({now.cmes.length})</h3>
       {now.cmes.length === 0 ? (
         <p className={styles.note}>None within 2 AU of the Sun at this time.</p>
@@ -212,6 +216,7 @@ export function SpaceWeatherPanel() {
           {sw.credits.map((c) => (
             <li key={c}>{c}</li>
           ))}
+          <li>{SRS_CREDIT}</li>
           <li>
             Retrieved: DONKI {sw.retrieved.donki}
             {sw.retrieved.cdaw ? `, CDAW ${sw.retrieved.cdaw}` : ""}
@@ -230,9 +235,35 @@ export function SpaceWeatherPanel() {
   );
 }
 
+/** Re-renders when a year of region summaries has loaded. */
+function useSrsLoaded(): void {
+  const [, bump] = useState(0);
+  useEffect(() => onSrsLoaded(() => bump((n) => n + 1)), []);
+}
+
+// T-162 (VN-EXT-033): the SESC daily sunspot number of the day shown, with its source and date
+function SunspotNumber({ t }: { t: number }) {
+  useSrsLoaded();
+  const day = srsDayAt(t);
+  return day && day.ssn !== null ? (
+    <p data-testid="sunspot-number">
+      Sunspot number {day.ssn} on {day.date} (SESC daily sunspot number, NOAA SWPC)
+    </p>
+  ) : (
+    <p className={styles.note} data-testid="sunspot-number">
+      No daily sunspot number for this date in the build (NOAA SWPC, {SRS_SPAN.from} to {SRS_SPAN.to}).
+    </p>
+  );
+}
+
+const place = (r: SrsRegion) =>
+  `${r[1] < 0 ? "S" : "N"}${String(Math.abs(r[1])).padStart(2, "0")}${r[2] < 0 ? "E" : "W"}${String(Math.abs(r[2])).padStart(2, "0")}`;
+
 function SunImageNote({ t }: { t: number }) {
+  useSrsLoaded();
   const view = sunViewUsed(useView((s) => s.sunView));
   const img = sunImageAt(t, view);
+  const srs = visibleSrsAt(t, view);
   if (!img) return null;
   return (
     <>
@@ -252,11 +283,34 @@ function SunImageNote({ t }: { t: number }) {
           ))}
         </fieldset>
       )}
-      <p className={styles.note} data-testid="sun-image">
-        The Sun up close: {SUN_VIEW_TEXT[view]} image of {img.imageDate.replace("T", " ").replace("Z", " UTC")} (the
-        nearest of {SUN_IMAGE_COUNT} in the build), on the hemisphere that faced SDO then, shown once the Sun is drawn
-        larger than {MIN_PX} px.
-      </p>
+      {srs ? (
+        <div className={styles.note} data-testid="sun-image">
+          <p>
+            The Sun up close, drawn from NOAA SWPC&apos;s solar region summary for {srs.day.date} 00:00 UTC on a
+            limb-darkened disc: no SDO/HMI image lies within {HMI_NEAR_DAYS} days of this time (the nearest is of{" "}
+            {img.imageDate.replace("T", " ").replace("Z", " UTC")}). Each region&apos;s place, area and number of spots
+            are the report&apos;s; how its spots are arranged within it is illustrative.
+          </p>
+          {srs.day.regions!.length === 0 ? (
+            <p>No regions with sunspots that day.</p>
+          ) : (
+            <ul data-testid="srs-regions">
+              {srs.day.regions!.map((r) => (
+                <li key={r[0]}>
+                  Region {String(r[0]).padStart(4, "0")} at {place(r)}: {r[3]} millionths of the hemisphere, {r[5]}{" "}
+                  {r[5] === 1 ? "spot" : "spots"} over {r[4]}° of longitude
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <p className={styles.note} data-testid="sun-image">
+          The Sun up close: {SUN_VIEW_TEXT[view]} image of {img.imageDate.replace("T", " ").replace("Z", " UTC")} (the
+          nearest of {SUN_IMAGE_COUNT} in the build), on the hemisphere that faced SDO then, shown once the Sun is drawn
+          larger than {MIN_PX} px.
+        </p>
+      )}
     </>
   );
 }

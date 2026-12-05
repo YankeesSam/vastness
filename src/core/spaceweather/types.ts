@@ -145,3 +145,30 @@ export interface OvationFile {
 
 /** Aurora chances (percent) below this are not drawn: OVATION's 1-2 percent floor covers the whole globe. */
 export const AURORA_MIN = 5;
+
+// T-162 (VN-EXT-033): NOAA SWPC solar region summaries and the daily sunspot number, one file a year
+// (public/spaceweather/srs/YYYY.json, written by tools/swpc/srs-build.ts).
+
+/**
+ * One sunspot region at 00:00 UTC of the day: [NOAA number, heliographic latitude (deg, north +), distance from the
+ * central meridian as seen from Earth (deg, west +), area (millionths of the solar hemisphere), longitudinal extent
+ * (deg), number of spots].
+ */
+export type SrsRegion = [number, number, number, number, number, number];
+
+export interface SrsDay {
+  /** YYYY-MM-DD (UTC). */
+  date: string;
+  /** SESC sunspot number of the day, or null when the DSD has none. */
+  ssn: number | null;
+  /** The SRS issued that day (regions valid at 00:00 UTC), [] when it lists none, null when there is no report. */
+  regions: SrsRegion[] | null;
+}
+
+export interface SrsYearFile {
+  year: number;
+  credit: string;
+  source: string;
+  retrieved: string;
+  days: SrsDay[];
+}

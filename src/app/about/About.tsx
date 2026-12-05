@@ -105,6 +105,8 @@ export function About({ onClose }: { onClose: () => void }) {
           mass and energy from the SOHO/LASCO CME catalog (CDAW Data Center, NASA and The Catholic University of
           America, with the Naval Research Laboratory; SOHO is an ESA and NASA project); solar wind and Kp from NOAA
           SWPC. Sun images courtesy of NASA/SDO and the AIA, EVE, and HMI science teams, rendered by Helioviewer.org.
+          Solar region summaries and the SESC daily sunspot number from NOAA SWPC, prepared jointly with the U.S. Air
+          Force.
         </p>
         <p>
           Daily true-colour Earth (VIIRS on Suomi NPP, MODIS on Terra) from{" "}

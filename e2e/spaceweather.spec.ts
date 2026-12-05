@@ -143,3 +143,42 @@ test("VN-EXT-018: the OVATION aurora ovals on Earth within the span SWPC served,
   await expect(canvas).toHaveAttribute("data-space-weather", /,/, { timeout: 10_000 });
   await expect(canvas).not.toHaveAttribute("data-aurora", /./);
 });
+
+// T-162 (VN-EXT-033): before HMI (2010) the visible Sun is drawn from NOAA SWPC's region summary of the day
+const HALLOWEEN = "2003-10-28T06:00:00Z";
+
+test("VN-EXT-033: with no HMI image near the date, the day's NOAA region summary on a limb-darkened disc and the sunspot number", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("spaceweather/srs/")) asked.push(r.url().replace(/^.*spaceweather\/srs\//, ""));
+  });
+  await page.goto(`./?t=${HALLOWEEN}&cam=10,4e6,0,15&still=1&layers=bodies,spaceweather`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  // the daily sunspot number of 2003-10-28 (SESC, 2003_DSD.txt)
+  await expect(page.getByTestId("sunspot-number")).toContainText("Sunspot number 230 on 2003-10-28");
+  await expect(page.getByTestId("sunspot-number")).toContainText("NOAA SWPC");
+  await expect(canvas).toHaveAttribute("data-sun-view", "euv", { timeout: 15_000 });
+  await page.getByTestId("sun-view").getByLabel("Visible light").check();
+  await expect(canvas).toHaveAttribute("data-sun-source", "srs", { timeout: 15_000 });
+  await expect(canvas).toHaveAttribute("data-sun-view", "visible");
+  await expect(canvas).toHaveAttribute("data-sun-image", "2003-10-28T00:00:00Z");
+  const note = page.getByTestId("sun-image");
+  await expect(note).toContainText("solar region summary for 2003-10-28");
+  // 0486 S16E18, 2180 millionths, 74 spots (20031028SRS.txt)
+  await expect(page.getByTestId("srs-regions").getByRole("listitem")).toHaveCount(8);
+  await expect(page.getByTestId("srs-regions")).toContainText(
+    "Region 0486 at S16E18: 2180 millionths of the hemisphere, 74 spots",
+  );
+  await page.screenshot({ path: "test-results/sun-srs.png" });
+  // only the year shown was fetched
+  expect([...new Set(asked)]).toEqual(["2003.json"]);
+  // back in the HMI era the image is used again
+  await page.goto(`./?t=2024-05-10T12:00:00Z&cam=10,4e6,0,15&still=1&layers=bodies,spaceweather`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await page.getByTestId("sun-view").getByLabel("Visible light").check();
+  await expect(canvas).toHaveAttribute("data-sun-source", "image", { timeout: 15_000 });
+  await expect(canvas).toHaveAttribute("data-sun-image", /^2024-05-09T09:2\d:\d\dZ$/);
+});

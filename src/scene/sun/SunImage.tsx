@@ -1,12 +1,25 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { Matrix3, Mesh, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture } from "three";
+import {
+  DataTexture,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  Matrix3,
+  Mesh,
+  RGBAFormat,
+  ShaderMaterial,
+  SphereGeometry,
+  SRGBColorSpace,
+  Texture,
+} from "three";
 import sun from "../../../data/sun.json";
 import { loadAsset } from "../../app/assets/loader";
 import { viewStore } from "../../app/store/view";
 import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { tdbFromIso } from "../../core/spaceweather/cme";
 import { imageMatrix, nearestIndex } from "../../core/spaceweather/sunimage";
+import { hmiNear, rasterDisc, regionSpots, sunB0 } from "../../core/spaceweather/srs";
+import { srsReportAt } from "../../app/assets/srs";
 import type { SunView } from "../../app/store/view";
 import type { BodyFrame } from "../bodies/Bodies";
 import { toCamera } from "../origin";
@@ -54,6 +67,21 @@ export function sunImageAt(t: number, view: SunView = "euv") {
   return k < 0 ? null : ALL[k]!;
 }
 
+/** T-162 (VN-EXT-033): pixels of the disc drawn from a region summary. */
+export const SRS_SIZE = 512;
+
+/**
+ * T-162 (VN-EXT-033): in visible light, when no HMI image is within HMI_NEAR_DAYS of the time shown, the NOAA SWPC
+ * region summary nearest it (within a day) is drawn instead, on a limb-darkened disc; null when an image is near,
+ * in the extreme-ultraviolet view, or when no summary is loaded for the date.
+ */
+export function visibleSrsAt(t: number, view: SunView) {
+  if (sunViewUsed(view) !== "visible") return null;
+  const img = sunImageAt(t, view);
+  if (img && hmiNear(img.t, t)) return null;
+  return srsReportAt(t);
+}
+
 const vertex = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_vertex>
@@ -93,6 +121,9 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
     () => ({
       shown: -1,
       loading: -1,
+      /** The date of the region summary drawn, or "" when an image is. */
+      srsDate: "",
+      srsT: 0,
       texture: null as Texture | null,
       rel: new Float64Array(3),
       m: new Float64Array(9),
@@ -154,6 +185,30 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       });
   };
 
+  const showSrs = (day: { date: string; regions: Parameters<typeof regionSpots>[0][] | null }, t: number) => {
+    const b0 = sunB0(t);
+    const spots = (day.regions ?? []).flatMap((r) => regionSpots(r, b0));
+    const tex = new DataTexture(
+      rasterDisc(spots, SRS_SIZE, new Uint8Array(SRS_SIZE * SRS_SIZE * 4)),
+      SRS_SIZE,
+      SRS_SIZE,
+    );
+    tex.format = RGBAFormat;
+    tex.colorSpace = SRGBColorSpace;
+    tex.magFilter = LinearFilter;
+    tex.minFilter = LinearMipmapLinearFilter;
+    tex.generateMipmaps = true;
+    tex.needsUpdate = true;
+    st.texture?.dispose();
+    st.texture = tex;
+    st.shown = -1;
+    st.loading = -1;
+    st.srsDate = day.date;
+    st.srsT = t;
+    mesh.material.uniforms.map!.value = tex;
+    mesh.material.uniforms.disk!.value = 1;
+  };
+
   useFrame(() => {
     const v = viewStore.getState();
     let on = v.layers.spaceweather && v.layers.bodies && frame.ok[SUN] === 1 && SUN_IMAGES.length > 0;
@@ -167,21 +222,35 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       on = px >= MIN_PX && d > r * 1.02;
     }
     if (on) {
-      const want = keyAt(v.t, v.sunView);
-      if (want !== st.shown && want !== st.loading) load(want);
+      const srs = visibleSrsAt(v.t, v.sunView);
+      if (srs) {
+        if (st.srsDate !== srs.day.date) showSrs(srs.day, srs.t);
+      } else {
+        if (st.srsDate) {
+          // back to an image: drop the drawn disc until the image has loaded
+          st.srsDate = "";
+          st.texture?.dispose();
+          st.texture = null;
+          st.shown = -1;
+        }
+        const want = keyAt(v.t, v.sunView);
+        if (want !== st.shown && want !== st.loading) load(want);
+      }
     }
     on = on && st.texture !== null;
     mesh.visible = on;
-    const tag = on ? ALL[st.shown]!.imageDate : "";
-    const viewTag = on ? ALL[st.shown]!.view : "";
+    const fromSrs = st.srsDate !== "";
+    const tag = !on ? "" : fromSrs ? `${st.srsDate}T00:00:00Z` : ALL[st.shown]!.imageDate;
+    const viewTag = !on ? "" : fromSrs ? "visible" : ALL[st.shown]!.view;
+    const sourceTag = !on ? "" : fromSrs ? "srs" : "image";
     if (canvas.dataset.sunView !== viewTag) canvas.dataset.sunView = viewTag;
     if (canvas.dataset.sunImage !== tag) canvas.dataset.sunImage = tag;
+    if (canvas.dataset.sunSource !== sourceTag) canvas.dataset.sunSource = sourceTag;
     if (!on) {
       if (canvas.dataset.sunFace) canvas.dataset.sunFace = "";
       return;
     }
-    const img = ALL[st.shown]!;
-    const m = imageMatrix(img.t, v.t, st.m);
+    const m = imageMatrix(fromSrs ? st.srsT : ALL[st.shown]!.t, v.t, st.m);
     (mesh.material.uniforms.toImage!.value as Matrix3).set(
       m[0]!,
       m[1]!,
