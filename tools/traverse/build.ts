@@ -1,5 +1,5 @@
 // T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints, PDS MER traverse zip or source-data spreadsheet, builds
-// the Apollo LRVs from data/traverse/ (T-173) (tools/traverse/parse.ts) and writes
+// the Apollo LRVs from data/traverse/ (T-173, T-174) (tools/traverse/parse.ts) and writes
 // public/traverse/<site>.json. Run by hand: `npm run traverse [-- --offline]`. Through the polite client, cached in
 // .cache/traverse by URL, so a rebuild on the same cache is byte-identical; the answers are recorded, trimmed, in
 // testdata/traverse/ for the tests.
@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { stableStringify } from "../ephem/main.ts";
 import { PoliteClient } from "../net/polite.ts";
-import { apolloTraverse, type ApolloTable } from "./apollo.ts";
+import { apolloTraverse, navTraverse, type ApolloTable, type NavTable } from "./apollo.ts";
 import { parseMerZip, parseWaypoints, parseZhurongXlsx, ROVERS, toTraverse } from "./parse.ts";
 
 async function main(): Promise<void> {
@@ -42,8 +42,10 @@ async function main(): Promise<void> {
     );
   }
   // T-173: Apollo LRVs from hand tables of published facts (no fetch)
-  for (const f of ["apollo17"]) {
-    const track = apolloTraverse(JSON.parse(readFileSync(path(`data/traverse/${f}.json`), "utf8")) as ApolloTable);
+  // T-174, T-175: Apollo 15 and 16 from the navigation readouts of TN D-7469
+  for (const f of ["apollo15", "apollo16", "apollo17"]) {
+    const json: unknown = JSON.parse(readFileSync(path(`data/traverse/${f}.json`), "utf8"));
+    const track = "traverses" in (json as object) ? navTraverse(json as NavTable) : apolloTraverse(json as ApolloTable);
     const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;
     writeFileSync(`${dir}/${track.site}.json`, text);
     const last = track.points.at(-1)!;

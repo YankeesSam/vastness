@@ -1,0 +1,631 @@
+{
+  "credit": "NASA (Smith and Mastin 1973, TN D-7469; Apollo 16 Mission Report); LROC (Wagner et al. 2017)",
+  "eventsSource": "Apollo 16 Mission Report, MSC-07230, August 1972, Table 3-I (range zero 17:54:00 G.m.t. April 16, 1972; lunar landing 104:29:35; the Mission Control Center time updates are not reflected in its times, nor in TN D-7469's), https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-apollodoc/document_a16/mission/a16_mission_report.pdf",
+  "landingGet": "104:29:35",
+  "name": "Apollo 16",
+  "places": {
+    "LM": {
+      "lat": -8.9734,
+      "lon": 15.5011,
+      "what": "Apollo 16 LM (LROC 2016)"
+    },
+    "LRV": {
+      "lat": -8.9729,
+      "lon": 15.5037,
+      "what": "the LRV's final place at Station Rest in Peace, where it filmed the ascent (LROC 2016)"
+    }
+  },
+  "placesSource": "LROC, Coordinates of Lunar Anthropogenic Targets, 28 July 2016 (Wagner et al. 2017, Icarus 283, 92), https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Human_Features.pdf",
+  "rangeZeroUtc": "1972-04-16T17:54:00Z",
+  "readoutsSource": "Smith, E. C. and Mastin, W. C. 1973, Lunar Roving Vehicle Navigation System Performance Review, NASA TN D-7469, Tables 8 and 10-12, https://ntrs.nasa.gov/citations/19740003321",
+  "retrieved": "2026-12-08",
+  "site": 8000025,
+  "traverses": [
+    {
+      "odometerKm": 4.2,
+      "origin": "LM",
+      "rows": [
+        {
+          "bearing": 0,
+          "get": "05 00 43 46",
+          "rangeKm": 0.0,
+          "what": "Navigation System Initialization"
+        },
+        {
+          "bearing": 0,
+          "get": "05 00 46 29",
+          "rangeKm": 0.0,
+          "what": "Departure from LM"
+        },
+        {
+          "bearing": 33,
+          "get": "05 00 55 18",
+          "rangeKm": 0.1,
+          "what": "Arrive at ALSEP"
+        },
+        {
+          "bearing": 33,
+          "get": "05 02 58 32",
+          "rangeKm": 0.1,
+          "what": "Leave ALSEP (No Drift)"
+        },
+        {
+          "bearing": 65,
+          "get": "05 03 00 44",
+          "rangeKm": 0.2
+        },
+        {
+          "bearing": 72,
+          "get": "05 03 01 43",
+          "rangeKm": 0.3
+        },
+        {
+          "bearing": 89,
+          "get": "05 03 04 00",
+          "rangeKm": 0.4
+        },
+        {
+          "bearing": 91,
+          "get": "05 03 05 03",
+          "rangeKm": 0.5
+        },
+        {
+          "bearing": 89,
+          "get": "05 03 07 28",
+          "rangeKm": 0.7,
+          "what": "Thought was Spook"
+        },
+        {
+          "bearing": 89,
+          "get": "05 03 10 33",
+          "rangeKm": 1.0
+        },
+        {
+          "bearing": 88,
+          "get": "05 03 11 09",
+          "rangeKm": 1.0
+        },
+        {
+          "bearing": 87,
+          "get": "05 03 12 24",
+          "rangeKm": 1.1,
+          "what": "Near Halfway"
+        },
+        {
+          "get": "05 03 14 08",
+          "what": "Arrive at Halfway"
+        },
+        {
+          "get": "05 03 18 46",
+          "what": "Leave Halfway"
+        },
+        {
+          "bearing": 86,
+          "get": "05 03 20 27",
+          "rangeKm": 1.2
+        },
+        {
+          "bearing": 87,
+          "get": "05 03 23 15",
+          "rangeKm": 1.4
+        },
+        {
+          "bearing": 88,
+          "get": "05 03 24 08",
+          "rangeKm": 1.4,
+          "what": "Arrive at Station 1 (Plum)"
+        },
+        {
+          "bearing": 88,
+          "get": "05 04 14 32",
+          "rangeKm": 1.4,
+          "what": "Leave Station 1"
+        },
+        {
+          "bearing": 89,
+          "get": "05 04 19 41",
+          "rangeKm": 0.8
+        },
+        {
+          "bearing": 87,
+          "get": "05 04 21 10",
+          "rangeKm": 0.8,
+          "what": "Arrive at Station 2 (Buster and Spook)"
+        },
+        {
+          "bearing": 87,
+          "get": "05 04 48 07",
+          "rangeKm": 0.8,
+          "what": "Leave Station 2"
+        },
+        {
+          "get": "05 04 54 14",
+          "what": "Arrive at Grand Prix Site"
+        },
+        {
+          "get": "05 04 56 59",
+          "what": "Mark On (1st Grand Prix)"
+        },
+        {
+          "get": "05 04 58 03",
+          "what": "Mark Off (1st Grand Prix)"
+        },
+        {
+          "get": "05 04 58 09",
+          "what": "Mark On (2nd Grand Prix)"
+        },
+        {
+          "get": "05 04 59 24",
+          "what": "Mark Off (2nd Grand Prix)"
+        },
+        {
+          "get": "05 04 59 57",
+          "what": "Leave Grand Prix Site"
+        },
+        {
+          "bearing": 22,
+          "get": "05 05 02 36",
+          "rangeKm": 0.1,
+          "what": "Arrive at Station 10"
+        },
+        {
+          "get": "05 05 08 00",
+          "what": "Leave Station 10"
+        },
+        {
+          "at": "LM",
+          "get": "05 05 09 43",
+          "what": "Arrive at LM"
+        }
+      ],
+      "table": "Table 10"
+    },
+    {
+      "odometerKm": 11.3,
+      "origin": "LM",
+      "rows": [
+        {
+          "bearing": 0,
+          "get": "05 23 28 48",
+          "rangeKm": 0.0,
+          "what": "Navigation System Initialization"
+        },
+        {
+          "bearing": 0,
+          "get": "05 23 31 40",
+          "rangeKm": 0.0,
+          "what": "Departure from LM"
+        },
+        {
+          "bearing": 10,
+          "get": "05 23 32 32",
+          "rangeKm": 0.1
+        },
+        {
+          "bearing": 356,
+          "get": "05 23 33 32",
+          "rangeKm": 0.3
+        },
+        {
+          "bearing": 350,
+          "get": "05 23 34 18",
+          "rangeKm": 0.3
+        },
+        {
+          "bearing": 348,
+          "get": "05 23 37 25",
+          "rangeKm": 0.8
+        },
+        {
+          "bearing": 346,
+          "get": "05 23 37 52",
+          "rangeKm": 0.9
+        },
+        {
+          "bearing": 348,
+          "get": "05 23 39 02",
+          "rangeKm": 1.0
+        },
+        {
+          "bearing": 346,
+          "get": "05 23 39 43",
+          "rangeKm": 1.1
+        },
+        {
+          "bearing": 344,
+          "get": "05 23 40 49",
+          "rangeKm": 1.2
+        },
+        {
+          "bearing": 347,
+          "get": "05 23 43 04",
+          "rangeKm": 1.5
+        },
+        {
+          "bearing": 348,
+          "get": "05 23 44 39",
+          "rangeKm": 1.6
+        },
+        {
+          "bearing": 352,
+          "get": "05 23 46 07",
+          "rangeKm": 1.7
+        },
+        {
+          "bearing": 355,
+          "get": "05 23 47 52",
+          "rangeKm": 2.0
+        },
+        {
+          "bearing": 354,
+          "get": "05 23 49 48",
+          "rangeKm": 2.2
+        },
+        {
+          "bearing": 354,
+          "get": "05 23 52 09",
+          "rangeKm": 2.5
+        },
+        {
+          "bearing": 355,
+          "get": "05 23 54 25",
+          "rangeKm": 2.8
+        },
+        {
+          "bearing": 355,
+          "get": "05 23 55 36",
+          "rangeKm": 3.0
+        },
+        {
+          "bearing": 355,
+          "get": "05 23 57 54",
+          "rangeKm": 3.3
+        },
+        {
+          "bearing": 354,
+          "get": "05 23 58 59",
+          "rangeKm": 3.4
+        },
+        {
+          "bearing": 354,
+          "get": "06 00 00 04",
+          "rangeKm": 3.6
+        },
+        {
+          "bearing": 355,
+          "get": "06 00 01 19",
+          "rangeKm": 3.7
+        },
+        {
+          "bearing": 355,
+          "get": "06 00 03 32",
+          "rangeKm": 4.0
+        },
+        {
+          "bearing": 354,
+          "get": "06 00 04 09",
+          "rangeKm": 4.0
+        },
+        {
+          "bearing": 354,
+          "get": "06 00 07 26",
+          "rangeKm": 4.1,
+          "what": "Arrive at Station 4 (Crown)"
+        },
+        {
+          "bearing": 354,
+          "get": "06 01 05 16",
+          "rangeKm": 4.1,
+          "what": "Leave Station 4"
+        },
+        {
+          "bearing": 354,
+          "get": "06 01 06 58",
+          "rangeKm": 3.8
+        },
+        {
+          "bearing": 353,
+          "get": "06 01 10 11",
+          "rangeKm": 3.5,
+          "what": "Arrive at Station 5"
+        },
+        {
+          "bearing": 353,
+          "get": "06 01 58 40",
+          "rangeKm": 3.5,
+          "what": "Leave Station 5"
+        },
+        {
+          "bearing": 355,
+          "get": "06 02 04 21",
+          "rangeKm": 3.0
+        },
+        {
+          "bearing": 357,
+          "get": "06 02 07 21",
+          "rangeKm": 3.1,
+          "what": "Arrive at Station 6"
+        },
+        {
+          "bearing": 357,
+          "get": "06 02 30 02",
+          "rangeKm": 3.1,
+          "what": "Leave Station 6"
+        },
+        {
+          "bearing": 5,
+          "get": "06 02 34 04",
+          "rangeKm": 3.0
+        },
+        {
+          "bearing": 6,
+          "get": "06 02 35 02",
+          "rangeKm": 3.0
+        },
+        {
+          "bearing": 7,
+          "get": "06 02 37 14",
+          "rangeKm": 3.1
+        },
+        {
+          "bearing": 10,
+          "get": "06 02 39 12",
+          "rangeKm": 3.0
+        },
+        {
+          "bearing": 11,
+          "get": "06 02 40 19",
+          "rangeKm": 2.9,
+          "what": "Arrive at Station 8"
+        },
+        {
+          "bearing": 11,
+          "get": "06 03 42 39",
+          "rangeKm": 2.9,
+          "what": "Right Rear Fender Extension Off"
+        },
+        {
+          "bearing": 11,
+          "get": "06 03 48 15",
+          "rangeKm": 2.9,
+          "what": "Leave Station 8"
+        },
+        {
+          "bearing": 15,
+          "get": "06 03 50 21",
+          "rangeKm": 2.7
+        },
+        {
+          "bearing": 7,
+          "get": "06 03 53 48",
+          "rangeKm": 2.6,
+          "what": "Arrive at Station 9"
+        },
+        {
+          "bearing": 7,
+          "get": "06 04 31 20",
+          "rangeKm": 2.6,
+          "what": "Leave Station 9 (Lost LRV Navigation System)"
+        },
+        {
+          "at": "LM",
+          "get": "06 04 54 51",
+          "what": "Arrive at LM"
+        }
+      ],
+      "table": "Table 11"
+    },
+    {
+      "odometerKm": 11.1,
+      "origin": "LM",
+      "rows": [
+        {
+          "bearing": 0,
+          "get": "06 22 08 52",
+          "rangeKm": 0.0,
+          "what": "Navigation System Initialization"
+        },
+        {
+          "get": "06 22 09 13",
+          "rangeKm": 0.1,
+          "what": "Departure from LM"
+        },
+        {
+          "bearing": 162,
+          "get": "06 22 10 06",
+          "rangeKm": 0.1
+        },
+        {
+          "bearing": 180,
+          "get": "06 22 11 51",
+          "rangeKm": 0.3
+        },
+        {
+          "bearing": 195,
+          "get": "06 22 14 15",
+          "rangeKm": 0.6
+        },
+        {
+          "bearing": 195,
+          "get": "06 22 17 01",
+          "rangeKm": 0.9
+        },
+        {
+          "bearing": 189,
+          "get": "06 22 18 57",
+          "rangeKm": 1.2,
+          "what": "Rim of Palmetto"
+        },
+        {
+          "bearing": 195,
+          "get": "06 22 20 27",
+          "rangeKm": 1.4
+        },
+        {
+          "bearing": 193,
+          "get": "06 22 22 15",
+          "rangeKm": 1.7,
+          "what": "Navigation System Working Super"
+        },
+        {
+          "bearing": 195,
+          "get": "06 22 23 35",
+          "rangeKm": 1.9
+        },
+        {
+          "bearing": 195,
+          "get": "06 22 26 14",
+          "rangeKm": 2.2
+        },
+        {
+          "bearing": 192,
+          "get": "06 22 28 01",
+          "rangeKm": 2.6
+        },
+        {
+          "bearing": 192,
+          "get": "06 22 29 04",
+          "rangeKm": 2.7
+        },
+        {
+          "bearing": 191,
+          "get": "06 22 32 13",
+          "rangeKm": 3.1
+        },
+        {
+          "bearing": 190,
+          "get": "06 22 33 32",
+          "rangeKm": 3.4
+        },
+        {
+          "bearing": 186,
+          "get": "06 22 36 26",
+          "rangeKm": 3.7
+        },
+        {
+          "bearing": 181,
+          "get": "06 22 39 19",
+          "rangeKm": 4.0
+        },
+        {
+          "bearing": 180,
+          "get": "06 22 40 27",
+          "rangeKm": 4.1
+        },
+        {
+          "bearing": 179,
+          "get": "06 22 42 56",
+          "rangeKm": 4.4
+        },
+        {
+          "bearing": 179,
+          "get": "06 22 45 15",
+          "rangeKm": 4.5,
+          "what": "Arrive at Station 11/12 (North Ray)"
+        },
+        {
+          "bearing": 179,
+          "get": "07 00 09 46",
+          "rangeKm": 4.5,
+          "what": "Leave Station 11/12"
+        },
+        {
+          "bearing": 170,
+          "get": "07 00 11 17",
+          "rangeKm": 4.4
+        },
+        {
+          "get": "07 00 11 43",
+          "what": "17 km/hr on the Moon"
+        },
+        {
+          "bearing": 183,
+          "get": "07 00 16 23",
+          "rangeKm": 3.8
+        },
+        {
+          "bearing": 184,
+          "get": "07 00 17 39",
+          "rangeKm": 3.8,
+          "what": "Arrive at Station 13"
+        },
+        {
+          "bearing": 184,
+          "get": "07 00 46 33",
+          "rangeKm": 3.8,
+          "what": "Leave Station 13"
+        },
+        {
+          "bearing": 186,
+          "get": "07 00 47 31",
+          "rangeKm": 3.7
+        },
+        {
+          "bearing": 188,
+          "get": "07 00 48 56",
+          "rangeKm": 3.6
+        },
+        {
+          "bearing": 191,
+          "get": "07 00 51 45",
+          "rangeKm": 3.1
+        },
+        {
+          "bearing": 192,
+          "get": "07 01 00 07",
+          "rangeKm": 1.9
+        },
+        {
+          "bearing": 194,
+          "get": "07 01 04 04",
+          "rangeKm": 1.4
+        },
+        {
+          "bearing": 198,
+          "get": "07 01 08 04",
+          "rangeKm": 0.9
+        },
+        {
+          "bearing": 198,
+          "get": "07 01 09 54",
+          "rangeKm": 0.7
+        },
+        {
+          "bearing": 196,
+          "get": "07 01 11 22",
+          "rangeKm": 0.5
+        },
+        {
+          "bearing": 188,
+          "get": "07 01 15 38",
+          "rangeKm": 0.1,
+          "what": "Arrive at Station 10 Prime"
+        },
+        {
+          "bearing": 188,
+          "get": "07 01 48 42",
+          "rangeKm": 0.1,
+          "what": "Leave Station 10 Prime"
+        },
+        {
+          "at": "LM",
+          "get": "07 01 49 11",
+          "what": "Arrive at LM"
+        },
+        {
+          "at": "LM",
+          "get": "07 02 24 57",
+          "what": "Leave LM"
+        },
+        {
+          "at": "LRV",
+          "bearing": 243,
+          "get": "07 02 27 09",
+          "rangeKm": 0.2,
+          "what": "Arrive at Station Rest in Peace (RIP)"
+        }
+      ],
+      "table": "Table 12"
+    }
+  ]
+}

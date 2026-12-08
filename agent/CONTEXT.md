@@ -4,7 +4,7 @@
   - agent/PLAN.md
   - tools/traverse/parse.ts
   - tools/traverse/apollo.ts
-  - data/traverse/apollo17.json
+  - tools/traverse/build.ts
   - src/core/traverse.ts
   - tools/traverse/parse.test.ts
   - .claude/skills/vastness-ephemeris/SKILL.md

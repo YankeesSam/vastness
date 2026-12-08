@@ -1,0 +1,356 @@
+{
+  "credit": "NASA (Smith and Mastin 1973, TN D-7469; Apollo 15 Mission Report); LROC (Wagner et al. 2017)",
+  "eventsSource": "Apollo 15 Mission Report, MSC-05161, December 1971, Table 3-I (range zero 13:34:00 G.m.t. July 26, 1971; lunar landing 104:42:29), https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-apollodoc/document_a15/mission/a15_mission_report.pdf",
+  "landingGet": "104:42:29",
+  "name": "Apollo 15",
+  "places": {
+    "ALSEP": {
+      "lat": 26.13406,
+      "lon": 3.62991,
+      "what": "Apollo 15 ALSEP central station (LROC 2016)"
+    },
+    "LM": {
+      "lat": 26.13239,
+      "lon": 3.6333,
+      "what": "Apollo 15 LM (LROC 2016)"
+    }
+  },
+  "placesSource": "LROC, Coordinates of Lunar Anthropogenic Targets, 28 July 2016 (Wagner et al. 2017, Icarus 283, 92), https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Human_Features.pdf",
+  "rangeZeroUtc": "1971-07-26T13:34:00Z",
+  "readoutsSource": "Smith, E. C. and Mastin, W. C. 1973, Lunar Roving Vehicle Navigation System Performance Review, NASA TN D-7469, Tables 3 and 5-7, https://ntrs.nasa.gov/citations/19740003321",
+  "retrieved": "2026-12-08",
+  "site": 8000023,
+  "traverses": [
+    {
+      "odometerKm": 10.3,
+      "origin": "LM",
+      "rows": [
+        {
+          "bearing": 0,
+          "get": "05 01 33 57",
+          "rangeKm": 0.0,
+          "what": "Navigation System Initialization"
+        },
+        {
+          "bearing": 0,
+          "get": "05 01 44 55",
+          "rangeKm": 0.0,
+          "what": "Departure from the LM"
+        },
+        {
+          "bearing": 39,
+          "get": "05 01 52 54",
+          "rangeKm": 1.1
+        },
+        {
+          "bearing": 36,
+          "get": "05 01 57 14",
+          "rangeKm": 1.7
+        },
+        {
+          "bearing": 18,
+          "get": "05 02 03 51",
+          "rangeKm": 2.3
+        },
+        {
+          "bearing": 11,
+          "get": "05 02 10 33",
+          "rangeKm": 3.2,
+          "what": "Arrive at Station 1 (Elbow)"
+        },
+        {
+          "bearing": 11,
+          "get": "05 02 29 05",
+          "rangeKm": 3.2,
+          "what": "Leave Station 1"
+        },
+        {
+          "bearing": 17,
+          "get": "05 02 34 55",
+          "rangeKm": 3.9,
+          "what": "Arrive at Station 2"
+        },
+        {
+          "bearing": 17,
+          "get": "05 03 26 02",
+          "rangeKm": 3.9,
+          "what": "Leave Station 2"
+        },
+        {
+          "bearing": 11,
+          "get": "05 03 33 04",
+          "rangeKm": 3.3
+        },
+        {
+          "get": "05 03 42 50",
+          "what": "Stop Near Rhysling Crater"
+        },
+        {
+          "get": "05 03 47 08",
+          "what": "Start"
+        },
+        {
+          "bearing": 13,
+          "get": "05 03 49 35",
+          "rangeKm": 1.6
+        },
+        {
+          "bearing": 18,
+          "get": "05 03 55 20",
+          "rangeKm": 0.7
+        },
+        {
+          "bearing": 34,
+          "get": "05 03 58 15",
+          "rangeKm": 0.2
+        },
+        {
+          "bearing": 59,
+          "get": "05 04 00 46",
+          "rangeKm": 0.1,
+          "what": "Arrive at the LM"
+        }
+      ],
+      "table": "Table 5"
+    },
+    {
+      "odometerKm": 12.5,
+      "origin": "LM",
+      "rows": [
+        {
+          "bearing": 0,
+          "get": "05 23 11 05",
+          "rangeKm": 0.0,
+          "what": "Navigation System Initialization"
+        },
+        {
+          "bearing": 0,
+          "get": "05 23 11 13",
+          "rangeKm": 0.0,
+          "what": "Departure from the LM"
+        },
+        {
+          "bearing": 339,
+          "get": "05 23 21 55",
+          "rangeKm": 1.3
+        },
+        {
+          "bearing": 338,
+          "get": "05 23 28 21",
+          "rangeKm": 2.2
+        },
+        {
+          "bearing": 348,
+          "get": "05 23 35 17",
+          "rangeKm": 3.0
+        },
+        {
+          "bearing": 348,
+          "get": "05 23 37 30",
+          "rangeKm": 3.3
+        },
+        {
+          "bearing": 347,
+          "get": "05 23 43 01",
+          "rangeKm": 3.9
+        },
+        {
+          "bearing": 347,
+          "get": "05 23 43 34",
+          "rangeKm": 4.0
+        },
+        {
+          "bearing": 348,
+          "get": "05 23 45 45",
+          "rangeKm": 4.3
+        },
+        {
+          "bearing": 347,
+          "get": "05 23 47 40",
+          "rangeKm": 4.4
+        },
+        {
+          "bearing": 346,
+          "get": "05 23 49 53",
+          "rangeKm": 4.7,
+          "what": "Spur Crater at 3 O'clock"
+        },
+        {
+          "bearing": 343,
+          "get": "05 23 53 02",
+          "rangeKm": 5.0,
+          "what": "Stop on the Front"
+        },
+        {
+          "bearing": 343,
+          "get": "06 00 58 29",
+          "rangeKm": 5.0,
+          "what": "Start"
+        },
+        {
+          "bearing": 347,
+          "get": "06 01 01 11",
+          "rangeKm": 5.0,
+          "what": "Stop on the Front"
+        },
+        {
+          "bearing": 347,
+          "get": "06 01 22 40",
+          "rangeKm": 5.0,
+          "what": "Start"
+        },
+        {
+          "bearing": 349,
+          "get": "06 01 25 46",
+          "rangeKm": 4.7,
+          "what": "Stop at Spur Crater"
+        },
+        {
+          "bearing": 349,
+          "get": "06 02 16 09",
+          "rangeKm": 4.7,
+          "what": "Update and Leave Spur Crater"
+        },
+        {
+          "bearing": 350,
+          "get": "06 02 20 33",
+          "rangeKm": 4.3,
+          "what": "On Tracks"
+        },
+        {
+          "bearing": 347,
+          "get": "06 02 28 59",
+          "rangeKm": 3.4,
+          "what": "Arrive at Station 4 (Dune Crater)"
+        },
+        {
+          "bearing": 347,
+          "get": "06 02 45 44",
+          "rangeKm": 3.4,
+          "what": "Leave Station 4"
+        },
+        {
+          "bearing": 350,
+          "get": "06 02 47 16",
+          "rangeKm": 3.3,
+          "what": "On Tracks"
+        },
+        {
+          "bearing": 347,
+          "get": "06 02 56 09",
+          "rangeKm": 2.0
+        },
+        {
+          "bearing": 340,
+          "get": "06 02 59 07",
+          "rangeKm": 1.5
+        },
+        {
+          "bearing": 352,
+          "get": "06 03 04 27",
+          "rangeKm": 0.7
+        },
+        {
+          "bearing": 18,
+          "get": "06 03 08 32",
+          "rangeKm": 0.2,
+          "what": "Arrive at the LM"
+        }
+      ],
+      "table": "Table 6"
+    },
+    {
+      "odometerKm": 5.1,
+      "origin": "ALSEP",
+      "rows": [
+        {
+          "bearing": 0,
+          "get": "06 20 41 49",
+          "rangeKm": 0.0,
+          "what": "Navigation Initialization at ALSEP Site"
+        },
+        {
+          "bearing": 0,
+          "get": "06 20 48 28",
+          "rangeKm": 0.0,
+          "what": "Departure from the ALSEP Site"
+        },
+        {
+          "bearing": 110,
+          "get": "06 20 49 59",
+          "rangeKm": 0.2
+        },
+        {
+          "bearing": 113,
+          "get": "06 20 52 42",
+          "rangeKm": 0.6
+        },
+        {
+          "bearing": 101,
+          "get": "06 20 56 15",
+          "rangeKm": 1.0
+        },
+        {
+          "bearing": 89,
+          "get": "06 20 59 17",
+          "rangeKm": 1.4
+        },
+        {
+          "bearing": 87,
+          "get": "06 21 00 10",
+          "rangeKm": 1.5
+        },
+        {
+          "bearing": 88,
+          "get": "06 21 00 44",
+          "rangeKm": 1.6,
+          "what": "Arrive at Scarp Crater"
+        },
+        {
+          "bearing": 88,
+          "get": "06 21 01 59",
+          "rangeKm": 1.6,
+          "what": "Stop at Scarp Crater"
+        },
+        {
+          "bearing": 88,
+          "get": "06 21 16 50",
+          "rangeKm": 1.6,
+          "what": "Leave Scarp Crater"
+        },
+        {
+          "bearing": 88,
+          "get": "06 21 19 26",
+          "rangeKm": 1.8,
+          "what": "Arrive at Station 9"
+        },
+        {
+          "bearing": 88,
+          "get": "06 22 14 25",
+          "rangeKm": 1.8,
+          "what": "Leave Station 9"
+        },
+        {
+          "bearing": 93,
+          "get": "06 22 16 45",
+          "rangeKm": 2.0,
+          "what": "Arrive at Station 10"
+        },
+        {
+          "bearing": 93,
+          "get": "06 22 28 49",
+          "rangeKm": 2.0,
+          "what": "Leave Station 10"
+        },
+        {
+          "at": "LM",
+          "bearing": 32,
+          "get": "06 22 45 45",
+          "rangeKm": 0.0,
+          "what": "Arrive at the LM"
+        }
+      ],
+      "table": "Table 7"
+    }
+  ]
+}

@@ -132,11 +132,28 @@ test.describe("landing sites", () => {
     await page.goto("./?t=1972-12-13T02:00:00Z&cam=301,8000,0,20");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    // deployed, EVA 1 (six points), then the LM, the SEP site and station 2: eleven points behind it
-    await expect(canvas).toHaveAttribute("data-traverse", "Apollo 17:11");
+    // deployed, EVA 1 (six points), then the LM, the SEP site and station 2: eleven points behind it; Apollo 15's and
+    // 16's traverses (T-174, T-175) are long over, every point behind them
+    await expect(canvas).toHaveAttribute("data-traverse", "Apollo 15:54,Apollo 16:101,Apollo 17:11");
     await choose(page, "apollo 17", "Apollo 17");
     // 2.530 km on EVA 1 and 8.224 km to station 2 (Haase et al. 2019)
     await expect(page.locator("[data-driven]")).toContainText(/^10\.75 km by 30\.1 h after landing\./);
     await expect(page.locator("[data-driven]")).toContainText(/arrival and departure at each stop/);
+  });
+
+  test("VN-EXT-031: on the Moon, the Apollo 16 rover stands at station 4 (Crown) during the second EVA", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // landing 1972-04-21 02:23:35 UTC; station 4 from 144:07:26 to 145:05:16 GET (39.63 to 40.61 h after landing)
+    await page.goto("./?t=1972-04-22T18:29:35Z&cam=301,8000,0,20");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    // traverse I (21 readouts with a place) and traverse II up to the arrival at Crown: 46 points behind it
+    await expect(canvas).toHaveAttribute("data-traverse", "Apollo 15:54,Apollo 16:46");
+    await choose(page, "apollo 16", "Apollo 16");
+    // 4.2 km on traverse I (odometer, TN D-7469 Table 8), then the way to Crown on the readouts
+    await expect(page.locator("[data-driven]")).toContainText(/^9\.23 km by 40\.1 h after landing\./);
+    await expect(page.locator("[data-driven]")).toContainText(/navigation system's bearing and range readouts/);
   });
 });

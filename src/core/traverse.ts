@@ -4,11 +4,14 @@ import { parseUtc } from "./time/scales";
 // waypoints, or Spirit's and Opportunity's PDS Geosciences traverses): dated waypoints in drive order, each with planetocentric latitude, east longitude and the total distance
 // driven. A waypoint's time is the landing instant plus its count in the file's unit: Mars solar days (the time of
 // day the rover landed on that sol, within half a sol of the drive's end) or, for an Apollo LRV, hours after landing
-// (T-171: the crew's arrival and departure at each stop, two points at one place). Between waypoints the rover is interpolated;
+// (T-171: the crew's arrival and departure at each stop, two points at one place; T-174: Apollo 15 and 16 from the
+// navigation system's readouts). Between waypoints the rover is interpolated;
 // before the first it stands at the first, after the last at the last. Pure; no allocation per call.
 
 /** Landing sites with a published traverse (tools/traverse/parse.ts ROVERS). */
-export const TRAVERSE_SITES: readonly number[] = [8000026, 8000041, 8000042, 8000044, 8000046, 8000047];
+export const TRAVERSE_SITES: readonly number[] = [
+  8000023, 8000025, 8000026, 8000041, 8000042, 8000044, 8000046, 8000047,
+];
 
 /** What a waypoint's time counts: sols (Mars solar days) or hours after landing. */
 export type TraverseUnit = "sol" | "hour";
@@ -25,6 +28,8 @@ export interface TraverseFile {
   landingSol?: number;
   /** Absent means "sol"; solSeconds is the unit's length. */
   unit?: TraverseUnit;
+  /** How far the positions can be trusted, when the unit's default note does not fit (T-174). */
+  precision?: string;
   /** [sol, lat, lon, distance m] in drive order. */
   points: number[][];
 }
@@ -40,6 +45,7 @@ export interface Traverse {
   solSeconds: number;
   landingSol: number;
   unit: TraverseUnit;
+  precision?: string;
   /** Per waypoint: TDB time, sol, latitude and east longitude (degrees), total distance (m). */
   t: Float64Array;
   sol: Float64Array;
@@ -68,6 +74,7 @@ export function readTraverse(f: TraverseFile): Traverse {
     solSeconds: f.solSeconds,
     landingSol,
     unit,
+    ...(typeof f.precision === "string" ? { precision: f.precision } : {}),
     t: new Float64Array(n),
     sol: new Float64Array(n),
     lat: new Float64Array(n),
@@ -176,6 +183,7 @@ export function drivenText(tr: Traverse, s: RoverState): string {
 
 /** The panel's line on how far the dates of the waypoints can be trusted. */
 export function precisionNote(tr: Traverse): string {
+  if (tr.precision) return tr.precision;
   if (tr.unit === "hour")
     return "times are the crew's arrival and departure at each stop, and between stops the rover is drawn on a straight line.";
   return "a waypoint's time is its sol, so the rover's position is good to about half a sol.";

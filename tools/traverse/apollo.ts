@@ -104,3 +104,111 @@ export function apolloTraverse(t: ApolloTable): TraverseFile {
     points,
   };
 }
+
+// T-174 (VN-EXT-031): an Apollo LRV traverse from the navigation system's readouts (Smith and Mastin 1973, NASA
+// TN D-7469): at each readout the crew read the bearing and range to the place the system was initialized (the LM, or
+// the ALSEP or SEP site), in day, hour, minute and second of ground elapsed time. The rover stands at the origin minus
+// the range along the bearing, on the plane tangent at the origin (a few kilometres on the Moon: well under a metre
+// from the sphere, against the system's 600 m specification at 5 km). A row may name a place (`at`), which wins over
+// its readout: the LM where the table says the crew arrived there without a readout, or the LRV's final place seen
+// from orbit. Rows with neither are dropped. Distance runs along the straight lines between readouts and is scaled per
+// traverse to the odometer total the report gives, so each traverse ends at its measured length. Pure.
+
+export interface NavRow {
+  /** "dd hh mm ss" ground elapsed time, as TN D-7469 prints it. */
+  get: string;
+  /** Navigation bearing to the origin, degrees from lunar north. */
+  bearing?: number;
+  /** Navigation range to the origin, km. */
+  rangeKm?: number;
+  /** A place in the table's places, which wins over the readout. */
+  at?: string;
+  what?: string;
+}
+
+export interface NavTable {
+  site: number;
+  name: string;
+  credit: string;
+  retrieved: string;
+  rangeZeroUtc: string;
+  landingGet: string;
+  eventsSource: string;
+  readoutsSource: string;
+  placesSource: string;
+  places: Record<string, { lat: number; lon: number; what: string }>;
+  traverses: { table: string; origin: string; odometerKm: number; rows: NavRow[] }[];
+}
+
+/** "dd hh mm ss" ground elapsed time in seconds. */
+export function dayGetSeconds(get: string): number {
+  const m = /^(\d\d) ([0-2]\d) ([0-5]\d) ([0-5]\d)$/.exec(get);
+  if (!m) throw new Error(`not an elapsed time: ${get}`);
+  return Number(m[1]) * 86400 + Number(m[2]) * 3600 + Number(m[3]) * 60 + Number(m[4]);
+}
+
+/** The rover's place from a readout: range m along the bearing (deg) to the origin, read backwards. */
+export function navPosition(
+  origin: { lat: number; lon: number },
+  bearing: number,
+  rangeM: number,
+): { lat: number; lon: number } {
+  const r = Math.PI / 180;
+  const east = -rangeM * Math.sin(bearing * r);
+  const north = -rangeM * Math.cos(bearing * r);
+  return {
+    lat: origin.lat + north / MOON_RADIUS_M / r,
+    lon: origin.lon + east / (MOON_RADIUS_M * Math.cos(origin.lat * r)) / r,
+  };
+}
+
+/** The track file of a TN D-7469 readout table; throws on a place it does not have or a traverse that never moves. */
+export function navTraverse(t: NavTable): TraverseFile {
+  const place = (id: string) => {
+    const p = t.places[id];
+    if (!p) throw new Error(`${t.name}: no place ${id}`);
+    return p;
+  };
+  const landing = getSeconds(t.landingGet);
+  const landingUtc = new Date(Date.parse(t.rangeZeroUtc) + landing * 1000).toISOString().replace(/\.000Z$/, "Z");
+  const points: number[][] = [];
+  let total = 0;
+  for (const tr of t.traverses) {
+    const origin = place(tr.origin);
+    const fixes: { s: number; lat: number; lon: number }[] = [];
+    for (const row of tr.rows) {
+      const s = dayGetSeconds(row.get);
+      if (row.at !== undefined) fixes.push({ s, ...place(row.at) });
+      else if (row.bearing !== undefined && row.rangeKm !== undefined)
+        fixes.push({ s, ...navPosition(origin, row.bearing, row.rangeKm * 1000) });
+    }
+    const legs = fixes.map((f, i) => (i === 0 ? 0 : arc(fixes[i - 1]!, f)));
+    const path = legs.reduce((a, b) => a + b, 0);
+    if (!(path > 0)) throw new Error(`${t.name}: ${tr.table} does not move`);
+    let along = 0;
+    fixes.forEach((f, i) => {
+      along += legs[i]!;
+      points.push([
+        Number(((f.s - landing) / 3600).toFixed(6)),
+        Number(f.lat.toFixed(6)),
+        Number(f.lon.toFixed(6)),
+        Number((total + (along / path) * tr.odometerKm * 1000).toFixed(1)),
+      ]);
+    });
+    total += tr.odometerKm * 1000;
+  }
+  return {
+    site: t.site,
+    name: t.name,
+    source: `${t.readoutsSource}; ${t.placesSource}; ${t.eventsSource}`,
+    credit: t.credit,
+    retrieved: t.retrieved,
+    landingUtc,
+    landingSol: 0,
+    solSeconds: 3600,
+    unit: "hour",
+    precision:
+      "positions are the navigation system's bearing and range readouts (good to a few hundred metres), distances its odometer totals, and between readouts the rover is drawn on a straight line.",
+    points,
+  };
+}

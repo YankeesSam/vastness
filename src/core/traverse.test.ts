@@ -82,13 +82,14 @@ describe("rover traverse (VN-EXT-031)", () => {
   });
 
   it("VN-EXT-031: an Apollo LRV counts hours after landing, and a stop's arrival and departure hold it in place", () => {
+    const lrv0 = [
+      [0, 20.19, 30.77, 0],
+      [8.8, 20.19, 30.77, 0], // departs the LM
+      [9.0, 20.15, 30.78, 1258], // arrives at station 1
+      [9.6, 20.15, 30.78, 1258], // departs station 1
+    ];
     const lrv = readTraverse({
-      ...file([
-        [0, 20.19, 30.77, 0],
-        [8.8, 20.19, 30.77, 0], // departs the LM
-        [9.0, 20.15, 30.78, 1258], // arrives at station 1
-        [9.6, 20.15, 30.78, 1258], // departs station 1
-      ]),
+      ...file(lrv0),
       unit: "hour",
       solSeconds: 3600,
     });
@@ -103,6 +104,10 @@ describe("rover traverse (VN-EXT-031)", () => {
     roverAt(lrv, landing + 40 * 3600, s);
     expect(drivenText(lrv, s)).toBe("1.26 km in all; its last published stop ended 9.6 h after landing.");
     expect(precisionNote(lrv)).toMatch(/arrival and departure/);
+    // a file may say how far its positions can be trusted (T-174: the LRV navigation readouts)
+    expect(
+      precisionNote(readTraverse({ ...file(lrv0), unit: "hour", precision: "readouts, a few hundred metres." })),
+    ).toBe("readouts, a few hundred metres.");
     expect(precisionNote(tr)).toMatch(/half a sol/);
     expect(tr.unit).toBe("sol"); // absent means sols
     expect(() =>
