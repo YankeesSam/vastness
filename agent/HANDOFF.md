@@ -28,4 +28,5 @@ notes:
   - Source: Karachevtseva et al. 2017 Icarus 283, 104 full text on geokhi.ru (curl works); text extracted with a scratch venv pymupdf; every coordinate checked against the extracted text.
   - Table 7 gives date ranges; the order between places sharing dates is chosen along the route (noted in eventsSource and DATA_SOURCES). 28,955 m shows as 28.95 km (toFixed on the float), e2e accepts 28.95 or 28.96.
   - Luna 21 landing marker moved from NSSDCA 25.85 N 30.45 E to the LRO lander position 25.9991 N 30.40754 E (Table 7 point 1).
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-94-g62beb4a-nightly ok.
   - Dead ends s58: Lunokhod 1 paper (PSS 85, 175) closed (OpenAlex: no OA copy; ResearchGate 403); Yutu-2: ISPRS Annals 2020 and Sci China 2020 figures only, Nat Commun 2020 supplement no coordinates, Science Robotics supplement 403.
