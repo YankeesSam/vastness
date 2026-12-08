@@ -105,8 +105,8 @@ export interface TraverseFile {
   landingUtc: string;
   landingSol: number;
   solSeconds: number;
-  /** Absent means sols; "hour" for an Apollo LRV (tools/traverse/apollo.ts). */
-  unit?: "sol" | "hour";
+  /** Absent means sols; "hour" for an Apollo LRV (tools/traverse/apollo.ts), "day" for a Lunokhod (lunokhod.ts). */
+  unit?: "sol" | "hour" | "day";
   /** The panel's note on how far the positions can be trusted, when the default for the unit does not fit. */
   precision?: string;
   points: number[][];

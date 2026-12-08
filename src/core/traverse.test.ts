@@ -121,6 +121,27 @@ describe("rover traverse (VN-EXT-031)", () => {
     ).toThrow(/bad unit/);
   });
 
+  it("VN-EXT-031: a Lunokhod counts Earth days after landing, floored like sols (T-177)", () => {
+    const day = readTraverse({
+      ...file([
+        [0.5, 26.0, 30.41, 0],
+        [9.5, 25.97, 30.44, 1299],
+        [23.5, 25.97, 30.44, 1299], // the lunar night, parked
+      ]),
+      unit: "day",
+      solSeconds: 86400,
+    });
+    expect(day.unit).toBe("day");
+    expect(day.t[1]).toBe(landing + 9.5 * 86400);
+    const s = roverAt(day, landing + 5.2 * 86400, createRoverState());
+    expect(s.sol).toBe(5);
+    expect(s.distM).toBeCloseTo((4.7 / 9) * 1299, 6);
+    expect(drivenText(day, s)).toBe("678 m by day 5 after landing.");
+    roverAt(day, landing + 40 * 86400, s);
+    expect(drivenText(day, s)).toBe("1.30 km in all; its last published place is dated day 23 after landing.");
+    expect(precisionNote(day)).toMatch(/calendar day/);
+  });
+
   it("VN-EXT-031: malformed files are refused", () => {
     expect(() => readTraverse(file([[1, 0, 0, 0]]))).toThrow(/fewer than 2/);
     expect(() =>

@@ -34,7 +34,7 @@ export function getSeconds(get: string): number {
 }
 
 /** Great-circle distance on the Moon, m. */
-function arc(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+export function arc(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
   const r = Math.PI / 180;
   const h =
     Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +

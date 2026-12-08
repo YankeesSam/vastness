@@ -156,4 +156,23 @@ test.describe("landing sites", () => {
     await expect(page.locator("[data-driven]")).toContainText(/^9\.23 km by 40\.1 h after landing\./);
     await expect(page.locator("[data-driven]")).toContainText(/navigation system's bearing and range readouts/);
   });
+
+  test("VN-EXT-031: on the Moon, Lunokhod 2 is parked for its third lunar night east of the Tangled Hills", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // landing 1973-01-15 23:35 UT (NSSDCA); third night 22 Mar to 8 Apr 1973 (Karachevtseva et al. 2017, Table 6)
+    await page.goto("./?t=1973-04-01T00:00:00Z&cam=301,8000,0,20");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    // the Apollo LRVs are long done; Lunokhod 2 has reached the third night's place (23 of its 35 dated places)
+    await expect(canvas).toHaveAttribute(
+      "data-traverse",
+      "Apollo 15:54,Apollo 16:101,Apollo 17:32,Luna 21 and Lunokhod 2:23",
+    );
+    await choose(page, "lunokhod 2", "Luna 21 and Lunokhod 2");
+    // Table 4: 1299 + 10,034 + 17,622 = 28,955 m in the first three lunar days (shown to two decimals)
+    await expect(page.locator("[data-driven]")).toContainText(/^28\.9[56] km by day 75 after landing\./);
+    await expect(page.locator("[data-driven]")).toContainText(/dated to the calendar day/);
+  });
 });

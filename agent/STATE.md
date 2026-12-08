@@ -4,13 +4,13 @@ milestone: M9
 phase: 9
 status: ready
 active_task_id: T-170
-active_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1 and 2, Yutu-2"
+active_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1, Yutu-2; no open tabled source yet (leads in PLAN)"
 next_skill: vastness-execute
-session: 57
-updated: 2026-12-08T06:00:00-05:00
+session: 58
+updated: 2026-12-08T16:35:00-05:00
 branch: main
 last_commit: 6cec01b
-push: ok
+push: pending
 git_owner: YankeesSam
 git_repo: vastness
 toolchain: "node 22 + npm 10 (floor node 20); Playwright Chromium (SwiftShader WebGL) for e2e, Firefox and WebKit matrix (T-076)"

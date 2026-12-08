@@ -1,5 +1,5 @@
 // T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints, PDS MER traverse zip or source-data spreadsheet, builds
-// the Apollo LRVs from data/traverse/ (T-173, T-174) (tools/traverse/parse.ts) and writes
+// the Apollo LRVs and Lunokhod 2 from data/traverse/ (T-173, T-174, T-178) (tools/traverse/parse.ts) and writes
 // public/traverse/<site>.json. Run by hand: `npm run traverse [-- --offline]`. Through the polite client, cached in
 // .cache/traverse by URL, so a rebuild on the same cache is byte-identical; the answers are recorded, trimmed, in
 // testdata/traverse/ for the tests.
@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { stableStringify } from "../ephem/main.ts";
 import { PoliteClient } from "../net/polite.ts";
 import { apolloTraverse, navTraverse, type ApolloTable, type NavTable } from "./apollo.ts";
+import { datedTraverse, type DatedTable } from "./lunokhod.ts";
 import { parseMerZip, parseWaypoints, parseZhurongXlsx, ROVERS, toTraverse } from "./parse.ts";
 
 async function main(): Promise<void> {
@@ -50,6 +51,14 @@ async function main(): Promise<void> {
     writeFileSync(`${dir}/${track.site}.json`, text);
     const last = track.points.at(-1)!;
     console.log(`${track.name}: ${track.points.length} points, to ${last[0]} h, ${(last[3]! / 1000).toFixed(2)} km`);
+  }
+  // T-178: Lunokhod 2 from the dated places of Karachevtseva et al. 2017
+  {
+    const track = datedTraverse(JSON.parse(readFileSync(path("data/traverse/lunokhod2.json"), "utf8")) as DatedTable);
+    const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;
+    writeFileSync(`${dir}/${track.site}.json`, text);
+    const last = track.points.at(-1)!;
+    console.log(`${track.name}: ${track.points.length} points, to day ${last[0]}, ${(last[3]! / 1000).toFixed(2)} km`);
   }
   console.log(`traverse: ${client.requests} requests, ${client.cacheHits} cached`);
 }

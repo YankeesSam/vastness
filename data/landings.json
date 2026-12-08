@@ -493,16 +493,15 @@
       "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
       "id": 8000027,
       "kind": "rover",
-      "lat": 25.85,
-      "lon": 30.45,
+      "lat": 25.9991,
+      "lon": 30.40754,
       "name": "Luna 21 and Lunokhod 2",
-      "note": "Delivered Lunokhod 2 to the crater Le Monnier.",
+      "note": "Delivered Lunokhod 2 to the crater Le Monnier. The position is the lander, measured on LRO images.",
       "source": {
-        "title": "NASA NSSDCA: Soviet Lunar Missions",
-        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+        "title": "Karachevtseva et al. 2017, Icarus 283, 104, Table 7 (Luna 21 lander on LRO images, lunar laser ranging frame)",
+        "url": "https://doi.org/10.1016/j.icarus.2016.05.021"
       },
-      "status": "ended",
-      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+      "status": "ended"
     },
     {
       "agency": "Soviet Union",
