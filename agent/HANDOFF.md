@@ -30,5 +30,6 @@ notes:
   - Radii from papers checked in the PDFs (arXiv, pymupdf in a scratch venv); journal, volume and page from Crossref.
   - D-032 found and fixed: the scale switch could be skipped by one stalled frame (about 1.2 s right after the select, also on the base tree); stepAmount caps a frame at 0.25 s.
   - Left for later (PLAN note): Capella Aa/Ab, Epsilon Indi Ba/Bb.
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-97-g1329a3b-nightly ok.
 open_defects_blocking: []
 optimizations_applied: []
