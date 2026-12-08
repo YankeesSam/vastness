@@ -1,32 +1,34 @@
 schema: 1
-from_session: 58
-to_session: 59
-completed: [T-177, T-178, T-179]
+from_session: 59
+to_session: 60
+completed: [T-180, T-181, T-182, T-183, T-184]
 failed: []
-next_task_id: T-170
-next_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1, Yutu-2; no open tabled source yet (leads in PLAN); if none turns up, consider the user picking another P2 (T-150, T-169, T-146)"
+next_task_id: T-169
+next_task: "T-169 Vesta: an asteroid object type (schema, layer, list group), Vesta in data/catalog.json and data/bodies.json, then Gaskell's Dawn shape and the USGS HAMO map; split it (catalogue and ephemeris vs shape and map) before starting"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - tools/traverse/lunokhod.ts
-  - tools/traverse/apollo.ts
-  - tools/traverse/build.ts
-  - src/core/traverse.ts
-  - tools/traverse/lunokhod.test.ts
+  - src/core/catalog/schema.ts
+  - src/core/catalog/schema.test.ts
+  - tools/shapes/build.ts
+  - tools/maps/maps.ts
+  - data/rotation.json (grep 2000004 only)
   - .claude/skills/vastness-ephemeris/SKILL.md
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN-EXT-031 only)
+  - docs/REQUIREMENTS.md (grep VN-EXT-024 only)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
-  - data/sun.json, data/srs.json, data/exoplanets.json, data/models.json, data/landings.json, data/rotation.json, data/traverse/*.json (generated or long)
-tests: "pass (vitest 988/988; typecheck, prettier clean; e2e 163/163 in one full run)"
+  - data/sun.json, data/srs.json, data/exoplanets.json, data/models.json, data/landings.json, data/neighbours.json, data/traverse/*.json (generated or long)
+tests: "pass (vitest 1002/1002; typecheck, prettier clean; e2e 164/164 in one full run)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch s58 (user asked for 3-6 related tasks): T-170 split into T-177 (day unit), T-178 (Lunokhod 2 table and builder), T-179 (in the app); only three because Lunokhod 1 and Yutu-2 have no reachable tabled source.
-  - Source: Karachevtseva et al. 2017 Icarus 283, 104 full text on geokhi.ru (curl works); text extracted with a scratch venv pymupdf; every coordinate checked against the extracted text.
-  - Table 7 gives date ranges; the order between places sharing dates is chosen along the route (noted in eventsSource and DATA_SOURCES). 28,955 m shows as 28.95 km (toFixed on the float), e2e accepts 28.95 or 28.96.
-  - Luna 21 landing marker moved from NSSDCA 25.85 N 30.45 E to the LRO lander position 25.9991 N 30.40754 E (Table 7 point 1).
-  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-94-g62beb4a-nightly ok.
-  - Dead ends s58: Lunokhod 1 paper (PSS 85, 175) closed (OpenAlex: no OA copy; ResearchGate 403); Yutu-2: ISPRS Annals 2020 and Sci China 2020 figures only, Nat Commun 2020 supplement no coordinates, Science Robotics supplement 403.
+  - Batch s59 (user asked for 3-6 related tasks): T-146 split into T-180..T-184 (binaries as components); T-170 skipped, no tabled source for Lunokhod 1 or Yutu-2 (dead ends in PLAN).
+  - ORB6 from http://www.astro.gsu.edu/wds/orb6/ (https refused); its ephemeris gives theta for the equinox of date (precession 0.00557 deg sin RA sec Dec a year) and Besselian epochs; T code "j" taken as a year like the catalogue does.
+  - Companions take the primary's parallax; the primary is not moved for its reflex motion. Markers and labels (Neighbours.tsx rings) stay at catalogue places, the spheres follow the orbit.
+  - Radii from papers checked in the PDFs (arXiv, pymupdf in a scratch venv); journal, volume and page from Crossref.
+  - D-032 found and fixed: the scale switch could be skipped by one stalled frame (about 1.2 s right after the select, also on the base tree); stepAmount caps a frame at 0.25 s.
+  - Left for later (PLAN note): Capella Aa/Ab, Epsilon Indi Ba/Bb.
+open_defects_blocking: []
+optimizations_applied: []

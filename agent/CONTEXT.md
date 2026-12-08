@@ -1,10 +1,10 @@
-# CONTEXT (session 59)
+# CONTEXT (session 60)
 
 - agent/STATE.md
 - agent/PLAN.md
-- tools/traverse/lunokhod.ts
-- tools/traverse/apollo.ts
-- tools/traverse/build.ts
-- src/core/traverse.ts
-- tools/traverse/lunokhod.test.ts
+- src/core/catalog/schema.ts
+- src/core/catalog/schema.test.ts
+- tools/shapes/build.ts
+- tools/maps/maps.ts
+- data/rotation.json (grep 2000004 only)
 - .claude/skills/vastness-ephemeris/SKILL.md

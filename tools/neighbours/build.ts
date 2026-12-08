@@ -1,11 +1,12 @@
 // T-144 (VN-EXT-032): adds measured angular diameters (JMDC, VizieR II/345) and effective temperatures (SIMBAD
-// mesFe_h) to data/neighbours.json, by the rule in tools/neighbours/parse.ts. Run by hand: `npm run neighbours
-// [-- --offline]`. Through the polite client (tools/net/polite.ts), cached in .cache/neighbours by the URL, so a rebuild
+// mesFe_h) to data/neighbours.json, by the rule in tools/neighbours/parse.ts, and (T-181) the companions' orbits from
+// the Sixth Orbit Catalog (tools/neighbours/orb6.ts). Run by hand: `npm run neighbours [-- --offline]`. Through the polite client (tools/net/polite.ts), cached in .cache/neighbours by the URL, so a rebuild
 // on the same cache is byte-identical. The answers are recorded, trimmed, in testdata/neighbours/ for the tests.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { PoliteClient } from "../net/polite.ts";
+import { ORB6_ORBITS, parseOrbits } from "./orb6.ts";
 import { chooseDiameter, chooseTeff, jmdcUrl, parseJmdc, parseTeff, teffUrl } from "./parse.ts";
 
 interface Entry {
@@ -14,6 +15,8 @@ interface Entry {
   decDeg: number;
   diameter?: unknown;
   teff?: unknown;
+  /** T-181: a companion drawn by its orbit about its primary: the ORB6 line it is keyed to, the elements filled in. */
+  orbit?: { wds: string; pair: string; [k: string]: unknown };
   [k: string]: unknown;
 }
 
@@ -46,6 +49,17 @@ async function main(): Promise<void> {
     const t = chooseTeff(rows, s.simbad);
     if (t) s.teff = t;
     else delete s.teff;
+  }
+
+  // T-181: the companions' orbits from the Sixth Orbit Catalog, by WDS designation and pair
+  const orbits = parseOrbits((await client.get(ORB6_ORBITS)).body);
+  for (const s of all) {
+    if (!s.orbit) continue;
+    const { wds, pair } = s.orbit;
+    const o = orbits.filter((x) => x.wds === wds && x.pair === pair);
+    if (o.length !== 1) throw new Error(`ORB6 has ${o.length} orbits for ${wds} ${pair}`);
+    const { raDeg: _ra, decDeg: _dec, ...elements } = o[0]!;
+    s.orbit = elements;
   }
 
   mkdirSync(path("testdata/neighbours"), { recursive: true });

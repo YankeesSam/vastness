@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-170
-active_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1, Yutu-2; no open tabled source yet (leads in PLAN)"
+active_task_id: T-169
+active_task: "T-169 Vesta: an asteroid object type, Vesta in the catalogue and ephemeris, then its Dawn shape and map (VN-EXT-024); T-170 rovers still lack a tabled source"
 next_skill: vastness-execute
-session: 58
-updated: 2026-12-08T16:35:00-05:00
+session: 59
+updated: 2026-12-08T19:05:00-05:00
 branch: main
 last_commit: 57a1e88
 push: ok

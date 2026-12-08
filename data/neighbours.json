@@ -59,6 +59,20 @@
       "teff": {
         "k": 5228,
         "n": 26
+      },
+      "primary": 9000002,
+      "orbit": {
+        "wds": "14396-6050",
+        "pair": "RHD   1AB",
+        "periodYr": 79.762,
+        "aArcsec": 17.493,
+        "iDeg": 79.243,
+        "nodeDeg": 205.073,
+        "tPeriYr": 1955.564,
+        "e": 0.51947,
+        "omegaDeg": 231.519,
+        "grade": 2,
+        "ref": "Ake2021"
       }
     },
     {
@@ -371,6 +385,11 @@
       "teff": {
         "k": 2904,
         "n": 13
+      },
+      "radius": {
+        "rsun": 0.12,
+        "errRsun": 0.012,
+        "bibcode": "2024A&A...684A.117D"
       }
     },
     {
@@ -533,6 +552,11 @@
       "teff": {
         "k": 2475,
         "n": 2
+      },
+      "radius": {
+        "rsun": 0.1192,
+        "errRsun": 0.0013,
+        "bibcode": "2021PSJ.....2....1A"
       }
     },
     {
@@ -574,6 +598,183 @@
         "k": 11737,
         "n": 3
       }
+    },
+    {
+      "id": 9000032,
+      "name": "Sirius B",
+      "simbad": "* alf CMa B",
+      "raDeg": 101.28876746876543,
+      "decDeg": -16.716867983351943,
+      "plxMas": 379.21,
+      "spType": "DA1.9",
+      "vmag": 8.44,
+      "primary": 9000009,
+      "orbit": {
+        "wds": "06451-1643",
+        "pair": "AGC   1AB",
+        "periodYr": 50.1284,
+        "aArcsec": 7.4957,
+        "iDeg": 136.336,
+        "nodeDeg": 45.4,
+        "tPeriYr": 1994.5715,
+        "e": 0.59142,
+        "omegaDeg": 149.161,
+        "grade": 2,
+        "ref": "BdH2017"
+      },
+      "teff": {
+        "k": 25582,
+        "n": 4
+      },
+      "radius": {
+        "rsun": 0.008098,
+        "errRsun": 4.6e-5,
+        "bibcode": "2017ApJ...840...70B"
+      }
+    },
+    {
+      "id": 9000033,
+      "name": "Procyon B",
+      "simbad": "* alf CMi B",
+      "raDeg": 114.8245,
+      "decDeg": 5.2241111,
+      "plxMas": 284.56,
+      "spType": "DQZ",
+      "vmag": 10.92,
+      "primary": 9000016,
+      "orbit": {
+        "wds": "07393+0514",
+        "pair": "SHB   1AB",
+        "periodYr": 40.84,
+        "aArcsec": 4.3075,
+        "iDeg": 31.408,
+        "nodeDeg": 100.683,
+        "tPeriYr": 1968.076,
+        "e": 0.39785,
+        "omegaDeg": 89.23,
+        "grade": 3,
+        "ref": "BdH2015"
+      },
+      "teff": {
+        "k": 7740,
+        "n": 5
+      },
+      "radius": {
+        "rsun": 0.01232,
+        "errRsun": 0.00032,
+        "bibcode": "2015ApJ...813..106B"
+      }
+    },
+    {
+      "id": 9000034,
+      "name": "61 Cygni B",
+      "simbad": "*  61 Cyg B",
+      "raDeg": 316.7302660185276,
+      "decDeg": 38.74204403329556,
+      "plxMas": 285.9949,
+      "spType": "K7V",
+      "vmag": 6.03,
+      "primary": 9000015,
+      "orbit": {
+        "wds": "21069+3845",
+        "pair": "STF2758AB",
+        "periodYr": 664.37,
+        "aArcsec": 24.36,
+        "iDeg": 53.29,
+        "nodeDeg": 174.88,
+        "tPeriYr": 1700.37,
+        "e": 0.457,
+        "omegaDeg": 149.32,
+        "grade": 4,
+        "ref": "PkO2017b"
+      },
+      "diameter": {
+        "ldMas": 1.581,
+        "errMas": 0.022,
+        "band": "K",
+        "bibcode": "2008A&A...488..667K"
+      },
+      "teff": {
+        "k": 4021,
+        "n": 27
+      }
+    },
+    {
+      "id": 9000035,
+      "name": "Luhman 16 B",
+      "simbad": "NAME Luhman 16B",
+      "raDeg": 162.30864366875042,
+      "decDeg": -53.31827781002695,
+      "plxMas": 501.557,
+      "spType": "T0.5",
+      "primary": 9000005,
+      "orbit": {
+        "wds": "10493-5319",
+        "pair": "LUH  16",
+        "periodYr": 26.55,
+        "aArcsec": 1.764,
+        "iDeg": 79.92,
+        "nodeDeg": 130.02,
+        "tPeriYr": 2018.06,
+        "e": 0.344,
+        "omegaDeg": 136.67,
+        "grade": 4,
+        "ref": "Bdi2024"
+      }
+    },
+    {
+      "id": 9000036,
+      "name": "Castor B",
+      "simbad": "* alf Gem B",
+      "raDeg": 113.65041855,
+      "decDeg": 31.888491991666665,
+      "plxMas": 64.12,
+      "spType": "kA0hA2:mA1IVs",
+      "vmag": 3,
+      "primary": 9000028,
+      "orbit": {
+        "wds": "07346+3153",
+        "pair": "STF1110AB",
+        "periodYr": 459.1,
+        "aArcsec": 6.722,
+        "iDeg": 115.107,
+        "nodeDeg": 41.304,
+        "tPeriYr": 1959.59,
+        "e": 0.3382,
+        "omegaDeg": 251.84,
+        "grade": 3,
+        "ref": "CIA2022d"
+      },
+      "teff": {
+        "k": 10069,
+        "n": 1
+      }
+    },
+    {
+      "id": 9000037,
+      "name": "Castor C",
+      "simbad": "V* YY Gem",
+      "raDeg": 113.65603096981002,
+      "decDeg": 31.86949434485999,
+      "plxMas": 64.12,
+      "spType": "M0.5VeFe-2",
+      "vmag": 9.27,
+      "primary": 9000028,
+      "teff": {
+        "k": 3728,
+        "n": 2
+      }
+    },
+    {
+      "id": 9000038,
+      "name": "Epsilon Indi B",
+      "simbad": "* eps Ind B",
+      "raDeg": 331.04414658852124,
+      "decDeg": -56.782844195116105,
+      "plxMas": 274.8431,
+      "spType": "T1V+T6V",
+      "vmag": 24.12,
+      "primary": 9000017
     }
   ],
   "blackHoles": [
@@ -588,6 +789,11 @@
       "teff": {
         "k": 5850,
         "n": 1
+      },
+      "radius": {
+        "rsun": 0.99,
+        "errRsun": 0.05,
+        "bibcode": "2023MNRAS.518.1057E"
       }
     }
   ]

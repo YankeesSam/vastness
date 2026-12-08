@@ -15,6 +15,8 @@ import {
   neighbourLabel,
   neighbourLuminosity,
   neighbourObjects,
+  companionsOf,
+  neighbourPc,
   neighbourPosition,
   neighbourRadiusKm,
   withNeighbours,
@@ -24,15 +26,20 @@ import { PC_KM } from "./sky/gaia";
 
 // T-130 (VN-EXT-026): named stars of the neighbourhood, from SIMBAD.
 
-/** The SIMBAD rows recorded when data/neighbours.json was made (testdata/simbad/neighbours.csv). */
+/**
+ * The SIMBAD rows recorded when data/neighbours.json was made (testdata/simbad/neighbours.csv) and when the companions
+ * were added (T-181, testdata/simbad/components.csv).
+ */
 function recorded(): Map<string, string[]> {
-  const lines = readFileSync(new URL("../../testdata/simbad/neighbours.csv", import.meta.url), "utf8")
-    .trim()
-    .split("\n");
   const out = new Map<string, string[]>();
-  for (const line of lines.slice(1)) {
-    const cells = [...line.matchAll(/"([^"]*)"/g)].map((m) => m[1]!);
-    out.set(cells[0]!, cells);
+  for (const f of ["neighbours.csv", "components.csv"]) {
+    const lines = readFileSync(new URL(`../../testdata/simbad/${f}`, import.meta.url), "utf8")
+      .trim()
+      .split("\n");
+    for (const line of lines.slice(1)) {
+      const cells = [...line.matchAll(/"([^"]*)"/g)].map((m) => m[1]!);
+      out.set(cells[0]!, cells);
+    }
   }
   return out;
 }
@@ -47,7 +54,11 @@ describe("named neighbour stars (VN-EXT-026)", () => {
       expect(r, s.simbad).toBeDefined();
       expect(s.raDeg).toBe(Number(r![2]));
       expect(s.decDeg).toBe(Number(r![3]));
-      expect(s.plxMas).toBe(Number(r![4]));
+      // T-181: a companion is put at its primary's distance (one system, one distance; Sirius B's own Gaia parallax,
+      // 374.49 mas, against Sirius A's 379.21 from Hipparcos would put them 2,000 au apart along the line of sight)
+      const prim = s.primary === undefined ? undefined : NEIGHBOURS.find((p) => p.id === s.primary);
+      expect(s.plxMas).toBe(prim ? prim.plxMas : Number(r![4]));
+      if (prim) expect(prim.primary, s.name).toBeUndefined();
       expect(s.plxMas).toBeGreaterThan(20); // within the 50 pc of the Gaia neighbourhood (VN-EXT-020)
     }
   });
@@ -112,6 +123,34 @@ describe("neighbour stars as objects (VN-EXT-032)", () => {
     expect(neighbourRadiusKm(by("Luhman 16"))).toBeNull();
   });
 
+  // T-183: where no diameter has been measured, the radius a cited paper gives
+  it("VN-EXT-032: radii from cited papers where JMDC has no diameter", () => {
+    const papers: [string, number, number, string][] = [
+      // Bond et al. 2017, ApJ 840, 70 (doi:10.3847/1538-4357/aa6af8), section 5: 0.008098 +/- 0.000046 Rsun
+      ["Sirius B", 0.008098, 0.000046, "2017ApJ...840...70B"],
+      // Bond et al. 2015, ApJ 813, 106 (doi:10.1088/0004-637X/813/2/106), section 6.2: 0.01232 +/- 0.00032 Rsun
+      ["Procyon B", 0.01232, 0.00032, "2015ApJ...813..106B"],
+      // Agol et al. 2021, PSJ 2, 1 (doi:10.3847/PSJ/abd022), Table 6: 0.1192 +/- 0.0013 Rsun
+      ["TRAPPIST-1", 0.1192, 0.0013, "2021PSJ.....2....1A"],
+      // Dreizler et al. 2024, A&A 684, A117 (doi:10.1051/0004-6361/202348033), Table 2 "this work": 0.120 +/- 0.012
+      ["Teegarden's Star", 0.12, 0.012, "2024A&A...684A.117D"],
+      // El-Badry et al. 2023, MNRAS 518, 1057 (doi:10.1093/mnras/stac3140), Table 1, the G star: 0.99 +/- 0.05 Rsun
+      ["Gaia BH1", 0.99, 0.05, "2023MNRAS.518.1057E"],
+    ];
+    for (const [name, rsun, err, bibcode] of papers) {
+      const s = by(name);
+      expect(s.diameter, name).toBeUndefined();
+      expect(s.radius, name).toEqual({ rsun, errRsun: err, bibcode });
+      expect(neighbourRadiusKm(s), name).toBeCloseTo(rsun * 695_700, 6);
+    }
+    // a measured diameter wins over a paper's radius
+    const a = by("Alpha Centauri A");
+    expect(neighbourRadiusKm({ ...a, radius: { rsun: 5, errRsun: 1, bibcode: "x" } })).toBe(neighbourRadiusKm(a));
+    // and the paper is among the sources
+    const src = neighbourObjects().find((o) => o.name === "Sirius B")!.sources;
+    expect(src.map((x) => x.title)).toContain("Radius: 2017ApJ...840...70B");
+  });
+
   it("VN-EXT-032: luminosity from radius and temperature (Stefan-Boltzmann, IAU 2015 nominal Sun)", () => {
     const sun: Neighbour = { ...by("Alpha Centauri A"), plxMas: 1000, teff: { k: 5772, n: 1 } };
     // a star of the Sun's radius at parallax 1000 mas: R in AU = theta / (2 parallax), both in mas
@@ -121,7 +160,10 @@ describe("neighbour stars as objects (VN-EXT-032)", () => {
     expect(neighbourLuminosity({ ...one, teff: { k: 2 * 5772, n: 1 } })).toBeCloseTo(16, 9);
     // Alpha Centauri A: 1.5059 +/- 0.0019 Lsun (Kervella et al. 2017)
     expect(Math.abs(neighbourLuminosity(by("Alpha Centauri A"))! / 1.5059 - 1)).toBeLessThan(0.05);
-    expect(neighbourLuminosity(by("Teegarden's Star"))).toBeNull();
+    expect(neighbourLuminosity(by("Luhman 16"))).toBeNull();
+    // T-183: TRAPPIST-1 from the paper's radius and SIMBAD's median temperature (2475 K, against the paper's 2566 K):
+    // within 20 percent of 0.000553 +/- 0.000019 Lsun (Ducrot et al. 2020, as quoted by Agol et al. 2021, Table 6)
+    expect(Math.abs(neighbourLuminosity(by("TRAPPIST-1"))! / 0.000553 - 1)).toBeLessThan(0.2);
   });
 
   it("VN-EXT-032: each star and the black hole is a catalog object of its own, with a stable id", () => {
@@ -185,6 +227,128 @@ describe("neighbour stars as objects (VN-EXT-032)", () => {
     // everything else passes through
     expect(eph.state(10, 0, out)).toBe("ok");
     expect(eph.has(301)).toBe(false);
+  });
+});
+
+// T-182 (VN-EXT-032): binaries as their components where the separation shows.
+describe("companions placed by their orbits (VN-EXT-032)", () => {
+  const by = (n: string) => NEIGHBOURS.find((s) => s.name === n)!;
+  const sunAtOrigin: Ephemeris = {
+    ids: [10],
+    has: (id) => id === 10,
+    name: () => "Sun",
+    center: () => 0,
+    coverage: () => ({ start: -1e10, end: 1e10 }),
+    chunksAt: () => [],
+    load: () => Promise.resolve(),
+    relativeState: () => "outside" as EvalStatus,
+    state: (id, _t, out, o = 0) => {
+      if (id !== 10) return "outside";
+      out.fill(0, o, o + 6);
+      return "ok";
+    },
+    peek: (id, t, out, o) => sunAtOrigin.state(id, t, out, o),
+    illustrativeEdge: () => undefined,
+    illustrative: () => "outside" as EvalStatus,
+  };
+  const DEG = Math.PI / 180;
+  /** Position angle (deg, north through east) and separation (arcsec) of b from a, as seen from the Sun. */
+  function paRho(a: Float64Array, b: Float64Array): [number, number] {
+    const [ea, eb] = [equatorialFromEcliptic(a), equatorialFromEcliptic(b)];
+    const ra = (v: Float64Array) => Math.atan2(v[1]!, v[0]!);
+    const dec = (v: Float64Array) => Math.asin(v[2]! / Math.hypot(v[0]!, v[1]!, v[2]!));
+    const [a1, d1, a2, d2] = [ra(ea), dec(ea), ra(eb), dec(eb)];
+    const th = Math.atan2(
+      Math.sin(a2 - a1) * Math.cos(d2),
+      Math.cos(d1) * Math.sin(d2) - Math.sin(d1) * Math.cos(d2) * Math.cos(a2 - a1),
+    );
+    const c = Math.sin(d1) * Math.sin(d2) + Math.cos(d1) * Math.cos(d2) * Math.cos(a2 - a1);
+    return [(th / DEG + 360) % 360, (Math.acos(Math.min(1, c)) / DEG) * 3600];
+  }
+  /** TDB seconds since J2000 of a Besselian epoch. */
+  const tOfB = (b: number): number => ((b - 1900) * 365.242_198_781 + 2_415_020.313_52 - 2_451_545) * 86_400;
+  /** ORB6's ephemeris gives theta for the equinox of date; back to 2000 (first order, as in tools/neighbours/orb6.test.ts). */
+  const to2000 = (theta: number, raDeg: number, decDeg: number, b: number): number =>
+    theta - (0.005_567 * Math.sin(raDeg * DEG) * (b - 2000)) / Math.cos(decDeg * DEG);
+
+  it("VN-EXT-032: Sirius B and Alpha Centauri B sit at ORB6's position angle and separation on the date shown", () => {
+    const eph = withNeighbours(sunAtOrigin);
+    const [a, b] = [new Float64Array(6), new Float64Array(6)];
+    // the catalogue's ephemeris (testdata/neighbours/orb6ephem.txt): Sirius AB, Alpha Cen AB at 2025.0 and 2029.0
+    for (const [pn, cn, ra, dec, rows] of [
+      [
+        "Sirius",
+        "Sirius B",
+        101.2872,
+        -16.7161,
+        [
+          [2025, 59.0, 11.256],
+          [2029, 51.2, 10.648],
+        ],
+      ],
+      [
+        "Alpha Centauri A",
+        "Alpha Centauri B",
+        219.9021,
+        -60.834,
+        [
+          [2025, 9.2, 8.737],
+          [2029, 18.6, 10.329],
+        ],
+      ],
+    ] as const) {
+      for (const [yr, theta, rho] of rows) {
+        expect(eph.state(by(pn).id, tOfB(yr), a)).toBe("ok");
+        expect(eph.state(by(cn).id, tOfB(yr), b)).toBe("ok");
+        const [th, r] = paRho(a, b);
+        expect(Math.abs(th - to2000(theta, ra, dec, yr)), `${cn} ${yr}`).toBeLessThan(0.06);
+        expect(Math.abs(r - rho), `${cn} ${yr}`).toBeLessThan(0.002);
+        // at the primary's distance
+        expect(Math.hypot(b[0]!, b[1]!, b[2]!) / Math.hypot(a[0]!, a[1]!, a[2]!)).toBeCloseTo(1, 12);
+      }
+    }
+    // it moves: Sirius B's position a year apart differs by about a degree of position angle
+    eph.state(by("Sirius B").id, tOfB(2025), a);
+    eph.state(by("Sirius B").id, tOfB(2026), b);
+    expect(paRho(a, b)[1]).toBeGreaterThan(0.1);
+  });
+
+  // T-184: the companions line of the star panel
+  it("VN-EXT-032: companions of a star, with position angle, separation and projected distance at the date", () => {
+    const t = tOfB(2026);
+    const sirius = companionsOf(by("Sirius"), t);
+    expect(sirius.map((c) => c.star.name)).toEqual(["Sirius B"]);
+    const [b] = sirius;
+    // ORB6 (BdH2017) at 2026.0: 57.1 deg (equinox of date), 11.163 arcsec
+    expect(Math.abs(b!.thetaDeg - to2000(57.1, 101.2872, -16.7161, 2026))).toBeLessThan(0.06);
+    expect(Math.abs(b!.rhoArcsec - 11.163)).toBeLessThan(0.002);
+    expect(b!.au).toBeCloseTo((b!.rhoArcsec * 1000) / 379.21, 9);
+    expect(b!.orbit?.ref).toBe("BdH2017");
+    // seen from the companion, the primary is the other way
+    const back = companionsOf(by("Sirius B"), t);
+    expect(back.map((c) => c.star.name)).toEqual(["Sirius"]);
+    // (not exactly 180 deg apart: the meridians converge, by dRA sin(Dec), 0.0008 deg here)
+    expect(Math.abs(back[0]!.thetaDeg - ((b!.thetaDeg + 180) % 360))).toBeLessThan(0.001);
+    expect(back[0]!.rhoArcsec).toBeCloseTo(b!.rhoArcsec, 9);
+    // Castor: B by its orbit, C (YY Gem) at its catalogue place, about 71 arcsec away (ORB6 STF1110AB,C: 69-71)
+    const castor = companionsOf(by("Castor"), t);
+    expect(castor.map((c) => c.star.name)).toEqual(["Castor B", "Castor C"]);
+    expect(castor[1]!.orbit).toBeUndefined();
+    expect(castor[1]!.rhoArcsec).toBeGreaterThan(68);
+    expect(castor[1]!.rhoArcsec).toBeLessThan(73);
+    // B and C from each other: siblings are listed too
+    expect(companionsOf(by("Castor C"), t).map((c) => c.star.name)).toEqual(["Castor", "Castor B"]);
+    expect(companionsOf(by("Vega"), t)).toEqual([]);
+  });
+
+  it("VN-EXT-032: a companion without an orbit stays at its catalogue position, at its primary's distance", () => {
+    const eph = withNeighbours(sunAtOrigin);
+    const c = by("Castor C");
+    const out = new Float64Array(6);
+    eph.state(c.id, tOfB(2025), out);
+    const at = neighbourPosition(c, new Float64Array(3));
+    for (let k = 0; k < 3; k++) expect(out[k]).toBe(at[k]);
+    expect(neighbourPc(c)).toBe(neighbourPc(by("Castor")));
   });
 });
 

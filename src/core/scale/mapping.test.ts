@@ -18,7 +18,9 @@ import {
   pushKm,
   pushWeight,
   scaleTable,
+  MAX_STEP_S,
   stepAmount,
+  SWITCH_S,
 } from "./mapping";
 
 const CATALOG = (
@@ -280,6 +282,10 @@ describe("scale mapping", () => {
     expect(a).toBe(1);
     expect(stepAmount(1, 0, 0.25, false)).toBe(0.75);
     expect(stepAmount(1, 0, 0.001, true)).toBe(0);
+    // a stalled frame (a shader compiled, a chunk parsed) advances it by one capped step, not to the end: the switch
+    // is still seen part way (D-032)
+    expect(stepAmount(0, 1, 1.2, false)).toBeCloseTo(MAX_STEP_S / SWITCH_S, 12);
+    expect(MAX_STEP_S).toBeLessThan(SWITCH_S / 2);
   });
 
   it("VN-SCL-003: close in, the followed body keeps its apparent size; a far view keeps its distance", () => {

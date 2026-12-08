@@ -26,7 +26,7 @@ test.describe("Named neighbour stars and Gaia BH1", () => {
 
     await page.goto(at("1e14"));
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    await expect(canvas).toHaveAttribute("data-neighbours", "31", { timeout: 10_000 });
+    await expect(canvas).toHaveAttribute("data-neighbours", "38", { timeout: 10_000 });
     await expect(labels.getByText(/^[A-Z].* · [\d.]+ ly \([\d.]+ pc\)$/).first()).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("neighbours-3pc.png") });
 
@@ -75,11 +75,34 @@ test.describe("Named neighbour stars and Gaia BH1", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("sirius");
-    await expect(page.getByRole("region", { name: "Neighbour stars" }).getByRole("button")).toHaveText(["Sirius"]);
+    await expect(page.getByRole("region", { name: "Neighbour stars" }).getByRole("button")).toHaveText([
+      "Sirius",
+      "Sirius B",
+    ]);
     await search.press("Enter");
     await expect(page.getByRole("heading", { name: "Sirius" })).toBeVisible();
     await expect(page.getByLabel("Star facts")).toContainText("A0mA1Va");
     await expect(canvas).toHaveAttribute("data-star-spheres", /Sirius/, { timeout: 15_000 });
     await page.screenshot({ path: test.info().outputPath("sirius-sphere.png") });
+  });
+
+  // T-184: binaries as their components
+  test("VN-EXT-032: Sirius B, chosen from Sirius's companions, is flown to and drawn beside it", async ({ page }) => {
+    test.slow();
+    await page.goto(`${at("1e14")}`);
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("combobox", { name: "Search objects" });
+    await search.fill("sirius");
+    await search.press("Enter");
+    await expect(page.getByRole("heading", { name: "Sirius", exact: true })).toBeVisible();
+    const companions = page.getByRole("list", { name: "Companions" });
+    await expect(companions).toContainText(/Sirius B: [\d.]+″ at \d+°, [\d.]+ au apart/);
+    await companions.getByRole("button", { name: "Sirius B" }).click();
+    await expect(page.getByRole("heading", { name: "Sirius B" })).toBeVisible();
+    await expect(page.getByLabel("Star facts")).toContainText("DA1.9");
+    await expect(page.getByLabel("Star facts")).toContainText("2017ApJ...840...70B");
+    await expect(canvas).toHaveAttribute("data-star-spheres", /Sirius B/, { timeout: 15_000 });
+    await page.screenshot({ path: test.info().outputPath("sirius-b.png") });
   });
 });

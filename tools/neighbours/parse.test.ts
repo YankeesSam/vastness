@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import raw from "../../data/neighbours.json";
+import { parseOrbits } from "./orb6";
 import { chooseDiameter, chooseTeff, MATCH_ARCSEC, parseJmdc, parseTeff, teffUrl, type JmdcRow } from "./parse";
 
 // T-144 (VN-EXT-032): the neighbour stars' diameters and temperatures, by the rule in parse.ts, from the answers
@@ -80,5 +81,27 @@ describe("neighbour star physical data (VN-EXT-032)", () => {
   it("VN-EXT-032: the SIMBAD query quotes identifiers with apostrophes", () => {
     const q = new URL(teffUrl(["NAME Barnard's star"])).searchParams.get("QUERY")!;
     expect(q).toContain("'NAME Barnard''s star'");
+  });
+
+  it("VN-EXT-032: each companion drawn by its orbit carries the recorded ORB6 elements, grade 4 or better", () => {
+    const orbits = parseOrbits(read("orb6orbits.txt"));
+    const withOrbit = (raw.stars as { name: string; orbit?: { wds: string; pair: string; grade: number } }[]).filter(
+      (s) => s.orbit,
+    );
+    expect(withOrbit.map((s) => s.name).sort()).toEqual([
+      "61 Cygni B",
+      "Alpha Centauri B",
+      "Castor B",
+      "Luhman 16 B",
+      "Procyon B",
+      "Sirius B",
+    ]);
+    for (const s of withOrbit) {
+      const o = orbits.find((x) => x.wds === s.orbit!.wds && x.pair === s.orbit!.pair);
+      expect(o, s.name).toBeDefined();
+      const { raDeg: _ra, decDeg: _dec, ...elements } = o!;
+      expect(s.orbit, s.name).toEqual(elements);
+      expect(s.orbit!.grade, s.name).toBeLessThanOrEqual(4);
+    }
   });
 });

@@ -1,8 +1,9 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { NEIGHBOURS, BLACK_HOLES } from "../../core/neighbours";
 import { EXO_HOSTS } from "../../core/exoplanets";
 import { InfoPanel } from "./InfoPanel";
+import { viewStore } from "../store/view";
 import { StarFacts } from "./StarFacts";
 
 afterEach(cleanup);
@@ -88,5 +89,42 @@ describe("exoplanets in the star facts (VN-EXT-014)", () => {
   it("VN-EXT-014: a star without known planets has no planet list", () => {
     render(<StarFacts star={by("Sirius")} />);
     expect(screen.queryByRole("list", { name: /Planets/ })).toBeNull();
+  });
+
+  // T-183
+  it("VN-EXT-032: a radius from a cited paper where no diameter was measured, with the paper among the sources", () => {
+    render(<StarFacts star={by("Sirius B")} />);
+    expect(value("Distance from the Sun")).toContain(
+      "From Sirius's parallax, 379.21 mas (SIMBAD): one distance for the system.",
+    );
+    // 0.008098 Rsun (Bond et al. 2017): 5,630 km, a little smaller than Earth
+    expect(value("Radius")).toMatch(
+      /^0\.00810 R☉ \(5,630 km\)As published, 0\.008098 ± 0\.000046 R☉ \(2017ApJ\.\.\.840\.\.\.70B\)/,
+    );
+    const links = within(screen.getByRole("list", { name: "Sources" })).getAllByRole("link");
+    expect(links.map((a) => a.textContent)).toContain("Radius: 2017ApJ...840...70B");
+  });
+
+  // T-184
+  it("VN-EXT-032: companions at the date shown, each chosen with a click", () => {
+    // B2026.0
+    viewStore.setState({ t: ((2026 - 1900) * 365.242198781 + 2415020.31352 - 2451545) * 86400 });
+    render(<StarFacts star={by("Sirius")} />);
+    const list = screen.getByRole("list", { name: "Companions" });
+    // ORB6 BdH2017 at 2026.0: 11.163 arcsec; 11.163 / 0.37921 = 29.4 au
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(["Sirius B: 11.2″ at 57°, 29.4 au apart across the line of sight"]);
+    expect(value("Companions")).toContain("Sixth Orbit Catalog (WDS ORB6: BdH2017)");
+    fireEvent.click(within(list).getByRole("button", { name: "Sirius B" }));
+    expect(viewStore.getState().selection).toBe(by("Sirius B").id);
+    cleanup();
+    render(<StarFacts star={by("Castor")} />);
+    expect(value("Companions")).toContain("the rest from their catalogue positions (SIMBAD)");
+    cleanup();
+    render(<StarFacts star={by("Vega")} />);
+    expect(screen.queryByText("Companions", { selector: "dt" })).toBeNull();
   });
 });

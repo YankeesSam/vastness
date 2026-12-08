@@ -253,10 +253,13 @@ export function pushWeight(d: number, drawnRadius: number, grow: number): number
 /** VN-SCL-003: a switch between modes takes this long (real seconds). */
 export const SWITCH_S = 1;
 
-/** The scale amount after dtS real seconds moving toward target; at once with reduced motion. */
+/** A frame advances the switch by at most this much time (s): a stalled frame slows it rather than skipping it. */
+export const MAX_STEP_S = 0.25;
+
+/** The scale amount after dtS real seconds (at most MAX_STEP_S) moving toward target; at once with reduced motion. */
 export function stepAmount(amount: number, target: number, dtS: number, reducedMotion: boolean): number {
   if (reducedMotion) return target;
-  const step = Math.max(0, dtS) / SWITCH_S;
+  const step = Math.min(MAX_STEP_S, Math.max(0, dtS)) / SWITCH_S;
   return amount < target ? Math.min(target, amount + step) : Math.max(target, amount - step);
 }
 

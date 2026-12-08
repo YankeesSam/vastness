@@ -5,10 +5,11 @@
 // Pure: no three.js or DOM.
 
 import raw from "../../data/neighbours.json";
+import { besselianYear, offsetDirection, relativePosition, type VisualOrbit } from "./binaries.ts";
 import type { CatalogObject } from "./catalog/schema.ts";
 import { AU_KM } from "./constants.ts";
 import type { Ephemeris, EvalStatus } from "./ephem/ephemeris.ts";
-import { eclipticFromEquatorial } from "./frames.ts";
+import { eclipticFromEquatorial, equatorialFromEcliptic } from "./frames.ts";
 import { PC_KM } from "./sky/gaia.ts";
 import { EXO_HOSTS } from "./exoplanets.ts";
 
@@ -36,11 +37,27 @@ export interface Neighbour {
     readonly band: string;
     readonly bibcode: string;
   };
+  /** T-183: where JMDC has no diameter, the radius a cited paper gives (solar radii, and the paper's ADS bibcode). */
+  readonly radius?: { readonly rsun: number; readonly errRsun: number; readonly bibcode: string };
   /** T-144: effective temperature, the median of SIMBAD's values published since 2000, and how many. */
   readonly teff?: { readonly k: number; readonly n: number };
+  /**
+   * T-181: a companion of another entry (its id): put at that star's distance. With `orbit` (ORB6 elements,
+   * src/core/binaries.ts) it is placed about its primary at the date shown; without, at its own catalogue position.
+   */
+  readonly primary?: number;
+  readonly orbit?: VisualOrbit & {
+    readonly wds: string;
+    readonly pair: string;
+    readonly grade: number;
+    readonly ref: string;
+  };
   /** T-108: a star-field exoplanet host (src/core/exoplanets.ts): distance and temperature from the NASA Exoplanet Archive. */
   readonly exoHost?: true;
 }
+
+/** In data/neighbours.json's order (T-184: companions after the stars). */
+const NEIGHBOURS_IN_ORDER: readonly Neighbour[] = raw.stars as Neighbour[];
 
 /** Nearest first. */
 export const NEIGHBOURS: readonly Neighbour[] = [...(raw.stars as Neighbour[])].sort((a, b) => b.plxMas - a.plxMas);
@@ -105,9 +122,13 @@ export const neighbourById = (id: number): Neighbour | undefined => BY_ID.get(id
 
 export const isBlackHole = (s: Neighbour): boolean => BLACK_HOLES.includes(s);
 
-/** Radius, km: half the angular diameter at the star's distance (theta / (2 parallax) is the radius in AU); or null. */
+/**
+ * Radius, km: half the angular diameter at the star's distance (theta / (2 parallax) is the radius in AU); else the
+ * radius a cited paper gives (T-183); or null.
+ */
 export function neighbourRadiusKm(s: Neighbour): number | null {
-  return s.diameter ? (s.diameter.ldMas / (2 * s.plxMas)) * AU_KM : null;
+  if (s.diameter) return (s.diameter.ldMas / (2 * s.plxMas)) * AU_KM;
+  return s.radius ? s.radius.rsun * R_SUN_KM : null;
 }
 
 /** Luminosity in solar units from radius and temperature (L = R^2 T^4 in IAU nominal solar units); or null. */
@@ -123,7 +144,7 @@ export const neighbourDistance = distance;
 const SIMBAD_URL = "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=";
 const ADS_URL = "https://ui.adsabs.harvard.edu/abs/";
 
-/** SIMBAD's page for the star, and the paper its diameter comes from (ADS), as catalog sources. */
+/** SIMBAD's page for the star, and the paper its diameter (or radius) comes from (ADS), as catalog sources. */
 function sources(s: Neighbour): CatalogObject["sources"] {
   const out = [{ title: `SIMBAD: ${s.simbad.replace(/\s+/g, " ")}`, url: SIMBAD_URL + encodeURIComponent(s.simbad) }];
   if (s.diameter)
@@ -131,6 +152,8 @@ function sources(s: Neighbour): CatalogObject["sources"] {
       title: `Angular diameter: ${s.diameter.bibcode}`,
       url: ADS_URL + encodeURIComponent(s.diameter.bibcode),
     });
+  else if (s.radius)
+    out.push({ title: `Radius: ${s.radius.bibcode}`, url: ADS_URL + encodeURIComponent(s.radius.bibcode) });
   return out;
 }
 
@@ -154,16 +177,85 @@ export function neighbourObjects(): CatalogObject[] {
   }));
 }
 
+/**
+ * T-182: where a star is at a time (TDB seconds since J2000), km from the Sun, ecliptic J2000. A companion with an orbit
+ * is at its primary's catalogue direction moved by the ORB6 position angle and separation for the date (the primary's
+ * own motion about the pair's centre of mass is left out), at the primary's distance; every other star is fixed.
+ */
+export function neighbourPositionAt(s: Neighbour, tdb: number, out: Float64Array): Float64Array {
+  const p = s.orbit && s.primary !== undefined ? BY_ID.get(s.primary) : undefined;
+  if (!s.orbit || !p) return neighbourPosition(s, out);
+  const rel = relativePosition(s.orbit, besselianYear(tdb));
+  const dir = offsetDirection(p.raDeg, p.decDeg, rel.northArcsec, rel.eastArcsec);
+  return neighbourPosition({ ...p, raDeg: dir.raDeg, decDeg: dir.decDeg }, out);
+}
+
+export interface Companion {
+  readonly star: Neighbour;
+  /** Position angle (degrees, north through east, equinox 2000) and separation (arcsec) from the star asked about. */
+  readonly thetaDeg: number;
+  readonly rhoArcsec: number;
+  /** The separation across the line of sight, au, at the system's distance. */
+  readonly au: number;
+  /** The ORB6 orbit the pair's geometry comes from, where one does. */
+  readonly orbit?: Neighbour["orbit"];
+}
+
+const companionA = new Float64Array(3);
+const companionB = new Float64Array(3);
+
+/**
+ * T-184 (VN-EXT-032): the other members of a star's system (its primary, the primary's other companions, or its own
+ * companions), each where it is at the time from this star: by the ORB6 orbit where the pair has one, else from the
+ * catalogue positions. In data order.
+ */
+export function companionsOf(s: Neighbour, tdb: number): Companion[] {
+  const root = s.primary ?? s.id;
+  const members = NEIGHBOURS_IN_ORDER.filter((m) => m.id !== s.id && (m.id === root || m.primary === root));
+  const dir = (m: Neighbour, out: Float64Array): [number, number] => {
+    const e = equatorialFromEcliptic(neighbourPositionAt(m, tdb, out));
+    return [Math.atan2(e[1]!, e[0]!), Math.asin(e[2]! / Math.hypot(e[0]!, e[1]!, e[2]!))];
+  };
+  const [a1, d1] = dir(s, companionA);
+  return members.map((m) => {
+    const [a2, d2] = dir(m, companionB);
+    const th = Math.atan2(
+      Math.sin(a2 - a1) * Math.cos(d2),
+      Math.cos(d1) * Math.sin(d2) - Math.sin(d1) * Math.cos(d2) * Math.cos(a2 - a1),
+    );
+    // haversine: exact for the small angles here
+    const h = Math.sin((d2 - d1) / 2) ** 2 + Math.cos(d1) * Math.cos(d2) * Math.sin((a2 - a1) / 2) ** 2;
+    const rho = ((2 * Math.asin(Math.sqrt(h)) * 180) / Math.PI) * 3600;
+    const theta = (th * 180) / Math.PI;
+    const orbit = m.orbit && m.primary === s.id ? m.orbit : s.orbit && s.primary === m.id ? s.orbit : undefined;
+    return {
+      star: m,
+      thetaDeg: theta < 0 ? theta + 360 : theta,
+      rhoArcsec: rho,
+      au: (rho * 1000) / s.plxMas,
+      ...(orbit ? { orbit } : {}),
+    };
+  });
+}
+
 const SUN = 10;
 const sunState = new Float64Array(6);
+const orbitScratch = new Float64Array(3);
 
 /**
  * The ephemeris with the neighbour stars added: each fixed at its catalogue distance and direction from the Sun
- * (proper motion is not applied; a few arcseconds a year at most), moving with the Sun. Asking for a star loads the
+ * (proper motion is not applied; a few arcseconds a year at most), moving with the Sun; companions with an orbit move
+ * about their primaries (T-182, neighbourPositionAt). Asking for a star loads the
  * Sun. Everything else passes through unchanged.
  */
 export function withNeighbours(eph: Ephemeris): Ephemeris {
   const at = new Map([...BY_ID.values()].map((s) => [s.id, neighbourPosition(s, new Float64Array(3))]));
+  // T-182: companions that move along their orbits
+  const moving = new Map([...BY_ID.values()].filter((s) => s.orbit).map((s) => [s.id, s]));
+  const place = (id: number, t: number): Float64Array | undefined => {
+    const m = moving.get(id);
+    return m ? neighbourPositionAt(m, t, orbitScratch) : at.get(id);
+  };
   const ids = [...eph.ids, ...at.keys()].sort((a, b) => a - b);
   const baseIds = (list: readonly number[] | undefined): readonly number[] | undefined => {
     if (!list) return undefined;
@@ -193,15 +285,15 @@ export function withNeighbours(eph: Ephemeris): Ephemeris {
     chunksAt: (t, list) => eph.chunksAt(t, baseIds(list)),
     load: (t, list) => eph.load(t, baseIds(list)),
     relativeState(id, t, out, o = 0) {
-      const p = at.get(id);
+      const p = place(id, t);
       return p ? rel(p, out, o) : eph.relativeState(id, t, out, o);
     },
     state(id, t, out, o = 0) {
-      const p = at.get(id);
+      const p = place(id, t);
       return p ? compose(p, t, out, o, false) : eph.state(id, t, out, o);
     },
     peek(id, t, out, o = 0) {
-      const p = at.get(id);
+      const p = place(id, t);
       return p ? compose(p, t, out, o, true) : eph.peek(id, t, out, o);
     },
     illustrativeEdge: (id, t) => (at.has(id) ? undefined : eph.illustrativeEdge(id, t)),
