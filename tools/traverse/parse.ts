@@ -3,7 +3,9 @@
 // longitude (degrees) and the total distance driven (m). T-149: Spirit and Opportunity from the PDS Geosciences Node's
 // interpolated MER traverses (MER Analyst's Notebook, Tim Parker's science-team localizations): a zipped shapefile
 // whose dBASE table has one row per drive with its end sol and latitude and longitude on the Mars 2000 sphere; the
-// distance is measured along that path. Pure apart from node:zlib (the zip): the URLs, the waypoints read from an
+// distance is measured along that path. T-172: Zhurong from the source data of Ding et al. 2022 (Nature Geoscience 15,
+// 171): a spreadsheet with the rover's visually localized positions by sol, east and north metres from the lander,
+// and its GNC mileage at each stop. Pure apart from node:zlib (the zip): the URLs, the waypoints read from an
 // answer, and the track written to public/traverse/<site>.json. The fetch is tools/traverse/build.ts.
 
 import { parseDbf, unzipOne } from "../names/parse.ts";
@@ -17,8 +19,10 @@ export interface Rover {
   landingUtc: string;
   /** The landing sol's number: 0 for MSL and Mars 2020, 1 for MER. */
   landingSol: number;
-  /** MMGIS waypoint GeoJSON, or a PDS Geosciences MER traverse zip. */
-  format: "mmgis" | "mer";
+  /** MMGIS waypoint GeoJSON, a PDS Geosciences MER traverse zip, or Zhurong's source-data spreadsheet. */
+  format: "mmgis" | "mer" | "zhurong";
+  /** For positions given from the lander: its planetocentric latitude and east longitude, degrees. */
+  origin?: { lat: number; lon: number };
   credit: string;
 }
 
@@ -62,7 +66,23 @@ export const ROVERS: readonly Rover[] = [
     format: "mmgis",
     credit: "NASA/JPL-Caltech (Mars 2020 MMGIS waypoints)",
   },
+  {
+    site: 8000047,
+    name: "Zhurong",
+    url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41561-022-00905-6/MediaObjects/41561_2022_905_MOESM2_ESM.xlsx",
+    // 07:18 Beijing time on 15 May 2021 (CNSA); the paper's dates (sol 18 = 1 June, sol 23 = 6 June) count the
+    // landing sol as sol 1
+    landingUtc: "2021-05-14T23:18:00Z",
+    landingSol: 1,
+    format: "zhurong",
+    // the frame's origin as the paper's supplement gives it (IAU 2000 Mars, planetocentric)
+    origin: { lat: 25.066, lon: 109.925 },
+    credit: "CNSA; Ding et al. 2022, Nature Geoscience 15, 171 (source data)",
+  },
 ];
+
+/** The Mars 2000 sphere, m: the frame Zhurong's positions are mapped in. */
+export const MARS_RADIUS_M = 3_396_190;
 
 /** A Mars solar day, s. */
 export const SOL_SECONDS = 88775.244;
@@ -85,6 +105,8 @@ export interface TraverseFile {
   landingUtc: string;
   landingSol: number;
   solSeconds: number;
+  /** Absent means sols; "hour" for an Apollo LRV (tools/traverse/apollo.ts). */
+  unit?: "sol" | "hour";
   points: number[][];
 }
 
@@ -171,4 +193,62 @@ export function toTraverse(rover: Rover, wps: readonly Waypoint[], retrieved: st
     solSeconds: SOL_SECONDS,
     points,
   };
+}
+
+/** A point east and north (m) of a site on a sphere of radius R (m), as latitude and east longitude (degrees). */
+export function landingFrameToLatLon(
+  east: number,
+  north: number,
+  lat0: number,
+  lon0: number,
+  R: number,
+): { lat: number; lon: number } {
+  const deg = 180 / Math.PI;
+  // the local tangent plane is good to well under a millimetre over a few kilometres
+  return { lat: lat0 + (north / R) * deg, lon: lon0 + (east / (R * Math.cos(lat0 / deg))) * deg };
+}
+
+/** The cells of one sheet of an .xlsx as rows of text (shared strings resolved), by column letter. */
+function xlsxSheet(zip: Uint8Array, sheet: number): Record<string, string>[] {
+  const text = (f: string): string => new TextDecoder().decode(unzipOne(zip, f));
+  const shared = [...text("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
+    [...m[1]!.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(""),
+  );
+  const rows: Record<string, string>[] = [];
+  for (const r of text(`xl/worksheets/sheet${sheet}.xml`).matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
+    const row: Record<string, string> = {};
+    for (const c of r[1]!.matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const v = /<v>([^<]*)<\/v>/.exec(c[3] ?? "")?.[1];
+      if (v === undefined) continue;
+      row[c[1]!] = /t="s"/.test(c[2]!) ? shared[Number(v)]! : v;
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+/**
+ * Zhurong's traverse from the Nature Geoscience source data (Ding et al. 2022): sheet 1 (Fig. 2a) has the rover's
+ * position on each sol it stopped, east (x) and north (y) metres from the lander; sheet 4 (Fig. 2c) the mileage at each
+ * end waypoint, the same stops in the same order after a first row for sol 6 on the lander. Sheet 4's second "8" is
+ * sol 18, so sols are taken from sheet 1.
+ */
+export function parseZhurongXlsx(zip: Uint8Array, lat0: number, lon0: number): Waypoint[] {
+  const num = (v: string | undefined): number => (v === undefined || v.trim() === "" ? NaN : Number(v));
+  const pos = xlsxSheet(zip, 1)
+    .map((r) => ({ sol: num(r.A), x: num(r.B), y: num(r.C) }))
+    .filter((r) => [r.sol, r.x, r.y].every(Number.isFinite));
+  const stops = xlsxSheet(zip, 4)
+    .map((r) => ({ sol: num(r.A), m: num(r.B) }))
+    .filter((r) => Number.isFinite(r.sol) && Number.isFinite(r.m));
+  if (pos.length < 2 || stops.length !== pos.length + 1)
+    throw new Error(`Zhurong: ${pos.length} positions but ${stops.length} stops (expected one more)`);
+  const out: Waypoint[] = [{ sol: stops[0]!.sol, lat: lat0, lon: lon0, distM: stops[0]!.m }];
+  pos.forEach((p, i) => {
+    const m = stops[i + 1]!.m;
+    const prev = out.at(-1)!;
+    if (p.sol < prev.sol || m < prev.distM) throw new Error(`Zhurong: stop ${i + 1} goes back in sol or distance`);
+    out.push({ sol: p.sol, ...landingFrameToLatLon(p.x, p.y, lat0, lon0, MARS_RADIUS_M), distM: m });
+  });
+  return out;
 }

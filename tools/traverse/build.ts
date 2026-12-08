@@ -1,13 +1,15 @@
-// T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints or PDS MER traverse zip (tools/traverse/parse.ts) and writes
+// T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints, PDS MER traverse zip or source-data spreadsheet, builds
+// the Apollo LRVs from data/traverse/ (T-173) (tools/traverse/parse.ts) and writes
 // public/traverse/<site>.json. Run by hand: `npm run traverse [-- --offline]`. Through the polite client, cached in
 // .cache/traverse by URL, so a rebuild on the same cache is byte-identical; the answers are recorded, trimmed, in
 // testdata/traverse/ for the tests.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { stableStringify } from "../ephem/main.ts";
 import { PoliteClient } from "../net/polite.ts";
-import { parseMerZip, parseWaypoints, ROVERS, toTraverse } from "./parse.ts";
+import { apolloTraverse, type ApolloTable } from "./apollo.ts";
+import { parseMerZip, parseWaypoints, parseZhurongXlsx, ROVERS, toTraverse } from "./parse.ts";
 
 async function main(): Promise<void> {
   const path = (p: string): string => fileURLToPath(new URL(`../../${p}`, import.meta.url));
@@ -21,11 +23,15 @@ async function main(): Promise<void> {
   const dir = path("public/traverse");
   mkdirSync(dir, { recursive: true });
   for (const r of ROVERS) {
-    const mer = r.format === "mer";
-    const res = await client.get(r.url, {}, mer);
-    const wps = mer
-      ? parseMerZip(new Uint8Array(Buffer.from(res.body, "base64")))
-      : parseWaypoints(JSON.parse(res.body));
+    const binary = r.format !== "mmgis";
+    const res = await client.get(r.url, {}, binary);
+    const bytes = (): Uint8Array => new Uint8Array(Buffer.from(res.body, "base64"));
+    const wps =
+      r.format === "mer"
+        ? parseMerZip(bytes())
+        : r.format === "zhurong"
+          ? parseZhurongXlsx(bytes(), r.origin!.lat, r.origin!.lon)
+          : parseWaypoints(JSON.parse(res.body));
     const track = toTraverse(r, wps, res.retrieved.slice(0, 10));
     // sorted keys, one line: the points are most of it and nobody reads them by eye
     const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;
@@ -34,6 +40,14 @@ async function main(): Promise<void> {
     console.log(
       `${r.name}: ${track.points.length} points, to sol ${last[0]}, ${(last[3]! / 1000).toFixed(2)} km, ${text.length} B`,
     );
+  }
+  // T-173: Apollo LRVs from hand tables of published facts (no fetch)
+  for (const f of ["apollo17"]) {
+    const track = apolloTraverse(JSON.parse(readFileSync(path(`data/traverse/${f}.json`), "utf8")) as ApolloTable);
+    const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;
+    writeFileSync(`${dir}/${track.site}.json`, text);
+    const last = track.points.at(-1)!;
+    console.log(`${track.name}: ${track.points.length} points, to ${last[0]} h, ${(last[3]! / 1000).toFixed(2)} km`);
   }
   console.log(`traverse: ${client.requests} requests, ${client.cacheHits} cached`);
 }

@@ -1,7 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import landings from "../../data/landings.json";
-import { parseMerZip, parseWaypoints, ROVERS, SOL_SECONDS, toTraverse } from "./parse.ts";
+import {
+  landingFrameToLatLon,
+  parseMerZip,
+  parseWaypoints,
+  parseZhurongXlsx,
+  ROVERS,
+  SOL_SECONDS,
+  toTraverse,
+} from "./parse.ts";
 
 const fixture = (f: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../testdata/traverse/${f}`, import.meta.url), "utf8"));
@@ -54,6 +62,37 @@ describe("rover traverses (VN-EXT-031)", () => {
     expect(() => parseMerZip(new Uint8Array(30))).toThrow(/zip/);
   });
 
+  it("VN-EXT-031: east and north metres from a landing site to latitude and longitude on the sphere", () => {
+    // 1 km north on a 3,396.19 km sphere is 0.0168706 degree (1000 / 3,396,190 rad); 1 km east at 60 N twice that
+    expect(landingFrameToLatLon(0, 1000, 0, 0, 3_396_190).lat).toBeCloseTo(0.0168706, 7);
+    const e = landingFrameToLatLon(1000, 0, 60, 10, 3_396_190);
+    expect(e.lat).toBe(60);
+    expect(e.lon - 10).toBeCloseTo(2 * 0.0168706, 6);
+  });
+
+  it("VN-EXT-031: reads Zhurong's recorded Nature Geoscience source data: positions by sol, mileage at each stop", () => {
+    const xlsx = new Uint8Array(
+      readFileSync(new URL("../../testdata/traverse/zhurong-source-data.xlsx", import.meta.url)),
+    );
+    const w = parseZhurongXlsx(xlsx, 25.066, 109.925);
+    expect(w).toHaveLength(35);
+    // on the lander on sol 6, then sol 8: 5.563 m east, 0.085 m north, 5.48 m driven
+    expect(w[0]).toEqual({ sol: 6, lat: 25.066, lon: 109.925, distM: 0.11796204000711 });
+    expect(w[1]!.sol).toBe(8);
+    expect(w[1]!.distM).toBeCloseTo(5.4803, 4);
+    expect((w[1]!.lon - 109.925) * (Math.PI / 180) * 3_396_190 * Math.cos((25.066 * Math.PI) / 180)).toBeCloseTo(
+      5.563,
+      3,
+    );
+    // the stop list's second "8" is sol 18 (the positions sheet says 18)
+    expect(w[5]).toMatchObject({ sol: 18 });
+    expect(w[5]!.distM).toBeCloseTo(27.1586, 4);
+    expect(w.at(-1)!.sol).toBe(60);
+    expect(w.at(-1)!.distM).toBeCloseTo(450.8587, 4);
+    // 377 m south of the lander on sol 60
+    expect((25.066 - w.at(-1)!.lat) * (Math.PI / 180) * 3_396_190).toBeCloseTo(377.367, 2);
+  });
+
   it("VN-EXT-031: each rover is a landing site, and its first waypoint is near the published landing point", () => {
     const first: Record<number, { lat: number; lon: number }> = {
       8000041: parseMerZip(
@@ -61,8 +100,13 @@ describe("rover traverses (VN-EXT-031)", () => {
       )[0]!,
       8000044: parseWaypoints(fixture("msl-waypoints.json"))[0]!,
       8000046: parseWaypoints(fixture("m2020-waypoints.json"))[0]!,
+      8000047: parseZhurongXlsx(
+        new Uint8Array(readFileSync(new URL("../../testdata/traverse/zhurong-source-data.xlsx", import.meta.url))),
+        25.066,
+        109.925,
+      )[0]!,
     };
-    expect(ROVERS.map((r) => r.name)).toEqual(["Spirit", "Opportunity", "Curiosity", "Perseverance"]);
+    expect(ROVERS.map((r) => r.name)).toEqual(["Spirit", "Opportunity", "Curiosity", "Perseverance", "Zhurong"]);
     for (const r of ROVERS) {
       const site = landings.sites.find((s) => s.id === r.site)!;
       expect(site.name).toBe(r.name);

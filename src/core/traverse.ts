@@ -2,12 +2,16 @@ import { parseUtc } from "./time/scales";
 
 // VN-EXT-031: a rover's traverse (public/traverse/<site>.json, written by tools/traverse from the mission's MMGIS
 // waypoints, or Spirit's and Opportunity's PDS Geosciences traverses): dated waypoints in drive order, each with planetocentric latitude, east longitude and the total distance
-// driven. A waypoint's time is the landing instant plus its sol count in Mars solar days, so it is the time of day
-// the rover landed on that sol (within half a sol of the drive's end). Between waypoints the rover is interpolated;
+// driven. A waypoint's time is the landing instant plus its count in the file's unit: Mars solar days (the time of
+// day the rover landed on that sol, within half a sol of the drive's end) or, for an Apollo LRV, hours after landing
+// (T-171: the crew's arrival and departure at each stop, two points at one place). Between waypoints the rover is interpolated;
 // before the first it stands at the first, after the last at the last. Pure; no allocation per call.
 
 /** Landing sites with a published traverse (tools/traverse/parse.ts ROVERS). */
-export const TRAVERSE_SITES: readonly number[] = [8000041, 8000042, 8000044, 8000046];
+export const TRAVERSE_SITES: readonly number[] = [8000026, 8000041, 8000042, 8000044, 8000046, 8000047];
+
+/** What a waypoint's time counts: sols (Mars solar days) or hours after landing. */
+export type TraverseUnit = "sol" | "hour";
 
 export interface TraverseFile {
   site: number;
@@ -19,6 +23,8 @@ export interface TraverseFile {
   solSeconds: number;
   /** The landing sol's number: 0 for MSL and Mars 2020, 1 for MER. Absent means 0. */
   landingSol?: number;
+  /** Absent means "sol"; solSeconds is the unit's length. */
+  unit?: TraverseUnit;
   /** [sol, lat, lon, distance m] in drive order. */
   points: number[][];
 }
@@ -33,6 +39,7 @@ export interface Traverse {
   landing: number;
   solSeconds: number;
   landingSol: number;
+  unit: TraverseUnit;
   /** Per waypoint: TDB time, sol, latitude and east longitude (degrees), total distance (m). */
   t: Float64Array;
   sol: Float64Array;
@@ -47,6 +54,8 @@ export function readTraverse(f: TraverseFile): Traverse {
   if (n < 2) throw new Error(`traverse ${f.site}: fewer than 2 points`);
   if (!(f.solSeconds > 0)) throw new Error(`traverse ${f.site}: bad solSeconds`);
   const landingSol = f.landingSol ?? 0;
+  const unit = f.unit ?? "sol";
+  if (unit !== "sol" && unit !== "hour") throw new Error(`traverse ${f.site}: bad unit`);
   if (!Number.isInteger(landingSol)) throw new Error(`traverse ${f.site}: bad landingSol`);
   const landing = parseUtc(f.landingUtc.replace(/Z$/, ""));
   const tr: Traverse = {
@@ -58,6 +67,7 @@ export function readTraverse(f: TraverseFile): Traverse {
     landing,
     solSeconds: f.solSeconds,
     landingSol,
+    unit,
     t: new Float64Array(n),
     sol: new Float64Array(n),
     lat: new Float64Array(n),
@@ -85,7 +95,8 @@ export interface RoverState {
   lat: number;
   lon: number;
   distM: number;
-  /** Sol at t, in the mission's own count (whole sols since landing plus the landing sol's number). */
+  /** Sol at t, in the mission's own count (whole sols since landing plus the landing sol's number); hours after
+   * landing, not rounded, for a file counting hours. */
   sol: number;
   /** After the last published waypoint. */
   beyond: boolean;
@@ -108,14 +119,15 @@ function lastAt(tr: Traverse, t: number): number {
 /** The rover at TDB time t into out; index -1 (and nothing else meaningful) before the landing. */
 export function roverAt(tr: Traverse, t: number, out: RoverState): RoverState {
   // an exact sol boundary is that sol
-  out.sol = Math.floor((t - tr.landing) / tr.solSeconds + 1e-9) + tr.landingSol;
+  const n = (t - tr.landing) / tr.solSeconds;
+  out.sol = (tr.unit === "hour" ? n : Math.floor(n + 1e-9)) + tr.landingSol;
   out.beyond = false;
   if (t < tr.landing) {
     out.index = -1;
     return out;
   }
   const i = lastAt(tr, t);
-  const n = tr.t.length;
+  const last = tr.t.length - 1;
   if (i < 0) {
     out.index = 0;
     out.lat = tr.lat[0]!;
@@ -123,7 +135,7 @@ export function roverAt(tr: Traverse, t: number, out: RoverState): RoverState {
     out.distM = tr.dist[0]!;
     return out;
   }
-  if (i === n - 1) {
+  if (i === last) {
     out.index = i;
     out.lat = tr.lat[i]!;
     out.lon = tr.lon[i]!;
@@ -152,9 +164,21 @@ export function distanceText(m: number): string {
 export function drivenText(tr: Traverse, s: RoverState): string {
   if (s.index < 0) return "Not landed yet at this time.";
   const last = tr.sol[tr.sol.length - 1]!;
+  if (tr.unit === "hour") {
+    if (s.beyond)
+      return `${distanceText(s.distM)} in all; its last published stop ended ${last.toFixed(1)} h after landing.`;
+    return `${distanceText(s.distM)} by ${s.sol.toFixed(1)} h after landing.`;
+  }
   if (s.beyond)
     return `${distanceText(s.distM)} by sol ${last}, the latest published waypoint (sol ${s.sol} at the time shown).`;
   return `${distanceText(s.distM)} by sol ${s.sol}.`;
+}
+
+/** The panel's line on how far the dates of the waypoints can be trusted. */
+export function precisionNote(tr: Traverse): string {
+  if (tr.unit === "hour")
+    return "times are the crew's arrival and departure at each stop, and between stops the rover is drawn on a straight line.";
+  return "a waypoint's time is its sol, so the rover's position is good to about half a sol.";
 }
 
 /** Unit vector of planetocentric (lat, lon) degrees in the body-fixed frame, into out[o..o+2]. */

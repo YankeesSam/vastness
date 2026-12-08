@@ -11,7 +11,14 @@ import { isSafeUrl } from "../../core/catalog/schema";
 import styles from "./InfoPanel.module.css";
 import { useEffect, useState } from "react";
 import { READOUT_INTERVAL_MS } from "../../core/readouts";
-import { createRoverState, drivenText, roverAt, TRAVERSE_SITES, type Traverse } from "../../core/traverse";
+import {
+  createRoverState,
+  drivenText,
+  precisionNote,
+  roverAt,
+  TRAVERSE_SITES,
+  type Traverse,
+} from "../../core/traverse";
 import { loadTraverse } from "../assets/traverse";
 import { viewStore } from "../store/view";
 
@@ -46,8 +53,7 @@ function Driven({ site, load }: { site: number; load: (site: number) => Promise<
         {text}
         {tr && (
           <small className={styles.note}>
-            From the mission's published waypoints ({tr.credit}, retrieved {tr.retrieved}); a waypoint's time is its
-            sol, so the rover's position is good to about half a sol.
+            From the mission's published waypoints ({tr.credit}, retrieved {tr.retrieved}); {precisionNote(tr)}
           </small>
         )}
       </dd>

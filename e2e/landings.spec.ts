@@ -117,9 +117,26 @@ test.describe("landing sites", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute(
       "data-traverse",
-      /^Spirit:\d+,Opportunity:\d+,Curiosity:\d+,Perseverance:\d+$/,
+      /^Spirit:\d+,Opportunity:\d+,Curiosity:\d+,Perseverance:\d+,Zhurong:\d+$/,
     );
     const later = Number((await canvas.getAttribute("data-traverse"))!.match(/Curiosity:(\d+)/)![1]);
     expect(later).toBeGreaterThan(early);
+    // T-172: Zhurong's published traverse is its first 60 sols (Ding et al. 2022)
+    await choose(page, "zhurong", "Zhurong");
+    await expect(page.locator("[data-driven]")).toContainText(/^451 m by sol 60, the latest published waypoint/);
+  });
+
+  test("VN-EXT-031: on the Moon, the Apollo 17 rover stands at station 2 during the second EVA", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // landing 1972-12-11 19:54:58 UTC; station 2 from 140:01:30 to 141:07:25 GET (29.66 to 30.76 h after landing)
+    await page.goto("./?t=1972-12-13T02:00:00Z&cam=301,8000,0,20");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    // deployed, EVA 1 (six points), then the LM, the SEP site and station 2: eleven points behind it
+    await expect(canvas).toHaveAttribute("data-traverse", "Apollo 17:11");
+    await choose(page, "apollo 17", "Apollo 17");
+    // 2.530 km on EVA 1 and 8.224 km to station 2 (Haase et al. 2019)
+    await expect(page.locator("[data-driven]")).toContainText(/^10\.75 km by 30\.1 h after landing\./);
+    await expect(page.locator("[data-driven]")).toContainText(/arrival and departure at each stop/);
   });
 });

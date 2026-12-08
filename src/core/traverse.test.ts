@@ -7,6 +7,7 @@ import {
   createRoverState,
   distanceText,
   drivenText,
+  precisionNote,
   readTraverse,
   roverAt,
   TRAVERSE_SITES,
@@ -80,6 +81,41 @@ describe("rover traverse (VN-EXT-031)", () => {
     expect(roverAt(tr, landing + 5.5 * SOL, createRoverState()).sol).toBe(5); // MSL: landing sol is sol 0
   });
 
+  it("VN-EXT-031: an Apollo LRV counts hours after landing, and a stop's arrival and departure hold it in place", () => {
+    const lrv = readTraverse({
+      ...file([
+        [0, 20.19, 30.77, 0],
+        [8.8, 20.19, 30.77, 0], // departs the LM
+        [9.0, 20.15, 30.78, 1258], // arrives at station 1
+        [9.6, 20.15, 30.78, 1258], // departs station 1
+      ]),
+      unit: "hour",
+      solSeconds: 3600,
+    });
+    expect(lrv.unit).toBe("hour");
+    expect(lrv.t[2]).toBe(landing + 9 * 3600);
+    const s = roverAt(lrv, landing + 9.3 * 3600, createRoverState());
+    expect(s).toMatchObject({ index: 2, lat: 20.15, distM: 1258, beyond: false });
+    expect(s.sol).toBeCloseTo(9.3, 9); // hours are not floored like sols
+    expect(drivenText(lrv, s)).toBe("1.26 km by 9.3 h after landing.");
+    roverAt(lrv, landing + 8.9 * 3600, s);
+    expect(s.distM).toBeCloseTo(629, 9);
+    roverAt(lrv, landing + 40 * 3600, s);
+    expect(drivenText(lrv, s)).toBe("1.26 km in all; its last published stop ended 9.6 h after landing.");
+    expect(precisionNote(lrv)).toMatch(/arrival and departure/);
+    expect(precisionNote(tr)).toMatch(/half a sol/);
+    expect(tr.unit).toBe("sol"); // absent means sols
+    expect(() =>
+      readTraverse({
+        ...file([
+          [0, 0, 0, 0],
+          [1, 0, 0, 1],
+        ]),
+        unit: "week" as never,
+      }),
+    ).toThrow(/bad unit/);
+  });
+
   it("VN-EXT-031: malformed files are refused", () => {
     expect(() => readTraverse(file([[1, 0, 0, 0]]))).toThrow(/fewer than 2/);
     expect(() =>
@@ -117,7 +153,8 @@ describe("rover traverse (VN-EXT-031)", () => {
       expect(t.name).toBe(site.name);
       expect(Math.abs(t.lat[0]! - site.lat)).toBeLessThan(0.01);
       expect(Math.abs(t.lon[0]! - site.lon)).toBeLessThan(0.01);
-      expect(t.dist[t.dist.length - 1]).toBeGreaterThan(5_000); // each has driven more than 5 km
+      // each has driven more than 400 m (Zhurong's published first 60 sols: 451 m; the others several km)
+      expect(t.dist[t.dist.length - 1]).toBeGreaterThan(400);
     }
   });
 });

@@ -4,10 +4,10 @@ milestone: M9
 phase: 9
 status: ready
 active_task_id: T-170
-active_task: "T-170 the remaining rover traverses (VN-EXT-031): Apollo 15-17 LRV, Lunokhod 1 and 2, Yutu-2, Zhurong, from published tables"
+active_task: "T-170 the remaining rover traverses (VN-EXT-031): Apollo 15 and 16 LRV, Lunokhod 1 and 2, Yutu-2"
 next_skill: vastness-execute
-session: 55
-updated: 2026-12-04T23:30:00-05:00
+session: 56
+updated: 2026-12-08T00:20:00-05:00
 branch: main
 last_commit: 6f600a2
 push: ok

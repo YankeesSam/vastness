@@ -1,0 +1,305 @@
+{
+  "credit": "NASA (Apollo 17 Mission Report); Haase et al. 2019, Earth and Space Science 6 (positions from LRO images)",
+  "events": [
+    {
+      "at": "LM",
+      "get": "115:13:50",
+      "what": "LRV deployed, test drive"
+    },
+    {
+      "at": "LM",
+      "get": "119:11:02",
+      "what": "departed for station 1"
+    },
+    {
+      "at": "1",
+      "get": "119:24:02",
+      "what": "arrived at station 1"
+    },
+    {
+      "at": "1",
+      "get": "119:56:47",
+      "what": "departed for the SEP site"
+    },
+    {
+      "at": "SEP",
+      "get": "120:11:02",
+      "what": "arrived at the SEP site"
+    },
+    {
+      "at": "SEP",
+      "get": "120:33:39",
+      "what": "departed for the LM"
+    },
+    {
+      "at": "LM",
+      "get": "120:36:15",
+      "what": "arrived at the LM, EVA 1 closeout"
+    },
+    {
+      "at": "LM",
+      "get": "138:44:02",
+      "what": "departed for the SEP site"
+    },
+    {
+      "at": "SEP",
+      "get": "138:47:05",
+      "what": "arrived at the SEP site"
+    },
+    {
+      "at": "SEP",
+      "get": "138:51:43",
+      "what": "departed for station 2"
+    },
+    {
+      "at": "2",
+      "get": "140:01:30",
+      "what": "arrived at station 2"
+    },
+    {
+      "at": "2",
+      "get": "141:07:25",
+      "what": "departed for station 3"
+    },
+    {
+      "at": "3",
+      "get": "141:48:38",
+      "what": "arrived at station 3"
+    },
+    {
+      "at": "3",
+      "get": "142:25:56",
+      "what": "departed for station 4"
+    },
+    {
+      "at": "4",
+      "get": "142:42:57",
+      "what": "arrived at station 4"
+    },
+    {
+      "at": "4",
+      "get": "143:19:03",
+      "what": "departed for station 5"
+    },
+    {
+      "at": "5",
+      "get": "143:45:15",
+      "what": "arrived at station 5"
+    },
+    {
+      "at": "5",
+      "get": "144:15:58",
+      "what": "departed for the LM"
+    },
+    {
+      "at": "LM",
+      "get": "144:32:24",
+      "what": "arrived at the LM, EVA 2 closeout"
+    },
+    {
+      "at": "LM",
+      "get": "161:36:31",
+      "what": "departed for the SEP site"
+    },
+    {
+      "at": "SEP",
+      "get": "161:39:07",
+      "what": "arrived at the SEP site"
+    },
+    {
+      "at": "SEP",
+      "get": "161:42:36",
+      "what": "departed for station 6"
+    },
+    {
+      "at": "6",
+      "get": "162:11:24",
+      "what": "arrived at station 6"
+    },
+    {
+      "at": "6",
+      "get": "163:22:10",
+      "what": "departed for station 7"
+    },
+    {
+      "at": "7",
+      "get": "163:29:05",
+      "what": "arrived at station 7"
+    },
+    {
+      "at": "7",
+      "get": "163:51:09",
+      "what": "departed for station 8"
+    },
+    {
+      "at": "8",
+      "get": "164:07:40",
+      "what": "arrived at station 8"
+    },
+    {
+      "at": "8",
+      "get": "164:55:33",
+      "what": "departed for station 9"
+    },
+    {
+      "at": "9",
+      "get": "165:13:10",
+      "what": "arrived at station 9"
+    },
+    {
+      "at": "9",
+      "get": "166:09:25",
+      "what": "departed for the LM"
+    },
+    {
+      "at": "LM",
+      "get": "166:37:51",
+      "what": "arrived at the LM, EVA 3 closeout"
+    },
+    {
+      "at": "final",
+      "get": "167:39:57",
+      "what": "LRV positioned to film the ascent"
+    }
+  ],
+  "eventsSource": "Apollo 17 Mission Report, JSC-07904, March 1973, Table 4-I (completion times, ground elapsed time from range zero), https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-apollodoc/document_a17/mission/a17_mission_report.pdf",
+  "landingGet": "110:21:58",
+  "legs": [
+    {
+      "from": "LM",
+      "km": 1.258,
+      "to": "1"
+    },
+    {
+      "from": "1",
+      "km": 1.272,
+      "to": "LM",
+      "via": "SEP"
+    },
+    {
+      "from": "LM",
+      "km": 8.224,
+      "to": "2",
+      "via": "SEP"
+    },
+    {
+      "from": "2",
+      "km": 3.036,
+      "to": "3"
+    },
+    {
+      "from": "3",
+      "km": 2.209,
+      "to": "4"
+    },
+    {
+      "from": "4",
+      "km": 3.247,
+      "to": "5"
+    },
+    {
+      "from": "5",
+      "km": 1.431,
+      "to": "LM"
+    },
+    {
+      "from": "LM",
+      "km": 3.476,
+      "to": "6",
+      "via": "SEP"
+    },
+    {
+      "from": "6",
+      "km": 0.535,
+      "to": "7"
+    },
+    {
+      "from": "7",
+      "km": 2.011,
+      "to": "8"
+    },
+    {
+      "from": "8",
+      "km": 2.082,
+      "to": "9"
+    },
+    {
+      "from": "9",
+      "km": 2.423,
+      "to": "LM"
+    },
+    {
+      "from": "LM",
+      "to": "final"
+    }
+  ],
+  "legsSource": "Haase et al. 2019, Table 4: lengths of the driven routes between stations, measured on LROC NAC images (EVA 1 2.530 km, EVA 2 18.147 km, EVA 3 10.527 km); the last move, from the LM to the place where the LRV filmed the ascent, on a straight line",
+  "name": "Apollo 17",
+  "note": "The LRV's parking places at the stops; between them the rover is drawn on a straight line, while the distance follows the measured route. The LRV was parked beside the LM between EVAs; its exact spot there is not given, so the LM's position stands for it.",
+  "places": {
+    "1": {
+      "lat": 20.1569,
+      "lon": 30.78653,
+      "what": "LRV at station 1 (Table 5)"
+    },
+    "2": {
+      "lat": 20.09916,
+      "lon": 30.53033,
+      "what": "LRV at station 2 (Table 6)"
+    },
+    "3": {
+      "lat": 20.17402,
+      "lon": 30.56556,
+      "what": "LRV at station 3 (Table 7)"
+    },
+    "4": {
+      "lat": 20.21532,
+      "lon": 30.62427,
+      "what": "LRV at station 4 (Table 8)"
+    },
+    "5": {
+      "lat": 20.18572,
+      "lon": 30.72611,
+      "what": "LRV at station 5 (Table 9)"
+    },
+    "6": {
+      "lat": 20.28993,
+      "lon": 30.79997,
+      "what": "LRV at station 6 (Table 10)"
+    },
+    "7": {
+      "lat": 20.29104,
+      "lon": 30.81714,
+      "what": "LRV at station 7 (Table 11)"
+    },
+    "8": {
+      "lat": 20.27663,
+      "lon": 30.87753,
+      "what": "LRV at station 8 (Table 12)"
+    },
+    "9": {
+      "lat": 20.23141,
+      "lon": 30.83264,
+      "what": "LRV at station 9 (Table 13)"
+    },
+    "LM": {
+      "lat": 20.19091,
+      "lon": 30.77168,
+      "what": "lunar module (Table 3)"
+    },
+    "SEP": {
+      "lat": 20.19179,
+      "lon": 30.7762,
+      "what": "surface electrical properties transmitter (Table 3)"
+    },
+    "final": {
+      "lat": 20.18948,
+      "lon": 30.77634,
+      "what": "LRV's final parking place (Table 3)"
+    }
+  },
+  "placesSource": "Haase, I., Wählisch, M., Gläser, P., Oberst, J. and Robinson, M. S. 2019, Coordinates and maps of the Apollo 17 landing site, Earth and Space Science 6, doi:10.1029/2018EA000408, Tables 3 and 5-13 (mean Earth/polar axis, planetocentric, east longitude)",
+  "rangeZeroUtc": "1972-12-07T05:33:00Z",
+  "retrieved": "2026-12-07",
+  "site": 8000026
+}
