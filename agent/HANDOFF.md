@@ -24,6 +24,7 @@ tests: "pass (vitest 1030/1030; typecheck, prettier clean; e2e 171/171 chromium 
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-112-g4281781-nightly ok.
   - T-133: AMDA answers HAPI 1405 (HTTP 400) to any request reaching outside the dataset's /info startDate..stopDate, even by seconds; servers with `clamp: true` (amda) have requests trimmed to that range (parse.ts withinInfo). Not applied to CDAWeb or PDS PPI (Galileo cruise's /info range is a single instant).
   - AMDA fetch 2026-12-09: ~320 requests of 30 days, no errors, cache +249 MB (.cache/hapi now 569 MB). A span with no data comes back as two -1e31 fill rows.
   - Juno's Earth flyby (2013-10-09) is not in the calibrated cruise data: the event shows over a gap.
