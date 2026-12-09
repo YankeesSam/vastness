@@ -20,7 +20,7 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 
 The **Layers** button in the top bar opens two tabs. **Layers** switches parts of the view on and off (listed below), grouped as Draw, Objects, Surfaces and Data; under Trails, how far back and ahead spacecraft trails reach. **Sky and quality** holds:
 
-- **Sky**: star brightness and the Sun's glow.
+- **Sky**: star and Milky Way brightness and the Sun's glow.
 - **Quality**: Auto picks a level for your device; choose low, medium or high yourself if the view is slow or you want more detail.
 - **Light pulse**: send a shell of light from the Sun or from Earth and watch it cross the system at its true speed. The read-out says how far it has gone; Voyager 1 is about a light-day away.
 
@@ -31,6 +31,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Orbits** and **Trails**: planetary orbits and the paths spacecraft actually flew.
 - **Distances to the Sun and Earth**: lines with distances from the selected object.
 - **Stars**: the bright stars, in their real directions.
+- **Milky Way** (off): a photograph of the Milky Way (ESO/S. Brunier) behind the stars, in its real place; dim it under Sky.
 - **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown.
 - **Comets and their tails**, **Dwarf planets**, **Visited asteroids** (Vesta, Eros, Itokawa, Bennu, Ryugu), **Major moons**: more objects.
 - **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.

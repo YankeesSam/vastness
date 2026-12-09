@@ -55,7 +55,12 @@ const THEMES: readonly Theme[] = ["dark", "light", "contrast"];
 const UNITS: readonly DistanceUnit[] = ["km", "au", "mi"];
 const ZONES: readonly Zone[] = ["utc", "local"];
 /** The same ranges the view store clamps to. */
-const SKY_RANGES: Record<keyof SkySettings, [number, number]> = { stars: [0, 1], glow: [0, 2], glowSize: [0.25, 4] };
+const SKY_RANGES: Record<keyof SkySettings, [number, number]> = {
+  stars: [0, 1],
+  glow: [0, 2],
+  glowSize: [0.25, 4],
+  milkyway: [0, 1],
+};
 const SKY_KEYS = Object.keys(SKY_RANGES) as (keyof SkySettings)[];
 
 function skyFrom(raw: unknown): SkySettings {

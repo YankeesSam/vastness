@@ -116,6 +116,8 @@ describe("data sources (T-024)", () => {
     expect(listed("data/catalog.json")).toBe(true);
     expect(listed("data/unlisted-example.json")).toBe(false);
     expect(listed("public/stars.bin")).toBe(true);
+    expect(listed("public/milkyway.webp")).toBe(true); // T-198
+    expect(listed("data/milkyway.json")).toBe(true);
   });
 
   it("VN-DOC-002: every source row has source, provides, terms, use and a retrieval date or the task that adds it", () => {

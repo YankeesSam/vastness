@@ -1,10 +1,11 @@
 import { useView, viewStore, type SkySettings } from "../store/view";
 
-// VN-SCN-005, VN-SCN-007: the sky and Sun settings: star brightness (dimmable down to off) and the Sun's glow
-// brightness and size.
+// VN-SCN-005, VN-SCN-007: the sky and Sun settings: star and Milky Way brightness (dimmable down to off) and the
+// Sun's glow brightness and size.
 
 const SLIDERS: readonly { key: keyof SkySettings; label: string; min: number; max: number; step: number }[] = [
   { key: "stars", label: "Star brightness", min: 0, max: 1, step: 0.05 },
+  { key: "milkyway", label: "Milky Way brightness", min: 0, max: 1, step: 0.05 },
   { key: "glow", label: "Sun glow brightness", min: 0, max: 2, step: 0.05 },
   { key: "glowSize", label: "Sun glow size", min: 0.25, max: 4, step: 0.25 },
 ];

@@ -32,28 +32,31 @@ export interface TestParams {
   stats?: boolean;
 }
 
-const LAYERS: readonly Layer[] = [
-  "bodies",
-  "textures",
-  "labels",
-  "markers",
-  "orbits",
-  "trails",
-  "callouts",
-  "stars",
-  "spaceweather",
-  "comets",
-  "dwarfs",
-  "asteroids",
-  "moons",
-  "names",
-  "topography",
-  "smallbodies",
-  "dsn",
-  "hazard",
-  "heliosphere",
-  "exoplanets",
-];
+// every layer, checked against the Layer type so a new one cannot be left out (T-200)
+const LAYER_SET: Record<Layer, true> = {
+  bodies: true,
+  textures: true,
+  labels: true,
+  markers: true,
+  orbits: true,
+  trails: true,
+  callouts: true,
+  stars: true,
+  spaceweather: true,
+  comets: true,
+  dwarfs: true,
+  asteroids: true,
+  moons: true,
+  names: true,
+  topography: true,
+  smallbodies: true,
+  dsn: true,
+  hazard: true,
+  heliosphere: true,
+  exoplanets: true,
+  milkyway: true,
+};
+const LAYERS = Object.keys(LAYER_SET) as readonly Layer[];
 const DEG = Math.PI / 180;
 
 export function parseTestParams(search: string): TestParams {
@@ -102,6 +105,7 @@ export function parseTestParams(search: string): TestParams {
       hazard: false,
       heliosphere: false,
       exoplanets: false,
+      milkyway: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }

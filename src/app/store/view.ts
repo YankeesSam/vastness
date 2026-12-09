@@ -30,6 +30,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * hazard: VN-EXT-019 Sentry and Scout objects (Scout sampled orbits) and fireballs on Earth (off by default).
  * heliosphere: VN-EXT-025 termination shock, heliopause, bow wave and Oort cloud shells, shown when zoomed out past them (on by default).
  * exoplanets: VN-EXT-014 the star field's exoplanet hosts marked and labelled, and pickable (off by default).
+ * milkyway: VN-SCN-007 the Milky Way image behind the stars (optional, off by default).
  */
 export type Layer =
   | "bodies"
@@ -51,7 +52,8 @@ export type Layer =
   | "dsn"
   | "hazard"
   | "heliosphere"
-  | "exoplanets";
+  | "exoplanets"
+  | "milkyway";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -61,9 +63,11 @@ export interface SkySettings {
   glow: number;
   /** Sun glow size factor, 0.25..4. */
   glowSize: number;
+  /** Milky Way image brightness, 0..1 (dimmable; drawn when the milkyway layer is on). */
+  milkyway: number;
 }
 
-export const DEFAULT_SKY: SkySettings = { stars: 0.8, glow: 1, glowSize: 1 };
+export const DEFAULT_SKY: SkySettings = { stars: 0.8, glow: 1, glowSize: 1, milkyway: 0.5 };
 
 export type SunView = "euv" | "visible";
 
@@ -169,6 +173,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       hazard: false,
       heliosphere: true,
       exoplanets: false,
+      milkyway: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",
@@ -207,6 +212,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
           stars: clamp(patch.stars ?? s.sky.stars, 0, 1),
           glow: clamp(patch.glow ?? s.sky.glow, 0, 2),
           glowSize: clamp(patch.glowSize ?? s.sky.glowSize, 0.25, 4),
+          milkyway: clamp(patch.milkyway ?? s.sky.milkyway, 0, 1),
         },
       })),
     setQuality: (quality) => set({ quality }),

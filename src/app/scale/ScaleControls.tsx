@@ -51,6 +51,7 @@ const NAMES: Record<Layer, string> = {
   trails: "Trails",
   callouts: "Distances to the Sun and Earth",
   stars: "Stars",
+  milkyway: "Milky Way",
   spaceweather: "Space weather (CMEs, flares, solar wind)",
   comets: "Comets and their tails",
   dwarfs: "Dwarf planets",
@@ -67,7 +68,7 @@ const NAMES: Record<Layer, string> = {
 
 /** VN-UI-003 (T-152): the layers in the groups the Layers popover shows them in; each layer in exactly one. */
 export const LAYER_GROUPS: readonly (readonly [string, readonly Layer[]])[] = [
-  ["Draw", ["bodies", "textures", "markers", "labels", "orbits", "trails", "callouts", "stars"]],
+  ["Draw", ["bodies", "textures", "markers", "labels", "orbits", "trails", "callouts", "stars", "milkyway"]],
   ["Objects", ["moons", "dwarfs", "asteroids", "comets", "smallbodies", "exoplanets"]],
   ["Surfaces", ["topography", "names"]],
   ["Data", ["spaceweather", "dsn", "hazard", "heliosphere"]],

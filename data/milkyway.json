@@ -1,0 +1,31 @@
+{
+  "bytes": 409854,
+  "check": {
+    "checkMagnitude": 2,
+    "checkedStars": 49,
+    "fitMagnitude": 4,
+    "fitStars": 517,
+    "maxDeg": 0.227,
+    "medianDeg": 0.093,
+    "placement": {
+      "b0": -1.657,
+      "l0": 3.233,
+      "roll": 1.065
+    }
+  },
+  "file": "milkyway.webp",
+  "frame": "ecliptic J2000 plate carree: column i at longitude 360 (i + 0.5) / width, row j at latitude 90 - 180 (j + 0.5) / height",
+  "height": 1024,
+  "sha256": "5eb2fbe3f01a956e169663c62fe6c6e0ac9ffedb87827a57b72abd93dfe1a495",
+  "source": {
+    "credit": "ESO/S. Brunier",
+    "licence": "CC BY 4.0",
+    "page": "https://www.eso.org/public/images/eso0932a/",
+    "projection": "plate carree in a frame near galactic, longitude rising to the left; its rotation from galactic fitted (check.placement: l0, b0 of the centre, roll about it, degrees)",
+    "retrieved": "2026-12-09",
+    "sourceSha256": "60400c92c54b7c1bd12299c69e83b16e5b6256e7dabacc478c021758ecd28179",
+    "title": "The Milky Way panorama (eso0932a)",
+    "url": "https://cdn.eso.org/images/large/eso0932a.jpg"
+  },
+  "width": 2048
+}

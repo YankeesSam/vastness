@@ -77,6 +77,7 @@ describe("view store", () => {
       hazard: false,
       heliosphere: true,
       exoplanets: false,
+      milkyway: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);
@@ -156,9 +157,22 @@ describe("sky settings (VN-SCN-005, VN-SCN-007)", () => {
     store.getState().setSky({ stars: 0.3 });
     expect(store.getState().sky).toEqual({ ...DEFAULT_SKY, stars: 0.3 });
     store.getState().setSky({ stars: 2, glow: -1, glowSize: 10 });
-    expect(store.getState().sky).toEqual({ stars: 1, glow: 0, glowSize: 4 });
+    expect(store.getState().sky).toEqual({ ...DEFAULT_SKY, stars: 1, glow: 0, glowSize: 4 });
     store.getState().setSky({ glowSize: NaN });
     expect(store.getState().sky.glowSize).toBe(0.25);
+  });
+
+  it("VN-SCN-007: the Milky Way image is an optional layer, off by default, with its own brightness 0..1", () => {
+    const store = createViewStore();
+    expect(store.getState().layers.milkyway).toBe(false);
+    expect(DEFAULT_SKY.milkyway).toBeGreaterThan(0);
+    expect(DEFAULT_SKY.milkyway).toBeLessThanOrEqual(1);
+    store.getState().setSky({ milkyway: 0.2 });
+    expect(store.getState().sky.milkyway).toBe(0.2);
+    store.getState().setSky({ milkyway: 3 });
+    expect(store.getState().sky.milkyway).toBe(1);
+    store.getState().setSky({ milkyway: -1 });
+    expect(store.getState().sky.milkyway).toBe(0);
   });
 });
 

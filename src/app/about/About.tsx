@@ -65,7 +65,9 @@ export function About({ onClose }: { onClose: () => void }) {
           Measured Stellar Diameters Catalogue (Duvert 2016) through the VizieR catalogue access tool, CDS. Exoplanets:
           this research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of
           Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet
-          Exploration Program. Saturn&apos;s rings from the NASA NSSDCA Saturnian Rings Fact Sheet.
+          Exploration Program. Saturn&apos;s rings from the NASA NSSDCA Saturnian Rings Fact Sheet. Milky Way:{" "}
+          <a href="https://www.eso.org/public/images/eso0932a/">The Milky Way panorama</a>, ESO/S. Brunier (CC BY 4.0),
+          reprojected to the ecliptic for this app.
         </p>
         <p>
           Planet textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>{" "}

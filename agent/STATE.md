@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: ready
-active_task_id: T-065
-active_task: "T-065 optional dimmable Milky Way image from ESO eso0932a, reprojected to ecliptic J2000 (VN-SCN-007)"
-next_skill: vastness-execute
-session: 67
-updated: 2026-12-09T14:52:27-05:00
+status: done
+active_task_id: none
+active_task: "none unblocked: T-047, T-194, T-060 need the user"
+next_skill: vastness-plan
+session: 68
+updated: 2026-12-09T17:00:00-05:00
 branch: main
 last_commit: 495ee62
 push: ok

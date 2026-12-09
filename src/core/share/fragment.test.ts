@@ -34,6 +34,7 @@ const view: ViewFragment = {
     hazard: false,
     heliosphere: false,
     exoplanets: false,
+    milkyway: false,
   },
 };
 
@@ -94,6 +95,7 @@ describe("view fragment", () => {
         hazard: false,
         heliosphere: false,
         exoplanets: false,
+        milkyway: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -121,6 +123,7 @@ describe("view fragment", () => {
       hazard: false,
       heliosphere: false,
       exoplanets: false,
+      milkyway: false,
     });
   });
 
@@ -143,6 +146,13 @@ describe("view fragment", () => {
     expect(text).toMatch(/l=[a-z]*x/);
     expect(decodeFragment(text, known).layers!.exoplanets).toBe(true);
     expect(decodeFragment("v=1&l=bmowar", known).layers!.exoplanets).toBe(false);
+  });
+
+  it("VN-SCN-007: the Milky Way layer is y; links made before it open with it off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, milkyway: true } });
+    expect(text).toMatch(/&l=[a-z]*y/);
+    expect(decodeFragment(text, known).layers!.milkyway).toBe(true);
+    expect(decodeFragment("v=1&l=bmowar", known).layers!.milkyway).toBe(false);
   });
 
   it("VN-EXT-025: the heliosphere layer is e; links made before it open with it off", () => {

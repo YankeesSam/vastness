@@ -46,7 +46,8 @@ export type FragmentLayer =
   | "dsn"
   | "hazard"
   | "heliosphere"
-  | "exoplanets";
+  | "exoplanets"
+  | "milkyway";
 
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
@@ -69,6 +70,7 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["hazard", "i"],
   ["heliosphere", "e"],
   ["exoplanets", "x"],
+  ["milkyway", "y"],
 ];
 
 export interface FragmentCamera {
