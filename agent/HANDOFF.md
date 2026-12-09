@@ -24,6 +24,7 @@ tests: "pass (vitest 1026/1026; typecheck, prettier clean; e2e 170/170 chromium 
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-109-g70d55a9-nightly ok.
   - T-135: the build now bins each HAPI response as it reads it back from the cache (PoliteClient.cachedBody), so many-chunk datasets do not hold every row in memory; a rebuild of all in-situ files from the cache is byte-identical.
   - PDS PPI on 2026-12-09 was flaky (intermittent nginx 404s, dropped connections, each cleared on retry); the polite client stops on the first error, so long runs went through a shell loop that restarts `npm run hapi -- --only <file>` (cache resumes). Expect the same of AMDA (503s seen 2026-12-03).
   - New per-dataset `skip` spans in data/insitu.json: Galileo 1999-11-25 00:00-04:08:21 answers HTTP 500 to any request touching it (4-hour gap).
