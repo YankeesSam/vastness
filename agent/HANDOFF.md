@@ -23,6 +23,7 @@ tests: "pass (vitest 1040/1040; typecheck, prettier clean; e2e neighbours 5/5 ch
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-121-g26bdb81-nightly ok.
   - T-195 (batch: Capella Aa/Ab and Epsilon Indi Ba/Bb): Capella renamed Capella Aa, Epsilon Indi B renamed Epsilon Indi Ba; new ids 9000039 Capella Ab, 9000040 Epsilon Indi Bb (share their system's SIMBAD row; SIMBAD has no component entries).
   - Chen et al. 2022 gives no T0 and no omega convention: omega 148.27 (= printed + 180, Bb about Ba) and T0 2010.160 fitted to its Table 3 (testdata/neighbours/chen2022_table3.txt), checked in tools/neighbours/parse.test.ts.
   - Brown dwarf radii are derived (paper log L + SM08 Teff), labelled so in the panel.
