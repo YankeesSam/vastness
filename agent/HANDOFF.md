@@ -30,5 +30,6 @@ notes:
   - Shapes that also have a map are unindexed with lon/lat UVs (src/scene/bodies/shapes.ts withLonLatUv); only Vesta has both.
   - Vesta's catalogue radius 261.4 km is its shape's volume-equivalent sphere (Konopliv 2014 volume 74.97e6 km^3 checked within 2 percent).
   - Vesta HAMO mosaic 357 MB in .cache/maps/vesta.tif.
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-100-g2cb8eb0-nightly ok.
 open_defects_blocking: []
 optimizations_applied: []
