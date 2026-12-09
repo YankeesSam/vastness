@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-170
-active_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1, Yutu-2; sources mostly closed or figure-only (see PLAN)"
+active_task_id: T-135
+active_task: "T-135 Galileo at Jupiter magnetometer (VN-EXT-013): PDS PPI magspheric survey as more on galileo; chunked, cached; Jupiter events and e2e to 1996-06-27"
 next_skill: vastness-execute
-session: 61
-updated: 2026-12-08T23:55:00-05:00
+session: 62
+updated: 2026-12-09T09:30:00-05:00
 branch: main
 last_commit: 3a12494
 push: ok

@@ -6,12 +6,13 @@ import { parseUtc } from "./time/scales";
 // day the rover landed on that sol, within half a sol of the drive's end) or, for an Apollo LRV, hours after landing
 // (T-171: the crew's arrival and departure at each stop, two points at one place; T-174: Apollo 15 and 16 from the
 // navigation system's readouts) or, for a Lunokhod, Earth days after landing (T-177: places dated to the calendar
-// day). Between waypoints the rover is interpolated;
+// day; T-170: Lunokhod 1 and Yutu-2 along the path LROC traced, timed between night places or dated sightings).
+// Between waypoints the rover is interpolated;
 // before the first it stands at the first, after the last at the last. Pure; no allocation per call.
 
 /** Landing sites with a published traverse (tools/traverse/parse.ts ROVERS). */
 export const TRAVERSE_SITES: readonly number[] = [
-  8000023, 8000025, 8000026, 8000027, 8000041, 8000042, 8000044, 8000046, 8000047,
+  8000021, 8000023, 8000025, 8000026, 8000027, 8000030, 8000041, 8000042, 8000044, 8000046, 8000047,
 ];
 
 /** What a waypoint's time counts: sols (Mars solar days), hours or Earth days after landing. */

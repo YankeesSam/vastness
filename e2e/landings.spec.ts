@@ -176,7 +176,10 @@ test.describe("landing sites", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     // deployed, EVA 1 (six points), then the LM, the SEP site and station 2: eleven points behind it; Apollo 15's and
     // 16's traverses (T-174, T-175) are long over, every point behind them
-    await expect(canvas).toHaveAttribute("data-traverse", "Apollo 15:54,Apollo 16:101,Apollo 17:11");
+    await expect(canvas).toHaveAttribute(
+      "data-traverse",
+      "Luna 17 and Lunokhod 1:842,Apollo 15:54,Apollo 16:101,Apollo 17:11",
+    );
     await choose(page, "apollo 17", "Apollo 17");
     // 2.530 km on EVA 1 and 8.224 km to station 2 (Haase et al. 2019)
     await expect(page.locator("[data-driven]")).toContainText(/^10\.75 km by 30\.1 h after landing\./);
@@ -192,7 +195,7 @@ test.describe("landing sites", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     // traverse I (21 readouts with a place) and traverse II up to the arrival at Crown: 46 points behind it
-    await expect(canvas).toHaveAttribute("data-traverse", "Apollo 15:54,Apollo 16:46");
+    await expect(canvas).toHaveAttribute("data-traverse", "Luna 17 and Lunokhod 1:842,Apollo 15:54,Apollo 16:46");
     await choose(page, "apollo 16", "Apollo 16");
     // 4.2 km on traverse I (odometer, TN D-7469 Table 8), then the way to Crown on the readouts
     await expect(page.locator("[data-driven]")).toContainText(/^9\.23 km by 40\.1 h after landing\./);
@@ -210,11 +213,37 @@ test.describe("landing sites", () => {
     // the Apollo LRVs are long done; Lunokhod 2 has reached the third night's place (23 of its 35 dated places)
     await expect(canvas).toHaveAttribute(
       "data-traverse",
-      "Apollo 15:54,Apollo 16:101,Apollo 17:32,Luna 21 and Lunokhod 2:23",
+      "Luna 17 and Lunokhod 1:842,Apollo 15:54,Apollo 16:101,Apollo 17:32,Luna 21 and Lunokhod 2:23",
     );
     await choose(page, "lunokhod 2", "Luna 21 and Lunokhod 2");
     // Table 4: 1299 + 10,034 + 17,622 = 28,955 m in the first three lunar days (shown to two decimals)
     await expect(page.locator("[data-driven]")).toContainText(/^28\.9[56] km by day 75 after landing\./);
     await expect(page.locator("[data-driven]")).toContainText(/dated to the calendar day/);
+  });
+  test("VN-EXT-031: on the Moon, Lunokhod 1 spends its third lunar night just north of the Luna 17 lander", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // third lunar day 7-21 Jan 1971, back at the lander on 18 Jan (astronaut.ru); LROC's stop 3 on the traced path
+    await page.goto("./?t=1971-01-25T00:00:00Z&cam=301,8000,0,20");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-traverse", "Luna 17 and Lunokhod 1:298");
+    await choose(page, "lunokhod 1", "Luna 17 and Lunokhod 1");
+    // stop 3 lies 3361 m along the path LROC traced (the odometer had 3655 m)
+    await expect(page.locator("[data-driven]")).toContainText(/^3\.36 km by day 68 after landing\./);
+    await expect(page.locator("[data-driven]")).toContainText(/each lunar day's drive is spread evenly/);
+  });
+
+  test("VN-EXT-031: on the Moon's far side, Yutu-2 stands where LRO found it on 24 December 2019", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./?t=2019-12-24T12:00:00Z&cam=301,8000,0,-60");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    // every earlier Moon rover is done; Yutu-2 has reached the sighting on NAC image M1331814485
+    await expect(canvas).toHaveAttribute("data-traverse", /,Chang'e 4 and Yutu-2:174$/);
+    await choose(page, "yutu-2", "Chang'e 4 and Yutu-2");
+    await expect(page.locator("[data-driven]")).toContainText(/^328 m by day 355 after landing\./);
+    await expect(page.locator("[data-driven]")).toContainText(/where LRO images found the rover/);
   });
 });

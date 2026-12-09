@@ -1,0 +1,17 @@
+{
+  "site": 8000030,
+  "name": "Chang'e 4 and Yutu-2",
+  "credit": "NASA/GSFC/Arizona State University (LROC featured site: Yutu-2 traverse and positions on LRO NAC images); CNSA",
+  "retrieved": "2026-12-09",
+  "landingUtc": "2019-01-03T02:26:00Z",
+  "landingSource": "The Planetary Society, Chang'e-4 deploys rover on far side of the Moon (https://www.planetary.org/articles/change4-deploys-yutu-2): touchdown 10:26 Beijing time, 02:26 UTC, 3 January 2019",
+  "egressUtc": "2019-01-03T14:22:00Z",
+  "egressSource": "Spaceflight Now, Chinese rover begins exploring far side of the moon (https://spaceflightnow.com/2019/01/05/chinese-rover-begins-exploring-far-side-of-the-moon/): Yutu-2 rolled off the lander at 14:22 GMT, 3 January 2019 (CASC)",
+  "pathUrl": "https://www.lroc.asu.edu/geojson/luna_change_4_traverse.geojson",
+  "pointsUrl": "https://www.lroc.asu.edu/geojson/luna_change_4_rover_points.geojson",
+  "pathSource": "LROC featured site Chang'e 4: Zoomable Traverse (https://www.lroc.asu.edu/featured_sites/chang-e-4-landing-site/zoomable-traverse): the rover path traced on LRO NAC images, and 52 rover positions each with the NAC image and its date, 1 Feb 2019 to 14 Jan 2026",
+  "precision": "positions are where LRO images found the rover, dated to the image's day; between sightings, weeks to months apart, it is drawn along the path traced on the images at an even pace.",
+  "skipPieces": [1, 2],
+  "maxGapM": 20,
+  "snapM": 8
+}

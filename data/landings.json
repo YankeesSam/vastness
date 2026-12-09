@@ -383,16 +383,15 @@
       "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
       "id": 8000021,
       "kind": "rover",
-      "lat": 38.28,
-      "lon": -35.0,
+      "lat": 38.23764,
+      "lon": -35.00179,
       "name": "Luna 17 and Lunokhod 1",
-      "note": "Delivered Lunokhod 1, the first rover on another world, to Mare Imbrium.",
+      "note": "Delivered Lunokhod 1, the first rover on another world, to Mare Imbrium. The position is the lander, located in LRO images.",
       "source": {
-        "title": "NASA NSSDCA: Soviet Lunar Missions",
-        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+        "title": "LROC featured site Lunokhod 1 (Luna 17 lander on LRO NAC images, layer luna_lunokhod_lms)",
+        "url": "https://www.lroc.asu.edu/featured_sites/view_site/57"
       },
-      "status": "ended",
-      "uncertainty": "Pre-LRO coordinates to two decimals; LRO images have since placed several of these to within metres."
+      "status": "ended"
     },
     {
       "agency": "NASA",
@@ -549,16 +548,16 @@
       "frame": "Moon mean Earth/polar axis, planetocentric, east longitude",
       "id": 8000030,
       "kind": "rover",
-      "lat": -45.4446,
-      "lon": 177.5991,
+      "lat": -45.4561,
+      "lon": 177.5885,
       "name": "Chang'e 4 and Yutu-2",
-      "note": "The first landing on the far side, in Von Karman crater; relayed through the Queqiao satellite.",
+      "note": "The first landing on the far side, in Von Karman crater; relayed through the Queqiao satellite. The position is the lander in LRO images (Liu et al. 2019 give 45.4446 S, 177.5991 E on Chang'e-2 maps, about 1.3 km away).",
       "source": {
-        "title": "Liu, J. et al. 2019, Descent trajectory reconstruction and landing site positioning of Chang'E-4 on the lunar farside, Nature Communications 10",
-        "url": "https://doi.org/10.1038/s41467-019-12278-3"
+        "title": "LROC featured site Chang'e 4 (lander on LRO NAC images, layer luna_change_4_lms; Liu et al. 2020, Sci China Inf Sci 63, 140901: 177.588 E, 45.457 S on the LROC NAC mosaic)",
+        "url": "https://www.lroc.asu.edu/featured_sites/chang-e-4-landing-site/zoomable-traverse"
       },
       "status": "unclear",
-      "status_note": "Lander and rover were reported working in 2024; no later public report was found."
+      "status_note": "Lander and rover were reported working in 2024; LRO images show Yutu-2 at a new place on 14 January 2026 (LROC)."
     },
     {
       "agency": "CNSA",

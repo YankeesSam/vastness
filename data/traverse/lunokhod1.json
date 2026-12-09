@@ -1,0 +1,86 @@
+{
+  "site": 8000021,
+  "name": "Luna 17 and Lunokhod 1",
+  "credit": "NASA/GSFC/Arizona State University (LROC featured site: traverse and stops traced on LRO NAC images); astronaut.ru (lunar days)",
+  "retrieved": "2026-12-09",
+  "landingUtc": "1970-11-17T03:46:50Z",
+  "landingSource": "astronaut.ru, Lunnye zondy SSSR (https://web.archive.org/web/20140117044254/http://astronaut.ru/luna/ussr_a3.htm): landing 17 Nov 1970 at 06:46:50 Moscow time, egress 09:28",
+  "egressUtc": "1970-11-17T06:28:00Z",
+  "egressSource": "astronaut.ru (as landingSource): Lunokhod 1 rolled off the lander at 09:28 Moscow time (UTC+3)",
+  "pathUrl": "https://www.lroc.asu.edu/geojson/luna_lunokhod1_traverse.geojson",
+  "pointsUrl": "https://www.lroc.asu.edu/geojson/luna_lunokhod1_traverse_stops.geojson",
+  "pathSource": "LROC featured site Lunokhod 1: Zoomable Traverse (https://www.lroc.asu.edu/featured_sites/view_site/57): the rover path and its 9 numbered stops traced on LRO NAC images",
+  "daysSource": "astronaut.ru (as landingSource), table of the path driven per lunar day: dates and odometer lengths, 10,540 m in all. LROC's stops are taken as the nights after lunar days 1-9: along the traced path they lie at 196, 1453, 3361, 4750, 6656, 7302, 7510, 9195 and 9315 m, 0.84-1.0 times the odometer's 197, 1719, 3655, 5228, 7232, 8261, 8458, 10,018 and 10,237 m (wheel slip)",
+  "precision": "each lunar day's drive is spread evenly over its dates along the path traced on LRO images, from one night's place (LROC's stops) to the next, so the position within a lunar day is only indicative.",
+  "skipPieces": [],
+  "maxGapM": 1,
+  "snapM": 8,
+  "days": [
+    {
+      "day": 1,
+      "start": "1970-11-17",
+      "end": "1970-11-24",
+      "m": 197,
+      "stop": 1,
+      "what": "south-east, away from the lander"
+    },
+    { "day": 2, "start": "1970-12-08", "end": "1970-12-23", "m": 1522, "stop": 2, "what": "south-east" },
+    {
+      "day": 3,
+      "start": "1971-01-07",
+      "end": "1971-01-21",
+      "m": 1936,
+      "stop": 3,
+      "what": "south-east, then north-west back to the Luna 17 lander on 18 January"
+    },
+    { "day": 4, "start": "1971-02-07", "end": "1971-02-20", "m": 1573, "stop": 4, "what": "north, to a 540 m crater" },
+    {
+      "day": 5,
+      "start": "1971-03-07",
+      "end": "1971-03-20",
+      "m": 2004,
+      "stop": 5,
+      "what": "the 540 m and 240 m craters"
+    },
+    {
+      "day": 6,
+      "start": "1971-04-06",
+      "end": "1971-04-20",
+      "m": 1029,
+      "stop": 6,
+      "what": "the 540 m and 240 m craters"
+    },
+    {
+      "day": 7,
+      "start": "1971-05-06",
+      "end": "1971-05-20",
+      "m": 197,
+      "stop": 7,
+      "what": "the 240 m crater, then north-west to a small crater"
+    },
+    {
+      "day": 8,
+      "start": "1971-06-04",
+      "end": "1971-06-11",
+      "m": 1560,
+      "stop": 8,
+      "what": "rough ground between craters"
+    },
+    {
+      "day": 9,
+      "start": "1971-07-03",
+      "end": "1971-07-17",
+      "m": 219,
+      "stop": 9,
+      "what": "north-west, then north-east"
+    },
+    { "day": 10, "start": "1971-08-02", "end": "1971-08-16", "m": 215, "what": "north, to a 200 m crater" },
+    {
+      "day": 11,
+      "start": "1971-08-31",
+      "end": "1971-09-14",
+      "m": 88,
+      "what": "the 200 m crater; last session 14 September, 16:05 Moscow time"
+    }
+  ]
+}

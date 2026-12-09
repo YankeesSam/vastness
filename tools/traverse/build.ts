@@ -1,5 +1,6 @@
 // T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints, PDS MER traverse zip or source-data spreadsheet, builds
-// the Apollo LRVs and Lunokhod 2 from data/traverse/ (T-173, T-174, T-178) (tools/traverse/parse.ts) and writes
+// the Apollo LRVs and Lunokhod 2 from data/traverse/ (T-173, T-174, T-178), Lunokhod 1 and Yutu-2 from LROC's GeoJSON
+// and data/traverse/ (T-170) (tools/traverse/parse.ts) and writes
 // public/traverse/<site>.json. Run by hand: `npm run traverse [-- --offline]`. Through the polite client, cached in
 // .cache/traverse by URL, so a rebuild on the same cache is byte-identical; the answers are recorded, trimmed, in
 // testdata/traverse/ for the tests.
@@ -9,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { stableStringify } from "../ephem/main.ts";
 import { PoliteClient } from "../net/polite.ts";
 import { apolloTraverse, navTraverse, type ApolloTable, type NavTable } from "./apollo.ts";
+import { lunarDayTraverse, parseLrocLines, parseLrocPoints, sightingTraverse, type LunarDayTable } from "./lroc.ts";
 import { datedTraverse, type DatedTable } from "./lunokhod.ts";
 import { parseMerZip, parseWaypoints, parseZhurongXlsx, ROVERS, toTraverse } from "./parse.ts";
 
@@ -59,6 +61,19 @@ async function main(): Promise<void> {
     writeFileSync(`${dir}/${track.site}.json`, text);
     const last = track.points.at(-1)!;
     console.log(`${track.name}: ${track.points.length} points, to day ${last[0]}, ${(last[3]! / 1000).toFixed(2)} km`);
+  }
+  // T-170: Lunokhod 1 and Yutu-2 from the LROC featured-site GeoJSON (path, stops or dated sightings) and a hand table
+  for (const f of ["lunokhod1", "yutu2"]) {
+    const t = JSON.parse(readFileSync(path(`data/traverse/${f}.json`), "utf8")) as LunarDayTable;
+    const lines = parseLrocLines(JSON.parse((await client.get(t.pathUrl)).body));
+    const pts = parseLrocPoints(JSON.parse((await client.get(t.pointsUrl)).body));
+    const track = "days" in t ? lunarDayTraverse(t, lines, pts) : sightingTraverse(t, lines, pts);
+    const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;
+    writeFileSync(`${dir}/${track.site}.json`, text);
+    const last = track.points.at(-1)!;
+    console.log(
+      `${track.name}: ${track.points.length} points, to day ${last[0]}, ${(last[3]! / 1000).toFixed(2)} km, ${text.length} B`,
+    );
   }
   console.log(`traverse: ${client.requests} requests, ${client.cacheHits} cached`);
 }

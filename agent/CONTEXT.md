@@ -1,8 +1,8 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/traverse/build.ts
-- tools/traverse/lunokhod.ts
-- data/traverse/lunokhod2.json (head only)
-- src/core/traverse.ts
-- tools/traverse/parse.test.ts
+- tools/hapi/build.ts
+- tools/hapi/parse.ts
+- tools/hapi/parse.test.ts
+- data/insitu.json (galileo entry only)
+- e2e/insitu.spec.ts
 - .claude/skills/vastness-ephemeris/SKILL.md

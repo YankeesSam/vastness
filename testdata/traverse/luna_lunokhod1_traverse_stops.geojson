@@ -1,0 +1,16 @@
+{
+"type": "FeatureCollection",
+"name": "Lunokhod 1 Rover Points",
+"crs": { "type": "name", "properties": { "name": "IAU2000:30100" } },
+"features": [
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 1 }, "geometry": { "type": "Point", "coordinates": [ -34.997508350497647, 38.233728930516847 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 2 }, "geometry": { "type": "Point", "coordinates": [ -34.981496963308544, 38.198595165019071 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 3 }, "geometry": { "type": "Point", "coordinates": [ -35.00138427666576, 38.239343596907162 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 4 }, "geometry": { "type": "Point", "coordinates": [ -35.007131224797234, 38.271687790822661 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 5 }, "geometry": { "type": "Point", "coordinates": [ -35.013884663873796, 38.265525591033402 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 6 }, "geometry": { "type": "Point", "coordinates": [ -35.010396811015127, 38.277403863272909 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 7 }, "geometry": { "type": "Point", "coordinates": [ -35.014486813185016, 38.281536926840595 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 8 }, "geometry": { "type": "Point", "coordinates": [ -35.010987837218622, 38.318406789385968 ] } },
+{ "type": "Feature", "properties": { "Rover": "Lunokhod 1", "id": 9 }, "geometry": { "type": "Point", "coordinates": [ -35.008193927725273, 38.31638528946327 ] } }
+]
+}
