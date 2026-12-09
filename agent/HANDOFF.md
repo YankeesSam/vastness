@@ -24,6 +24,7 @@ tests: "pass (vitest 1025/1025; typecheck, prettier clean; e2e 170/170 chromium 
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-106-g32ca495-nightly ok.
   - T-170 source: LROC featured-site maps serve GeoJSON at https://www.lroc.asu.edu/geojson/<layer>.geojson (layer names in the page's data-overlayData). Lunokhod 1 (path + 9 undated stops), Lunokhod 2 (dated stops = Karachevtseva Table 6), Chang'e 4 (path in 22 pieces + 52 rover sightings dated by NAC image). Chang'e 3 has no traverse layer.
   - Lunokhod 1 stops 1-9 taken as the nights after lunar days 1-9 (inferred: path distance 0.84-1.0 of astronaut.ru's odometer running total; stops 8-9 could also be days 9-10, noted in DATA_SOURCES).
   - Landing markers moved to LROC's landers: Luna 17 (38.23764 N, 35.00179 W; was NSSDCA 38.28, -35.0) and Chang'e 4 (45.4561 S, 177.5885 E; Liu 2019's 177.5991 E on Chang'e-2 maps is 1.3 km away). Yutu-2 status note: seen moved 14 Jan 2026.
