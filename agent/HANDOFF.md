@@ -23,6 +23,7 @@ tests: "pass (vitest 1033/1033; typecheck, prettier clean; e2e shapes + landings
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-115-gb9680d0-nightly ok.
   - T-166: Horizons' Tempel 1 W0 = 180.984 is di_tempel1_v02.tpc (W 252.63 + 212.06409 d, meant at J2000) evaluated from pck00011's BODY1000093_CONSTANTS_JED_EPOCH 2455607.694660, a kernel-pool mix. The user chose pck00011's IAU 2015 model, which is the frame of the Thomas 2013 shape (pole 255, +64.5). Tempel 1's sub-observer point now differs from Horizons' on purpose (rotation.test.ts HORIZONS_KERNEL_MIX). The mix could be reported to SSD.
   - pds-smallbodies.astro.umd.edu takes ~10 s for the TLS handshake, at Node fetch's 10 s connect limit; the shapes build needed 4 runs to cache tempel1_2012_cart.wrl. Now cached in .cache/shapes.
   - T-047 still needs-user (Actions may create pull requests); skipped.
