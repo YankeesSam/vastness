@@ -76,7 +76,7 @@ export function parseVertexFacet(text: string): Shape {
 
 /**
  * T-165: a PDS3 plate model written as VRML (the Rosetta 67P SPC models): a "# nv nf" comment line, nv lines "x y z"
- * (km), then after "coordIndex [" nf lines "a b c -1" (0-based). Triangles facing inward are turned outward.
+ * (km; T-166: Tempel 1's end in a "# flag" comment, dropped), then after "coordIndex [" nf lines "a b c -1" (0-based). Triangles facing inward are turned outward.
  */
 export function parsePlateVrml(text: string): Shape {
   const lines = text.split(/\r?\n/);
@@ -85,7 +85,7 @@ export function parsePlateVrml(text: string): Shape {
   const [nv, nf] = lines[at]!.slice(1).trim().split(/\s+/).map(Number) as [number, number];
   const position = new Float64Array(3 * nv);
   for (let i = 0; i < nv; i++) {
-    const f = (lines[at + 1 + i] ?? "").trim().split(/\s+/).map(Number);
+    const f = (lines[at + 1 + i] ?? "").replace(/#.*/, "").trim().split(/\s+/).map(Number);
     if (f.length !== 3 || f.some((x) => !Number.isFinite(x))) throw new Error(`plate VRML: bad vertex row ${i + 1}`);
     position.set(f, 3 * i);
   }

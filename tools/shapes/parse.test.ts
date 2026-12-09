@@ -131,6 +131,16 @@ describe("shape models (T-165)", () => {
     expect(() => parsePlateVrml(OCTA_VRML.replace("0 5 3 -1", "0 5 6 -1"))).toThrow(/facet row 8/);
   });
 
+  it("VN-EXT-024: a plate VRML vertex row may end in a comment (Tempel 1's derivation flag, T-166)", () => {
+    // tempel1_2012_cart.wrl: "   0.0000   0.0000  -2.1632    #  1", the flag 1..3 (control points, limb, loose)
+    const flagged = OCTA_VRML.replace(/^( +-?0\.\dE\+0\d -?0\.\dE\+0\d -?0\.\dE\+0\d)\r$/gm, "$1    #  2\r");
+    expect(flagged).not.toBe(OCTA_VRML);
+    const s = parsePlateVrml(flagged);
+    expect(s.position.length / 3).toBe(6);
+    expect(volume(s)).toBeCloseTo(32 / 3, 9);
+    expect(() => parsePlateVrml(flagged.replace("0.2E+01 0.0E+00 0.0E+00", "0.2E+01 0.0E+00"))).toThrow(/vertex row 1/);
+  });
+
   it("VN-DOC-002, VN-EXT-024: 67P ships at true size in the Cheops frame: volume, axes, budget", () => {
     if (!existsSync(new URL("data/shapes.json", root))) return;
     const m = JSON.parse(readFileSync(new URL("data/shapes.json", root), "utf8")) as ShapesManifest;
@@ -149,6 +159,34 @@ describe("shape models (T-165)", () => {
     expect(span[1]!).toBeGreaterThan(span[2]!);
     expect(span[0]!).toBeGreaterThan(4.5);
     expect(span[0]!).toBeLessThan(5.5);
+    const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
+    expect(sources).toContain(e.credit);
+  });
+
+  it("VN-DOC-002, VN-EXT-024: 9P/Tempel 1 ships at true size in the frame of its IAU 2015 model (T-166)", () => {
+    if (!existsSync(new URL("data/shapes.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/shapes.json", root), "utf8")) as ShapesManifest;
+    const e = m.bodies["1000093"]!;
+    expect(e).toBeDefined();
+    expect(e.sourceTriangles).toBe(32040); // tempel1_2012_cart.lbl PLATE_TABLE ROWS
+    const bytes = new Uint8Array(readFileSync(new URL(`public/shapes/${e.file}`, root)));
+    expect(verifyShape(e, bytes)).toEqual([]);
+    const s = decoded(bytes);
+    // Thomas et al. 2013 (Icarus 222): mean radius 2.83 +- 0.1 km
+    expect(Math.abs(meanRadius(volume(s)) - 2.83)).toBeLessThan(0.1);
+    // the source's extents (tempel1_2012_cart.wrl), km: x -3.6246..3.1985 the long axis, y -2.6972..2.9492, and z, the
+    // spin pole (255, +64.5), -2.3676..2.6732 the shortest; z stays up through the glTF's y-up
+    const range = (k: number) => {
+      const v = s.position.filter((_, i) => i % 3 === k);
+      return [Math.min(...v), Math.max(...v)];
+    };
+    const source = [
+      [-3.6246, 3.1985],
+      [-2.6972, 2.9492],
+      [-2.3676, 2.6732],
+    ];
+    for (const k of [0, 1, 2])
+      for (const j of [0, 1]) expect(Math.abs(range(k)[j]! - source[k]![j]!)).toBeLessThan(0.05);
     const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
     expect(sources).toContain(e.credit);
   });

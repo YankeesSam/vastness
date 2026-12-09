@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-166
-active_task: "T-166 9P/Tempel 1 rotation and shape: find the source of Horizons' W0 = 180.984 (Chesley et al. 2013 or SSD) before taking it; then SMALL_IDS in tools/rotation/pck.ts and the shape in tools/shapes"
+active_task_id: T-193
+active_task: "T-193 the last rover traverses: Yutu (Chang'e 3) and Sojourner, where a path is published (VN-EXT-031)"
 next_skill: vastness-execute
-session: 64
-updated: 2026-12-09T13:10:00-05:00
+session: 65
+updated: 2026-12-09T13:00:00-05:00
 branch: main
 last_commit: e6916e0
 push: ok

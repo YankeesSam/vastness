@@ -154,16 +154,27 @@ const TOLERANCE: Record<number, number> = { 399: 0.1 };
 const DEFAULT_TOLERANCE = 0.01;
 /** T-192: Horizons has no rotation model for Ryugu (its sub-observer columns read n.a.); checked against its kernel. */
 const NO_HORIZONS_MODEL = [20162173];
+/**
+ * T-166: Horizons turns 9P/Tempel 1 by a mix of two kernels. It takes the Deep Impact kernel di_tempel1_v02.tpc's
+ * pole (293.80, 72.62) and prime meridian (252.63 + 212.06409 d, given at J2000), but times them from pck00011's
+ * BODY1000093_CONSTANTS_JED_EPOCH (2455607.694660, the Stardust NExT flyby), which the Deep Impact kernel does not set:
+ * 252.63 - 212.06409 x 4062.694660 = 180.984 at J2000. That fits every row of testdata/horizons/rotation-1000093*.json
+ * within 0.01 degree. No published model is in that frame. Ours is the IAU 2015 model, the frame of the Thomas et al.
+ * 2013 shape: pole 255, +64.5; meridian through the 350 m crater west of the impact site. It is checked against
+ * pck00011 instead.
+ */
+const HORIZONS_KERNEL_MIX = [1000093];
 describe("rotation models", () => {
-  it.each(ROTATING_BODIES.filter((id) => !NO_HORIZONS_MODEL.includes(id)).map((id) => [id]))(
-    "VN-SCN-009: body %i turns as Horizons has it (sub-observer point over 2000-2028 and over 7 hours)",
-    (id) => {
-      const w = worst(id);
-      const tol = TOLERANCE[id] ?? DEFAULT_TOLERANCE;
-      expect(w.lon).toBeLessThan(tol);
-      expect(w.lat).toBeLessThan(tol);
-    },
-  );
+  it.each(
+    ROTATING_BODIES.filter((id) => !NO_HORIZONS_MODEL.includes(id) && !HORIZONS_KERNEL_MIX.includes(id)).map((id) => [
+      id,
+    ]),
+  )("VN-SCN-009: body %i turns as Horizons has it (sub-observer point over 2000-2028 and over 7 hours)", (id) => {
+    const w = worst(id);
+    const tol = TOLERANCE[id] ?? DEFAULT_TOLERANCE;
+    expect(w.lon).toBeLessThan(tol);
+    expect(w.lat).toBeLessThan(tol);
+  });
 
   it("VN-SCN-009: Ryugu turns as the Hayabusa2 kernel ryugu_v10.tpc has it (T-192)", () => {
     // BODY2162173_POLE_RA 96.43112, _POLE_DEC -66.38741, _PM 274.16225 + 1131.98280286 d: a 7.6326 h day
@@ -177,6 +188,20 @@ describe("rotation models", () => {
     expect(angleDiff(b[2]!, a[2]!)).toBeLessThan(0.01);
     rotationAngles(20162173, 86400, b);
     expect(angleDiff(b[2]!, 274.16225 + 1131.98280286)).toBeLessThan(1e-9);
+  });
+
+  it("VN-SCN-009, VN-EXT-024: 9P/Tempel 1 turns as pck00011's IAU 2015 model, the 2013 shape's frame (T-166)", () => {
+    // BODY1000093_POLE_RA 255, _POLE_DEC 64.5, _PM 69.2 + 212.807 d at JED 2455607.694660 (Stardust NExT)
+    const t = (2455607.69466 - 2451545.0) * 86400;
+    const a = new Float64Array(3);
+    expect(rotationAngles(1000093, t, a)).toBe(true);
+    expect(a[0]).toBeCloseTo(255, 9);
+    expect(a[1]).toBeCloseTo(64.5, 9);
+    expect(angleDiff(a[2]!, 69.2)).toBeLessThan(1e-6);
+    rotationAngles(1000093, t + 86400, a);
+    expect(angleDiff(a[2]!, 69.2 + 212.807)).toBeLessThan(1e-6);
+    // Horizons' meridian, the Deep Impact kernel timed from the Stardust NExT epoch, as the fixture fits it
+    expect(angleDiff((252.63 - 212.06409 * 4062.69466) % 360, 180.984)).toBeLessThan(1e-3);
   });
 
   it("VN-SCN-009: the body frame is a rotation: orthonormal and right-handed, z along the pole", () => {

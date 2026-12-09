@@ -159,6 +159,19 @@
       "url": "https://pds-smallbodies.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/data/triplate/spc_lam_psi/shap5/cg_spc_shap5_024k_cart.wrl",
       "volumeKm3": 18.7
     },
+    "1000093": {
+      "bytes": 113284,
+      "credit": "9P/Tempel 1 shape: T. L. Farnham and P. C. Thomas, Plate Shape Model of Comet 9P/Tempel 1 V2.0 (DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0, from Deep Impact and Stardust NExT images; Thomas et al. 2013), NASA Planetary Data System (Small Bodies Node)",
+      "file": "tempel1.glb",
+      "meanRadiusKm": 2.832,
+      "name": "tempel1",
+      "sha256": "b4d96177680916e0683042a5ca0c7c864b070654d2e29cc468a3dfc6a38ff7cc",
+      "sourceTriangles": 32040,
+      "sourceVertices": 16022,
+      "triangles": 8000,
+      "url": "https://pds-smallbodies.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/data/tempel1_2012_cart.wrl",
+      "volumeKm3": 95.1
+    },
     "20000004": {
       "bytes": 113280,
       "credit": "Vesta shape: R. S. Park and the Dawn gravity science team, Dawn Vesta SPC shape model (DAWN_GRAV_SPC_0128ICQ_V1, from Dawn Framing Camera images), NASA/JPL-Caltech, NAIF SPICE DSK",

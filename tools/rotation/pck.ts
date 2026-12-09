@@ -24,8 +24,9 @@ export const MOON_IDS = [
  * kernel's NAIF ID (Ceres is 2000001 there, 20000001 in Horizons' small-body numbering) and the kernel. Ceres takes
  * the Dawn mission's final model (NAIF's dawn_ceres_v06.tpc: "Dawn Final", Raymond and Roatsch 2018, archived in
  * DAWN-A-FC2-5-CERESSHAPESPC-V1.0), which is the one Horizons uses; pck00011's pre-Dawn IAU 2015 model is 0.3 degree
- * off it. Not 9P/Tempel 1: Horizons turns it at 212.064 degrees a day as the IAU 2009 model, but with neither that
- * model's pole and meridian nor pck00011's 2015 ones (T-166).
+ * off it. T-166: 9P/Tempel 1 takes pck00011's IAU 2015 model (Stardust NExT epoch), the frame of the Thomas et al. 2013
+ * shape. Horizons does not: it times the Deep Impact kernel di_tempel1_v02.tpc (pole 293.80, 72.62; W 252.63 + 212.06409
+ * d at J2000) from pck00011's BODY1000093_CONSTANTS_JED_EPOCH, a mix of two kernels that no shape model is in.
  */
 export const DAWN_CERES_URL = "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/pck/dawn_ceres_v06.tpc";
 /**
@@ -41,6 +42,8 @@ export const SMALL_IDS: Readonly<Record<number, { naif: number; kernel: string }
   1000012: { naif: 1000012, kernel: PCK_URL },
   // T-168: Vesta
   20000004: { naif: 2000004, kernel: DAWN_VESTA_URL },
+  // T-166: 9P/Tempel 1
+  1000093: { naif: 1000093, kernel: PCK_URL },
 };
 
 const J2000_JD = 2451545.0;
@@ -118,8 +121,8 @@ export function moonModel(vars: Map<string, number[]>, id: number): Model {
     dec: quantity(get("POLE_DEC"), "NUT_PREC_DEC"),
     w: quantity(get("PM"), "NUT_PREC_PM"),
   };
-  // T-163: a body's constants may hold at their own epoch (9P/Tempel 1: the Stardust NExT flyby), not J2000; moved
-  // to J2000 here, which a fixed pole and a uniform spin allow
+  // T-163: a body's constants may hold at their own epoch (9P/Tempel 1: the Stardust NExT flyby, T-166), not J2000;
+  // moved to J2000 here, which a fixed pole and a uniform spin allow
   const epoch = vars.get(`BODY${id}_CONSTANTS_JED_EPOCH`)?.[0];
   if (epoch !== undefined && epoch !== J2000_JD) {
     const fixed = (q: Quantity): boolean => !q.terms && q.c.slice(1).every((x) => x === 0);

@@ -34,6 +34,19 @@ test("VN-EXT-024: close to comet 67P its measured nucleus replaces the sphere", 
   expect(errors).toEqual([]);
 });
 
+// T-166 (VN-EXT-024): comet 9P/Tempel 1 with the Thomas et al. 2013 shape, turned by pck00011's IAU 2015 model.
+test("VN-EXT-024: close to comet 9P/Tempel 1 its measured nucleus replaces the sphere", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("./?t=2026-06-21T12:00:00Z&cam=1000093,30,30,20&still=1&layers=bodies,comets");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-shapes", /(^|,)1000093(,|$)/, { timeout: 15_000 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: test.info().outputPath("tempel1-shape.png") });
+  expect(errors).toEqual([]);
+});
+
 // T-136, T-168 (VN-EXT-024): Deimos and the small moons (Thomas, Stooke, Gaskell) with their measured shapes.
 for (const [name, id, km] of [
   ["Deimos", 402, 40],

@@ -33,6 +33,8 @@ const SBN = "https://sbnarchive.psi.edu/pds4/non_mission";
 
 const ROSETTA_SHAPE = "https://pds-smallbodies.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/data/triplate";
 
+const TEMPEL1_SHAPE = "https://pds-smallbodies.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/data";
+
 const STOOKE = "https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.shape-models/data";
 const CASSINI = "https://sbnarchive.psi.edu/pds4/cassini/saturn_satellite_shape_models_V1_0/data";
 
@@ -102,6 +104,18 @@ export const SOURCES: Record<number, ShapeSource> = {
       "67P shape: R. Gaskell, L. Jorda, C. Capanna, S. Hviid and P. Gutierrez, SPC SHAP5 cartesian plate model for comet 67P/C-G (RO-C-MULTI-5-67P-SHAPE-V2.0), ESA/Rosetta/OSIRIS, NASA Planetary Data System and ESA Planetary Science Archive",
     // Jorda et al. 2016 (Icarus 277): 18.8 +- 0.3 km^3
     volumeKm3: 18.8,
+    format: "plate-vrml",
+  },
+  // T-166: the Deep Impact and Stardust NExT model of Thomas et al. 2013 (Icarus 222), 32,040 plates, its +z the pole
+  // 255, +64.5 and its prime meridian through the 350 m crater west of the impact site: the frame of the IAU 2015
+  // model data/rotation.json takes from pck00011. Thomas et al. 2013: mean radius 2.83 +- 0.1 km.
+  1000093: {
+    name: "tempel1",
+    url: `${TEMPEL1_SHAPE}/tempel1_2012_cart.wrl`,
+    credit:
+      "9P/Tempel 1 shape: T. L. Farnham and P. C. Thomas, Plate Shape Model of Comet 9P/Tempel 1 V2.0 (DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0, from Deep Impact and Stardust NExT images; Thomas et al. 2013), NASA Planetary Data System (Small Bodies Node)",
+    volumeKm3: (4 / 3) * Math.PI * 2.83 ** 3,
+    volumeTolerance: 1.03 ** 3 - 1 + 0.02,
     format: "plate-vrml",
   },
   // T-136: Thomas's 5-degree Deimos grid ("latitude longitude radius"); its labels say "planetocentric" only, so the

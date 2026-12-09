@@ -1,9 +1,9 @@
-# CONTEXT (T-166)
+# Context (session 66, T-193)
+
 - agent/STATE.md
 - agent/PLAN.md
-- tools/rotation/pck.ts
-- data/rotation.json
-- src/core/rotation.test.ts
-- tools/shapes/parse.test.ts
+- tools/traverse/lroc.ts
+- tools/traverse/parse.test.ts
+- src/core/traverse.ts
+- docs/DATA_SOURCES.md (grep traverse only)
 - .claude/skills/vastness-ephemeris/SKILL.md
-- .claude/skills/vastness-scene/SKILL.md
