@@ -19,6 +19,7 @@ tests: "pass (vitest 1055/1055; e2e 176/176; typecheck, prettier clean)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-123-g85d30f2-nightly ok.
   - T-065 (Milky Way image) done as a batch T-196..T-200 at the user's request (session 68 chat: "a batch of 3-6 related tasks").
   - ESO's eso0932a is not exactly galactic: fitted to the BSC its centre is at l 3.233, b -1.657 with a 1.065 deg roll (a flat offset left 0.3 deg median residuals; the rotation leaves 0.09). Recorded in data/milkyway.json and DATA_SOURCES.
   - T CrB (HR 5958, recurrent nova, BSC V 2.0) is missing from the photo by nature; tools/sky/build.ts leaves it out of the check.
