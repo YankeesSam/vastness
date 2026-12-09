@@ -30,22 +30,25 @@ test.describe("measured on board", () => {
     expect(errors).toEqual([]);
   });
 
-  test("VN-EXT-013: Galileo at asteroid Ida (T-117): field strength from NASA PDS PPI, credited to PDS PPI", async ({
+  test("VN-EXT-013: Galileo at Ganymede (T-117, T-135): the Jupiter survey from NASA PDS PPI, credited to PDS PPI", async ({
     page,
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("./?t=1993-08-28T15:00:00Z&still=1");
+    await page.goto("./?t=1996-06-27T06:00:00Z&still=1");
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     const search = page.getByRole("combobox", { name: "Search objects" });
     await search.fill("galileo");
     await search.press("Enter");
     const region = page.getByRole("region", { name: "Measured on board" });
-    await expect(region).toContainText(/Magnetic field strength \(log scale\): [\d.]+ nT, 6-hour mean from 1993-08-28/);
+    await expect(region).toContainText(/Magnetic field strength \(log scale\): [\d.]+ nT, 6-hour mean from 1996-06-27/);
     await expect(region.getByRole("img")).toHaveCount(1);
     await expect(region).toContainText("NASA Planetary Data System, Planetary Plasma Interactions node");
-    await expect(region).toContainText("1993-08-28: Asteroid Ida flyby");
-    await expect(region).toContainText("dataset urn:nasa:pds:galileo-mag-prejup-calibrated:data-cruise-avg-rtn,");
+    await expect(region).toContainText("1996-06-27: First Ganymede flyby");
+    await expect(region).toContainText("doi:10.17189/fq45-wv97 (Jupiter)");
+    await expect(region).toContainText(
+      "datasets urn:nasa:pds:galileo-mag-prejup-calibrated:data-cruise-avg-rtn, urn:nasa:pds:galileo-mag-jup-calibrated:data-magspheric-survey",
+    );
     expect(errors).toEqual([]);
   });
 });

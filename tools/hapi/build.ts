@@ -1,6 +1,6 @@
 // T-109 (VN-EXT-013): fetches the in-situ datasets data/insitu.json chooses from HAPI servers (NASA CDAWeb; from
 // T-117 also NASA PDS PPI and CDPP AMDA) and
-// writes binned means to public/insitu/<file>.json:
+// writes binned means to public/insitu/<file>.json (T-135: responses are binned one at a time, read back from the cache):
 //   node --experimental-strip-types --no-warnings tools/hapi/build.ts [--offline] [--refresh] [--only <file>]
 // Per dataset one /info request and one /data request per four years (or per chunk_days), through the polite client, cached in
 // .cache/hapi (a rebuild from the cache is byte-identical). The app never asks CDAWeb itself (ADR-0005).
@@ -15,6 +15,7 @@ import {
   hapiDataUrl,
   hapiInfoUrl,
   orderedParams,
+  skipSpans,
   type DatasetResponses,
   type HapiInfo,
   type HapiServer,
@@ -40,7 +41,7 @@ async function main(): Promise<void> {
         name: config.servers[key]!.name,
         offline: process.argv.includes("--offline"),
         refresh: process.argv.includes("--refresh"),
-        budget: 200,
+        budget: 1000,
         timeoutMs: 180_000,
       });
       clients.set(key, c);
@@ -51,22 +52,33 @@ async function main(): Promise<void> {
 
   async function fetchDataset(
     serverKey: string,
-    d: { dataset: string; start: string; stop: string; chunk_days?: number },
+    d: { dataset: string; start: string; stop: string; chunk_days?: number; skip?: Array<[string, string]> },
     wanted: string[],
-  ): Promise<{ info: HapiInfo; csv: string[]; retrieved: string }> {
+  ): Promise<{ info: HapiInfo; csv: Iterable<string>; retrieved: string }> {
     const server = config.servers[serverKey];
     if (!server) throw new Error(`data/insitu.json: no server ${serverKey}`);
     const info = await client(serverKey).get(hapiInfoUrl(server.url, d.dataset, server.hapi));
     const parsed = JSON.parse(info.body) as HapiInfo;
     const params = orderedParams(parsed, wanted);
-    const csv: string[] = [];
+    // Fetch (or find cached) every chunk, keeping only its URL; buildInsitu reads them back one at a time (T-135).
+    const urls: string[] = [];
     let retrieved = info.retrieved;
-    for (const span of chunks(d.start, d.stop, YEARS_PER_REQUEST, d.chunk_days)) {
-      const r = await client(serverKey).get(hapiDataUrl(server.url, d.dataset, params, span, server.hapi));
-      csv.push(r.body);
+    for (const span of skipSpans(chunks(d.start, d.stop, YEARS_PER_REQUEST, d.chunk_days), d.skip ?? [])) {
+      const url = hapiDataUrl(server.url, d.dataset, params, span, server.hapi);
+      const r = await client(serverKey).get(url);
+      urls.push(url);
       if (r.retrieved > retrieved) retrieved = r.retrieved;
     }
-    return { info: parsed, csv, retrieved };
+    const c = client(serverKey);
+    return {
+      info: parsed,
+      csv: {
+        *[Symbol.iterator]() {
+          for (const u of urls) yield c.cachedBody(u);
+        },
+      },
+      retrieved,
+    };
   }
 
   for (const c of config.spacecraft) {
@@ -86,7 +98,8 @@ async function main(): Promise<void> {
       more.push({ info: r.info, csv: r.csv, params: m.params });
       if (r.retrieved > retrieved) retrieved = r.retrieved;
       const credit = config.servers[mk]!.credit;
-      if (!credits.includes(credit)) credits.push(credit);
+      // A credit already naming the server (Galileo: both DOIs in its own credit) is not repeated.
+      if (!credits.some((x) => x.includes(credit))) credits.push(credit);
     }
     const server = config.servers[key]!;
     const file = buildInsitu(

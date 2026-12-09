@@ -86,6 +86,11 @@ export class PoliteClient {
     return run;
   }
 
+  /** The cached body of `url`, read now (a response already fetched in this run, read again to keep memory low). */
+  cachedBody(url: string): string {
+    return readFileSync(join(this.o.cacheDir, `${cacheKey(url)}.body`), "utf8");
+  }
+
   private async load(url: string, secret: Record<string, string>, binary: boolean): Promise<PoliteResponse> {
     const key = cacheKey(url);
     const bodyPath = join(this.o.cacheDir, `${key}.body`);

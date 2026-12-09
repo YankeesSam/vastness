@@ -295,7 +295,7 @@
       "craft": -77,
       "file": "galileo",
       "server": "pds-ppi",
-      "credit": "NASA Planetary Data System, Planetary Plasma Interactions node (UCLA): Galileo MAG, Kivelson et al., doi:10.17189/9ea2-jp68",
+      "credit": "NASA Planetary Data System, Planetary Plasma Interactions node (UCLA): Galileo MAG, Kivelson et al., doi:10.17189/9ea2-jp68 (cruise), doi:10.17189/fq45-wv97 (Jupiter)",
       "dataset": "urn:nasa:pds:galileo-mag-prejup-calibrated:data-cruise-avg-rtn",
       "start": "1989-12-31",
       "stop": "1995-12-07",
@@ -332,10 +332,34 @@
         },
         {
           "date": "1995-12-07",
-          "text": "Arrives at Jupiter; its probe enters the atmosphere (the cruise data end here)"
+          "text": "Arrives at Jupiter; its probe enters the atmosphere"
+        },
+        {
+          "date": "1995-12-08",
+          "text": "Jupiter orbit insertion"
+        },
+        {
+          "date": "1996-06-27",
+          "text": "First Ganymede flyby (G1): finds Ganymede's own magnetic field"
+        },
+        {
+          "date": "2003-09-21",
+          "text": "Mission ends: plunges into Jupiter"
         }
       ],
-      "chunk_days": 2200
+      "chunk_days": 2200,
+      "more": [
+        {
+          "dataset": "urn:nasa:pds:galileo-mag-jup-calibrated:data-magspheric-survey",
+          "start": "1995-12-07",
+          "stop": "2003-09-22",
+          "chunk_days": 5,
+          "skip": [["1999-11-25T00:00:00Z", "1999-11-25T04:08:21Z"]],
+          "params": {
+            "BMAG": "B-FIELD MAGNITUDE"
+          }
+        }
+      ]
     }
   ]
 }

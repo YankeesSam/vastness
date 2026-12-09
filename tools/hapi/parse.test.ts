@@ -11,6 +11,7 @@ import {
   orderedParams,
   parseHapiCsv,
   round3,
+  skipSpans,
 } from "./parse";
 
 // T-109 (VN-EXT-013): CDAWeb HAPI CSV to the in-situ files: fill values dropped, binned means, 3 significant figures.
@@ -172,6 +173,19 @@ describe("HAPI servers and datasets (T-115..T-117)", () => {
     const i = (Date.UTC(1996, 5, 1) - Date.UTC(1991, 8, 10)) / 21_600_000;
     expect(v[i]).toBe(round3(jup.reduce((a, b) => a + b, 0) / jup.length));
     expect(v[100]).toBeNull(); // past the cruise fixture, before Jupiter: a gap stays a gap
+
+    // T-135: the Jupiter survey is ~570 five-day responses (24-s to 2-s samples, ~1 GB in all), so chunks may come
+    // as a lazy iterable, read one at a time and binned as they come; the result is the same
+    let reads = 0;
+    function* lazy(): Generator<string> {
+      reads++;
+      yield galJupCsv;
+    }
+    const g = buildInsitu(c, galInfo, [galCsv], { retrieved: "2026-12-03", credit: "PDS PPI", source: "x" }, [
+      { info: galJupInfo, csv: lazy(), params: { BMAG: "B-FIELD MAGNITUDE" } },
+    ]);
+    expect(reads).toBe(1);
+    expect(g).toEqual(f);
   });
 
   it("VN-EXT-013: a series may treat 0 as below resolution (Pioneer densities are given to 0.1 per cm³)", () => {
@@ -182,6 +196,25 @@ describe("HAPI servers and datasets (T-115..T-117)", () => {
     ];
     expect(binMeansOf([[rows, 0]], Date.UTC(1990, 0, 1), 24, 2)).toEqual([0.1, 0]);
     expect(binMeansOf([[rows, 0]], Date.UTC(1990, 0, 1), 24, 2, true)).toEqual([0.2, null]);
+  });
+
+  it("VN-EXT-013: requests route around spans the server cannot serve (T-135: PDS PPI, Galileo 1999-11-25)", () => {
+    const skip: Array<[string, string]> = [["1999-11-25T00:00:00Z", "1999-11-25T04:08:21Z"]];
+    expect(skipSpans(chunks("1999-11-21", "1999-12-01", 4, 5), skip)).toEqual([
+      ["1999-11-21T00:00:00Z", "1999-11-25T00:00:00Z"],
+      ["1999-11-25T04:08:21Z", "1999-11-26T00:00:00Z"],
+      ["1999-11-26T00:00:00Z", "1999-12-01T00:00:00Z"],
+    ]);
+    // a span covering a whole request drops it; one inside a request splits it in two
+    expect(
+      skipSpans([["2000-01-01T00:00:00Z", "2000-01-02T00:00:00Z"]], [["1999-12-31T00:00:00Z", "2000-01-03T00:00:00Z"]]),
+    ).toEqual([]);
+    expect(
+      skipSpans([["2000-01-01T00:00:00Z", "2000-01-02T00:00:00Z"]], [["2000-01-01T06:00:00Z", "2000-01-01T07:00:00Z"]]),
+    ).toEqual([
+      ["2000-01-01T00:00:00Z", "2000-01-01T06:00:00Z"],
+      ["2000-01-01T07:00:00Z", "2000-01-02T00:00:00Z"],
+    ]);
   });
 
   it("splits a 1-minute dataset into requests of a set number of days", () => {

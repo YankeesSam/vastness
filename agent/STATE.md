@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-135
-active_task: "T-135 Galileo at Jupiter magnetometer (VN-EXT-013): PDS PPI magspheric survey as more on galileo; chunked, cached; Jupiter events and e2e to 1996-06-27"
+active_task_id: T-133
+active_task: "T-133 CDPP AMDA (VN-EXT-013): Juno FGM and Rosetta MAG via AMDA HAPI 2.0; terms and credits first; measure cache size per year, pick chunk_days and bin_hours"
 next_skill: vastness-execute
-session: 62
-updated: 2026-12-09T09:30:00-05:00
+session: 63
+updated: 2026-12-09T11:40:00-05:00
 branch: main
 last_commit: 0209e15
 push: ok
