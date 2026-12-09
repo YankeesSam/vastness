@@ -24,6 +24,7 @@ tests: "pass (vitest 1036/1036; typecheck, prettier clean; e2e landings 14/14 ch
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-118-g97d22e0-nightly ok.
   - T-193 (batch of three, user asked for a few related tasks): Sojourner traverse from the PDS MPF rover camera index; Mars Pathfinder landing site moved to the radio-tracking lander (Folkner 1997 via Mars ODE, 22 km from NSSDCA's estimate); drivenText floors a fractional last sol.
   - Yutu (Chang'e 3) split to T-194, needs-user: Liu et al. 2014 Table 3 is only on Springer/ResearchGate/T&F, all of which refuse automated fetches (curl and web-fetch); LROC has no Chang'e 3 traverse layer.
   - T-047 still needs-user (Actions may create pull requests); skipped.
