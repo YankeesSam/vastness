@@ -65,6 +65,17 @@ describe("rover traverse (VN-EXT-031)", () => {
     expect(distanceText(420.4)).toBe("420 m");
   });
 
+  it("VN-EXT-031: a waypoint dated within its sol (Sojourner's image times, T-193) names the whole sol", () => {
+    const t = readTraverse(
+      file([
+        [5, -4.5, 137.4, 0],
+        [20.6123, -4.8, 137.3, 80],
+      ]),
+    );
+    const s = roverAt(t, landing + 30.5 * SOL, createRoverState());
+    expect(drivenText(t, s)).toBe("80 m by sol 20, the latest published waypoint (sol 30 at the time shown).");
+  });
+
   it("VN-EXT-031: a mission that counts the landing sol as sol 1 (MER) dates its waypoints from that", () => {
     const mer = readTraverse({
       ...file([
@@ -179,8 +190,9 @@ describe("rover traverse (VN-EXT-031)", () => {
       expect(t.name).toBe(site.name);
       expect(Math.abs(t.lat[0]! - site.lat)).toBeLessThan(0.01);
       expect(Math.abs(t.lon[0]! - site.lon)).toBeLessThan(0.01);
-      // each has driven more than 400 m (Zhurong's published first 60 sols: 451 m; the others several km)
-      expect(t.dist[t.dist.length - 1]).toBeGreaterThan(400);
+      // each has driven more than 50 m (Sojourner, between its images: 80 m; Zhurong's published first 60 sols:
+      // 451 m; the others several km)
+      expect(t.dist[t.dist.length - 1]).toBeGreaterThan(50);
     }
   });
 });

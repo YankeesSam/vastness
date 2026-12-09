@@ -145,7 +145,10 @@ test.describe("landing sites", () => {
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     // Spirit's path ends at its last published sol (2209, 2010); Opportunity is still driving
-    await expect(canvas).toHaveAttribute("data-traverse", /^Spirit:\d+,Opportunity:\d+,Curiosity:\d+$/);
+    await expect(canvas).toHaveAttribute(
+      "data-traverse",
+      /^Mars Pathfinder and Sojourner:80,Spirit:\d+,Opportunity:\d+,Curiosity:\d+$/,
+    );
     const early = Number((await canvas.getAttribute("data-traverse"))!.match(/Curiosity:(\d+)/)![1]);
     await choose(page, "curiosity", "Curiosity");
     await expect(page.locator("[data-driven]")).toContainText(/^1\d\.\d\d km by sol 1209\./);
@@ -159,13 +162,26 @@ test.describe("landing sites", () => {
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute(
       "data-traverse",
-      /^Spirit:\d+,Opportunity:\d+,Curiosity:\d+,Perseverance:\d+,Zhurong:\d+$/,
+      /^Mars Pathfinder and Sojourner:80,Spirit:\d+,Opportunity:\d+,Curiosity:\d+,Perseverance:\d+,Zhurong:\d+$/,
     );
     const later = Number((await canvas.getAttribute("data-traverse"))!.match(/Curiosity:(\d+)/)![1]);
     expect(later).toBeGreaterThan(early);
     // T-172: Zhurong's published traverse is its first 60 sols (Ding et al. 2022)
     await choose(page, "zhurong", "Zhurong");
     await expect(page.locator("[data-driven]")).toContainText(/^451 m by sol 60, the latest published waypoint/);
+  });
+
+  test("VN-EXT-031: on Mars, Sojourner is 59 m along its way on sol 41 (T-193)", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // landing 1997-07-04 16:57 UT; the rover camera index dates each position by its image
+    await page.goto("./?t=1997-08-15T00:00:00Z&cam=499,30000,0,10");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    // 55 of its 80 positions are behind it; no other rover has landed
+    await expect(canvas).toHaveAttribute("data-traverse", "Mars Pathfinder and Sojourner:55");
+    await choose(page, "sojourner", "Mars Pathfinder and Sojourner");
+    await expect(page.locator("[data-driven]")).toContainText(/^59 m by sol 41\./);
+    await expect(page.locator("[data-driven]")).toContainText(/dead-reckoned/);
   });
 
   test("VN-EXT-031: on the Moon, the Apollo 17 rover stands at station 2 during the second EVA", async ({ page }) => {

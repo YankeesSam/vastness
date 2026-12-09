@@ -1,7 +1,8 @@
 import { parseUtc } from "./time/scales";
 
 // VN-EXT-031: a rover's traverse (public/traverse/<site>.json, written by tools/traverse from the mission's MMGIS
-// waypoints, or Spirit's and Opportunity's PDS Geosciences traverses): dated waypoints in drive order, each with planetocentric latitude, east longitude and the total distance
+// waypoints, or Spirit's and Opportunity's PDS Geosciences traverses; T-193: Sojourner dated to the minute by its
+// images, so its sols carry a fraction): dated waypoints in drive order, each with planetocentric latitude, east longitude and the total distance
 // driven. A waypoint's time is the landing instant plus its count in the file's unit: Mars solar days (the time of
 // day the rover landed on that sol, within half a sol of the drive's end) or, for an Apollo LRV, hours after landing
 // (T-171: the crew's arrival and departure at each stop, two points at one place; T-174: Apollo 15 and 16 from the
@@ -12,7 +13,7 @@ import { parseUtc } from "./time/scales";
 
 /** Landing sites with a published traverse (tools/traverse/parse.ts ROVERS). */
 export const TRAVERSE_SITES: readonly number[] = [
-  8000021, 8000023, 8000025, 8000026, 8000027, 8000030, 8000041, 8000042, 8000044, 8000046, 8000047,
+  8000021, 8000023, 8000025, 8000026, 8000027, 8000030, 8000039, 8000041, 8000042, 8000044, 8000046, 8000047,
 ];
 
 /** What a waypoint's time counts: sols (Mars solar days), hours or Earth days after landing. */
@@ -184,7 +185,7 @@ export function drivenText(tr: Traverse, s: RoverState): string {
     return `${distanceText(s.distM)} by day ${s.sol} after landing.`;
   }
   if (s.beyond)
-    return `${distanceText(s.distM)} by sol ${last}, the latest published waypoint (sol ${s.sol} at the time shown).`;
+    return `${distanceText(s.distM)} by sol ${Math.floor(last)}, the latest published waypoint (sol ${s.sol} at the time shown).`;
   return `${distanceText(s.distM)} by sol ${s.sol}.`;
 }
 

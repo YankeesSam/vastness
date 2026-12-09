@@ -711,16 +711,16 @@
       "frame": "Mars IAU 2000, planetocentric, east longitude",
       "id": 8000039,
       "kind": "rover",
-      "lat": 19.33,
-      "lon": -33.55,
+      "lat": 19.095,
+      "lon": -33.253,
       "name": "Mars Pathfinder and Sojourner",
       "note": "Bounced to a stop on airbags in Ares Vallis and released Sojourner, the first rover on Mars.",
       "source": {
-        "title": "NASA NSSDCA: Mars Pathfinder Landing Site",
-        "url": "https://nssdc.gsfc.nasa.gov/planetary/marsland.html"
+        "title": "PDS Geosciences Node, Mars ODE landing sites: Pathfinder (Folkner et al. 1997, Science 278, 1749)",
+        "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
       },
       "status": "ended",
-      "uncertainty": "The estimate made just after landing, from Viking orbiter images."
+      "uncertainty": "The lander from radio tracking; HiRISE's image of the lander (PSP_001890_1995) is centred within a kilometre of it. NSSDCA's early estimate, 19.33 N 33.55 W, lies 22 km away."
     },
     {
       "agency": "ESA / UK",

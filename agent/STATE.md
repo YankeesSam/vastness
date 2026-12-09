@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-193
-active_task: "T-193 the last rover traverses: Yutu (Chang'e 3) and Sojourner, where a path is published (VN-EXT-031)"
+active_task_id: T-195
+active_task: "T-195 binaries drawn as components: Capella Aa/Ab (Torres et al. 2015) and Epsilon Indi Ba/Bb (Chen et al. 2022) (VN-EXT-032)"
 next_skill: vastness-execute
-session: 65
-updated: 2026-12-09T13:00:00-05:00
+session: 66
+updated: 2026-12-09T13:47:06-05:00
 branch: main
 last_commit: b9680d0
 push: ok

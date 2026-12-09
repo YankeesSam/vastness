@@ -1,4 +1,5 @@
-// T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints, PDS MER traverse zip or source-data spreadsheet, builds
+// T-140 (VN-EXT-031): fetches each rover's MMGIS waypoints, PDS MER traverse zip, source-data spreadsheet or Mars
+// Pathfinder rover camera index (T-193), builds
 // the Apollo LRVs and Lunokhod 2 from data/traverse/ (T-173, T-174, T-178), Lunokhod 1 and Yutu-2 from LROC's GeoJSON
 // and data/traverse/ (T-170) (tools/traverse/parse.ts) and writes
 // public/traverse/<site>.json. Run by hand: `npm run traverse [-- --offline]`. Through the polite client, cached in
@@ -12,7 +13,7 @@ import { PoliteClient } from "../net/polite.ts";
 import { apolloTraverse, navTraverse, type ApolloTable, type NavTable } from "./apollo.ts";
 import { lunarDayTraverse, parseLrocLines, parseLrocPoints, sightingTraverse, type LunarDayTable } from "./lroc.ts";
 import { datedTraverse, type DatedTable } from "./lunokhod.ts";
-import { parseMerZip, parseWaypoints, parseZhurongXlsx, ROVERS, toTraverse } from "./parse.ts";
+import { parseMerZip, parseMpfIndex, parseWaypoints, parseZhurongXlsx, ROVERS, toTraverse } from "./parse.ts";
 
 async function main(): Promise<void> {
   const path = (p: string): string => fileURLToPath(new URL(`../../${p}`, import.meta.url));
@@ -26,7 +27,7 @@ async function main(): Promise<void> {
   const dir = path("public/traverse");
   mkdirSync(dir, { recursive: true });
   for (const r of ROVERS) {
-    const binary = r.format !== "mmgis";
+    const binary = r.format === "mer" || r.format === "zhurong";
     const res = await client.get(r.url, {}, binary);
     const bytes = (): Uint8Array => new Uint8Array(Buffer.from(res.body, "base64"));
     const wps =
@@ -34,7 +35,14 @@ async function main(): Promise<void> {
         ? parseMerZip(bytes())
         : r.format === "zhurong"
           ? parseZhurongXlsx(bytes(), r.origin!.lat, r.origin!.lon)
-          : parseWaypoints(JSON.parse(res.body));
+          : r.format === "mpf"
+            ? parseMpfIndex(res.body, {
+                lat0: r.origin!.lat,
+                lon0: r.origin!.lon,
+                landingUtc: r.landingUtc,
+                landingSol: r.landingSol,
+              })
+            : parseWaypoints(JSON.parse(res.body));
     const track = toTraverse(r, wps, res.retrieved.slice(0, 10));
     // sorted keys, one line: the points are most of it and nobody reads them by eye
     const text = `${JSON.stringify(JSON.parse(stableStringify(track)))}\n`;

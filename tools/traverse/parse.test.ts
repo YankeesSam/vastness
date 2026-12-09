@@ -4,6 +4,7 @@ import landings from "../../data/landings.json";
 import {
   landingFrameToLatLon,
   parseMerZip,
+  parseMpfIndex,
   parseWaypoints,
   parseZhurongXlsx,
   ROVERS,
@@ -13,6 +14,15 @@ import {
 
 const fixture = (f: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../testdata/traverse/${f}`, import.meta.url), "utf8"));
+const mpfIndex = (): string =>
+  readFileSync(new URL("../../testdata/traverse/mpf-rover-index-excerpt.tab", import.meta.url), "utf8");
+const SOJOURNER = ROVERS.find((r) => r.format === "mpf")!;
+const mpfOptions = {
+  lat0: SOJOURNER.origin!.lat,
+  lon0: SOJOURNER.origin!.lon,
+  landingUtc: SOJOURNER.landingUtc,
+  landingSol: SOJOURNER.landingSol,
+};
 
 describe("rover traverses (VN-EXT-031)", () => {
   it("VN-EXT-031: reads Curiosity's recorded MMGIS waypoints: sol, latitude, east longitude, total distance", () => {
@@ -93,6 +103,34 @@ describe("rover traverses (VN-EXT-031)", () => {
     expect((25.066 - w.at(-1)!.lat) * (Math.PI / 180) * 3_396_190).toBeCloseTo(377.367, 2);
   });
 
+  it("VN-EXT-031: reads Sojourner's recorded PDS rover camera index (T-193): image time, metres north and east of the lander", () => {
+    const w = parseMpfIndex(mpfIndex(), mpfOptions);
+    // 70 rows: the two at 0, 0 (sol 6, 07:28 UT) carry no position
+    expect(w).toHaveLength(68);
+    // sol 1, 02:18:30 UT on 5 July 1997: on its petal, 0.9 m east of the lander reference
+    expect(w[0]!.sol).toBeCloseTo(1 + (9 * 3600 + 21 * 60 + 30.266) / SOL_SECONDS, 4);
+    expect(w[0]!.lat).toBe(19.095);
+    expect((w[0]!.lon + 33.253) * (Math.PI / 180) * 3_396_190 * Math.cos((19.095 * Math.PI) / 180)).toBeCloseTo(0.9, 3);
+    // the sol counted from the landing instant is the archive's sol for every image
+    for (const p of w) expect(Math.floor(p.sol)).toBe(p.archiveSol);
+    // sol 6: 4.259 m north, 3.671 m west, then a step to 4.727 N 3.280 W
+    const s6 = w.find((p) => p.archiveSol === 6)!;
+    expect((s6.lat - 19.095) * (Math.PI / 180) * 3_396_190).toBeCloseTo(4.259, 3);
+    const d6 = w.filter((p) => p.archiveSol === 6).at(-1)!.distM - s6.distM;
+    expect(d6).toBeCloseTo(Math.hypot(4.727 - 4.259, -3.28 + 3.671), 6);
+    expect(w.at(-1)).toMatchObject({ archiveSol: 79 });
+    expect(() => parseMpfIndex("x\n", mpfOptions)).toThrow(/bad row/);
+  });
+
+  it("VN-EXT-031: Sojourner's track carries its own precision note and merges the images at one spot", () => {
+    const t = toTraverse(SOJOURNER, parseMpfIndex(mpfIndex(), mpfOptions), "2026-12-09");
+    expect(t).toMatchObject({ site: 8000039, landingSol: 1, landingUtc: "1997-07-04T16:57:00Z" });
+    expect(t.precision).toMatch(/dead-reckoned/);
+    // 68 images at 4 spots: the petal, two on sol 6, one on sol 79
+    expect(t.points).toHaveLength(4);
+    expect(t.points.map((p) => Math.floor(p[0]!))).toEqual([1, 6, 6, 79]);
+  });
+
   it("VN-EXT-031: each rover is a landing site, and its first waypoint is near the published landing point", () => {
     const first: Record<number, { lat: number; lon: number }> = {
       8000041: parseMerZip(
@@ -100,13 +138,21 @@ describe("rover traverses (VN-EXT-031)", () => {
       )[0]!,
       8000044: parseWaypoints(fixture("msl-waypoints.json"))[0]!,
       8000046: parseWaypoints(fixture("m2020-waypoints.json"))[0]!,
+      8000039: parseMpfIndex(mpfIndex(), mpfOptions)[0]!,
       8000047: parseZhurongXlsx(
         new Uint8Array(readFileSync(new URL("../../testdata/traverse/zhurong-source-data.xlsx", import.meta.url))),
         25.066,
         109.925,
       )[0]!,
     };
-    expect(ROVERS.map((r) => r.name)).toEqual(["Spirit", "Opportunity", "Curiosity", "Perseverance", "Zhurong"]);
+    expect(ROVERS.map((r) => r.name)).toEqual([
+      "Spirit",
+      "Opportunity",
+      "Curiosity",
+      "Perseverance",
+      "Zhurong",
+      "Mars Pathfinder and Sojourner",
+    ]);
     for (const r of ROVERS) {
       const site = landings.sites.find((s) => s.id === r.site)!;
       expect(site.name).toBe(r.name);

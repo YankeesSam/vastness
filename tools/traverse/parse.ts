@@ -5,7 +5,9 @@
 // whose dBASE table has one row per drive with its end sol and latitude and longitude on the Mars 2000 sphere; the
 // distance is measured along that path. T-172: Zhurong from the source data of Ding et al. 2022 (Nature Geoscience 15,
 // 171): a spreadsheet with the rover's visually localized positions by sol, east and north metres from the lander,
-// and its GNC mileage at each stop. Pure apart from node:zlib (the zip): the URLs, the waypoints read from an
+// and its GNC mileage at each stop. T-193: Sojourner from the PDS Imaging Node's Mars Pathfinder rover camera index
+// (RVEINDEX.TAB): each of the rover's 877 images with its UTC time and the rover's position then, metres north and east
+// of the lander reference. Pure apart from node:zlib (the zip): the URLs, the waypoints read from an
 // answer, and the track written to public/traverse/<site>.json. The fetch is tools/traverse/build.ts.
 
 import { parseDbf, unzipOne } from "../names/parse.ts";
@@ -19,11 +21,14 @@ export interface Rover {
   landingUtc: string;
   /** The landing sol's number: 0 for MSL and Mars 2020, 1 for MER. */
   landingSol: number;
-  /** MMGIS waypoint GeoJSON, a PDS Geosciences MER traverse zip, or Zhurong's source-data spreadsheet. */
-  format: "mmgis" | "mer" | "zhurong";
+  /** MMGIS waypoint GeoJSON, a PDS Geosciences MER traverse zip, Zhurong's source-data spreadsheet, or the Mars
+   * Pathfinder rover camera index. */
+  format: "mmgis" | "mer" | "zhurong" | "mpf";
   /** For positions given from the lander: its planetocentric latitude and east longitude, degrees. */
   origin?: { lat: number; lon: number };
   credit: string;
+  /** The panel's note on how far the positions can be trusted, when the sol default does not fit. */
+  precision?: string;
 }
 
 const MER_TRAVERSE = "https://an.rsl.wustl.edu/mera/AN/meri/MER/traverse";
@@ -78,6 +83,22 @@ export const ROVERS: readonly Rover[] = [
     // the frame's origin as the paper's supplement gives it (IAU 2000 Mars, planetocentric)
     origin: { lat: 25.066, lon: 109.925 },
     credit: "CNSA; Ding et al. 2022, Nature Geoscience 15, 171 (source data)",
+  },
+  {
+    site: 8000039,
+    name: "Mars Pathfinder and Sojourner",
+    url: "https://pds.nasa.gov/data/mpfr-m-rvreng-2_3-edr_rdr-v1.0/mprv_0001/index/rveindex.tab",
+    // impact 16:57 UT, 4 July 1997 (NSSDCA, https://nssdc.gsfc.nasa.gov/planetary/mesur.html); the archive's first
+    // rover image, 02:18 UT on 5 July, is sol 1, so the landing sol is sol 1
+    landingUtc: "1997-07-04T16:57:00Z",
+    landingSol: 1,
+    format: "mpf",
+    // the lander from radio tracking (Folkner et al. 1997, Science 278, 1749), as the PDS Geosciences Node's Mars
+    // Orbital Data Explorer lists it (planetocentric, east longitude 326.747)
+    origin: { lat: 19.095, lon: -33.253 },
+    credit: "NASA/JPL-Caltech (PDS Imaging Node, Mars Pathfinder rover camera index)",
+    precision:
+      "positions are the rover's own dead-reckoned estimates at the time of each of its images, which the team reset from lander images; good to tens of centimetres, and between images the rover is drawn in straight lines, so the distance is shorter than the roughly 100 m it drove.",
   },
 ];
 
@@ -193,6 +214,7 @@ export function toTraverse(rover: Rover, wps: readonly Waypoint[], retrieved: st
     landingUtc: rover.landingUtc,
     landingSol: rover.landingSol,
     solSeconds: SOL_SECONDS,
+    ...(rover.precision ? { precision: rover.precision } : {}),
     points,
   };
 }
@@ -253,4 +275,42 @@ export function parseZhurongXlsx(zip: Uint8Array, lat0: number, lon0: number): W
     out.push({ sol: p.sol, ...landingFrameToLatLon(p.x, p.y, lat0, lon0, MARS_RADIUS_M), distM: m });
   });
   return out;
+}
+
+/** The comma-separated fields of one PDS index row, quotes and padding taken off. */
+function indexFields(line: string): string[] {
+  return [...line.matchAll(/\s*("[^"]*"|[^,]*)\s*(?:,|$)/g)].map((m) => m[1]!.replace(/^"|"$/g, "").trim());
+}
+
+/**
+ * Sojourner's traverse from the Mars Pathfinder rover camera index (PDS Imaging Node, RVEINDEX.TAB, its .LBL for the
+ * columns): per image, IMAGE_TIME (UTC, column 9), PLANET_DAY_NUMBER (the sol, 10), ROVER_POSITION_X and _Y (metres
+ * north and east of the lander reference, 23 and 24). A waypoint is dated in sols since the landing instant from the
+ * image's time (to 1e-4 sol, 9 s), placed on the Mars 2000 sphere from the lander, and the distance is the sum of the
+ * straight steps between images. Rows at exactly 0, 0 are telemetry without a position (the rover never stood on the
+ * lander's centre) and are dropped, as are rows going back in time.
+ */
+export function parseMpfIndex(
+  text: string,
+  o: { lat0: number; lon0: number; landingUtc: string; landingSol: number },
+): (Waypoint & { archiveSol: number })[] {
+  const landing = Date.parse(o.landingUtc);
+  const out: (Waypoint & { archiveSol: number; x: number; y: number; ms: number })[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (line.trim() === "") continue;
+    const f = indexFields(line);
+    const ms = Date.parse(f[8] ?? "");
+    const archiveSol = Number(f[9]);
+    const x = Number(f[22]);
+    const y = Number(f[23]);
+    if (f.length < 24 || ![ms, archiveSol, x, y].every(Number.isFinite)) throw new Error(`MPF index: bad row: ${line}`);
+    if (x === 0 && y === 0) continue;
+    const prev = out.at(-1);
+    if (prev && ms < prev.ms) continue;
+    const distM = prev ? prev.distM + Math.hypot(x - prev.x, y - prev.y) : 0;
+    const sol = Number((o.landingSol + (ms - landing) / 1000 / SOL_SECONDS).toFixed(4));
+    out.push({ sol, ...landingFrameToLatLon(y, x, o.lat0, o.lon0, MARS_RADIUS_M), distM, archiveSol, x, y, ms });
+  }
+  if (out.length < 2) throw new Error(`MPF index: only ${out.length} usable rows`);
+  return out.map(({ sol, lat, lon, distM, archiveSol }) => ({ sol, lat, lon, distM, archiveSol }));
 }
