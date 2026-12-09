@@ -36,6 +36,48 @@ test.describe("landing sites", () => {
     expect(errors).toEqual([]);
   });
 
+  test("VN-EXT-029, VN-SCN-009: on comet 67P, Philae sits on the shape at Abydos (T-189)", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./?t=2015-01-01T00:00:00Z&cam=1000012,30,0,10");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await choose(page, "philae", "Philae");
+    await expect(canvas).toHaveAttribute("data-follow", /^\d+$/);
+    await expect(page.getByText("Landing site on Churyumov-Gerasimenko", { exact: true })).toBeVisible();
+    const facts = page.getByLabel("Landing facts");
+    await expect(facts).toContainText("2014-11-12 on Churyumov-Gerasimenko");
+    await expect(facts).toContainText("8.04° S, 1.6° W");
+    await expect(canvas).toHaveAttribute("data-labels", /Philae/);
+    await expect(page.getByTestId("no-position")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  for (const [query, name, body, bodyName, date] of [
+    ["nightingale", "Nightingale", 20101955, "Bennu", "2020-10-20"],
+    ["near shoemaker", "NEAR Shoemaker", 20000433, "Eros", "2001-02-12"],
+  ] as const)
+    test(`VN-EXT-029, VN-EXT-024: ${name} sits on ${bodyName}'s shape, drawn with its layer off (T-190..T-192)`, async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`./?t=2024-01-01T00:00:00Z&cam=${body},${body === 20000433 ? 200 : 5},0,10`);
+      const canvas = page.locator("canvas");
+      await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+      await choose(page, query, name);
+      await expect(page.getByText(`Landing site on ${bodyName}`, { exact: true })).toBeVisible();
+      await expect(page.getByLabel("Landing facts")).toContainText(`${date} on ${bodyName}`);
+      // the Asteroids layer is off by default; the body under the selected site is drawn with its measured shape
+      await expect(canvas).toHaveAttribute("data-shapes", new RegExp(`(^|,)${body}(,|$)`), { timeout: 15_000 });
+      await expect(canvas).toHaveAttribute("data-labels", new RegExp(name));
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: test.info().outputPath(`${query.replace(" ", "-")}.png`) });
+      expect(errors).toEqual([]);
+    });
+
   test("VN-EXT-029: before its landing date a site is not shown and the panel says when it landed", async ({
     page,
   }) => {

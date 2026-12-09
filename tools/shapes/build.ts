@@ -19,6 +19,7 @@ import {
   parsePlateVrml,
   parseRadiusGrid,
   parseVertexFacet,
+  surfaceRadius,
   toReduced,
   verifyShape,
   volume,
@@ -41,12 +42,27 @@ export interface ShapeSource {
   credit: string;
   /** A published volume, km^3, the source's within 2 percent; or (T-168) the IAU radii Horizons uses (checkAgainstRadii). */
   volumeKm3?: number;
+  /** T-191: the published volume's own relative uncertainty where it is wider than 2 percent. */
+  volumeTolerance?: number;
   radii?: [number, number, number];
   format?: "vertex-facet" | "plate-vrml" | "plate-table" | "grid-west" | "grid-thomas" | "dsk";
 }
 
 /** T-187: NAIF's Dawn kernels (DSK shape models). */
 const NAIF_DAWN_DSK = "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/dsk";
+
+/** T-190..T-192: NAIF's generic asteroid DSKs, OSIRIS-REx's, and Hayabusa2's on JAXA DARTS. */
+const NAIF_ASTEROID_DSK = "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/dsk/asteroids";
+const NAIF_ORX_DSK = "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/dsk";
+const DARTS_HYB2_DSK = "https://data.darts.isas.jaxa.jp/pub/pds4/data/hyb2/hyb2_spice/spice_kernels/dsk";
+/** Published volumes, km^3: see each source's comment for the paper. */
+// Eros: Yeomans et al. 2000 (Science 289, 2085), mass 6.687e18 g at bulk density 2.67 g/cm^3. Itokawa: Abe et al.
+// 2006 (Science 312, 1344), (1.84 +- 0.09) x 10^7 m^3. Bennu: Barnouin et al. 2019 (Nature Geoscience 12, 247).
+// Ryugu: Watanabe et al. 2019 (Science 364, 268).
+const EROS_VOLUME_KM3 = 6.687e18 / 2.67 / 1e15;
+const ITOKAWA_VOLUME_KM3 = 0.0184;
+const BENNU_VOLUME_KM3 = 0.0615;
+const RYUGU_VOLUME_KM3 = 0.377;
 
 const THOMAS = "https://sbnarchive.psi.edu/pds4/non_mission/ast-sat.thomas.shape-models_V1_0/data";
 /** T-136 (D-022): Thomas's Phobos grid, read against Gaskell's Phobos to show the collection's longitude sense. */
@@ -137,6 +153,43 @@ export const SOURCES: Record<number, ShapeSource> = {
     volumeKm3: 74.97e6,
     format: "dsk",
   },
+  // T-190: Gaskell's NEAR MSI model (Q=64, 49,152 plates) in EROS_FIXED, the frame of pck00011's Eros model.
+  20000433: {
+    name: "eros",
+    url: `${NAIF_ASTEROID_DSK}/eros/near-a-msi-5-erosshape-v1_0_64q.bds`,
+    credit:
+      "Eros shape: R. W. Gaskell, Gaskell Eros Shape Model V1.0 (NEAR-A-MSI-5-EROSSHAPE-V1.0, from NEAR MSI images), NASA Planetary Data System, NAIF SPICE DSK",
+    volumeKm3: EROS_VOLUME_KM3,
+    format: "dsk",
+  },
+  // T-191: Gaskell's Hayabusa AMICA model (Q=64), the frame of pck00011's Itokawa model.
+  20025143: {
+    name: "itokawa",
+    url: `${NAIF_ASTEROID_DSK}/itokawa/hay_a_amica_5_itokawashape_v1_0_64q.bds`,
+    credit:
+      "Itokawa shape: R. Gaskell, J. Saito, M. Ishiguro, T. Kubota, T. Hashimoto, N. Hirata, S. Abe, O. Barnouin-Jha and D. Scheeres, Gaskell Itokawa Shape Model V1.0 (HAY-A-AMICA-5-ITOKAWASHAPE-V1.0, from Hayabusa AMICA images), NASA Planetary Data System, NAIF SPICE DSK",
+    volumeKm3: ITOKAWA_VOLUME_KM3,
+    volumeTolerance: 0.09 / 1.84,
+    format: "dsk",
+  },
+  // T-192: the OSIRIS-REx Altimetry Working Group's global model v021 at 12.6 m, in IAU_BENNU (turned by bennu_v16.tpc, as Horizons).
+  20101955: {
+    name: "bennu",
+    url: `${NAIF_ORX_DSK}/bennu_g_12600mm_alt_obj_0000n00000_v021.bds`,
+    credit:
+      "Bennu shape: the OSIRIS-REx Altimetry Working Group, global shape model v021 (12.6 m, from OSIRIS-REx OLA and OCAMS data), NASA/Goddard/University of Arizona, NAIF SPICE DSK",
+    volumeKm3: BENNU_VOLUME_KM3,
+    format: "dsk",
+  },
+  // T-192: the Hayabusa2 shape model team's SPC model v20200323 (49k plates), the basis of ryugu_v10.tpc's pole.
+  20162173: {
+    name: "ryugu",
+    url: `${DARTS_HYB2_DSK}/ryugu_shape_spc_49k_v20200323.bds`,
+    credit:
+      "Ryugu shape: the Hayabusa2 shape model team (N. Hirata et al.), SPC shape model v20200323 (from Hayabusa2 ONC images), ISAS/JAXA, DARTS Hayabusa2 SPICE archive",
+    volumeKm3: RYUGU_VOLUME_KM3,
+    format: "dsk",
+  },
   808: stooke(
     "Proteus",
     "n8proteus",
@@ -223,7 +276,7 @@ async function main(): Promise<void> {
                 ? parseRadiusGrid(res.body, await thomasSense(client), "lat-lon")
                 : parseVertexFacet(res.body);
     const v0 = volume(full);
-    if (src.volumeKm3 !== undefined && Math.abs(v0 / src.volumeKm3 - 1) > 0.02)
+    if (src.volumeKm3 !== undefined && Math.abs(v0 / src.volumeKm3 - 1) > (src.volumeTolerance ?? 0.02))
       throw new Error(`${src.name}: volume ${v0} km^3, published ${src.volumeKm3}`);
     const off = src.radii ? checkAgainstRadii(full, src.radii) : [];
     if (off.length) throw new Error(`${src.name}: ${off.join("; ")}`);
@@ -236,6 +289,15 @@ async function main(): Promise<void> {
     };
     const colour = catalog.objects.find((o) => o.id === Number(id))?.colour ?? "#808080";
     const bytes = writeGlb(toReduced(shape, hex(colour)), new Map());
+    // T-189: the radius under each landing site on this body, on the mesh as shipped
+    const sites = (
+      JSON.parse(readFileSync(path("data/landings.json"), "utf8")) as {
+        sites: { id: number; body: number; lat: number; lon: number }[];
+      }
+    ).sites.filter((s) => s.body === Number(id));
+    const sitesKm = sites.length
+      ? Object.fromEntries(sites.map((s) => [String(s.id), Math.round(surfaceRadius(shape, s.lat, s.lon) * 1e4) / 1e4]))
+      : undefined;
     const e: ShapeEntry = {
       name: src.name,
       file: `${src.name}.glb`,
@@ -244,8 +306,9 @@ async function main(): Promise<void> {
       sourceVertices: full.position.length / 3,
       sourceTriangles: full.index.length / 3,
       triangles: shape.index.length / 3,
-      volumeKm3: Math.round(v * 10) / 10,
+      volumeKm3: v >= 10 ? Math.round(v * 10) / 10 : Number(v.toPrecision(4)),
       meanRadiusKm: Math.round(meanRadius(v) * 1000) / 1000,
+      ...(sitesKm ? { sitesKm } : {}),
       sha256: createHash("sha256").update(bytes).digest("hex"),
       bytes: bytes.length,
     };
@@ -254,7 +317,7 @@ async function main(): Promise<void> {
     writeFileSync(path(`public/shapes/${e.file}`), bytes);
     bodies[id] = e;
     console.log(
-      `${src.name}: ${e.sourceTriangles} -> ${e.triangles} triangles, ${v0.toFixed(1)} -> ${v.toFixed(1)} km^3, ${e.bytes} B`,
+      `${src.name}: ${e.sourceTriangles} -> ${e.triangles} triangles, ${v0.toPrecision(5)} -> ${v.toPrecision(5)} km^3, ${e.bytes} B`,
     );
   }
   const manifest: ShapesManifest = {

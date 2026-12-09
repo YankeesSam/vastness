@@ -29,6 +29,8 @@ export interface ShapeEntry {
   /** The shipped mesh's volume and the radius of the sphere of that volume, km^3 and km. */
   volumeKm3: number;
   meanRadiusKm: number;
+  /** T-189 (VN-EXT-029): the shipped mesh's radius under each landing site on this body, km, by site ID. */
+  sitesKm?: Record<string, number>;
   sha256: string;
   bytes: number;
 }
@@ -207,6 +209,36 @@ export function volume(s: Shape): number {
       p[a + 2]! * (p[b]! * p[c + 1]! - p[b + 1]! * p[c]!);
   }
   return v / 6;
+}
+
+/**
+ * T-189 (VN-EXT-029): the distance from the centre to where the ray at planetocentric latitude and east longitude
+ * (degrees) leaves the mesh, km: the farthest crossing, so a site under an overhang sits on the outer surface.
+ */
+export function surfaceRadius(s: Shape, latDeg: number, lonDeg: number): number {
+  const lat = (latDeg * Math.PI) / 180;
+  const lon = (lonDeg * Math.PI) / 180;
+  const d = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+  const p = s.position;
+  let best = NaN;
+  for (let t = 0; t < s.index.length; t += 3) {
+    const [a, b, c] = [3 * s.index[t]!, 3 * s.index[t + 1]!, 3 * s.index[t + 2]!];
+    // Moller-Trumbore from the origin
+    const e1 = [p[b]! - p[a]!, p[b + 1]! - p[a + 1]!, p[b + 2]! - p[a + 2]!];
+    const e2 = [p[c]! - p[a]!, p[c + 1]! - p[a + 1]!, p[c + 2]! - p[a + 2]!];
+    const h = [d[1]! * e2[2]! - d[2]! * e2[1]!, d[2]! * e2[0]! - d[0]! * e2[2]!, d[0]! * e2[1]! - d[1]! * e2[0]!];
+    const det = e1[0]! * h[0]! + e1[1]! * h[1]! + e1[2]! * h[2]!;
+    if (Math.abs(det) < 1e-15) continue;
+    const sv = [-p[a]!, -p[a + 1]!, -p[a + 2]!];
+    const u = (sv[0]! * h[0]! + sv[1]! * h[1]! + sv[2]! * h[2]!) / det;
+    if (u < -1e-12 || u > 1 + 1e-12) continue;
+    const q = [sv[1]! * e1[2]! - sv[2]! * e1[1]!, sv[2]! * e1[0]! - sv[0]! * e1[2]!, sv[0]! * e1[1]! - sv[1]! * e1[0]!];
+    const v = (d[0]! * q[0]! + d[1]! * q[1]! + d[2]! * q[2]!) / det;
+    if (v < -1e-12 || u + v > 1 + 1e-12) continue;
+    const r = (e2[0]! * q[0]! + e2[1]! * q[1]! + e2[2]! * q[2]!) / det;
+    if (r > 0 && !(r <= best)) best = r;
+  }
+  return best;
 }
 
 export const meanRadius = (volumeKm3: number): number => Math.cbrt((3 * volumeKm3) / (4 * Math.PI));

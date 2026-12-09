@@ -1,35 +1,36 @@
 schema: 1
-from_session: 60
-to_session: 61
-completed: [T-185, T-186, T-187, T-188]
+from_session: 61
+to_session: 62
+completed: [T-189, T-190, T-191, T-192]
 failed: []
-next_task_id: T-150
-next_task: "T-150 small-body touchdowns (Philae at 67P, NEAR at Eros, Hayabusa at Itokawa, Hayabusa2 at Ryugu, OSIRIS-REx at Bennu): bodies in the ephemeris, rotation, then data/landings.json; split it before starting"
+next_task_id: T-170
+next_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1 and Yutu-2; the sources are mostly closed or figure-only (PLAN lists what was tried)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - data/landings.json (head only)
-  - src/core/landings.ts
-  - tools/rotation/pck.ts
-  - tools/shapes/dsk.ts
-  - tools/shapes/build.ts
+  - tools/traverse/build.ts
+  - tools/traverse/lunokhod.ts
+  - data/traverse/lunokhod2.json (head only)
+  - src/core/traverse.ts
+  - tools/traverse/parse.test.ts
   - .claude/skills/vastness-ephemeris/SKILL.md
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN-EXT-029 only)
+  - docs/REQUIREMENTS.md (grep VN-EXT-031 only)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
-  - data/sun.json, data/srs.json, data/exoplanets.json, data/models.json, data/neighbours.json, data/traverse/*.json (generated or long)
-tests: "pass (vitest 1009/1009; typecheck, prettier clean; e2e 165/165; ephem:check 71 objects pass; shapes --check 13 ok; check-size 532 kB of 1500)"
+  - data/sun.json, data/srs.json, data/exoplanets.json, data/models.json, data/neighbours.json, data/shapes.json (generated or long)
+tests: "pass (vitest 1018/1018; typecheck, prettier clean; e2e 161/161 chromium + 7/7 firefox (E2E_PORT=4391: another project held 4173); ephem:check 75 objects pass; shapes --check 17 ok; check-size 535 kB of 1500)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch s60 (user asked for 3-6 related tasks): T-169 split into T-185..T-188 (Vesta end to end).
-  - Vesta frames: the NAIF PCK, the Dawn gravity DSK and the USGS HAMO mosaic are all Claudia Double-Prime (Olbers Regio at 0 E; Dawn-Claudia puts it at 210 E; PDS Dawn VESTA_COORDINATES_131018).
-  - tools/shapes/dsk.ts reads single-segment NAIF DSK type 2 (DAS clusters, DLA descriptor); multi-segment files throw. NAIF generic_kernels/dsk/asteroids has eros, itokawa, lutetia for T-150.
-  - Shapes that also have a map are unindexed with lon/lat UVs (src/scene/bodies/shapes.ts withLonLatUv); only Vesta has both.
-  - Vesta's catalogue radius 261.4 km is its shape's volume-equivalent sphere (Konopliv 2014 volume 74.97e6 km^3 checked within 2 percent).
-  - Vesta HAMO mosaic 357 MB in .cache/maps/vesta.tif.
-  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-100-g2cb8eb0-nightly ok.
+  - Batch s61 (user asked for 3-6 related tasks): T-150 split into T-189..T-192, all small-body touchdowns landed.
+  - Sites on shaped bodies sit at the shipped mesh's radius under them (tools/shapes surfaceRadius -> data/shapes.json sitesKm, rebuilt by `npm run shapes`; adding a site on a shaped body needs a shapes rerun). Philae: 2.4751 km vs Heinisch 2017's 2.475 km confirms Cheops frame = pck00011 = SHAP5.
+  - Bennu turns by bennu_v16.tpc because Horizons does (v17 differs by up to 10 deg in W). Ryugu has no Horizons rotation (n.a.); ryugu_v10.tpc checked by a kernel-value test instead.
+  - bodies.json takes a per-body from_year (Bennu 1910); referenceEpochs follow it.
+  - Shape sources may carry volumeTolerance (Itokawa: Abe 2006's +-4.9 percent; Gaskell's model is 3.4 percent under).
+  - Hayabusa's point is only to the whole degree (Yano 2006); Hayabusa2's second touchdown (July 2019) has no site yet: coordinates not found.
+  - e2e: ~/Development/inkstem serves vite preview on 4173 and Playwright reused it (every test saw the wrong app); run `E2E_PORT=4391 npm run e2e` while it is up.
+  - Layer "Large asteroids" renamed "Visited asteroids" (still off); a body is drawn when a landing site on it is selected or followed.
 open_defects_blocking: []
 optimizations_applied: []

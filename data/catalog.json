@@ -898,6 +898,114 @@
       "horizons_name": "4 Vesta"
     },
     {
+      "id": 20000433,
+      "name": "Eros",
+      "aliases": ["433 Eros"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "The first near-Earth asteroid found, by Gustav Witt in 1898, a 34-kilometre stony body shaped like a peanut that comes within 0.15 au of Earth. NASA's NEAR Shoemaker orbited it for a year and on 12 February 2001 settled onto its surface, the first landing on an asteroid.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 433",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=433"
+        },
+        {
+          "title": "NASA Science: 433 Eros",
+          "url": "https://science.nasa.gov/solar-system/asteroids/433-eros/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#b39a7c",
+      "priority": 60,
+      "radius_km": 8.4,
+      "horizons_name": "433 Eros"
+    },
+    {
+      "id": 20025143,
+      "name": "Itokawa",
+      "aliases": ["25143 Itokawa"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A small near-Earth asteroid, 535 metres long, a loose rubble pile of two lobes with almost no craters. JAXA's Hayabusa touched down on its smooth Muses Sea in November 2005 and brought grains of it to Earth in 2010, the first sample returned from an asteroid.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 25143",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=25143"
+        },
+        {
+          "title": "NASA Science: 25143 Itokawa",
+          "url": "https://science.nasa.gov/solar-system/asteroids/25143-itokawa/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#a89c8a",
+      "priority": 55,
+      "radius_km": 0.162,
+      "horizons_name": "25143 Itokawa"
+    },
+    {
+      "id": 20101955,
+      "name": "Bennu",
+      "aliases": ["101955 Bennu"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A dark, carbon-rich near-Earth asteroid about 490 metres across, shaped like a spinning top and strewn with boulders. NASA's OSIRIS-REx touched it on 20 October 2020 at a site called Nightingale and returned 121.6 grams of it to Earth in 2023; it has a small chance of striking Earth late in the 2100s.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 101955",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=101955"
+        },
+        {
+          "title": "NASA Science: 101955 Bennu",
+          "url": "https://science.nasa.gov/solar-system/asteroids/101955-bennu/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#6e6a66",
+      "priority": 55,
+      "radius_km": 0.245,
+      "horizons_name": "101955 Bennu"
+    },
+    {
+      "id": 20162173,
+      "name": "Ryugu",
+      "aliases": ["162173 Ryugu"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A dark, carbon-rich near-Earth asteroid about 900 metres across, a spinning-top rubble pile. JAXA's Hayabusa2 touched down on it twice in 2019, the second time beside a crater it had blasted with an impactor, and returned 5.4 grams of it to Earth in 2020.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 162173",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=162173"
+        },
+        {
+          "title": "JAXA Hayabusa2 Project",
+          "url": "https://www.hayabusa2.jaxa.jp/en/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#6a6662",
+      "priority": 55,
+      "radius_km": 0.449,
+      "horizons_name": "162173 Ryugu"
+    },
+    {
       "id": 999,
       "name": "Pluto",
       "aliases": ["134340 Pluto"],

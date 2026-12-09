@@ -890,6 +890,100 @@
       },
       "status": "ended",
       "uncertainty": "Placed by matching the descent images with Cassini radar and imaging; about a kilometre."
+    },
+    {
+      "agency": "ESA",
+      "aliases": ["Abydos"],
+      "body": 1000012,
+      "date": "2014-11-12",
+      "frame": "67P Cheops frame (the IAU frame of pck00011 and of the SHAP5 shape), planetocentric, east longitude",
+      "id": 8000049,
+      "kind": "lander",
+      "lat": -8.04,
+      "lon": -1.6,
+      "name": "Philae",
+      "note": "Rosetta's lander, the first spacecraft to land on a comet. It touched down at Agilkia, bounced twice for two hours and came to rest wedged in shadow at Abydos, where it worked for about 60 hours on its batteries.",
+      "source": {
+        "title": "Hoang, H. V. et al. 2020, Spectrophotometric characterization of the Philae landing site and surroundings with the Rosetta/OSIRIS cameras, MNRAS 498, 1221 (Abydos at -8.04 lat, -1.60 lon after Ulamec et al. 2017)",
+        "url": "https://doi.org/10.1093/mnras/staa2278"
+      },
+      "status": "ended",
+      "uncertainty": "Found in OSIRIS images in September 2016, to within metres; the frame's own longitude and the decimated shape put the marker within a few tens of metres of the boulder Philae rests against."
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["NEAR"],
+      "body": 20000433,
+      "date": "2001-02-12",
+      "frame": "Eros body-fixed (IAU, pck00011, the NEAR team's frame), planetocentric, east longitude (published as 279.5 W)",
+      "id": 8000050,
+      "kind": "lander",
+      "lat": -35.7,
+      "lon": 80.5,
+      "name": "NEAR Shoemaker",
+      "note": "An orbiter never built to land, it was flown down to the surface at the end of its mission, the first spacecraft to touch an asteroid, and its gamma-ray spectrometer worked there for two more weeks.",
+      "source": {
+        "title": "Veverka, J. et al. 2001, The landing of the NEAR-Shoemaker spacecraft on asteroid 433 Eros, Nature 413, 390",
+        "url": "https://doi.org/10.1038/35096507"
+      },
+      "status": "ended",
+      "uncertainty": "Placed from the last descent images, about 500 m from the planned point; given to a tenth of a degree, some 15 m on Eros."
+    },
+    {
+      "agency": "JAXA",
+      "aliases": ["Hayabusa touchdown", "MUSES-C"],
+      "body": 20025143,
+      "date": "2005-11-19",
+      "frame": "Itokawa body-fixed (IAU, pck00011, Gaskell's shape frame), planetocentric, east longitude",
+      "id": 8000051,
+      "kind": "sampler",
+      "lat": -6.0,
+      "lon": 39.0,
+      "name": "Hayabusa",
+      "note": "Touched down twice on the smooth Muses Sea, on 19 and 25 November 2005; grains caught in its sampler came back to Earth in 2010, the first asteroid sample returned.",
+      "source": {
+        "title": "Yano, H. et al. 2006, Touchdown of the Hayabusa spacecraft at the Muses Sea on Itokawa, Science 312, 1350",
+        "url": "https://doi.org/10.1126/science.1126164"
+      },
+      "status": "ended",
+      "uncertainty": "The paper gives the first touchdown point to the whole degree, about 3 m on Itokawa, in the southwest of the Muses Sea toward the head."
+    },
+    {
+      "agency": "JAXA",
+      "aliases": ["Hayabusa2", "Hayabusa2 first touchdown", "L08-E1"],
+      "body": 20162173,
+      "date": "2019-02-21",
+      "frame": "Ryugu body-fixed (ryugu_v10.tpc, the Hayabusa2 SPC frame), planetocentric, east longitude (published as 206.47 E)",
+      "id": 8000052,
+      "kind": "sampler",
+      "lat": 4.3,
+      "lon": -153.53,
+      "name": "Tamatebako",
+      "note": "Hayabusa2's first touchdown, a touch-and-go that fired a bullet into the surface and caught the spray; it touched down a second time in July 2019 beside the crater its impactor had blasted, and the samples reached Earth in December 2020.",
+      "source": {
+        "title": "Morota, T. et al. 2020, Sample collection from asteroid (162173) Ryugu by Hayabusa2: Implications for surface evolution, Science 368, 654",
+        "url": "https://doi.org/10.1126/science.aaz6306"
+      },
+      "status": "ended"
+    },
+    {
+      "agency": "NASA",
+      "aliases": ["OSIRIS-REx sample site", "Hokioi crater"],
+      "body": 20101955,
+      "date": "2020-10-20",
+      "frame": "Bennu body-fixed (IAU_BENNU, the OSIRIS-REx frame), planetocentric, east longitude",
+      "id": 8000053,
+      "kind": "sampler",
+      "lat": 55.8,
+      "lon": 42.3,
+      "name": "Nightingale",
+      "note": "OSIRIS-REx touched the floor of the 20-metre crater Hokioi for a few seconds and sank into loose rubble as gas stirred it into its sampler head; 121.6 grams reached Earth in September 2023.",
+      "source": {
+        "title": "Geologic context of the OSIRIS-REx sample site from high-resolution topography and imaging, Planetary Science Journal 3 (2022)",
+        "url": "https://doi.org/10.3847/PSJ/ac5597"
+      },
+      "status": "ended",
+      "uncertainty": "The centre of Hokioi crater; the touchdown was within about a metre of the target inside it."
     }
   ]
 }

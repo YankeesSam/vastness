@@ -55,9 +55,14 @@ export const LOOKUP_FIXTURES = [
   "20000001",
   // T-186: Vesta
   "20000004",
+  // T-190..T-192: Eros, Itokawa, Bennu, Ryugu
+  "20000433",
+  "20025143",
+  "20101955",
   "20136108",
   "20136199",
   "20136472",
+  "20162173",
   "-31",
   "-170",
   "9999999",
@@ -70,6 +75,9 @@ const ROTATION_COMMANDS: Record<string, string> = {
   "1000012": "DES=67P;CAP;NOFRAG",
   "20000004": "4;",
   "1000093": "DES=9P;CAP;NOFRAG",
+  "20000433": "433;",
+  "20025143": "25143;",
+  "20101955": "101955;",
 };
 
 /**
@@ -90,6 +98,8 @@ export const ROTATION_FIXTURES: Record<string, VectorQuery> = Object.fromEntries
     ...["505", "514", "609", "610", "611", "616", "617", "807", "808", "20000004"],
     // T-166: comet 9P/Tempel 1 with its Deep Impact shape
     ...["1000093"],
+    // T-190..T-192 (VN-EXT-029): the small bodies with touchdown sites (Horizons has no rotation model for Ryugu)
+    ...["20000433", "20025143", "20101955"],
   ].flatMap((id) => {
     const center = id === "10" ? "500@399" : "500@10";
     const command = ROTATION_COMMANDS[id] ?? id;

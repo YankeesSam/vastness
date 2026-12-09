@@ -148,7 +148,7 @@ describe("npm run ephem (T-018)", () => {
     const by = new Map(BODIES_JSON.bodies.map((b) => [b.id, b]));
     const comets = [1000012, 1000025, 1000036, 1000068, 1000093, 1000107, 1000132, 1003667, 1003913]; // T-107
     const dwarfs = [999, 20000001, 20136108, 20136199, 20136472]; // T-084
-    const asteroids = [20000004]; // T-186: Vesta
+    const asteroids = [20000004, 20000433, 20025143, 20101955, 20162173]; // T-186: Vesta; T-190..T-192
     expect([...by.keys()].sort((a, b) => a - b)).toEqual(
       [10, 199, 299, 301, 399, 499, 599, 699, 799, 899, ...dwarfs, ...asteroids, ...comets].sort((a, b) => a - b),
     );
@@ -301,6 +301,18 @@ describe("npm run ephem (T-018)", () => {
     await expect(
       generate({ bodies: { ...SMALL, bodies: [{ ...comet, name: "Encke", designation: "1P" }] }, client }),
     ).rejects.toThrow(/target is not 1P \(Encke\)/);
+  });
+
+  it("T-192, VN-EPH-010: a body whose Horizons solution starts later begins at its own from_year chunk", async () => {
+    const bodies = SMALL.bodies.map((b) => (b.id === 301 ? { ...b, from_year: 2001 } : b));
+    const files = await generate({ bodies: { ...SMALL, bodies }, client: new FakeClient(), only: [10, 301, 399] });
+    expect([...files.keys()].filter((f) => f.startsWith("301/"))).toEqual(["301/2001.bin"]);
+    expect(manifestOf(files).objects.find((o) => o.id === 301)!.coverage!.start_tdb).toBe("2001-01-01");
+    // a from_year off the chunk grid is refused
+    const off = SMALL.bodies.map((b) => (b.id === 301 ? { ...b, from_year: 2000.5 } : b));
+    await expect(
+      generate({ bodies: { ...SMALL, bodies: off }, client: new FakeClient(), only: [301] }),
+    ).rejects.toThrow(/from_year/);
   });
 
   it("T-084, VN-SCN-008: a dwarf planet with a minor-planet number is asked for as '<number>;'", () => {

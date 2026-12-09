@@ -55,7 +55,7 @@ for (const [name, id, km] of [
   });
 }
 
-// T-185..T-188 (VN-EXT-024, VN-EXT-023): Vesta, with the Large asteroids layer: the Dawn shape wears the HAMO map.
+// T-185..T-188 (VN-EXT-024, VN-EXT-023): Vesta, with the Visited asteroids layer: the Dawn shape wears the HAMO map.
 test("VN-EXT-024: close to Vesta its Dawn shape replaces the sphere and wears its map", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));

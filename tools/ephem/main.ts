@@ -45,6 +45,8 @@ export interface BodySpec {
    * a segment can span months where nothing needs it shorter; subdivision still halves where the tolerance needs.
    */
   initial_intervals?: number;
+  /** T-192: the first year to fit, on the chunk grid, where Horizons' solution starts after the coverage (Bennu). */
+  from_year?: number;
 }
 
 /** A numbered asteroid's designation (all digits), as against a comet's. */
@@ -246,7 +248,10 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
     }
     const tolerance = TOLERANCE_KM[body.tolerance!];
     const chunks: Chunk[] = [];
-    for (let year = from; year < to; year += span) {
+    const first = body.from_year ?? from;
+    if (!Number.isInteger((first - from) / span) || first < from || first >= to)
+      throw new RangeError(`body ${body.id}: from_year ${first} is not a chunk start in ${from}..${to}`);
+    for (let year = first; year < to; year += span) {
       const c = await fetchChunk(o, body, year, year + span);
       const fit = fitAdaptive(c.response.records, {
         toleranceKm: tolerance,
@@ -302,7 +307,7 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
       coverage: {
         start: chunks[0]!.start,
         end: chunks.at(-1)!.end,
-        start_tdb: `${from}-01-01`,
+        start_tdb: `${first}-01-01`,
         end_tdb: `${to}-01-01`,
       },
       chunks: chunkEntries,

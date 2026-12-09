@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-150
-active_task: "T-150 small-body touchdowns: Philae, NEAR, Hayabusa, Hayabusa2, OSIRIS-REx need their bodies in the ephemeris and rotation models first (VN-EXT-029); split before starting"
+active_task_id: T-170
+active_task: "T-170 the remaining rover traverses (VN-EXT-031): Lunokhod 1, Yutu-2; sources mostly closed or figure-only (see PLAN)"
 next_skill: vastness-execute
-session: 60
-updated: 2026-12-08T21:10:00-05:00
+session: 61
+updated: 2026-12-08T23:55:00-05:00
 branch: main
 last_commit: a3bf9af
 push: ok

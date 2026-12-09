@@ -4,8 +4,13 @@ import catalog from "../../data/catalog.json";
 import moonRef from "../../testdata/reference/301.json";
 import type { Ephemeris } from "./ephem/ephemeris";
 import { isSafeUrl } from "./catalog/schema";
+import shapes from "../../data/shapes.json";
 import {
+  bodyName,
+  bodyRadiusKm,
   facesCamera,
+  landingKindText,
+  siteRadiusKm,
   LANDING_ID_MIN,
   LANDINGS,
   landingById,
@@ -35,7 +40,9 @@ describe("landing sites (VN-EXT-029)", () => {
       expect(s.id).toBeGreaterThanOrEqual(LANDING_ID_MIN);
     }
     // the bodies the requirement names
-    expect(new Set(LANDINGS.map((s) => s.body))).toEqual(new Set([301, 499, 299, 606]));
+    expect(new Set(LANDINGS.map((s) => s.body))).toEqual(
+      new Set([301, 499, 299, 606, 1000012, 20000433, 20025143, 20101955, 20162173]),
+    );
     // an operational one is marked as such
     expect(landingById(LANDINGS.find((s) => s.name === "Perseverance")!.id)!.status).toBe("operating");
   });
@@ -58,6 +65,40 @@ describe("landing sites (VN-EXT-029)", () => {
       expect(o.type).toBe("landing");
       for (const n of [o.name, ...o.aliases]) expect(names.has(n.toLowerCase()), n).toBe(false);
       expect(o.parent).toBe(landingById(o.id)!.body);
+    }
+  });
+
+  it("VN-EXT-029, VN-SCN-009: on a small body a site sits on the shape, not the mean sphere (T-189)", () => {
+    const philae = LANDINGS.find((s) => s.name === "Philae")!;
+    expect(philae.body).toBe(1000012);
+    expect(siteRadiusKm(philae)).toBe(shapes.bodies["1000012"].sitesKm["8000049"]);
+    const out = new Float64Array(3);
+    expect(surfaceOffset(philae, parseUtc("2015-01-01T00:00:00"), out)).toBe(true);
+    // Heinisch et al. 2017: Abydos 2.475 km from the centre of 67P, the mean sphere's radius being 1.65 km
+    expect(Math.hypot(out[0]!, out[1]!, out[2]!)).toBeCloseTo(2.475, 2);
+    // a site on a body without a shape keeps the body's mean radius
+    const opp = LANDINGS.find((s) => s.name === "Opportunity")!;
+    expect(siteRadiusKm(opp)).toBe(bodyRadiusKm(499));
+    expect(bodyName(1000012)).toBe("Churyumov-Gerasimenko");
+  });
+
+  it("VN-EXT-029: the small-body touchdowns sit on their shapes, the sample sites marked as such (T-190..T-192)", () => {
+    const by = (n: string) => LANDINGS.find((s) => s.name === n)!;
+    expect(by("NEAR Shoemaker").body).toBe(20000433);
+    expect(by("Hayabusa").body).toBe(20025143);
+    expect(by("Tamatebako").body).toBe(20162173);
+    expect(by("Nightingale").body).toBe(20101955);
+    for (const n of ["Hayabusa", "Tamatebako", "Nightingale"])
+      expect(landingKindText(by(n))).toBe("sample-collection touchdown");
+    for (const n of ["NEAR Shoemaker", "Hayabusa", "Tamatebako", "Nightingale"]) {
+      const s = by(n);
+      // on the shape: its radius from data/shapes.json, within the body's own extent
+      const e = (shapes.bodies as Record<string, { sitesKm?: Record<string, number>; meanRadiusKm: number }>)[
+        String(s.body)
+      ]!;
+      expect(siteRadiusKm(s), n).toBe(e.sitesKm![String(s.id)]);
+      expect(siteRadiusKm(s) / e.meanRadiusKm, n).toBeGreaterThan(0.3);
+      expect(siteRadiusKm(s) / e.meanRadiusKm, n).toBeLessThan(2.5);
     }
   });
 

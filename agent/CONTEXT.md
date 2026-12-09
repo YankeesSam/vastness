@@ -1,9 +1,8 @@
-# Context (T-150)
 - agent/STATE.md
 - agent/PLAN.md
-- data/landings.json (head only)
-- src/core/landings.ts
-- tools/rotation/pck.ts
-- tools/shapes/dsk.ts
-- tools/shapes/build.ts
+- tools/traverse/build.ts
+- tools/traverse/lunokhod.ts
+- data/traverse/lunokhod2.json (head only)
+- src/core/traverse.ts
+- tools/traverse/parse.test.ts
 - .claude/skills/vastness-ephemeris/SKILL.md

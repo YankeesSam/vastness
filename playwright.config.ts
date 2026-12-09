@@ -3,7 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 // F4 (docs/TESTBED.md): headless Chromium rendering WebGL through SwiftShader, DPR 1, a fixed viewport, against
 // the production build served by `vite preview` (T-005).
-const port = 4173;
+// E2E_PORT: another local project may already serve 4173, and reuseExistingServer would test that app instead.
+const port = Number(process.env.E2E_PORT ?? 4173);
 
 const browser = {
   ...devices["Desktop Chrome"],

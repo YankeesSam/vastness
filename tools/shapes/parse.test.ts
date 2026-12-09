@@ -13,6 +13,7 @@ import {
   parsePlateVrml,
   parseRadiusGrid,
   parseVertexFacet,
+  surfaceRadius,
   toReduced,
   verifyShape,
   volume,
@@ -409,5 +410,40 @@ describe("shape models (T-187)", () => {
     };
     // the catalogue's mean radius is the shape's (volume-equivalent sphere)
     expect(catalog.objects.find((o) => o.id === 20000004)!.radius_km).toBeCloseTo(e.meanRadiusKm, 0);
+  });
+});
+
+describe("landing sites on shapes (T-189)", () => {
+  it("VN-EXT-029: the surface radius along a latitude and east longitude is where the ray from the centre leaves the mesh", () => {
+    const o = parseVertexFacet(OCTA);
+    expect(surfaceRadius(o, 0, 0)).toBeCloseTo(2, 9);
+    expect(surfaceRadius(o, 90, 0)).toBeCloseTo(2, 9);
+    expect(surfaceRadius(o, 0, -90)).toBeCloseTo(2, 9);
+    // on the face x + y + z = 2 the ray at 45 E on the equator meets x + y = 2
+    expect(surfaceRadius(o, 0, 45)).toBeCloseTo(Math.SQRT2, 9);
+    // the centre of the face (1, 1, 1) x 2/3
+    expect(surfaceRadius(o, Math.atan(1 / Math.SQRT2) / (Math.PI / 180), 45)).toBeCloseTo(2 / Math.sqrt(3), 9);
+  });
+
+  it("VN-EXT-029, VN-SCN-009: each site on a shaped body has the radius of the shipped mesh under it", () => {
+    if (!existsSync(new URL("data/shapes.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/shapes.json", root), "utf8")) as ShapesManifest;
+    const landings = JSON.parse(readFileSync(new URL("data/landings.json", root), "utf8")) as {
+      sites: { id: number; body: number; lat: number; lon: number; name: string }[];
+    };
+    let n = 0;
+    for (const site of landings.sites) {
+      const e = m.bodies[String(site.body)];
+      if (!e) continue;
+      const r = e.sitesKm?.[String(site.id)];
+      expect(r, site.name).toBeDefined();
+      const s = decoded(new Uint8Array(readFileSync(new URL(`public/shapes/${e.file}`, root))));
+      // the glTF holds 16-bit positions: about 0.1 m on 67P
+      expect(Math.abs(surfaceRadius(s, site.lat, site.lon) - r!), site.name).toBeLessThan(0.001 * e.meanRadiusKm);
+      n++;
+    }
+    expect(n).toBeGreaterThan(0);
+    // Philae at Abydos: Heinisch et al. 2017 put it at (2.45, -0.07, -0.34) km in the Cheops frame, 2.475 km out
+    expect(Math.abs(m.bodies["1000012"]!.sitesKm!["8000049"]! - 2.475)).toBeLessThan(0.1);
   });
 });

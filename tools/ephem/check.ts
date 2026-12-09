@@ -330,7 +330,7 @@ export async function recordReferences(
   const files = new Map<string, string>();
   for (const b of [...bodies.bodies].sort((x, y) => x.id - y.id)) {
     if (b.origin) continue;
-    const jds = referenceEpochs(b.id, bodies.coverage.from_year, bodies.coverage.to_year, count);
+    const jds = referenceEpochs(b.id, b.from_year ?? bodies.coverage.from_year, bodies.coverage.to_year, count);
     // At most TLIST_BATCH epochs per request: a longer GET URL is refused (HTTP 502).
     files.set(`${b.id}.json`, await recordOne(b.id, b.center!, jds, client, horizonsCommand(b)));
   }

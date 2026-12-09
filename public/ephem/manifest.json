@@ -48891,6 +48891,1191 @@
       "center": 10,
       "chunks": [
         {
+          "bytes": 7608,
+          "coverage": {
+            "end": -2840184000,
+            "end_tdb": "1910-01-01",
+            "start": -3155716800,
+            "start_tdb": "1900-01-01"
+          },
+          "degree": 12,
+          "file": "20000433/1900.bin",
+          "max_error_km": 2.8075,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "720412619b145b0160edfd71a89bf6b7a651341785b72ac7acd78974edbdb22c",
+          "start_time": "'1900-01-01'",
+          "stop_time": "'1910-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7608,
+          "coverage": {
+            "end": -2524651200,
+            "end_tdb": "1920-01-01",
+            "start": -2840184000,
+            "start_tdb": "1910-01-01"
+          },
+          "degree": 12,
+          "file": "20000433/1910.bin",
+          "max_error_km": 2.8563,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "0e3af9709058ed10be4ffe2cb83696b2e93127a19302372be7598f97b11ac9a6",
+          "start_time": "'1910-01-01'",
+          "stop_time": "'1920-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7456,
+          "coverage": {
+            "end": -2209032000,
+            "end_tdb": "1930-01-01",
+            "start": -2524651200,
+            "start_tdb": "1920-01-01"
+          },
+          "degree": 13,
+          "file": "20000433/1920.bin",
+          "max_error_km": 4.5386,
+          "retrieved": "2026-12-09",
+          "segments": 21,
+          "sha256": "69524c067070bdecd392349f197f345337b59c5375c6d7f1d49c9674eb4f0c0c",
+          "start_time": "'1920-01-01'",
+          "stop_time": "'1930-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7360,
+          "coverage": {
+            "end": -1893499200,
+            "end_tdb": "1940-01-01",
+            "start": -2209032000,
+            "start_tdb": "1930-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/1930.bin",
+          "max_error_km": 4.2247,
+          "retrieved": "2026-12-09",
+          "segments": 24,
+          "sha256": "f844395bd08a2a288aa340fe9b2f40c3b15ff844586faed42b25affb3663ed4d",
+          "start_time": "'1930-01-01'",
+          "stop_time": "'1940-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7456,
+          "coverage": {
+            "end": -1577880000,
+            "end_tdb": "1950-01-01",
+            "start": -1893499200,
+            "start_tdb": "1940-01-01"
+          },
+          "degree": 13,
+          "file": "20000433/1940.bin",
+          "max_error_km": 3.7785,
+          "retrieved": "2026-12-09",
+          "segments": 21,
+          "sha256": "88196a1e4db2d230e150fc01574878afdb9c6ea9d2aed56843f32374ff943419",
+          "start_time": "'1940-01-01'",
+          "stop_time": "'1950-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7936,
+          "coverage": {
+            "end": -1262347200,
+            "end_tdb": "1960-01-01",
+            "start": -1577880000,
+            "start_tdb": "1950-01-01"
+          },
+          "degree": 12,
+          "file": "20000433/1950.bin",
+          "max_error_km": 2.8622,
+          "retrieved": "2026-12-09",
+          "segments": 24,
+          "sha256": "96f6bbf83c714d3fd80e4170849bcede212677bc529bcb860ddf964aab0f2d5d",
+          "start_time": "'1950-01-01'",
+          "stop_time": "'1960-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7608,
+          "coverage": {
+            "end": -946728000,
+            "end_tdb": "1970-01-01",
+            "start": -1262347200,
+            "start_tdb": "1960-01-01"
+          },
+          "degree": 12,
+          "file": "20000433/1960.bin",
+          "max_error_km": 2.5351,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "86069f48581b811edb7038a0ce17bb38d30f6fa7cc9affa3bfcd7e2acb485d3f",
+          "start_time": "'1960-01-01'",
+          "stop_time": "'1970-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7104,
+          "coverage": {
+            "end": -631195200,
+            "end_tdb": "1980-01-01",
+            "start": -946728000,
+            "start_tdb": "1970-01-01"
+          },
+          "degree": 13,
+          "file": "20000433/1970.bin",
+          "max_error_km": 3.5691,
+          "retrieved": "2026-12-09",
+          "segments": 20,
+          "sha256": "4de2d8cceadf1be78636d3fec3b0e97884d0c6b0f486c7fa410b98429395386f",
+          "start_time": "'1970-01-01'",
+          "stop_time": "'1980-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7360,
+          "coverage": {
+            "end": -315576000,
+            "end_tdb": "1990-01-01",
+            "start": -631195200,
+            "start_tdb": "1980-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/1980.bin",
+          "max_error_km": 4.8997,
+          "retrieved": "2026-12-09",
+          "segments": 24,
+          "sha256": "435e11f6681e8a71e073480b3417159a414e29c006b2f9ce2b262985e8056438",
+          "start_time": "'1980-01-01'",
+          "stop_time": "'1990-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7968,
+          "coverage": {
+            "end": -43200,
+            "end_tdb": "2000-01-01",
+            "start": -315576000,
+            "start_tdb": "1990-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/1990.bin",
+          "max_error_km": 3.0551,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "cb926b010683a6c7e7f32a458fe04ef8dddbbd556682cf73e0fe9f5b7125236d",
+          "start_time": "'1990-01-01'",
+          "stop_time": "'2000-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7608,
+          "coverage": {
+            "end": 315576000,
+            "end_tdb": "2010-01-01",
+            "start": -43200,
+            "start_tdb": "2000-01-01"
+          },
+          "degree": 12,
+          "file": "20000433/2000.bin",
+          "max_error_km": 3.5078,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "9626834c1e9e730f3718a6856ea4d589b07d256c7ce489156ee852da06478e18",
+          "start_time": "'2000-01-01'",
+          "stop_time": "'2010-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7664,
+          "coverage": {
+            "end": 631108800,
+            "end_tdb": "2020-01-01",
+            "start": 315576000,
+            "start_tdb": "2010-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/2010.bin",
+          "max_error_km": 3.0046,
+          "retrieved": "2026-12-09",
+          "segments": 25,
+          "sha256": "45f56ed60e622369c66692133abad98e2e3691bb4c413c432ab76cab2b506e2d",
+          "start_time": "'2010-01-01'",
+          "stop_time": "'2020-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7456,
+          "coverage": {
+            "end": 946728000,
+            "end_tdb": "2030-01-01",
+            "start": 631108800,
+            "start_tdb": "2020-01-01"
+          },
+          "degree": 13,
+          "file": "20000433/2020.bin",
+          "max_error_km": 3.9316,
+          "retrieved": "2026-12-09",
+          "segments": 21,
+          "sha256": "05730b8cc23a009e2e2f6f40942ee7387fd9341a0e192eb02912dd8342f28529",
+          "start_time": "'2020-01-01'",
+          "stop_time": "'2030-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7056,
+          "coverage": {
+            "end": 1262260800,
+            "end_tdb": "2040-01-01",
+            "start": 946728000,
+            "start_tdb": "2030-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/2030.bin",
+          "max_error_km": 4.6724,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "8e93e9b9e845adca80fa538c2d0f7e5107012fcac12a7e150b313f93365001c8",
+          "start_time": "'2030-01-01'",
+          "stop_time": "'2040-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7968,
+          "coverage": {
+            "end": 1577880000,
+            "end_tdb": "2050-01-01",
+            "start": 1262260800,
+            "start_tdb": "2040-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/2040.bin",
+          "max_error_km": 2.9731,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "6fb64cceb7db2d0ff50d9be95573cfb0295701c71133deeb853244f415cbeabc",
+          "start_time": "'2040-01-01'",
+          "stop_time": "'2050-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7968,
+          "coverage": {
+            "end": 1893412800,
+            "end_tdb": "2060-01-01",
+            "start": 1577880000,
+            "start_tdb": "2050-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/2050.bin",
+          "max_error_km": 3.0963,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "07f5c8a778e43a5bb1444a825951550e0c3efe670acb26f283891bedbe5d41b4",
+          "start_time": "'2050-01-01'",
+          "stop_time": "'2060-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7056,
+          "coverage": {
+            "end": 2209032000,
+            "end_tdb": "2070-01-01",
+            "start": 1893412800,
+            "start_tdb": "2060-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/2060.bin",
+          "max_error_km": 4.8179,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "a07a1bc592c96ebd88ab204497383d0c34d733e454bd20842f54118b57a46626",
+          "start_time": "'2060-01-01'",
+          "stop_time": "'2070-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7456,
+          "coverage": {
+            "end": 2524564800,
+            "end_tdb": "2080-01-01",
+            "start": 2209032000,
+            "start_tdb": "2070-01-01"
+          },
+          "degree": 13,
+          "file": "20000433/2070.bin",
+          "max_error_km": 2.8587,
+          "retrieved": "2026-12-09",
+          "segments": 21,
+          "sha256": "a1816e1150904e8656ae321138c14502f5049f346a9c7b83a7143d9bb3184f37",
+          "start_time": "'2070-01-01'",
+          "stop_time": "'2080-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7664,
+          "coverage": {
+            "end": 2840184000,
+            "end_tdb": "2090-01-01",
+            "start": 2524564800,
+            "start_tdb": "2080-01-01"
+          },
+          "degree": 11,
+          "file": "20000433/2080.bin",
+          "max_error_km": 4.3722,
+          "retrieved": "2026-12-09",
+          "segments": 25,
+          "sha256": "1981680172943c865f6637025eea15f56e53011606871e27e861ed7217527f06",
+          "start_time": "'2080-01-01'",
+          "stop_time": "'2090-01-01'",
+          "target": 20000433
+        },
+        {
+          "bytes": 7608,
+          "coverage": {
+            "end": 3155716800,
+            "end_tdb": "2100-01-01",
+            "start": 2840184000,
+            "start_tdb": "2090-01-01"
+          },
+          "degree": 12,
+          "file": "20000433/2090.bin",
+          "max_error_km": 3.7023,
+          "retrieved": "2026-12-09",
+          "segments": 23,
+          "sha256": "3b9e63803625b3b709e382412b9cc18996eb4a18543c97bd96747d4a04cf61ac",
+          "start_time": "'2090-01-01'",
+          "stop_time": "'2100-01-01'",
+          "target": 20000433
+        }
+      ],
+      "coverage": {
+        "end": 3155716800,
+        "end_tdb": "2100-01-01",
+        "start": -3155716800,
+        "start_tdb": "1900-01-01"
+      },
+      "designation": "433",
+      "fallbacks": [],
+      "id": 20000433,
+      "kind": "asteroid",
+      "max_error_km": {
+        "epoch": -374025600,
+        "jd_tdb": "2447216.000000",
+        "km": 4.8997
+      },
+      "misses": [],
+      "name": "Eros",
+      "query": {
+        "CENTER": "'500@10'",
+        "COMMAND": "'433;'",
+        "CSV_FORMAT": "'YES'",
+        "EPHEM_TYPE": "'VECTORS'",
+        "MAKE_EPHEM": "'YES'",
+        "OBJ_DATA": "'NO'",
+        "OUT_UNITS": "'KM-S'",
+        "REF_PLANE": "'ECLIPTIC'",
+        "REF_SYSTEM": "'ICRF'",
+        "STEP_SIZE": "'720 m'",
+        "TIME_TYPE": "'TDB'",
+        "VEC_CORR": "'NONE'",
+        "VEC_TABLE": "'2'",
+        "format": "json"
+      },
+      "retrieved": "2026-12-09",
+      "source": "JPL#659",
+      "tolerance_km": 10
+    },
+    {
+      "center": 10,
+      "chunks": [
+        {
+          "bytes": 11328,
+          "coverage": {
+            "end": -2840184000,
+            "end_tdb": "1910-01-01",
+            "start": -3155716800,
+            "start_tdb": "1900-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1900.bin",
+          "max_error_km": 4.823,
+          "retrieved": "2026-12-09",
+          "segments": 32,
+          "sha256": "17e13159fd77fe4196fe623292290e8b426a7eec4527b9fa494b00fb7ec22ba1",
+          "start_time": "'1900-01-01'",
+          "stop_time": "'1910-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9920,
+          "coverage": {
+            "end": -2524651200,
+            "end_tdb": "1920-01-01",
+            "start": -2840184000,
+            "start_tdb": "1910-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1910.bin",
+          "max_error_km": 2.7899,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "c61c0b662d21bccb1383bfeda90f3921e0697a4a54da37e7396568e7e1bc2b79",
+          "start_time": "'1910-01-01'",
+          "stop_time": "'1920-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -2209032000,
+            "end_tdb": "1930-01-01",
+            "start": -2524651200,
+            "start_tdb": "1920-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1920.bin",
+          "max_error_km": 4.88,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "054d014cc67791be495a3ea667df2abf01b8ac6b1f496424cfdf52f2dcd5f7dd",
+          "start_time": "'1920-01-01'",
+          "stop_time": "'1930-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -1893499200,
+            "end_tdb": "1940-01-01",
+            "start": -2209032000,
+            "start_tdb": "1930-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1930.bin",
+          "max_error_km": 2.8619,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "d51b8ef6cf2464b52ac8ee35e05fa76722d797ab70718e22fbae780dfd1678c5",
+          "start_time": "'1930-01-01'",
+          "stop_time": "'1940-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": -1577880000,
+            "end_tdb": "1950-01-01",
+            "start": -1893499200,
+            "start_tdb": "1940-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1940.bin",
+          "max_error_km": 4.1474,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "4cb25cf0d0473cdadd25183519ee0df45923e2a823b9a27db91726cec5ffc089",
+          "start_time": "'1940-01-01'",
+          "stop_time": "'1950-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": -1262347200,
+            "end_tdb": "1960-01-01",
+            "start": -1577880000,
+            "start_tdb": "1950-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1950.bin",
+          "max_error_km": 4.4432,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "879258e34f195e744d605c9933e103ef590732490caa12a269c1ece84878f9db",
+          "start_time": "'1950-01-01'",
+          "stop_time": "'1960-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9920,
+          "coverage": {
+            "end": -946728000,
+            "end_tdb": "1970-01-01",
+            "start": -1262347200,
+            "start_tdb": "1960-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1960.bin",
+          "max_error_km": 3.8674,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "41e76e719e60769f0f0d2919b9f27ee00bac3fd980eb98c3a947a1aa9d4102bd",
+          "start_time": "'1960-01-01'",
+          "stop_time": "'1970-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9920,
+          "coverage": {
+            "end": -631195200,
+            "end_tdb": "1980-01-01",
+            "start": -946728000,
+            "start_tdb": "1970-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1970.bin",
+          "max_error_km": 3.9383,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "31f88593b8e5a781765035a4c729c75212176d0c80be2e4ebf977135cb6ed28a",
+          "start_time": "'1970-01-01'",
+          "stop_time": "'1980-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -315576000,
+            "end_tdb": "1990-01-01",
+            "start": -631195200,
+            "start_tdb": "1980-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1980.bin",
+          "max_error_km": 4.7675,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "c2fd0f2c153d2657b5e9c19e7f5eae3d823303c050999a5304d1b097207732e8",
+          "start_time": "'1980-01-01'",
+          "stop_time": "'1990-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -43200,
+            "end_tdb": "2000-01-01",
+            "start": -315576000,
+            "start_tdb": "1990-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/1990.bin",
+          "max_error_km": 4.5884,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "811ff49220e2431e80d2993ccb4be46fea8d11cbc2911fc9d92d5c9bbe6c9098",
+          "start_time": "'1990-01-01'",
+          "stop_time": "'2000-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 10976,
+          "coverage": {
+            "end": 315576000,
+            "end_tdb": "2010-01-01",
+            "start": -43200,
+            "start_tdb": "2000-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2000.bin",
+          "max_error_km": 3.1953,
+          "retrieved": "2026-12-09",
+          "segments": 31,
+          "sha256": "004becc70440e48928dba3433592bebdd37cc57f2b7a92dbc19e3befb4f0fd86",
+          "start_time": "'2000-01-01'",
+          "stop_time": "'2010-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9920,
+          "coverage": {
+            "end": 631108800,
+            "end_tdb": "2020-01-01",
+            "start": 315576000,
+            "start_tdb": "2010-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2010.bin",
+          "max_error_km": 4.6501,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "b7350fa49b84b95c1912525dbc13f40974e163d5057ba680c99967c583050763",
+          "start_time": "'2010-01-01'",
+          "stop_time": "'2020-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 946728000,
+            "end_tdb": "2030-01-01",
+            "start": 631108800,
+            "start_tdb": "2020-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2020.bin",
+          "max_error_km": 4.6388,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "8b9ef6229bf1cd3846e4a4895ca94b1b48621c79d271256733ebce83266b46ef",
+          "start_time": "'2020-01-01'",
+          "stop_time": "'2030-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 10272,
+          "coverage": {
+            "end": 1262260800,
+            "end_tdb": "2040-01-01",
+            "start": 946728000,
+            "start_tdb": "2030-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2030.bin",
+          "max_error_km": 3.0009,
+          "retrieved": "2026-12-09",
+          "segments": 29,
+          "sha256": "27f9fbecd3aab7421617315a6b00a973fc089828e885febbd490e4b414e9a748",
+          "start_time": "'2030-01-01'",
+          "stop_time": "'2040-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 1577880000,
+            "end_tdb": "2050-01-01",
+            "start": 1262260800,
+            "start_tdb": "2040-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2040.bin",
+          "max_error_km": 4.9667,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "9befd10fda10e02593e8b8e1252ca69c1848123f21a8dfe2295637f032f236bb",
+          "start_time": "'2040-01-01'",
+          "stop_time": "'2050-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9920,
+          "coverage": {
+            "end": 1893412800,
+            "end_tdb": "2060-01-01",
+            "start": 1577880000,
+            "start_tdb": "2050-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2050.bin",
+          "max_error_km": 3.208,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "e245c7f7f3c51d3bcabe5b1f04785c14170b8cc0034210b6aa0cace88f24bb6c",
+          "start_time": "'2050-01-01'",
+          "stop_time": "'2060-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": 2209032000,
+            "end_tdb": "2070-01-01",
+            "start": 1893412800,
+            "start_tdb": "2060-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2060.bin",
+          "max_error_km": 4.6769,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "83551d9be613cabdc72c523bb1d34ff8e14378b6117e5e386830fc93016695af",
+          "start_time": "'2060-01-01'",
+          "stop_time": "'2070-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": 2524564800,
+            "end_tdb": "2080-01-01",
+            "start": 2209032000,
+            "start_tdb": "2070-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2070.bin",
+          "max_error_km": 4.482,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "d7ee492890cadbecf2be23f381a5ba190ea0282a8426099558d9b353781a6b06",
+          "start_time": "'2070-01-01'",
+          "stop_time": "'2080-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 10272,
+          "coverage": {
+            "end": 2840184000,
+            "end_tdb": "2090-01-01",
+            "start": 2524564800,
+            "start_tdb": "2080-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2080.bin",
+          "max_error_km": 3.7984,
+          "retrieved": "2026-12-09",
+          "segments": 29,
+          "sha256": "f639a5dcdbb3fbef73c1558a847771fd56d20ccbf9869bff4f92c0cbd7d9f260",
+          "start_time": "'2080-01-01'",
+          "stop_time": "'2090-01-01'",
+          "target": 20025143
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 3155716800,
+            "end_tdb": "2100-01-01",
+            "start": 2840184000,
+            "start_tdb": "2090-01-01"
+          },
+          "degree": 13,
+          "file": "20025143/2090.bin",
+          "max_error_km": 4.5878,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "3c2890171832f41ffafa6a68621b50715c004ac5a297260c4ca126a72722aaea",
+          "start_time": "'2090-01-01'",
+          "stop_time": "'2100-01-01'",
+          "target": 20025143
+        }
+      ],
+      "coverage": {
+        "end": 3155716800,
+        "end_tdb": "2100-01-01",
+        "start": -3155716800,
+        "start_tdb": "1900-01-01"
+      },
+      "designation": "25143",
+      "fallbacks": [],
+      "id": 20025143,
+      "kind": "asteroid",
+      "max_error_km": {
+        "epoch": 1289952000,
+        "jd_tdb": "2466475.000000",
+        "km": 4.9667
+      },
+      "misses": [],
+      "name": "Itokawa",
+      "query": {
+        "CENTER": "'500@10'",
+        "COMMAND": "'25143;'",
+        "CSV_FORMAT": "'YES'",
+        "EPHEM_TYPE": "'VECTORS'",
+        "MAKE_EPHEM": "'YES'",
+        "OBJ_DATA": "'NO'",
+        "OUT_UNITS": "'KM-S'",
+        "REF_PLANE": "'ECLIPTIC'",
+        "REF_SYSTEM": "'ICRF'",
+        "STEP_SIZE": "'720 m'",
+        "TIME_TYPE": "'TDB'",
+        "VEC_CORR": "'NONE'",
+        "VEC_TABLE": "'2'",
+        "format": "json"
+      },
+      "retrieved": "2026-12-09",
+      "source": "JPL#237",
+      "tolerance_km": 10
+    },
+    {
+      "center": 10,
+      "chunks": [
+        {
+          "bytes": 11680,
+          "coverage": {
+            "end": -2524651200,
+            "end_tdb": "1920-01-01",
+            "start": -2840184000,
+            "start_tdb": "1910-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1910.bin",
+          "max_error_km": 4.879,
+          "retrieved": "2026-12-09",
+          "segments": 33,
+          "sha256": "4491996779de0f51157033d2f83534c77a295a1c6d4040c19cb8b934efc3c43a",
+          "start_time": "'1910-01-01'",
+          "stop_time": "'1920-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": -2209032000,
+            "end_tdb": "1930-01-01",
+            "start": -2524651200,
+            "start_tdb": "1920-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1920.bin",
+          "max_error_km": 4.8826,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "a224fb4199062977e81fd7e33e38d247a2158ef9b6bb5c8ac39e7955326dece5",
+          "start_time": "'1920-01-01'",
+          "stop_time": "'1930-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": -1893499200,
+            "end_tdb": "1940-01-01",
+            "start": -2209032000,
+            "start_tdb": "1930-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1930.bin",
+          "max_error_km": 4.7652,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "823d6500b1d6b9a7a34bfb439afa027ea3586e22daa844a5de2be1229d5d3de9",
+          "start_time": "'1930-01-01'",
+          "stop_time": "'1940-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10976,
+          "coverage": {
+            "end": -1577880000,
+            "end_tdb": "1950-01-01",
+            "start": -1893499200,
+            "start_tdb": "1940-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1940.bin",
+          "max_error_km": 4.0289,
+          "retrieved": "2026-12-09",
+          "segments": 31,
+          "sha256": "558dc92018671cde35cced4732cdc35e62694d598f1cdd4ccb4e83cc79df136c",
+          "start_time": "'1940-01-01'",
+          "stop_time": "'1950-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": -1262347200,
+            "end_tdb": "1960-01-01",
+            "start": -1577880000,
+            "start_tdb": "1950-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1950.bin",
+          "max_error_km": 4.6288,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "f763c819630a2a888cc2a18e65797166a349123b883d45664996d7140c189308",
+          "start_time": "'1950-01-01'",
+          "stop_time": "'1960-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 11328,
+          "coverage": {
+            "end": -946728000,
+            "end_tdb": "1970-01-01",
+            "start": -1262347200,
+            "start_tdb": "1960-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1960.bin",
+          "max_error_km": 4.8937,
+          "retrieved": "2026-12-09",
+          "segments": 32,
+          "sha256": "208dca2a9f19748c394f73b3242b0906fdef4ac28ef66b37619975418dce7bf0",
+          "start_time": "'1960-01-01'",
+          "stop_time": "'1970-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": -631195200,
+            "end_tdb": "1980-01-01",
+            "start": -946728000,
+            "start_tdb": "1970-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1970.bin",
+          "max_error_km": 4.9241,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "24bf2a623bbeb64455641ef3ccd21be39598bd7e22dd1444e4d13d65ee91fc01",
+          "start_time": "'1970-01-01'",
+          "stop_time": "'1980-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": -315576000,
+            "end_tdb": "1990-01-01",
+            "start": -631195200,
+            "start_tdb": "1980-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1980.bin",
+          "max_error_km": 4.9593,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "6da3fa19c373f1e49f444b964add586019f14a0135eb7ff4b4f57f535dc3bc03",
+          "start_time": "'1980-01-01'",
+          "stop_time": "'1990-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 11680,
+          "coverage": {
+            "end": -43200,
+            "end_tdb": "2000-01-01",
+            "start": -315576000,
+            "start_tdb": "1990-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/1990.bin",
+          "max_error_km": 4.2927,
+          "retrieved": "2026-12-09",
+          "segments": 33,
+          "sha256": "d0ece5ee4d684b3d9f6c72124b69eaab9bcdf69a01fba78d88909bfb5f179042",
+          "start_time": "'1990-01-01'",
+          "stop_time": "'2000-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 11680,
+          "coverage": {
+            "end": 315576000,
+            "end_tdb": "2010-01-01",
+            "start": -43200,
+            "start_tdb": "2000-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2000.bin",
+          "max_error_km": 4.3926,
+          "retrieved": "2026-12-09",
+          "segments": 33,
+          "sha256": "d416bcc8e308e5a4f5764abdeb26b1f77fcec0a64fe1da80dc35bdbaf50b551e",
+          "start_time": "'2000-01-01'",
+          "stop_time": "'2010-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": 631108800,
+            "end_tdb": "2020-01-01",
+            "start": 315576000,
+            "start_tdb": "2010-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2010.bin",
+          "max_error_km": 4.2911,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "136b94dd9c346d062026bc36238412a492d2bf60e9c50e704241441e20d96cdc",
+          "start_time": "'2010-01-01'",
+          "stop_time": "'2020-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 11328,
+          "coverage": {
+            "end": 946728000,
+            "end_tdb": "2030-01-01",
+            "start": 631108800,
+            "start_tdb": "2020-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2020.bin",
+          "max_error_km": 4.5437,
+          "retrieved": "2026-12-09",
+          "segments": 32,
+          "sha256": "489ca823709482e31849297b3a4c6c0f3605eb835235464e3579af2dcf93bdce",
+          "start_time": "'2020-01-01'",
+          "stop_time": "'2030-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10272,
+          "coverage": {
+            "end": 1262260800,
+            "end_tdb": "2040-01-01",
+            "start": 946728000,
+            "start_tdb": "2030-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2030.bin",
+          "max_error_km": 4.9291,
+          "retrieved": "2026-12-09",
+          "segments": 29,
+          "sha256": "9021bd7c2e2ae15db4925daa519da4789662b8fe6b499ae48467549cd1001b59",
+          "start_time": "'2030-01-01'",
+          "stop_time": "'2040-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10976,
+          "coverage": {
+            "end": 1577880000,
+            "end_tdb": "2050-01-01",
+            "start": 1262260800,
+            "start_tdb": "2040-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2040.bin",
+          "max_error_km": 4.7314,
+          "retrieved": "2026-12-09",
+          "segments": 31,
+          "sha256": "a314c7e23a8e1280ae80fc814584da853505f4e8cf8e7ad1795a2473edf612e5",
+          "start_time": "'2040-01-01'",
+          "stop_time": "'2050-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 11328,
+          "coverage": {
+            "end": 1893412800,
+            "end_tdb": "2060-01-01",
+            "start": 1577880000,
+            "start_tdb": "2050-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2050.bin",
+          "max_error_km": 4.549,
+          "retrieved": "2026-12-09",
+          "segments": 32,
+          "sha256": "3cb9dd74a1b30c3e3fddf845e7ffed0b1951b785626a21440a46f3b3b2b45aa5",
+          "start_time": "'2050-01-01'",
+          "stop_time": "'2060-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 12856,
+          "coverage": {
+            "end": 2209032000,
+            "end_tdb": "2070-01-01",
+            "start": 1893412800,
+            "start_tdb": "2060-01-01"
+          },
+          "degree": 12,
+          "file": "20101955/2060.bin",
+          "max_error_km": 8.5995,
+          "retrieved": "2026-12-09",
+          "segments": 39,
+          "sha256": "37e02b47163438235f80ecaaee5648af033c42a8af34de9fd19b6af73d3f5639",
+          "start_time": "'2060-01-01'",
+          "stop_time": "'2070-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 11328,
+          "coverage": {
+            "end": 2524564800,
+            "end_tdb": "2080-01-01",
+            "start": 2209032000,
+            "start_tdb": "2070-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2070.bin",
+          "max_error_km": 4.2996,
+          "retrieved": "2026-12-09",
+          "segments": 32,
+          "sha256": "a80443e4dcf64df6699f3741ff782658f9cf60b4e0a633b7b250ddfd89fb69d9",
+          "start_time": "'2070-01-01'",
+          "stop_time": "'2080-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 12032,
+          "coverage": {
+            "end": 2840184000,
+            "end_tdb": "2090-01-01",
+            "start": 2524564800,
+            "start_tdb": "2080-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2080.bin",
+          "max_error_km": 3.3021,
+          "retrieved": "2026-12-09",
+          "segments": 34,
+          "sha256": "04bdcce6f0528c8a7cf0476889ca384babf027e539195799642dc2ac1d48a3d3",
+          "start_time": "'2080-01-01'",
+          "stop_time": "'2090-01-01'",
+          "target": 20101955
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": 3155716800,
+            "end_tdb": "2100-01-01",
+            "start": 2840184000,
+            "start_tdb": "2090-01-01"
+          },
+          "degree": 13,
+          "file": "20101955/2090.bin",
+          "max_error_km": 4.6221,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "e4b4de248e66dee1a0a8ba9876f63e25a09eee1260f4f851343d7301c72266d3",
+          "start_time": "'2090-01-01'",
+          "stop_time": "'2100-01-01'",
+          "target": 20101955
+        }
+      ],
+      "coverage": {
+        "end": 3155716800,
+        "end_tdb": "2100-01-01",
+        "start": -2840184000,
+        "start_tdb": "1910-01-01"
+      },
+      "designation": "101955",
+      "fallbacks": [],
+      "id": 20101955,
+      "kind": "asteroid",
+      "max_error_km": {
+        "epoch": 1916265600,
+        "jd_tdb": "2473724.000000",
+        "km": 8.5995
+      },
+      "misses": [],
+      "name": "Bennu",
+      "query": {
+        "CENTER": "'500@10'",
+        "COMMAND": "'101955;'",
+        "CSV_FORMAT": "'YES'",
+        "EPHEM_TYPE": "'VECTORS'",
+        "MAKE_EPHEM": "'YES'",
+        "OBJ_DATA": "'NO'",
+        "OUT_UNITS": "'KM-S'",
+        "REF_PLANE": "'ECLIPTIC'",
+        "REF_SYSTEM": "'ICRF'",
+        "STEP_SIZE": "'720 m'",
+        "TIME_TYPE": "'TDB'",
+        "VEC_CORR": "'NONE'",
+        "VEC_TABLE": "'2'",
+        "format": "json"
+      },
+      "retrieved": "2026-12-09",
+      "source": "ORX_merged_DE424",
+      "tolerance_km": 10
+    },
+    {
+      "center": 10,
+      "chunks": [
+        {
           "bytes": 4264,
           "coverage": {
             "end": -2840184000,
@@ -50088,6 +51273,407 @@
       },
       "retrieved": "2026-11-28",
       "source": "JPL#130",
+      "tolerance_km": 10
+    },
+    {
+      "center": 10,
+      "chunks": [
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -2840184000,
+            "end_tdb": "1910-01-01",
+            "start": -3155716800,
+            "start_tdb": "1900-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1900.bin",
+          "max_error_km": 3.3193,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "7917ee1dc309b9aa21faf205ea950d0fd7dc23bb31a00d24d51214df602fa5ee",
+          "start_time": "'1900-01-01'",
+          "stop_time": "'1910-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -2524651200,
+            "end_tdb": "1920-01-01",
+            "start": -2840184000,
+            "start_tdb": "1910-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1910.bin",
+          "max_error_km": 3.2516,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "a8c939446b7dd6b36e67c3517058c633dc16ece499a5050c5116e9b392948432",
+          "start_time": "'1910-01-01'",
+          "stop_time": "'1920-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 8864,
+          "coverage": {
+            "end": -2209032000,
+            "end_tdb": "1930-01-01",
+            "start": -2524651200,
+            "start_tdb": "1920-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1920.bin",
+          "max_error_km": 3.6769,
+          "retrieved": "2026-12-09",
+          "segments": 25,
+          "sha256": "d852b3f2c8c1dd9456698476c2027753a9ab5058dc5a3c5dc0695bf9a3af48d6",
+          "start_time": "'1920-01-01'",
+          "stop_time": "'1930-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": -1893499200,
+            "end_tdb": "1940-01-01",
+            "start": -2209032000,
+            "start_tdb": "1930-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1930.bin",
+          "max_error_km": 3.5559,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "d707f9a779fa3c792f214fe5696af6c715933c19e18af006bf11578854a7ccd1",
+          "start_time": "'1930-01-01'",
+          "stop_time": "'1940-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -1577880000,
+            "end_tdb": "1950-01-01",
+            "start": -1893499200,
+            "start_tdb": "1940-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1940.bin",
+          "max_error_km": 2.6622,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "bdb1b6ca784ac32ccaf9f04fa6fca0738be3bbb72cb6599f7dc7bff366e5d1e9",
+          "start_time": "'1940-01-01'",
+          "stop_time": "'1950-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -1262347200,
+            "end_tdb": "1960-01-01",
+            "start": -1577880000,
+            "start_tdb": "1950-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1950.bin",
+          "max_error_km": 2.2401,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "d5f6e7b78bf04c168297e367db61352b59aea6bdb8486e2ff74b6bd64cef9fe4",
+          "start_time": "'1950-01-01'",
+          "stop_time": "'1960-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -946728000,
+            "end_tdb": "1970-01-01",
+            "start": -1262347200,
+            "start_tdb": "1960-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1960.bin",
+          "max_error_km": 2.2497,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "bdb97b8b2b3716c4ab986f6479d2adbf2f96b98e62a5b051911276f14c47a162",
+          "start_time": "'1960-01-01'",
+          "stop_time": "'1970-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": -631195200,
+            "end_tdb": "1980-01-01",
+            "start": -946728000,
+            "start_tdb": "1970-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1970.bin",
+          "max_error_km": 4.4181,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "aafd864d3756b6cf65ec7d24ab2c48d096ccef7b3d1d22d7da54ee3b2ecd2012",
+          "start_time": "'1970-01-01'",
+          "stop_time": "'1980-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9920,
+          "coverage": {
+            "end": -315576000,
+            "end_tdb": "1990-01-01",
+            "start": -631195200,
+            "start_tdb": "1980-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1980.bin",
+          "max_error_km": 3.4585,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "1864cfd765c65cedd086b770559cf05f7ec0c08c8d7c1c17faa01bdd6e8ef609",
+          "start_time": "'1980-01-01'",
+          "stop_time": "'1990-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": -43200,
+            "end_tdb": "2000-01-01",
+            "start": -315576000,
+            "start_tdb": "1990-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/1990.bin",
+          "max_error_km": 3.1899,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "4d290c6647c1e460599cc6c60ff781e5f4d0760079d927195b1ce7a8788fbcca",
+          "start_time": "'1990-01-01'",
+          "stop_time": "'2000-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": 315576000,
+            "end_tdb": "2010-01-01",
+            "start": -43200,
+            "start_tdb": "2000-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2000.bin",
+          "max_error_km": 3.1385,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "203f41a4ba91a9ae4910aeebb0494feb9015309396ac772b931e4eec389ad49e",
+          "start_time": "'2000-01-01'",
+          "stop_time": "'2010-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": 631108800,
+            "end_tdb": "2020-01-01",
+            "start": 315576000,
+            "start_tdb": "2010-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2010.bin",
+          "max_error_km": 3.4804,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "4386ca1adf3f87f6ef69fc67dbcf4e23661bd9789ae00367877e1f1c009365df",
+          "start_time": "'2010-01-01'",
+          "stop_time": "'2020-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 946728000,
+            "end_tdb": "2030-01-01",
+            "start": 631108800,
+            "start_tdb": "2020-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2020.bin",
+          "max_error_km": 3.4701,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "cd534abf89fee9d7f548e6d9655e9f75e2c751eaffedf0e0b7b3f3cd8d5d69d6",
+          "start_time": "'2020-01-01'",
+          "stop_time": "'2030-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9568,
+          "coverage": {
+            "end": 1262260800,
+            "end_tdb": "2040-01-01",
+            "start": 946728000,
+            "start_tdb": "2030-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2030.bin",
+          "max_error_km": 3.189,
+          "retrieved": "2026-12-09",
+          "segments": 27,
+          "sha256": "39e21f0eb73cf8aa2caccfa36b79cd897c75588a743ae319267b4805d7285b1e",
+          "start_time": "'2030-01-01'",
+          "stop_time": "'2040-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 1577880000,
+            "end_tdb": "2050-01-01",
+            "start": 1262260800,
+            "start_tdb": "2040-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2040.bin",
+          "max_error_km": 4.4949,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "7caa09ae6379279b3c91d7dac37f078d6f6457a2d5e965a0c48fbe694410c9e5",
+          "start_time": "'2040-01-01'",
+          "stop_time": "'2050-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9248,
+          "coverage": {
+            "end": 1893412800,
+            "end_tdb": "2060-01-01",
+            "start": 1577880000,
+            "start_tdb": "2050-01-01"
+          },
+          "degree": 12,
+          "file": "20162173/2050.bin",
+          "max_error_km": 4.8748,
+          "retrieved": "2026-12-09",
+          "segments": 28,
+          "sha256": "c3d11b34ecfbf9ce488929b9c8c182bc0695ca128f21e2268e22be4793d722e9",
+          "start_time": "'2050-01-01'",
+          "stop_time": "'2060-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 2209032000,
+            "end_tdb": "2070-01-01",
+            "start": 1893412800,
+            "start_tdb": "2060-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2060.bin",
+          "max_error_km": 4.9695,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "6610f6fa3030f83483a072c81e0ddd2ddaf66872f0d5d7a5fb32652937b319d4",
+          "start_time": "'2060-01-01'",
+          "stop_time": "'2070-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 10624,
+          "coverage": {
+            "end": 2524564800,
+            "end_tdb": "2080-01-01",
+            "start": 2209032000,
+            "start_tdb": "2070-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2070.bin",
+          "max_error_km": 3.7664,
+          "retrieved": "2026-12-09",
+          "segments": 30,
+          "sha256": "741d1edfb02493a933f5395e793a49d7dbc42d84d9ddc14d4a0ed6ef9ede5ef9",
+          "start_time": "'2070-01-01'",
+          "stop_time": "'2080-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9576,
+          "coverage": {
+            "end": 2840184000,
+            "end_tdb": "2090-01-01",
+            "start": 2524564800,
+            "start_tdb": "2080-01-01"
+          },
+          "degree": 12,
+          "file": "20162173/2080.bin",
+          "max_error_km": 4.7543,
+          "retrieved": "2026-12-09",
+          "segments": 29,
+          "sha256": "3ac21510a181ee8895ff7361346f9eacbad21d737ad4152293b3cb7cf9173bb8",
+          "start_time": "'2080-01-01'",
+          "stop_time": "'2090-01-01'",
+          "target": 20162173
+        },
+        {
+          "bytes": 9216,
+          "coverage": {
+            "end": 3155716800,
+            "end_tdb": "2100-01-01",
+            "start": 2840184000,
+            "start_tdb": "2090-01-01"
+          },
+          "degree": 13,
+          "file": "20162173/2090.bin",
+          "max_error_km": 4.6932,
+          "retrieved": "2026-12-09",
+          "segments": 26,
+          "sha256": "08d465125a3c4974303e4b07e820b2d02415691cbdeebcd2b0ace7a72bd68fb5",
+          "start_time": "'2090-01-01'",
+          "stop_time": "'2100-01-01'",
+          "target": 20162173
+        }
+      ],
+      "coverage": {
+        "end": 3155716800,
+        "end_tdb": "2100-01-01",
+        "start": -3155716800,
+        "start_tdb": "1900-01-01"
+      },
+      "designation": "162173",
+      "fallbacks": [],
+      "id": 20162173,
+      "kind": "asteroid",
+      "max_error_km": {
+        "epoch": 2132956800,
+        "jd_tdb": "2476232.000000",
+        "km": 4.9695
+      },
+      "misses": [],
+      "name": "Ryugu",
+      "query": {
+        "CENTER": "'500@10'",
+        "COMMAND": "'162173;'",
+        "CSV_FORMAT": "'YES'",
+        "EPHEM_TYPE": "'VECTORS'",
+        "MAKE_EPHEM": "'YES'",
+        "OBJ_DATA": "'NO'",
+        "OUT_UNITS": "'KM-S'",
+        "REF_PLANE": "'ECLIPTIC'",
+        "REF_SYSTEM": "'ICRF'",
+        "STEP_SIZE": "'720 m'",
+        "TIME_TYPE": "'TDB'",
+        "VEC_CORR": "'NONE'",
+        "VEC_TABLE": "'2'",
+        "format": "json"
+      },
+      "retrieved": "2026-12-09",
+      "source": "JPL#270",
       "tolerance_km": 10
     }
   ]

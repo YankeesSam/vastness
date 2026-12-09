@@ -54,7 +54,7 @@ const NAMES: Record<Layer, string> = {
   spaceweather: "Space weather (CMEs, flares, solar wind)",
   comets: "Comets and their tails",
   dwarfs: "Dwarf planets",
-  asteroids: "Large asteroids",
+  asteroids: "Visited asteroids",
   smallbodies: "Asteroids and Kuiper belt (approximate)",
   moons: "Major moons",
   names: "Surface names",

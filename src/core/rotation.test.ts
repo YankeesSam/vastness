@@ -152,8 +152,10 @@ function worst(id: number): { lon: number; lat: number } {
  */
 const TOLERANCE: Record<number, number> = { 399: 0.1 };
 const DEFAULT_TOLERANCE = 0.01;
+/** T-192: Horizons has no rotation model for Ryugu (its sub-observer columns read n.a.); checked against its kernel. */
+const NO_HORIZONS_MODEL = [20162173];
 describe("rotation models", () => {
-  it.each(ROTATING_BODIES.map((id) => [id]))(
+  it.each(ROTATING_BODIES.filter((id) => !NO_HORIZONS_MODEL.includes(id)).map((id) => [id]))(
     "VN-SCN-009: body %i turns as Horizons has it (sub-observer point over 2000-2028 and over 7 hours)",
     (id) => {
       const w = worst(id);
@@ -162,6 +164,20 @@ describe("rotation models", () => {
       expect(w.lat).toBeLessThan(tol);
     },
   );
+
+  it("VN-SCN-009: Ryugu turns as the Hayabusa2 kernel ryugu_v10.tpc has it (T-192)", () => {
+    // BODY2162173_POLE_RA 96.43112, _POLE_DEC -66.38741, _PM 274.16225 + 1131.98280286 d: a 7.6326 h day
+    const a = new Float64Array(3);
+    expect(rotationAngles(20162173, 0, a)).toBe(true);
+    expect(a[0]).toBeCloseTo(96.43112, 9);
+    expect(a[1]).toBeCloseTo(-66.38741, 9);
+    expect(a[2]).toBeCloseTo(274.16225, 9);
+    const b = new Float64Array(3);
+    rotationAngles(20162173, 7.6326 * 3600, b);
+    expect(angleDiff(b[2]!, a[2]!)).toBeLessThan(0.01);
+    rotationAngles(20162173, 86400, b);
+    expect(angleDiff(b[2]!, 274.16225 + 1131.98280286)).toBeLessThan(1e-9);
+  });
 
   it("VN-SCN-009: the body frame is a rotation: orthonormal and right-handed, z along the pole", () => {
     const m = new Float64Array(9);

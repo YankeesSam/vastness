@@ -1,5 +1,5 @@
 {
-  "source": "IAU WGCCRE 2015: Archinal et al. 2018, Celestial Mechanics and Dynamical Astronomy 130:22, doi:10.1007/s10569-017-9805-5, Tables 1 and 2 (Moon: Table 2 approximation of the mean Earth frame); moons from NAIF pck00011.tpc (https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc), the same WGCCRE 2015 models",
+  "source": "IAU WGCCRE 2015: Archinal et al. 2018, Celestial Mechanics and Dynamical Astronomy 130:22, doi:10.1007/s10569-017-9805-5, Tables 1 and 2 (Moon: Table 2 approximation of the mean Earth frame); moons from NAIF pck00011.tpc (https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc), the same WGCCRE 2015 models; Eros and Itokawa from pck00011; Bennu from the OSIRIS-REx PCK bennu_v16.tpc (M. Nolan; https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/pck/bennu_v16.tpc), the version Horizons uses (v17 moves W by up to 10 degrees over 2000-2028); Ryugu from the Hayabusa2 PCK ryugu_v10.tpc (S. Murakami, ISAS/JAXA, 2021; pole and rate of the SPC model v20200323; https://data.darts.isas.jaxa.jp/pub/pds4/data/hyb2/hyb2_spice/spice_kernels/pck/ryugu_v10.tpc)",
   "notes": "Angles in degrees, ICRF. T Julian centuries and d days of TDB from J2000. Each quantity is c[0] + c[1] x (T for ra and dec, d for w) + c[2] x d^2, plus periodic terms [amplitude, phase, rate, unit]: amplitude x sin(phase + rate x unit) for ra and w, amplitude x cos(...) for dec, with unit T or d.",
   "bodies": {
     "10": {
@@ -653,6 +653,26 @@
           [0.000092872, 187.554206944, 29746.219709751, "T"]
         ]
       }
+    },
+    "20000433": {
+      "ra": { "c": [11.35, 0] },
+      "dec": { "c": [17.22, 0] },
+      "w": { "c": [326.07, 1639.38864745] }
+    },
+    "20025143": {
+      "ra": { "c": [90.53, 0] },
+      "dec": { "c": [-66.3, 0] },
+      "w": { "c": [0, 712.143] }
+    },
+    "20101955": {
+      "ra": { "c": [85.46097, 0] },
+      "dec": { "c": [-60.3586, 0] },
+      "w": { "c": [140.68835, 2011.145755336826, 1.815e-6] }
+    },
+    "20162173": {
+      "ra": { "c": [96.43112, 0] },
+      "dec": { "c": [-66.38741, 0] },
+      "w": { "c": [274.16225, 1131.98280286] }
     }
   }
 }

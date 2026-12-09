@@ -14,6 +14,7 @@ import { CATALOG_BY_ID } from "../../app/catalog";
 import { useView, viewStore } from "../../app/store/view";
 import { QUALITY } from "../../core/quality";
 import { pixelRadius } from "../../core/labels/declutter";
+import { landingById } from "../../core/landings";
 import { moonOrbitKm, moonParent, moonShown } from "../../core/moons";
 import { pushKm } from "../../core/scale/mapping";
 import type { ViewState } from "../../app/store/view";
@@ -126,7 +127,12 @@ export function SmallBodies({ frame }: { frame: BodyFrame }) {
     let drawn = "";
     let moons = 0;
     for (const x of items) {
-      const picked = st.selection === x.o.id || st.target === x.o.id;
+      // T-190: a body is drawn when it, or a landing site on it, is picked, whatever its layer
+      const picked =
+        st.selection === x.o.id ||
+        st.target === x.o.id ||
+        (st.selection !== null && landingById(st.selection)?.body === x.o.id) ||
+        landingById(st.target)?.body === x.o.id;
       const layer =
         x.o.kind === "moon" ||
         (x.o.kind === "dwarf" ? st.layers.dwarfs : x.o.kind === "asteroid" ? st.layers.asteroids : st.layers.comets) ||

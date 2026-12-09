@@ -187,6 +187,43 @@
       "initial_intervals": 512
     },
     {
+      "id": 20000433,
+      "name": "Eros",
+      "designation": "433",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20025143,
+      "name": "Itokawa",
+      "designation": "25143",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20101955,
+      "name": "Bennu",
+      "designation": "101955",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512,
+      "from_year": 1910
+    },
+    {
+      "id": 20162173,
+      "name": "Ryugu",
+      "designation": "162173",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
       "id": 20136108,
       "name": "Haumea",
       "designation": "136108",

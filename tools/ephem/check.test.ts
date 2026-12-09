@@ -208,7 +208,12 @@ describe("ephem:check (T-019)", () => {
       expect(ref.center).toBe(b.center);
       expect(ref.retrieved).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(ref.source).not.toBe("");
-      const jds = referenceEpochs(b.id, bodies.coverage.from_year, bodies.coverage.to_year, REFERENCE_EPOCHS);
+      const jds = referenceEpochs(
+        b.id,
+        b.from_year ?? bodies.coverage.from_year,
+        bodies.coverage.to_year,
+        REFERENCE_EPOCHS,
+      );
       expect(ref.samples.map((s) => s.jd)).toEqual(jds.map((j) => `${j}000`));
       for (const s of ref.samples) expect(s.t).toBe(secondsFromJdText(s.jd));
     }

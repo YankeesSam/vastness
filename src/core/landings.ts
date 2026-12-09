@@ -1,21 +1,24 @@
 import raw from "../../data/landings.json";
 import catalog from "../../data/catalog.json";
+import shapes from "../../data/shapes.json";
 import { isSafeUrl, type CatalogObject } from "./catalog/schema";
 import { BODIES } from "./constants";
 import type { Ephemeris, EvalStatus, ManifestChunk } from "./ephem/ephemeris";
 import { bodyToEcliptic, ROTATING_BODIES } from "./rotation";
 import { parseUtc } from "./time/scales";
 
-// VN-EXT-029: landing sites on the Moon, Mars, Venus and Titan from data/landings.json (published coordinates, one
+// VN-EXT-029: landing sites on the Moon, Mars, Venus, Titan and the small bodies from data/landings.json (published coordinates, one
 // source per site, planetocentric latitude and east longitude). Each site is fixed in its body's frame (the IAU
-// rotation model, src/core/rotation.ts, VN-SCN-009) at the body's mean radius, so it turns with the body; it is
+// rotation model, src/core/rotation.ts, VN-SCN-009) at the body's mean radius, or on a shaped body at the shape's
+// radius under it (T-189), so it turns with the body; it is
 // added to the ephemeris as an object centred on its body from the landing date, and to the catalog as a "landing"
 // object, so picking, fly-to, search and the info panel treat it like any other. Pure; no allocation per call.
 
 export type LandingStatus = "operating" | "ended" | "failed" | "unclear";
 export const LANDING_STATUSES: readonly LandingStatus[] = ["operating", "ended", "failed", "unclear"];
-export type LandingKind = "crewed" | "lander" | "rover" | "probe";
-const KINDS: readonly LandingKind[] = ["crewed", "lander", "rover", "probe"];
+/** T-191: "sampler", a touch-and-go sample collection on a small body (Hayabusa, Hayabusa2, OSIRIS-REx). */
+export type LandingKind = "crewed" | "lander" | "rover" | "probe" | "sampler";
+const KINDS: readonly LandingKind[] = ["crewed", "lander", "rover", "probe", "sampler"];
 
 export interface LandingSite {
   id: number;
@@ -98,7 +101,16 @@ export function bodyRadiusKm(body: number): number {
   return o?.radius_km ?? 0;
 }
 
-const RADIUS = new Map(LANDINGS.map((s) => [s.id, bodyRadiusKm(s.body)]));
+/**
+ * T-189: the distance of a site from its body's centre, km: on a body with a measured shape (data/shapes.json) the
+ * shipped mesh's radius under the site, measured by tools/shapes, so it sits on the surface drawn; else the mean radius.
+ */
+export function siteRadiusKm(site: LandingSite): number {
+  const e = (shapes.bodies as Record<string, { sitesKm?: Record<string, number> }>)[String(site.body)];
+  return e?.sitesKm?.[String(site.id)] ?? bodyRadiusKm(site.body);
+}
+
+const RADIUS = new Map(LANDINGS.map((s) => [s.id, siteRadiusKm(s)]));
 const DEG = Math.PI / 180;
 const axes = new Float64Array(9);
 
@@ -145,6 +157,7 @@ const KIND_TEXT: Record<LandingKind, string> = {
   lander: "lander",
   rover: "lander with a rover",
   probe: "probe",
+  sampler: "sample-collection touchdown",
 };
 const BODY_NAME: Record<number, string> = { 301: "the Moon", 499: "Mars", 299: "Venus", 606: "Titan" };
 
@@ -153,7 +166,7 @@ export function landingKindText(s: LandingSite): string {
 }
 
 export function bodyName(body: number): string {
-  return BODY_NAME[body] ?? String(body);
+  return BODY_NAME[body] ?? catalog.objects.find((o) => o.id === body)?.name ?? String(body);
 }
 
 /** The landing sites as catalog objects (type "landing", parent the body). */
