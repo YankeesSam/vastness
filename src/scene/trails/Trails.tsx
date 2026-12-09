@@ -62,7 +62,7 @@ const RETRY_FRAMES = 10;
 interface Trail {
   index: number;
   /** VN-EXT-015, VN-SCN-008: comets and dwarf planets show only with their layer. */
-  layer: "comets" | "dwarfs" | null;
+  layer: "comets" | "dwarfs" | "asteroids" | null;
   id: number;
   coverage: { start: number; end: number } | null;
   range: TrailRange;
@@ -106,7 +106,11 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
     const out: Trail[] = [];
     SCENE_OBJECTS.forEach((o, index) => {
       // VN-EXT-015: comets have trails too, shown with the comets layer
-      if ((o.kind !== "spacecraft" && o.kind !== "comet" && o.kind !== "dwarf") || !eph.has(o.id)) return;
+      if (
+        (o.kind !== "spacecraft" && o.kind !== "comet" && o.kind !== "dwarf" && o.kind !== "asteroid") ||
+        !eph.has(o.id)
+      )
+        return;
       const samples = createTrailSamples(points);
       const high = new Float32Array(3 * samples.capacity);
       const low = new Float32Array(3 * samples.capacity);
@@ -144,7 +148,8 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       out.push({
         index,
         id: o.id,
-        layer: o.kind === "comet" ? "comets" : o.kind === "dwarf" ? "dwarfs" : null,
+        layer:
+          o.kind === "comet" ? "comets" : o.kind === "dwarf" ? "dwarfs" : o.kind === "asteroid" ? "asteroids" : null,
         coverage: eph.coverage(o.id),
         range: { t0: 0, now: 0, t1: 0 },
         samples,

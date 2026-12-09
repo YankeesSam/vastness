@@ -54,6 +54,27 @@ describe("global maps (T-164)", () => {
     for (const s of SOURCES) expect(s.anchors.length).toBeGreaterThan(0);
   });
 
+  it("VN-EXT-023: Vesta's HAMO map is read in Claudia Double-Prime, the meridian of its rotation and shape (T-188)", () => {
+    const vesta = SOURCES.find((s) => s.id === 20000004)!;
+    expect(vesta).toMatchObject({ name: "vesta", west: -180, format: "mosaic" });
+    expect(vesta.url).toBe("https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif");
+    // Olbers Regio: (11 N, 0 E) in Claudia Double-Prime, (11 N, 210 E) in Dawn-Claudia (Li 2012, PDS Dawn
+    // VESTA_COORDINATES); a map in Dawn-Claudia, read as Claudia Double-Prime, has it 210 degrees east
+    const [what, lat, lon, kind] = vesta.anchors[0]!;
+    expect([what, lat, lon, kind]).toEqual([expect.stringMatching(/^Olbers Regio/), 11, 0, "dark"]);
+    const g: Grid = { width: 36, height: 18, data: new Float32Array(36 * 18).fill(100) };
+    const dark = (lonE: number): void => {
+      for (let j = 7; j <= 8; j++)
+        for (let i = -1; i <= 1; i++) g.data[j * 36 + (((((lonE + 180) / 10 + i) % 36) + 36) % 36)] = 40;
+    };
+    dark(210);
+    const one = { ...vesta, anchors: [[what, lat, lon, kind, 0.8, 1]] } as never;
+    expect(checkAnchors(one, g, 100)).toHaveLength(1);
+    g.data.fill(100);
+    dark(0);
+    expect(checkAnchors(one, g, 100)).toEqual([]);
+  });
+
   it("VN-DOC-002, VN-EXT-023: Pluto, Charon, Ceres, Triton and the Uranian moons ship as built, credited, within the size", () => {
     const m = JSON.parse(readFileSync(new URL("data/textures.json", root), "utf8")) as TextureManifest;
     const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");

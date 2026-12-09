@@ -32,7 +32,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Distances to the Sun and Earth**: lines with distances from the selected object.
 - **Stars**: the bright stars, in their real directions.
 - **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown.
-- **Comets and their tails**, **Dwarf planets**, **Major moons**: more objects.
+- **Comets and their tails**, **Dwarf planets**, **Large asteroids** (Vesta), **Major moons**: more objects.
 - **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
 - **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.

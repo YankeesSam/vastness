@@ -260,6 +260,16 @@
       "sha256": "d4138a0923924dac168c1f49cf10d41f962ceea42d2863820fc4f33698dac54e",
       "url": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
       "width": 2048
+    },
+    "20000004": {
+      "built": "tools/maps (retrieved 2026-12-09; 100 percent imaged, the rest the imaged mean; tinted #a8a49c)",
+      "bytes": 366907,
+      "credit": "Vesta map: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA Dawn Framing Camera HAMO global mosaic (74 px/degree, DLR), USGS Astrogeology Science Center",
+      "file": "vesta.jpg",
+      "height": 1024,
+      "sha256": "62977353d198000a583fb269b963c2439b1dfe1aa7043c67c52fa2d5b9d95111",
+      "url": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif",
+      "width": 2048
     }
   },
   "credit": "Planet textures by Solar System Scope (solarsystemscope.com), CC BY 4.0, based on NASA data",

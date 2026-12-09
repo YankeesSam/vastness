@@ -21,6 +21,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * spaceweather: VN-EXT-005 CME storms, flares, arrivals and the L1 solar wind (off by default).
  * comets: VN-EXT-015 comets with their tails, markers, labels and trails (off by default).
  * dwarfs: VN-SCN-008 dwarf planets, markers, labels and trails (off by default).
+ * asteroids: T-185 (VN-EXT-024) the asteroids drawn as bodies (Vesta), markers, labels and trails (off by default).
  * moons: VN-SCN-008 the major moons of Mars to Pluto, near their planet (off by default).
  * names: VN-EXT-008 surface feature names on the body in view (off by default).
  * topography: VN-SCN-006 colour-coded elevation in place of the surface maps (off by default).
@@ -42,6 +43,7 @@ export type Layer =
   | "spaceweather"
   | "comets"
   | "dwarfs"
+  | "asteroids"
   | "moons"
   | "names"
   | "topography"
@@ -158,6 +160,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      asteroids: false,
       moons: false,
       names: false,
       topography: false,

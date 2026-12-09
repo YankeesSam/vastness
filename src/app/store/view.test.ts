@@ -68,6 +68,7 @@ describe("view store", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      asteroids: false,
       moons: false,
       names: false,
       topography: false,

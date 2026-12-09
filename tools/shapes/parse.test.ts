@@ -19,6 +19,7 @@ import {
   type Shape,
   type ShapesManifest,
 } from "./parse.ts";
+import { parseDsk } from "./dsk.ts";
 
 const root = new URL("../../", import.meta.url);
 
@@ -278,5 +279,135 @@ describe("shape models (T-165)", () => {
     expect(w.rms.west).toBeLessThan(1e-9);
     expect(w.rms.east).toBeGreaterThan(0.5);
     expect(gridSense(rows("east"), "lat-lon", reference).sense).toBe("east");
+  });
+});
+
+/**
+ * T-187: a DAS/DSK file built by hand in the NAIF layout (tools/shapes/dsk.ts): file record, one comment record, a
+ * directory record, then clusters in the order given (kinds 2 double, 3 int); ints may be split over two clusters
+ * so the signed cluster steps (+1, -1) and the address walk are exercised.
+ */
+function buildDsk(doubles: number[], ints: number[], order: [2 | 3, number][]): Uint8Array {
+  const R = 1024;
+  const records = 3 + order.reduce((s, [, n]) => s + n, 0);
+  const b = new Uint8Array(R * records);
+  const v = new DataView(b.buffer);
+  const put = (at: number, s: string): void => [...s].forEach((c, i) => (b[at + i] = c.charCodeAt(0)));
+  put(0, "DAS/DSK ");
+  put(8, "test.bds");
+  v.setInt32(76, 1, true); // one comment record
+  put(84, "LTL-IEEE");
+  const dir = 2 * R;
+  v.setInt32(dir + 4 * 8, order[0]![0], true);
+  order.forEach(([kind, n], i) => {
+    const step = i === 0 ? 1 : (kind - order[i - 1]![0] + 3) % 3 === 1 ? 1 : -1;
+    v.setInt32(dir + 4 * (9 + i), step * n, true);
+  });
+  let rec = 3;
+  let di = 0;
+  let ii = 0;
+  for (const [kind, n] of order) {
+    const per = kind === 2 ? 128 : 256;
+    for (let k = 0; k < n * per; k++) {
+      const at = rec * R + k * (kind === 2 ? 8 : 4);
+      if (kind === 2 && di < doubles.length) v.setFloat64(at, doubles[di++]!, true);
+      if (kind === 3 && ii < ints.length) v.setInt32(at, ints[ii++]!, true);
+    }
+    rec += n;
+  }
+  return b;
+}
+
+/** OCTA as a DSK type 2 segment of Vesta (centre 2000004, frame 10099, surface 20101). */
+function octaDsk(order: [2 | 3, number][], plateOverride?: number): Uint8Array {
+  const s = parseVertexFacet(OCTA);
+  const descriptor = [20101, 2000004, 1, 2, 10099, 1, ...new Array<number>(18).fill(0)];
+  const doubles = [...descriptor, ...new Array<number>(10).fill(0), ...s.position];
+  const plates = [...s.index].map((i) => i + 1);
+  if (plateOverride !== undefined) plates[5] = plateOverride;
+  // DLA: format word, first and last descriptor at 4; descriptor: no neighbours, int base 11, double base 0
+  const ints = [1000000, 4, 4, -1, -1, 11, 10 + plates.length, 0, doubles.length, 0, 0];
+  ints.push(6, 8, 0, 0, 0, 0, 0, 0, 0, 0, ...plates);
+  return buildDsk(doubles, ints, order);
+}
+
+describe("shape models (T-187)", () => {
+  it("VN-EXT-024: reads a NAIF DSK type 2 plate model through the DAS clusters and DLA segment", () => {
+    const want = parseVertexFacet(OCTA);
+    // ints split over two clusters around a double cluster: steps +1 (double -> int), -1 (int -> double), +1
+    for (const order of [
+      [
+        [2, 1],
+        [3, 1],
+      ],
+      [
+        [3, 1],
+        [2, 1],
+      ],
+    ] as [2 | 3, number][][]) {
+      const s = parseDsk(octaDsk(order));
+      expect([...s.position]).toEqual([...want.position]);
+      expect([...s.index]).toEqual([...want.index]);
+      expect(s).toMatchObject({ centre: 2000004, frame: 10099, surface: 20101 });
+      expect(volume(s)).toBeCloseTo((4 / 3) * 8, 10);
+    }
+    expect(() =>
+      parseDsk(
+        octaDsk(
+          [
+            [2, 1],
+            [3, 1],
+          ],
+          7,
+        ),
+      ),
+    ).toThrow(/plate 2 names vertex 7 of 6/);
+    const bad = octaDsk([
+      [2, 1],
+      [3, 1],
+    ]);
+    bad[84] = "B".charCodeAt(0);
+    expect(() => parseDsk(bad)).toThrow(/only LTL-IEEE/);
+  });
+
+  it("VN-EXT-024: a DSK whose ints straddle two int clusters reads the same", () => {
+    const s = parseVertexFacet(OCTA);
+    const descriptor = [20101, 2000004, 1, 2, 10099, 1, ...new Array<number>(18).fill(0)];
+    const doubles = [...descriptor, ...new Array<number>(10).fill(0), ...s.position];
+    const plates = [...s.index].map((i) => i + 1);
+    // DLA (11 ints), padding, the segment header (10), the plates: with 230 ints of padding the plates run from
+    // int 252 to 275, across the end of the first int cluster (256 ints)
+    const pad = new Array<number>(230).fill(0);
+    const dla = [1000000, 4, 4, -1, -1, 11 + pad.length, 0, 0, doubles.length, 0, 0];
+    const all = [...dla, ...pad, 6, 8, 0, 0, 0, 0, 0, 0, 0, 0, ...plates];
+    const bytes = buildDsk(doubles, all, [
+      [3, 1],
+      [2, 1],
+      [3, 1],
+    ]);
+    const r = parseDsk(bytes);
+    expect([...r.index]).toEqual([...s.index]);
+  });
+
+  it("VN-DOC-002, VN-EXT-024: Vesta ships at its Dawn volume in the IAU_VESTA frame (T-187)", () => {
+    if (!existsSync(new URL("data/shapes.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/shapes.json", root), "utf8")) as ShapesManifest;
+    const e = m.bodies["20000004"]!;
+    const bytes = new Uint8Array(readFileSync(new URL(`public/shapes/${e.file}`, root)));
+    expect(verifyShape(e, bytes)).toEqual([]);
+    expect(e.url).toMatch(/^https:\/\/naif\.jpl\.nasa\.gov\/.*dawn_vesta_grv_icq\d+_v1\.bds$/);
+    // Konopliv et al. 2014 (Icarus 240): 74.97e6 km^3 from the Dawn shape
+    expect(Math.abs(e.volumeKm3 / 74.97e6 - 1)).toBeLessThan(0.02);
+    const fixture = JSON.parse(readFileSync(new URL("testdata/horizons/rotation-20000004.json", root), "utf8")) as {
+      result: string;
+    };
+    const r = /Target radii\s*:\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(fixture.result)!.slice(1).map(Number);
+    expect(checkAgainstRadii(decoded(bytes), r as [number, number, number])).toEqual([]);
+    expect(readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8")).toContain(e.credit);
+    const catalog = JSON.parse(readFileSync(new URL("data/catalog.json", root), "utf8")) as {
+      objects: { id: number; radius_km?: number }[];
+    };
+    // the catalogue's mean radius is the shape's (volume-equivalent sphere)
+    expect(catalog.objects.find((o) => o.id === 20000004)!.radius_km).toBeCloseTo(e.meanRadiusKm, 0);
   });
 });

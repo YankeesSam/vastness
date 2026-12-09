@@ -1,6 +1,15 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { BufferGeometry, Color, Matrix4, Mesh, MeshLambertMaterial, PerspectiveCamera, SphereGeometry } from "three";
+import {
+  BufferGeometry,
+  Color,
+  Matrix4,
+  Mesh,
+  MeshLambertMaterial,
+  PerspectiveCamera,
+  RepeatWrapping,
+  SphereGeometry,
+} from "three";
 import { CATALOG_BY_ID } from "../../app/catalog";
 import { useView, viewStore } from "../../app/store/view";
 import { QUALITY } from "../../core/quality";
@@ -70,12 +79,19 @@ export function SmallBodies({ frame }: { frame: BodyFrame }) {
   useEffect(() => () => maps.dispose(), [maps]);
   const turn = useMemo(() => new Matrix4(), []);
   // T-127 (VN-EXT-024): measured shapes in place of the sphere while drawn large
-  const shapes = useMemo(() => new BodyShapes(() => invalidate()), [invalidate]);
+  const shapes = useMemo(
+    () =>
+      new BodyShapes(
+        () => invalidate(),
+        (id) => TEXTURES.has(id),
+      ),
+    [invalidate],
+  );
   useEffect(() => () => shapes.dispose(), [shapes]);
   const items = useMemo(() => {
     const geometry = new SphereGeometry(1, 48, 24);
     return SCENE_OBJECTS.flatMap((o, i) => {
-      if (o.kind !== "moon" && o.kind !== "dwarf" && o.kind !== "comet") return [];
+      if (o.kind !== "moon" && o.kind !== "dwarf" && o.kind !== "asteroid" && o.kind !== "comet") return [];
       const colour = o.kind === "comet" ? NUCLEUS_COLOUR : (CATALOG_BY_ID.get(o.id)?.colour ?? "#ffffff");
       const material = new MeshLambertMaterial({ color: colour });
       const mesh = new Mesh<BufferGeometry, MeshLambertMaterial>(geometry, material);
@@ -111,7 +127,10 @@ export function SmallBodies({ frame }: { frame: BodyFrame }) {
     let moons = 0;
     for (const x of items) {
       const picked = st.selection === x.o.id || st.target === x.o.id;
-      const layer = x.o.kind === "moon" || (x.o.kind === "dwarf" ? st.layers.dwarfs : st.layers.comets) || picked;
+      const layer =
+        x.o.kind === "moon" ||
+        (x.o.kind === "dwarf" ? st.layers.dwarfs : x.o.kind === "asteroid" ? st.layers.asteroids : st.layers.comets) ||
+        picked;
       if (x.o.kind === "moon") moons += frame.ok[x.i]!;
       let on = st.layers.bodies && layer && frame.ok[x.i] === 1;
       if (on) {
@@ -140,6 +159,11 @@ export function SmallBodies({ frame }: { frame: BodyFrame }) {
       if (x.mapped) {
         maps.want(x.o.id, on && st.layers.textures && wantTexture(px, maps.get(x.o.id) !== null));
         const map = st.layers.textures ? maps.get(x.o.id) : null;
+        // T-188: a shape's u runs past 1 across the 180-degree seam (withLonLatUv); the map repeats in u
+        if (map && x.shaped && map.wrapS !== RepeatWrapping) {
+          map.wrapS = RepeatWrapping;
+          map.needsUpdate = true;
+        }
         if (x.material.map !== map) {
           x.material.map = map;
           x.material.color.copy(map ? WHITE : x.plain);

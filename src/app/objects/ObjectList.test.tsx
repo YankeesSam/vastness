@@ -57,6 +57,7 @@ describe("object search", () => {
     expect(g.map((x) => x.group)).toEqual([
       "Sun and planets",
       "Dwarf planets",
+      "Asteroids",
       "Moons",
       "Comets",
       "Spacecraft",
@@ -66,7 +67,7 @@ describe("object search", () => {
       "Landing sites",
     ]);
     expect(g[0]!.objects.map((o) => o.id)).toEqual([10, 199, 299, 399, 499, 599, 699, 799, 899]);
-    const craft = g[4]!.objects.map((o) => o.name);
+    const craft = g[5]!.objects.map((o) => o.name);
     expect(craft).toEqual([...craft].sort((a, b) => a.localeCompare(b)));
     expect(searchObjects(CATALOG.objects, "ju", ORDER).map((x) => [x.group, x.objects.map((o) => o.name)])).toEqual([
       ["Sun and planets", ["Jupiter"]],

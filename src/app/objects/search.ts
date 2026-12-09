@@ -6,6 +6,7 @@ import { EXO_HOSTS, isExoHostId } from "../../core/exoplanets";
 export type Group =
   | "Sun and planets"
   | "Dwarf planets"
+  | "Asteroids"
   | "Moons"
   | "Comets"
   | "Spacecraft"
@@ -16,6 +17,7 @@ export type Group =
 export const GROUPS: readonly Group[] = [
   "Sun and planets",
   "Dwarf planets",
+  "Asteroids",
   "Moons",
   "Comets",
   "Spacecraft",
@@ -32,6 +34,7 @@ export function groupOf(o: Pick<CatalogObject, "type" | "id">): Group {
   if (o.type === "neighbour") return "Neighbour stars"; // VN-EXT-032
   if (o.type === "comet") return "Comets"; // VN-EXT-015
   if (o.type === "dwarf") return "Dwarf planets"; // VN-SCN-008
+  if (o.type === "asteroid") return "Asteroids"; // T-185
   return o.type === "spacecraft" ? "Spacecraft" : o.type === "moon" ? "Moons" : "Sun and planets";
 }
 

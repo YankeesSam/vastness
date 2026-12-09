@@ -26,6 +26,7 @@ import {
   type ShapeEntry,
   type ShapesManifest,
 } from "./parse.ts";
+import { parseDsk } from "./dsk.ts";
 
 const SBN = "https://sbnarchive.psi.edu/pds4/non_mission";
 
@@ -41,8 +42,11 @@ export interface ShapeSource {
   /** A published volume, km^3, the source's within 2 percent; or (T-168) the IAU radii Horizons uses (checkAgainstRadii). */
   volumeKm3?: number;
   radii?: [number, number, number];
-  format?: "vertex-facet" | "plate-vrml" | "plate-table" | "grid-west" | "grid-thomas";
+  format?: "vertex-facet" | "plate-vrml" | "plate-table" | "grid-west" | "grid-thomas" | "dsk";
 }
+
+/** T-187: NAIF's Dawn kernels (DSK shape models). */
+const NAIF_DAWN_DSK = "https://naif.jpl.nasa.gov/pub/naif/DAWN/kernels/dsk";
 
 const THOMAS = "https://sbnarchive.psi.edu/pds4/non_mission/ast-sat.thomas.shape-models_V1_0/data";
 /** T-136 (D-022): Thomas's Phobos grid, read against Gaskell's Phobos to show the collection's longitude sense. */
@@ -122,6 +126,17 @@ export const SOURCES: Record<number, ShapeSource> = {
     [96, 96, 96],
     " (fit to one Voyager 2 image)",
   ),
+  // T-187: the Dawn gravity team's stereophotoclinometry model (R. S. Park, delivered 2022-12-07), 196,608 plates,
+  // in IAU_VESTA as dawn_vesta_grv221108_v1.tpc turns it: the kernel data/rotation.json takes Vesta's rotation from
+  // (T-168), so shape and rotation share the meridian. Konopliv et al. 2014 (Icarus 240): 74.97e6 km^3.
+  20000004: {
+    name: "vesta",
+    url: `${NAIF_DAWN_DSK}/dawn_vesta_grv_icq0128_v1.bds`,
+    credit:
+      "Vesta shape: R. S. Park and the Dawn gravity science team, Dawn Vesta SPC shape model (DAWN_GRAV_SPC_0128ICQ_V1, from Dawn Framing Camera images), NASA/JPL-Caltech, NAIF SPICE DSK",
+    volumeKm3: 74.97e6,
+    format: "dsk",
+  },
   808: stooke(
     "Proteus",
     "n8proteus",
@@ -129,6 +144,14 @@ export const SOURCES: Record<number, ShapeSource> = {
     [218, 208, 201],
   ),
 };
+
+/** T-187: a base64 DSK body (the cache keeps binaries as base64), checked to be the body asked for. */
+function dskShape(base64: string, id: number): Shape {
+  const s = parseDsk(new Uint8Array(Buffer.from(base64, "base64")));
+  const naif = id > 20_000_000 ? id - 18_000_000 : id; // SPK 20000004 is NAIF 2000004
+  if (s.centre !== naif) throw new Error(`DSK centre ${s.centre}, expected ${naif}`);
+  return { position: s.position, index: s.index };
+}
 
 const hex = (c: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as never;
 
@@ -185,18 +208,20 @@ async function main(): Promise<void> {
   const bodies: Record<string, ShapeEntry> = {};
   const retrieved: string[] = [];
   for (const [id, src] of Object.entries(SOURCES)) {
-    const res = await client.get(src.url);
+    const res = await client.get(src.url, {}, src.format === "dsk");
     retrieved.push(res.retrieved.slice(0, 10));
     const full =
-      src.format === "plate-vrml"
-        ? parsePlateVrml(res.body)
-        : src.format === "plate-table"
-          ? parsePlateTable(res.body)
-          : src.format === "grid-west"
-            ? parseRadiusGrid(res.body, "west")
-            : src.format === "grid-thomas"
-              ? parseRadiusGrid(res.body, await thomasSense(client), "lat-lon")
-              : parseVertexFacet(res.body);
+      src.format === "dsk"
+        ? dskShape(res.body, Number(id))
+        : src.format === "plate-vrml"
+          ? parsePlateVrml(res.body)
+          : src.format === "plate-table"
+            ? parsePlateTable(res.body)
+            : src.format === "grid-west"
+              ? parseRadiusGrid(res.body, "west")
+              : src.format === "grid-thomas"
+                ? parseRadiusGrid(res.body, await thomasSense(client), "lat-lon")
+                : parseVertexFacet(res.body);
     const v0 = volume(full);
     if (src.volumeKm3 !== undefined && Math.abs(v0 / src.volumeKm3 - 1) > 0.02)
       throw new Error(`${src.name}: volume ${v0} km^3, published ${src.volumeKm3}`);

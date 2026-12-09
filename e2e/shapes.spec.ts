@@ -54,3 +54,17 @@ for (const [name, id, km] of [
     expect(errors).toEqual([]);
   });
 }
+
+// T-185..T-188 (VN-EXT-024, VN-EXT-023): Vesta, with the Large asteroids layer: the Dawn shape wears the HAMO map.
+test("VN-EXT-024: close to Vesta its Dawn shape replaces the sphere and wears its map", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("./?t=2011-09-01T00:00:00Z&cam=20000004,2000,180,10&still=1&layers=bodies,textures,asteroids");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-shapes", /(^|,)20000004(,|$)/, { timeout: 15_000 });
+  await expect(canvas).toHaveAttribute("data-moon-maps", /(^|,)20000004(,|$)/, { timeout: 15_000 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: test.info().outputPath("vesta-shape-map.png") });
+  expect(errors).toEqual([]);
+});

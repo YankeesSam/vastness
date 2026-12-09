@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { LOAD_PX, RELEASE_PX, radiusPx, TEXTURED_BODIES, wantTexture } from "./materials";
 
 describe("body textures on demand", () => {
-  it("VN-SCN-006, VN-EXT-023: the planets, the Moon and the large moons of Jupiter and Saturn, Charon, Pluto and Ceres (T-164), Triton and the Uranian moons (T-167) have maps, the Sun not", () => {
+  it("VN-SCN-006, VN-EXT-023: the planets, the Moon and the large moons of Jupiter and Saturn, Charon, Pluto and Ceres (T-164), Triton and the Uranian moons (T-167), Vesta (T-188) have maps, the Sun not", () => {
     expect([...TEXTURED_BODIES].sort((a, b) => a - b)).toEqual([
       199, 299, 301, 399, 499, 501, 502, 503, 504, 599, 601, 602, 603, 604, 605, 606, 608, 699, 701, 702, 703, 704, 705,
-      799, 801, 899, 901, 999, 20000001,
+      799, 801, 899, 901, 999, 20000001, 20000004,
     ]);
   });
 

@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-169
-active_task: "T-169 Vesta: an asteroid object type, Vesta in the catalogue and ephemeris, then its Dawn shape and map (VN-EXT-024); T-170 rovers still lack a tabled source"
+active_task_id: T-150
+active_task: "T-150 small-body touchdowns: Philae, NEAR, Hayabusa, Hayabusa2, OSIRIS-REx need their bodies in the ephemeris and rotation models first (VN-EXT-029); split before starting"
 next_skill: vastness-execute
-session: 59
-updated: 2026-12-08T19:05:00-05:00
+session: 60
+updated: 2026-12-08T21:10:00-05:00
 branch: main
 last_commit: 9c960a4
 push: ok

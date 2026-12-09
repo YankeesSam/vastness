@@ -38,6 +38,7 @@ export type FragmentLayer =
   | "spaceweather"
   | "comets"
   | "dwarfs"
+  | "asteroids"
   | "moons"
   | "names"
   | "topography"
@@ -59,6 +60,7 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["spaceweather", "w"],
   ["comets", "k"],
   ["dwarfs", "f"],
+  ["asteroids", "v"],
   ["moons", "n"],
   ["names", "g"],
   ["topography", "h"],

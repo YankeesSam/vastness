@@ -25,6 +25,7 @@ const view: ViewFragment = {
     spaceweather: false,
     comets: false,
     dwarfs: false,
+    asteroids: false,
     moons: false,
     names: false,
     topography: false,
@@ -84,6 +85,7 @@ describe("view fragment", () => {
         spaceweather: false,
         comets: false,
         dwarfs: false,
+        asteroids: false,
         moons: false,
         names: false,
         topography: false,
@@ -110,6 +112,7 @@ describe("view fragment", () => {
       spaceweather: false,
       comets: false,
       dwarfs: false,
+      asteroids: false,
       moons: false,
       names: false,
       topography: false,
@@ -154,6 +157,14 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-z]*i/);
     expect(decodeFragment(text, known).layers!.hazard).toBe(true);
     expect(decodeFragment("v=1&l=bmowar", known).layers!.hazard).toBe(false);
+  });
+
+  it("T-185 (VN-EXT-024): the asteroids layer is v; links made before it open with it off", () => {
+    const on = { ...view, layers: { ...view.layers, asteroids: true } };
+    const text = encodeFragment(on);
+    expect(text).toMatch(/&l=[a-z]*v/);
+    expect(decodeFragment(text, known).layers!.asteroids).toBe(true);
+    expect(decodeFragment("v=1&l=bmowkf", known).layers!.asteroids).toBe(false);
   });
 
   it("VN-SCN-008: the dwarf planets layer is f; links made before it open with it off", () => {

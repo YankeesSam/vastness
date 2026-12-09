@@ -7,6 +7,7 @@ export const OBJECT_TYPES = [
   "star",
   "planet",
   "dwarf",
+  "asteroid",
   "moon",
   "comet",
   "spacecraft",
@@ -191,6 +192,7 @@ export function validateCatalog(json: unknown): Catalog {
       if (o.parent !== undefined) bad("the star has no parent");
     } else if (!Number.isInteger(o.parent)) bad("parent missing");
     if ((o.type === "comet" || o.type === "dwarf") && o.parent !== 10) bad(`a ${o.type}'s parent is the Sun (10)`); // T-107, T-084
+    if (o.type === "asteroid" && o.parent !== 10) bad("an asteroid's parent is the Sun (10)"); // T-185
     const craft = o.type === "spacecraft" || o.type === "satellite";
     if (o.type === "satellite") {
       if (!Number.isInteger(o.norad) || (o.norad as number) <= 0 || (o.norad as number) > 99999) {
@@ -231,14 +233,20 @@ export function validateCatalog(json: unknown): Catalog {
         if (!isSafeUrl(s?.url)) bad(`sources[${j}].url must be an https URL`);
       });
     if (typeof o.colour !== "string" || !COLOUR.test(o.colour)) bad("colour must be #rrggbb (lower case)");
-    const sized = o.type === "dwarf" || (o.type === "moon" && o.parent !== 399); // the Moon's is in the body table
+    const sized = o.type === "dwarf" || o.type === "asteroid" || (o.type === "moon" && o.parent !== 399); // the Moon's is in the body table
     // T-124 (D-015): a comet may carry its nucleus's published mean radius
     const mayHave = sized || o.type === "comet";
     if (o.radius_km !== undefined && (!mayHave || !(typeof o.radius_km === "number" && o.radius_km > 0))) {
-      bad("radius_km must be a positive number, on a dwarf planet, a planet's moon or a comet");
+      bad("radius_km must be a positive number, on a dwarf planet, an asteroid, a planet's moon or a comet");
     }
     if (sized && o.radius_km === undefined)
-      bad(o.type === "dwarf" ? "a dwarf planet needs radius_km" : "a moon needs radius_km");
+      bad(
+        o.type === "dwarf"
+          ? "a dwarf planet needs radius_km"
+          : o.type === "asteroid"
+            ? "an asteroid needs radius_km"
+            : "a moon needs radius_km",
+      );
     if (o.type === "satellite") {
       const z = o.size as Record<string, unknown> | undefined;
       if (!z || typeof z !== "object") bad("a satellite needs size (its published largest dimension)");

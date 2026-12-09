@@ -114,7 +114,7 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       placed: new Uint8Array(n),
       // T-158: the objects drawn as spheres, which can hide others behind their disc
       solid: Uint8Array.from(SCENE_OBJECTS, (b) =>
-        b.kind === "body" || b.kind === "moon" || b.kind === "dwarf" ? 1 : 0,
+        b.kind === "body" || b.kind === "moon" || b.kind === "dwarf" || b.kind === "asteroid" ? 1 : 0,
       ),
       discs: new Int32Array(n),
     }),
@@ -170,6 +170,7 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       // VN-EXT-015: comets are a layer; a selected comet is shown anyway
       if (b.kind === "comet" && !st.layers.comets && st.selection !== b.id) continue;
       if (b.kind === "dwarf" && !st.layers.dwarfs && st.selection !== b.id) continue; // VN-SCN-008
+      if (b.kind === "asteroid" && !st.layers.asteroids && st.selection !== b.id) continue; // T-185
       if (b.kind === "star") {
         const h = scratch.host[i]!;
         const exo = st.layers.exoplanets && h > 0;

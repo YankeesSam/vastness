@@ -75,6 +75,23 @@ export const SOURCES: MapSource[] = [
       "Ceres map: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA Dawn Framing Camera global mosaic (20 px/degree, DLR, October 2015), USGS Astrogeology Science Center",
     anchors: [["Occator's Cerealia Facula", 19.8, 239.3, "bright", 1.5]],
   },
+  // T-188: DLR's HAMO mosaic (Roatsch et al. 2012), 26704 x 13352, column 0 at -180 (its GeoTIFF tie point). The
+  // GeoTIFF does not name the meridian; Olbers Regio does: (11 N, 0 E) in Claudia Double-Prime, the system of the
+  // PDS Dawn archive, of the NAIF kernel Vesta's rotation comes from and of its shape (T-168, T-187), and (11 N,
+  // 210 E) in the Dawn team's Claudia system (Li 2012, VESTA_COORDINATES in the PDS Dawn bundles). Measured
+  // 2026-12-09: the darkest 14-degree patch between 15 S and 25 N is at 0 E (21 N); about Olbers 1.04 of the mean,
+  // 1.35 at 210 E and 1.40 at 180 E. The mean is low against the bright equator (the north was in shadow during
+  // HAMO), so "dark" here is under 1.1 of it.
+  {
+    id: 20000004,
+    name: "vesta",
+    url: `${USGS}/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif`,
+    west: -180,
+    format: "mosaic",
+    credit:
+      "Vesta map: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA Dawn Framing Camera HAMO global mosaic (74 px/degree, DLR), USGS Astrogeology Science Center",
+    anchors: [["Olbers Regio (Claudia Double-Prime)", 11, 0, "dark", 1.1, 40]],
+  },
   // T-167: landmarks from the IAU Gazetteer of Planetary Nomenclature (planetocentric, east, 0..360); each was checked
   // against its mirror image (the same latitude at the opposite longitude), which fails or is unimaged
   {

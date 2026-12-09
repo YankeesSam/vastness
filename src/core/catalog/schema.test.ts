@@ -138,6 +138,14 @@ describe("catalog schema", () => {
     expect(check(planet)).toThrow(/only spacecraft have events/);
   });
 
+  it("T-185 (VN-EXT-024): an asteroid goes around the Sun and carries its mean radius", () => {
+    const vesta = { ...sun, id: 20000004, name: "Vesta", type: "asteroid", parent: 10, radius_km: 262.7 };
+    expect(check(vesta)).not.toThrow();
+    expect(check({ ...vesta, parent: 599 })).toThrow(/an asteroid's parent is the Sun/);
+    expect(check({ ...vesta, radius_km: undefined })).toThrow(/an asteroid needs radius_km/);
+    expect(check({ ...vesta, radius_km: 0 })).toThrow(/radius_km must be a positive number/);
+  });
+
   it("T-107, T-084: comets and dwarf planets go around the Sun; a dwarf planet carries its radius, a comet may carry its nucleus's (T-124)", () => {
     const comet = { ...sun, id: 1000036, name: "Halley", type: "comet", parent: 10 };
     const dwarf = { ...sun, id: 20000001, name: "Ceres", type: "dwarf", parent: 10, radius_km: 469.7 };

@@ -42,7 +42,7 @@ export interface SceneObject {
   id: number;
   name: string;
   radiusKm: number;
-  kind: "body" | "spacecraft" | "dwarf" | "moon" | "comet" | "satellite" | "star" | "landing";
+  kind: "body" | "spacecraft" | "dwarf" | "asteroid" | "moon" | "comet" | "satellite" | "star" | "landing";
 }
 
 export const SCENE_OBJECTS: readonly SceneObject[] = [
@@ -58,6 +58,10 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
   ...CATALOG.objects
     .filter((o) => o.type === "dwarf")
     .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km ?? COMET_RADIUS_KM, kind: "dwarf" as const })),
+  // T-185 (VN-EXT-024): asteroids drawn as bodies (Vesta), like the dwarf planets with their own layer
+  ...CATALOG.objects
+    .filter((o) => o.type === "asteroid")
+    .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km ?? COMET_RADIUS_KM, kind: "asteroid" as const })),
   ...CATALOG.objects
     .filter((o) => o.type === "moon" && o.radius_km !== undefined)
     .map((o) => ({ id: o.id, name: o.name, radiusKm: o.radius_km!, kind: "moon" as const })),

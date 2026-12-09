@@ -51,6 +51,7 @@ export function bodyType(id: number): string {
   if (type === "satellite") return "Earth satellite";
   if (type === "landing") return `Landing site on ${bodyName(landingById(id)!.body)}`; // VN-EXT-029
   if (type === "dwarf") return "Dwarf planet";
+  if (type === "asteroid") return "Asteroid";
   if (type === "comet") return "Comet";
   if (type === "moon") return "Moon";
   if (id < 0) return "Spacecraft";

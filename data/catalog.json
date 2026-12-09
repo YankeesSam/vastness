@@ -871,6 +871,33 @@
       "horizons_name": "1 Ceres"
     },
     {
+      "id": 20000004,
+      "name": "Vesta",
+      "aliases": ["4 Vesta"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "The second most massive body in the asteroid belt, Vesta was found by Heinrich Olbers in 1807. NASA's Dawn orbited it in 2011 and 2012 before moving on to Ceres. It is a battered, differentiated protoplanet with an iron core; a huge impact basin at its south pole, Rheasilvia, holds a central peak about 20 km high, and debris from that impact reaches Earth as the HED meteorites.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 4",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4"
+        },
+        {
+          "title": "NASA Science: Vesta",
+          "url": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#a8a49c",
+      "priority": 65,
+      "radius_km": 261.4,
+      "horizons_name": "4 Vesta"
+    },
+    {
       "id": 999,
       "name": "Pluto",
       "aliases": ["134340 Pluto"],

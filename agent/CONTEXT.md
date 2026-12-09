@@ -1,10 +1,9 @@
-# CONTEXT (session 60)
-
+# Context (T-150)
 - agent/STATE.md
 - agent/PLAN.md
-- src/core/catalog/schema.ts
-- src/core/catalog/schema.test.ts
+- data/landings.json (head only)
+- src/core/landings.ts
+- tools/rotation/pck.ts
+- tools/shapes/dsk.ts
 - tools/shapes/build.ts
-- tools/maps/maps.ts
-- data/rotation.json (grep 2000004 only)
 - .claude/skills/vastness-ephemeris/SKILL.md

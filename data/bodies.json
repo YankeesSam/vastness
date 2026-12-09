@@ -178,6 +178,15 @@
       "initial_intervals": 512
     },
     {
+      "id": 20000004,
+      "name": "Vesta",
+      "designation": "4",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
       "id": 20136108,
       "name": "Haumea",
       "designation": "136108",

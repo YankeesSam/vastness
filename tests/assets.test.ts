@@ -20,7 +20,7 @@ const MOONS = [501, 502, 503, 504, 601, 602, 603, 604, 605, 606, 608];
  * T-164: maps built by tools/maps from USGS mosaics (Pluto, Charon, Ceres; T-167: Triton and the Uranian moons;
  * tested in tools/maps/maps.test.ts).
  */
-const BUILT = [701, 702, 703, 704, 705, 801, 901, 999, 20000001];
+const BUILT = [701, 702, 703, 704, 705, 801, 901, 999, 20000001, 20000004];
 
 describe("body textures", () => {
   it("VN-SCN-006: the planets (not the Sun) and the Moon each have a 2k equirectangular map", () => {
