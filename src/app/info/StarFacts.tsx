@@ -63,10 +63,30 @@ function useCompanions(star: Neighbour): Companion[] {
   return list;
 }
 
+/** A typographic minus for a negative number. */
+const MINUS = (x: number): string => (x < 0 ? `−${-x}` : `${x}`);
+
+/** Where the companions' places come from: ORB6's orbits, papers' orbits (T-195), catalogue positions. */
+function orbitNote(refs: readonly string[], papers: readonly string[], rest: boolean): string {
+  const parts: string[] = [];
+  if (refs.length > 0)
+    parts.push(`the orbit${refs.length === 1 ? "" : "s"} of the Sixth Orbit Catalog (WDS ORB6: ${refs.join(", ")})`);
+  for (const b of papers)
+    parts.push(
+      b === "2022AJ....163..288C"
+        ? `the orbit of Chen et al. 2022 (${b}; its periastron, which the paper does not give, fitted here to its Table 3)`
+        : `the orbit of ${b}`,
+    );
+  if (parts.length === 0) return "From their catalogue positions (SIMBAD).";
+  return `By ${parts.join(" and ")}${rest ? "; the rest from their catalogue positions (SIMBAD)" : ""}.`;
+}
+
 export function StarFacts({ star }: { star: Neighbour }) {
   const r = neighbourRadiusKm(star);
   const companions = useCompanions(star);
-  const refs = [...new Set(companions.flatMap((c) => (c.orbit ? [c.orbit.ref] : [])))];
+  const refs = [...new Set(companions.flatMap((c) => (c.orbit && !c.orbit.bibcode ? [c.orbit.ref] : [])))];
+  // T-195: orbits from papers, where ORB6's is incomplete
+  const papers = [...new Set(companions.flatMap((c) => (c.orbit?.bibcode ? [c.orbit.bibcode] : [])))];
   const l = neighbourLuminosity(star);
   const links = (SOURCES.get(star.id) ?? []).filter((s) => isSafeUrl(s.url));
   const planets = planetsOf(star.id);
@@ -112,9 +132,11 @@ export function StarFacts({ star }: { star: Neighbour }) {
               </ul>
               <small className={styles.note}>
                 At the date shown; position angle from north through east.{" "}
-                {refs.length > 0
-                  ? `By the orbit${refs.length === 1 ? "" : "s"} of the Sixth Orbit Catalog (WDS ORB6: ${refs.join(", ")})${companions.some((c) => !c.orbit) ? "; the rest from their catalogue positions (SIMBAD)" : ""}.`
-                  : "From their catalogue positions (SIMBAD)."}
+                {orbitNote(
+                  refs,
+                  papers,
+                  companions.some((c) => !c.orbit),
+                )}
               </small>
             </dd>
           </>
@@ -128,6 +150,15 @@ export function StarFacts({ star }: { star: Neighbour }) {
                 From its angular diameter measured by interferometry, {star.diameter.ldMas.toFixed(3)} ±{" "}
                 {star.diameter.errMas.toFixed(3)} mas ({star.diameter.band} band, {star.diameter.bibcode}, JMMC JMDC),
                 at its distance.
+              </small>
+            </>
+          ) : r !== null && star.radius?.logL !== undefined ? (
+            <>
+              {SIG3.format(r / R_SUN_KM)} R☉ ({KM.format(r)} km)
+              <small className={styles.note}>
+                From its luminosity, log L/L☉ = {MINUS(star.radius.logL)} ± {star.radius.errLogL}, and temperature as
+                published ({star.radius.bibcode}), by the Stefan–Boltzmann law: {star.radius.rsun} ±{" "}
+                {star.radius.errRsun} R☉; no diameter has been measured.
               </small>
             </>
           ) : r !== null && star.radius ? (
@@ -153,7 +184,9 @@ export function StarFacts({ star }: { star: Neighbour }) {
               <small className={styles.note}>
                 {star.exoHost
                   ? "From the NASA Exoplanet Archive."
-                  : `The median of ${star.teff.n} published value${star.teff.n === 1 ? "" : "s"} since 2000 (SIMBAD); it sets the colour the star is drawn in.`}
+                  : star.teff.bibcode
+                    ? `As published, ± ${star.teff.errK ?? "?"} K (${star.teff.bibcode}); SIMBAD has only the blended system. It sets the colour the star is drawn in.`
+                    : `The median of ${star.teff.n} published value${star.teff.n === 1 ? "" : "s"} since 2000 (SIMBAD); it sets the colour the star is drawn in.`}
               </small>
             </dd>
           </>

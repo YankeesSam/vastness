@@ -1,10 +1,9 @@
-# Context (session 67, T-195)
+# Context (session 68, T-065)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/core/binaries.ts
-- src/core/binaries.test.ts
-- tools/neighbours/orb6.ts
-- tools/neighbours/orb6.test.ts
-- tools/neighbours/build.ts
-- docs/DATA_SOURCES.md (grep ORB6 / neighbour only)
+- src/scene/stars/Stars.tsx
+- src/core/frames.ts
+- tools/net/polite.ts
+- e2e/visual.spec.ts
+- docs/DATA_SOURCES.md (grep ESO / textures only)

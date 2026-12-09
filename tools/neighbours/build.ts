@@ -14,9 +14,13 @@ interface Entry {
   raDeg: number;
   decDeg: number;
   diameter?: unknown;
-  teff?: unknown;
-  /** T-181: a companion drawn by its orbit about its primary: the ORB6 line it is keyed to, the elements filled in. */
-  orbit?: { wds: string; pair: string; [k: string]: unknown };
+  /** T-195: with a bibcode, a component's temperature from its paper (SIMBAD has only the blended system): kept. */
+  teff?: { k?: number; bibcode?: string };
+  /**
+   * T-181: a companion drawn by its orbit about its primary: the ORB6 line it is keyed to, the elements filled in.
+   * T-195: with a bibcode, a paper's orbit where ORB6's is incomplete: kept as written.
+   */
+  orbit?: { wds: string; pair: string; bibcode?: string; [k: string]: unknown };
   [k: string]: unknown;
 }
 
@@ -43,9 +47,10 @@ async function main(): Promise<void> {
     if (d) s.diameter = d;
     else delete s.diameter;
   }
-  const teffRes = await client.get(teffUrl(all.map((s) => s.simbad)));
+  const fromSimbad = all.filter((s) => !s.teff?.bibcode);
+  const teffRes = await client.get(teffUrl(fromSimbad.map((s) => s.simbad)));
   const rows = parseTeff(teffRes.body);
-  for (const s of all) {
+  for (const s of fromSimbad) {
     const t = chooseTeff(rows, s.simbad);
     if (t) s.teff = t;
     else delete s.teff;
@@ -54,7 +59,7 @@ async function main(): Promise<void> {
   // T-181: the companions' orbits from the Sixth Orbit Catalog, by WDS designation and pair
   const orbits = parseOrbits((await client.get(ORB6_ORBITS)).body);
   for (const s of all) {
-    if (!s.orbit) continue;
+    if (!s.orbit || s.orbit.bibcode) continue;
     const { wds, pair } = s.orbit;
     const o = orbits.filter((x) => x.wds === wds && x.pair === pair);
     if (o.length !== 1) throw new Error(`ORB6 has ${o.length} orbits for ${wds} ${pair}`);

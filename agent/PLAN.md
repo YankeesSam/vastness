@@ -8,7 +8,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] NOW T-195 P2 @phase9 slice: (from T-146's note, s59) binaries drawn as components (VN-EXT-032): Capella Aa/Ab (ORB6 Trr2015 grade 1, 56 mas; SIMBAD has no component entries, so the orbit, radii and temperatures from Torres et al. 2015 ApJ 807, 26) and Epsilon Indi Ba/Bb (ORB6 Mcg2009 grade 7, no node; Chen et al. 2022 AJ 163, 288 full orbit)  req: VN-EXT-032  files: tools/neighbours/, data/neighbours.json, src/core/binaries.ts  test: tools/neighbours/orb6.test.ts, src/core/binaries.test.ts
+- [ ] NOW T-065 P2 @phase6 slice: optional dimmable Milky Way image. Source: NASA SVS 4851 answers 403 to every /vis/ file (curl and the user's browser, session 17), so use ESO eso0932a "The Milky Way panorama" (S. Brunier, CC BY 4.0, credit ESO/S. Brunier), https://cdn.eso.org/images/large/eso0932a.jpg (8 MB; original .tif 29 MB), reachable by curl: a tool in tools/sky downloads it to .cache/milkyway/, checks its projection (galactic, centred on the Galactic Centre), reprojects to ecliptic J2000 and writes a 2k image; listed in docs/DATA_SOURCES.md  req: VN-SCN-007, VN-DOC-002  files: tools/sky/, public/milkyway.webp, src/scene/stars/MilkyWay.tsx, docs/DATA_SOURCES.md  test: tools/sky/milkyway.test.ts, e2e/visual.spec.ts
 
 ## Next
 
@@ -36,7 +36,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M6 visual polish
 
-- [ ] T-065 P2 @phase6 slice: optional dimmable Milky Way image. Source: NASA SVS 4851 answers 403 to every /vis/ file (curl and the user's browser, session 17), so use ESO eso0932a "The Milky Way panorama" (S. Brunier, CC BY 4.0, credit ESO/S. Brunier), https://cdn.eso.org/images/large/eso0932a.jpg (8 MB; original .tif 29 MB), reachable by curl: a tool in tools/sky downloads it to .cache/milkyway/, checks its projection (galactic, centred on the Galactic Centre), reprojects to ecliptic J2000 and writes a 2k image; listed in docs/DATA_SOURCES.md  req: VN-SCN-007, VN-DOC-002  files: tools/sky/, public/milkyway.webp, src/scene/stars/MilkyWay.tsx, docs/DATA_SOURCES.md  test: tools/sky/milkyway.test.ts, e2e/visual.spec.ts
 
 ### M7 accessibility, mobile and performance
 
@@ -57,6 +56,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-195 binaries as components (VN-EXT-032), session 67: Capella Aa/Ab (ORB6 Trr2015; radii 11.98/8.83 R_sun and Teff 4970/5730 K from Torres et al. 2015 Table 3) and Epsilon Indi Ba/Bb (Chen et al. 2022 Table 4 orbit; no T0 or omega convention in the paper, so omega+180 and T0 2010.160 fitted to its Table 3: chi2 29/64, all within 5.4 mas; Teff 1312/972 K, radius from log L and Teff); paper teff/radius/orbit with bibcodes kept by npm run neighbours; two-level systems in companionsOf; sources list each paper once; vitest 1040, e2e neighbours 5/5
 - [x] T-193 Sojourner traverse (VN-EXT-031), session 66: PDS Imaging Node MPF rover camera index rveindex.tab (877 images: UTC time, sol, metres north/east of the lander), dated in sols from the 16:57 UT landing (floor = archive sol on all 869 positioned images), 0,0 telemetry rows dropped; lander and Mars Pathfinder landing site moved to 19.095 N 326.747 E (Folkner 1997 via Mars ODE; 22 km from NSSDCA's 19.33 N 33.55 W); public/traverse/8000039.json 80 points, sols 1-81, 80 m; drivenText floors a fractional last sol; Yutu split to T-194 (source not readable); vitest 1036, e2e landings 14/14
 - [x] T-166 9P/Tempel 1 rotation and shape (VN-SCN-009, VN-EXT-024), session 65: Horizons' W0 180.984 is the Deep Impact kernel di_tempel1_v02.tpc timed from pck00011's BODY1000093_CONSTANTS_JED_EPOCH (Stardust NExT), a kernel-pool mix no shape is in; user chose pck00011's IAU 2015 model (pole 255, 64.5), the frame of the Thomas et al. 2013 PDS shape (32,040 plates -> 8,000, 95.1 km^3, mean radius 2.832 km vs 2.83 +- 0.1); Tempel 1 checked against the kernel, left out of the Horizons comparison (HORIZONS_KERNEL_MIX); plate VRML vertex rows may end in a comment; vitest 1033, e2e shapes + landings 22
 - [x] T-133 Juno and Rosetta magnetometers via CDPP AMDA (VN-EXT-013), session 64: juno-fgm-cruise60 + juno-fgm-orb60 (`more`) and ros-magib-rsmp, 30-day requests (46 kB/day measured, ~320 requests, 249 MB cache), 6-hour bins (102 kB, 92 kB); AMDA answers HAPI 1405 to any request outside /info's range, so new server `clamp` trims requests to it (withinInfo); credits per AMDA policy + PDS data set IDs / RPC-MAG team; About panel names PDS PPI and AMDA; offline rebuild byte-identical; vitest 1030, e2e 171 (chromium + firefox)

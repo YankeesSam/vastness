@@ -1,33 +1,31 @@
 schema: 1
-from_session: 66
-to_session: 67
-completed: [T-193]
+from_session: 67
+to_session: 68
+completed: [T-195]
 failed: []
-next_task_id: T-195
-next_task: "T-195 binaries drawn as components (VN-EXT-032): Capella Aa/Ab (ORB6 Trr2015; orbit, radii, temperatures from Torres et al. 2015 ApJ 807, 26) and Epsilon Indi Ba/Bb (Chen et al. 2022 AJ 163, 288 full orbit)"
+next_task_id: T-065
+next_task: "T-065 optional dimmable Milky Way image (VN-SCN-007): ESO eso0932a panorama (CC BY 4.0, ESO/S. Brunier), tools/sky downloads to .cache/milkyway, checks galactic projection, reprojects to ecliptic J2000, writes a 2k image"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - src/core/binaries.ts
-  - src/core/binaries.test.ts
-  - tools/neighbours/orb6.ts
-  - tools/neighbours/orb6.test.ts
-  - tools/neighbours/build.ts
-  - docs/DATA_SOURCES.md (grep ORB6 / neighbour only)
+  - src/scene/stars/Stars.tsx
+  - src/core/frames.ts
+  - tools/net/polite.ts
+  - e2e/visual.spec.ts
+  - docs/DATA_SOURCES.md (grep ESO / textures only)
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN-EXT-032 only)
+  - docs/REQUIREMENTS.md (grep VN-SCN-007 only)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, testdata, .cache, dist, nightly, release
-  - data/sun.json, data/srs.json, data/exoplanets.json, data/models.json, data/neighbours.json, data/shapes.json (generated or long)
-tests: "pass (vitest 1036/1036; typecheck, prettier clean; e2e landings 14/14 chromium; traverse offline rebuild byte-identical)"
+  - data/*.json (generated or long)
+tests: "pass (vitest 1040/1040; typecheck, prettier clean; e2e neighbours 5/5 chromium)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-118-g97d22e0-nightly ok.
-  - T-193 (batch of three, user asked for a few related tasks): Sojourner traverse from the PDS MPF rover camera index; Mars Pathfinder landing site moved to the radio-tracking lander (Folkner 1997 via Mars ODE, 22 km from NSSDCA's estimate); drivenText floors a fractional last sol.
-  - Yutu (Chang'e 3) split to T-194, needs-user: Liu et al. 2014 Table 3 is only on Springer/ResearchGate/T&F, all of which refuse automated fetches (curl and web-fetch); LROC has no Chang'e 3 traverse layer.
-  - T-047 still needs-user (Actions may create pull requests); skipped.
-  - e2e: run `E2E_PORT=4391 npm run e2e` if ~/Development/inkstem holds 4173.
+  - T-195 (batch: Capella Aa/Ab and Epsilon Indi Ba/Bb): Capella renamed Capella Aa, Epsilon Indi B renamed Epsilon Indi Ba; new ids 9000039 Capella Ab, 9000040 Epsilon Indi Bb (share their system's SIMBAD row; SIMBAD has no component entries).
+  - Chen et al. 2022 gives no T0 and no omega convention: omega 148.27 (= printed + 180, Bb about Ba) and T0 2010.160 fitted to its Table 3 (testdata/neighbours/chen2022_table3.txt), checked in tools/neighbours/parse.test.ts.
+  - Brown dwarf radii are derived (paper log L + SM08 Teff), labelled so in the panel.
+  - T-047, T-194, T-060 still needs-user; skipped. Next and Later otherwise empty of unblocked work except T-065.
 open_defects_blocking: []
 optimizations_applied: []

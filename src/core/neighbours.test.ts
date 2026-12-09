@@ -47,7 +47,8 @@ function recorded(): Map<string, string[]> {
 describe("named neighbour stars (VN-EXT-026)", () => {
   it("VN-EXT-026: every entry is a recorded SIMBAD row, unchanged, with one name each", () => {
     const rows = recorded();
-    expect(NEIGHBOURS.length + BLACK_HOLES.length).toBe(rows.size);
+    // T-195: the components SIMBAD has no entry for (Capella Ab, Epsilon Indi Bb) share their system's row
+    expect(new Set([...NEIGHBOURS, ...BLACK_HOLES].map((s) => s.simbad)).size).toBe(rows.size);
     expect(new Set(NEIGHBOURS.map((s) => s.name)).size).toBe(NEIGHBOURS.length);
     for (const s of NEIGHBOURS) {
       const r = rows.get(s.simbad);
@@ -58,7 +59,9 @@ describe("named neighbour stars (VN-EXT-026)", () => {
       // 374.49 mas, against Sirius A's 379.21 from Hipparcos would put them 2,000 au apart along the line of sight)
       const prim = s.primary === undefined ? undefined : NEIGHBOURS.find((p) => p.id === s.primary);
       expect(s.plxMas).toBe(prim ? prim.plxMas : Number(r![4]));
-      if (prim) expect(prim.primary, s.name).toBeUndefined();
+      // T-195: at most two levels (Epsilon Indi Bb about Ba, a companion of Epsilon Indi A)
+      const top = prim?.primary === undefined ? undefined : NEIGHBOURS.find((p) => p.id === prim.primary);
+      if (top) expect(top.primary, s.name).toBeUndefined();
       expect(s.plxMas).toBeGreaterThan(20); // within the 50 pc of the Gaia neighbourhood (VN-EXT-020)
     }
   });
@@ -286,6 +289,17 @@ describe("companions placed by their orbits (VN-EXT-032)", () => {
           [2029, 51.2, 10.648],
         ],
       ],
+      // T-195: Capella Aa,Ab (Trr2015): about 56 mas, 0.74 au, round in 104 days
+      [
+        "Capella Aa",
+        "Capella Ab",
+        79.1723,
+        45.998,
+        [
+          [2025, 252.4, 0.051],
+          [2029, 238.8, 0.054],
+        ],
+      ],
       [
         "Alpha Centauri A",
         "Alpha Centauri B",
@@ -339,6 +353,52 @@ describe("companions placed by their orbits (VN-EXT-032)", () => {
     // B and C from each other: siblings are listed too
     expect(companionsOf(by("Castor C"), t).map((c) => c.star.name)).toEqual(["Castor", "Castor B"]);
     expect(companionsOf(by("Vega"), t)).toEqual([]);
+  });
+
+  // T-195: a pair within a system, by a published orbit not in ORB6
+  it("VN-EXT-032: Epsilon Indi Ba and Bb, a pair about Epsilon Indi A, by Chen et al. 2022's orbit", () => {
+    const t = tOfB(2005.423);
+    expect(companionsOf(by("Epsilon Indi"), t).map((c) => c.star.name)).toEqual(["Epsilon Indi Ba", "Epsilon Indi Bb"]);
+    // from Bb: its primary, and the system's top star
+    expect(companionsOf(by("Epsilon Indi Bb"), t).map((c) => c.star.name)).toEqual(["Epsilon Indi", "Epsilon Indi Ba"]);
+    const [bb] = companionsOf(by("Epsilon Indi Ba"), t).filter((c) => c.star.name === "Epsilon Indi Bb");
+    // Chen et al. 2022 Table 3 at 2005.423: 0.93141 arcsec, 142.648 deg
+    expect(Math.abs(bb!.rhoArcsec - 0.93141)).toBeLessThan(0.005);
+    expect(Math.abs(bb!.thetaDeg - 142.648)).toBeLessThan(0.3);
+    expect(bb!.orbit?.bibcode).toBe("2022AJ....163..288C");
+    // Ba about A is not an orbit: about 402 arcsec (1,460 au across the sky) at their catalogue places
+    const [ba] = companionsOf(by("Epsilon Indi"), t);
+    expect(ba!.orbit).toBeUndefined();
+    expect(ba!.rhoArcsec).toBeGreaterThan(395);
+    expect(ba!.rhoArcsec).toBeLessThan(410);
+  });
+
+  it("VN-EXT-032: Capella's giants and Epsilon Indi's brown dwarfs carry their papers' radii and temperatures", () => {
+    const aa = by("Capella Aa");
+    const ab = by("Capella Ab");
+    // Torres et al. 2015 Table 3
+    expect(neighbourRadiusKm(aa)! / 695_700).toBeCloseTo(11.98, 9);
+    expect(neighbourRadiusKm(ab)! / 695_700).toBeCloseTo(8.83, 9);
+    expect([aa.teff, ab.teff]).toEqual([
+      { k: 4970, errK: 50, bibcode: "2015ApJ...807...26T" },
+      { k: 5730, errK: 60, bibcode: "2015ApJ...807...26T" },
+    ]);
+    // the luminosities from R and T, as the paper's own (78.7 and 75.4 L_sun from Teff and R)
+    expect(neighbourLuminosity(aa)!).toBeCloseTo(78.7, 0);
+    expect(neighbourLuminosity(ab)!).toBeCloseTo(75.4, 0);
+    // Chen et al. 2022: the radius from its log L and SM08 temperature, so the luminosity gives back log L
+    for (const [n, logL, k] of [
+      ["Epsilon Indi Ba", -4.691, 1312],
+      ["Epsilon Indi Bb", -5.224, 972],
+    ] as const) {
+      const s = by(n);
+      expect(s.teff?.k, n).toBe(k);
+      expect(s.radius?.logL, n).toBe(logL);
+      expect(Math.log10(neighbourLuminosity(s)!), n).toBeCloseTo(logL, 3);
+      // a Jupiter radius or so (0.10 R_sun)
+      expect(s.radius!.rsun, n).toBeGreaterThan(0.08);
+      expect(s.radius!.rsun, n).toBeLessThan(0.1);
+    }
   });
 
   it("VN-EXT-032: a companion without an orbit stays at its catalogue position, at its primary's distance", () => {

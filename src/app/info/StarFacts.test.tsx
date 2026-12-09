@@ -128,3 +128,24 @@ describe("exoplanets in the star facts (VN-EXT-014)", () => {
     expect(screen.queryByText("Companions", { selector: "dt" })).toBeNull();
   });
 });
+
+// T-195: components with their papers' values
+describe("binary components (VN-EXT-032)", () => {
+  it("VN-EXT-032: a binary's components give their papers' radius, temperature and orbit", () => {
+    render(<StarFacts star={by("Capella Aa")} />);
+    expect(value("Radius")).toMatch(/^12\.0 R☉/);
+    expect(value("Radius")).toContain("As published, 11.98 ± 0.57 R☉ (2015ApJ...807...26T)");
+    expect(value("Effective temperature")).toMatch(/^4,970 K/);
+    expect(value("Effective temperature")).toContain("As published, ± 50 K (2015ApJ...807...26T)");
+    expect(value("Companions")).toMatch(/^Capella Ab: 0\.0[45]\d+″ at \d+°, 0\.\d+ au apart/);
+    expect(value("Companions")).toContain("Sixth Orbit Catalog (WDS ORB6: Trr2015)");
+    const links = within(screen.getByRole("list", { name: "Sources" })).getAllByRole("link");
+    expect(links.map((a) => a.textContent)).toContain("Radius and temperature: 2015ApJ...807...26T");
+    cleanup();
+    render(<StarFacts star={by("Epsilon Indi Ba")} />);
+    expect(value("Radius")).toContain("log L/L☉ = −4.691");
+    expect(value("Companions")).toContain("Epsilon Indi Bb");
+    expect(value("Companions")).toContain("By the orbit of Chen et al. 2022 (2022AJ....163..288C");
+    expect(value("Companions")).toContain("the rest from their catalogue positions (SIMBAD)");
+  });
+});

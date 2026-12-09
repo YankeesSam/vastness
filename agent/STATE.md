@@ -1,13 +1,13 @@
 schema: 1
 project: vastness
-milestone: M9
-phase: 9
+milestone: M6
+phase: 6
 status: ready
-active_task_id: T-195
-active_task: "T-195 binaries drawn as components: Capella Aa/Ab (Torres et al. 2015) and Epsilon Indi Ba/Bb (Chen et al. 2022) (VN-EXT-032)"
+active_task_id: T-065
+active_task: "T-065 optional dimmable Milky Way image from ESO eso0932a, reprojected to ecliptic J2000 (VN-SCN-007)"
 next_skill: vastness-execute
-session: 66
-updated: 2026-12-09T13:47:06-05:00
+session: 67
+updated: 2026-12-09T14:52:27-05:00
 branch: main
 last_commit: 92f103e
 push: ok

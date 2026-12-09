@@ -37,10 +37,22 @@ export interface Neighbour {
     readonly band: string;
     readonly bibcode: string;
   };
-  /** T-183: where JMDC has no diameter, the radius a cited paper gives (solar radii, and the paper's ADS bibcode). */
-  readonly radius?: { readonly rsun: number; readonly errRsun: number; readonly bibcode: string };
-  /** T-144: effective temperature, the median of SIMBAD's values published since 2000, and how many. */
-  readonly teff?: { readonly k: number; readonly n: number };
+  /**
+   * T-183: where JMDC has no diameter, the radius a cited paper gives (solar radii, and the paper's ADS bibcode).
+   * T-195: with logL, the paper gives no radius: it is from the paper's luminosity (log L/L_sun) and temperature.
+   */
+  readonly radius?: {
+    readonly rsun: number;
+    readonly errRsun: number;
+    readonly bibcode: string;
+    readonly logL?: number;
+    readonly errLogL?: number;
+  };
+  /**
+   * T-144: effective temperature, the median of SIMBAD's values published since 2000, and how many (n). T-195: or, for
+   * a component SIMBAD has no entry for, its paper's value and uncertainty (errK, bibcode).
+   */
+  readonly teff?: { readonly k: number; readonly n?: number; readonly errK?: number; readonly bibcode?: string };
   /**
    * T-181: a companion of another entry (its id): put at that star's distance. With `orbit` (ORB6 elements,
    * src/core/binaries.ts) it is placed about its primary at the date shown; without, at its own catalogue position.
@@ -49,8 +61,11 @@ export interface Neighbour {
   readonly orbit?: VisualOrbit & {
     readonly wds: string;
     readonly pair: string;
-    readonly grade: number;
+    /** ORB6's grade; absent for a paper's orbit. */
+    readonly grade?: number;
     readonly ref: string;
+    /** T-195: a paper's orbit (ADS bibcode) where ORB6's is incomplete (Epsilon Indi Ba,Bb: no node). */
+    readonly bibcode?: string;
   };
   /** T-108: a star-field exoplanet host (src/core/exoplanets.ts): distance and temperature from the NASA Exoplanet Archive. */
   readonly exoHost?: true;
@@ -144,16 +159,26 @@ export const neighbourDistance = distance;
 const SIMBAD_URL = "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=";
 const ADS_URL = "https://ui.adsabs.harvard.edu/abs/";
 
-/** SIMBAD's page for the star, and the paper its diameter (or radius) comes from (ADS), as catalog sources. */
+/**
+ * SIMBAD's page for the star, and the papers its diameter (or radius), temperature (T-195, where not SIMBAD's) and
+ * orbit (T-195, where not ORB6's) come from (ADS), as catalog sources.
+ */
 function sources(s: Neighbour): CatalogObject["sources"] {
   const out = [{ title: `SIMBAD: ${s.simbad.replace(/\s+/g, " ")}`, url: SIMBAD_URL + encodeURIComponent(s.simbad) }];
-  if (s.diameter)
-    out.push({
-      title: `Angular diameter: ${s.diameter.bibcode}`,
-      url: ADS_URL + encodeURIComponent(s.diameter.bibcode),
-    });
-  else if (s.radius)
-    out.push({ title: `Radius: ${s.radius.bibcode}`, url: ADS_URL + encodeURIComponent(s.radius.bibcode) });
+  // each paper once, with what it gives: "Radius and temperature: 2015ApJ...807...26T"
+  const papers = new Map<string, string[]>();
+  const add = (what: string, bibcode: string | undefined) => {
+    if (bibcode) papers.set(bibcode, [...(papers.get(bibcode) ?? []), what]);
+  };
+  add("angular diameter", s.diameter?.bibcode);
+  if (!s.diameter) add("radius", s.radius?.bibcode);
+  add("temperature", s.teff?.bibcode);
+  add("orbit", s.orbit?.bibcode);
+  for (const [bibcode, what] of papers) {
+    const list = what.length > 1 ? `${what.slice(0, -1).join(", ")} and ${what.at(-1)!}` : what[0]!;
+    const title = `${list[0]!.toUpperCase()}${list.slice(1)}: ${bibcode}`;
+    out.push({ title, url: ADS_URL + encodeURIComponent(bibcode) });
+  }
   return out;
 }
 
@@ -210,8 +235,13 @@ const companionB = new Float64Array(3);
  * catalogue positions. In data order.
  */
 export function companionsOf(s: Neighbour, tdb: number): Companion[] {
-  const root = s.primary ?? s.id;
-  const members = NEIGHBOURS_IN_ORDER.filter((m) => m.id !== s.id && (m.id === root || m.primary === root));
+  // T-195: up to two levels (Epsilon Indi Bb about Ba, a companion of A): every star under the same top primary
+  const top = (m: Neighbour): number => {
+    const p = m.primary === undefined ? undefined : BY_ID.get(m.primary);
+    return p ? (p.primary ?? p.id) : m.id;
+  };
+  const root = top(s);
+  const members = NEIGHBOURS_IN_ORDER.filter((m) => m.id !== s.id && top(m) === root);
   const dir = (m: Neighbour, out: Float64Array): [number, number] => {
     const e = equatorialFromEcliptic(neighbourPositionAt(m, tdb, out));
     return [Math.atan2(e[1]!, e[0]!), Math.asin(e[2]! / Math.hypot(e[0]!, e[1]!, e[2]!))];

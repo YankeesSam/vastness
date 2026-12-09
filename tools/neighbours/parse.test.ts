@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import raw from "../../data/neighbours.json";
+import { relativePosition, type VisualOrbit } from "../../src/core/binaries";
 import { parseOrbits } from "./orb6";
 import { chooseDiameter, chooseTeff, MATCH_ARCSEC, parseJmdc, parseTeff, teffUrl, type JmdcRow } from "./parse";
 
@@ -13,7 +14,7 @@ interface Entry {
   name: string;
   simbad: string;
   diameter?: unknown;
-  teff?: unknown;
+  teff?: { bibcode?: string };
 }
 
 const row = (o: Partial<JmdcRow>): JmdcRow => ({
@@ -35,7 +36,8 @@ describe("neighbour star physical data (VN-EXT-032)", () => {
     for (const s of all) {
       expect(jmdc[s.simbad], s.name).toBeDefined();
       expect(s.diameter ?? null, s.name).toEqual(chooseDiameter(parseJmdc(jmdc[s.simbad]!.join("\n"))));
-      expect(s.teff ?? null, s.name).toEqual(chooseTeff(teff, s.simbad));
+      // T-195: a component's temperature is its paper's (SIMBAD has only the blended system)
+      if (!s.teff?.bibcode) expect(s.teff ?? null, s.name).toEqual(chooseTeff(teff, s.simbad));
     }
     // most have both; the brown dwarfs and a few faint or blended ones have no measured diameter
     expect(all.filter((s) => s.diameter).length).toBeGreaterThanOrEqual(25);
@@ -85,12 +87,13 @@ describe("neighbour star physical data (VN-EXT-032)", () => {
 
   it("VN-EXT-032: each companion drawn by its orbit carries the recorded ORB6 elements, grade 4 or better", () => {
     const orbits = parseOrbits(read("orb6orbits.txt"));
-    const withOrbit = (raw.stars as { name: string; orbit?: { wds: string; pair: string; grade: number } }[]).filter(
-      (s) => s.orbit,
-    );
+    const withOrbit = (
+      raw.stars as { name: string; orbit?: { wds: string; pair: string; grade: number; bibcode?: string } }[]
+    ).filter((s) => s.orbit && !s.orbit.bibcode);
     expect(withOrbit.map((s) => s.name).sort()).toEqual([
       "61 Cygni B",
       "Alpha Centauri B",
+      "Capella Ab",
       "Castor B",
       "Luhman 16 B",
       "Procyon B",
@@ -103,5 +106,30 @@ describe("neighbour star physical data (VN-EXT-032)", () => {
       expect(s.orbit, s.name).toEqual(elements);
       expect(s.orbit!.grade, s.name).toBeLessThanOrEqual(4);
     }
+  });
+
+  // T-195: ORB6's only orbit of Epsilon Indi Ba,Bb (Mcg2009, grade 7) has no node, so the orbit is Chen et al. 2022's
+  // (AJ 163, 288, Table 4). The paper gives no time of periastron and does not say which star its omega is for; with
+  // its other elements held, omega + 180 deg (Bb about Ba) and periastron 2010.160 fit its own Table 3 (32 epochs)
+  // with chi-square 29 for 64 values, every point within 5.4 mas; omega as printed misses by 1.9 arcsec.
+  it("VN-EXT-032: Epsilon Indi Bb's orbit reproduces Chen et al. 2022's relative astrometry", () => {
+    const bb = (raw.stars as { name: string; orbit?: VisualOrbit & { bibcode?: string } }[]).find(
+      (s) => s.name === "Epsilon Indi Bb",
+    )!;
+    expect(bb.orbit!.bibcode).toBe("2022AJ....163..288C");
+    const rows = read("chen2022_table3.txt")
+      .split("\n")
+      .filter((l) => l.trim() !== "" && !l.startsWith("#"))
+      .map((l) => l.trim().split(/\s+/).map(Number));
+    expect(rows).toHaveLength(32);
+    let chi2 = 0;
+    for (const [ep, rho, sRho, th, sTh] of rows) {
+      const r = relativePosition(bb.orbit!, ep!);
+      const dTh = ((((r.thetaDeg - th!) % 360) + 540) % 360) - 180;
+      chi2 += ((r.rhoArcsec - rho!) / sRho!) ** 2 + (dTh / sTh!) ** 2;
+      const missMas = 1000 * Math.hypot(r.rhoArcsec - rho!, (rho! * dTh * Math.PI) / 180);
+      expect(missMas, `${ep}`).toBeLessThan(6);
+    }
+    expect(chi2 / 64).toBeLessThan(0.5);
   });
 });

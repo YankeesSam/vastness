@@ -26,7 +26,7 @@ test.describe("Named neighbour stars and Gaia BH1", () => {
 
     await page.goto(at("1e14"));
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    await expect(canvas).toHaveAttribute("data-neighbours", "38", { timeout: 10_000 });
+    await expect(canvas).toHaveAttribute("data-neighbours", "40", { timeout: 10_000 });
     await expect(labels.getByText(/^[A-Z].* · [\d.]+ ly \([\d.]+ pc\)$/).first()).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("neighbours-3pc.png") });
 
@@ -104,5 +104,27 @@ test.describe("Named neighbour stars and Gaia BH1", () => {
     await expect(page.getByLabel("Star facts")).toContainText("2017ApJ...840...70B");
     await expect(canvas).toHaveAttribute("data-star-spheres", /Sirius B/, { timeout: 15_000 });
     await page.screenshot({ path: test.info().outputPath("sirius-b.png") });
+  });
+
+  // T-195: a pair 0.74 au apart, each giant drawn at its paper's radius
+  test("VN-EXT-032: Capella Ab, chosen from Capella Aa's companions, is drawn as a giant of its own", async ({
+    page,
+  }) => {
+    test.slow();
+    await page.goto(`${at("1e14")}`);
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("combobox", { name: "Search objects" });
+    await search.fill("capella aa");
+    await search.press("Enter");
+    await expect(page.getByRole("heading", { name: "Capella Aa" })).toBeVisible();
+    const companions = page.getByRole("list", { name: "Companions" });
+    await expect(companions).toContainText(/Capella Ab: 0\.0[45]\d+″ at \d+°, 0\.\d+ au apart/);
+    await companions.getByRole("button", { name: "Capella Ab" }).click();
+    await expect(page.getByRole("heading", { name: "Capella Ab" })).toBeVisible();
+    await expect(page.getByLabel("Star facts")).toContainText("2015ApJ...807...26T");
+    await expect(canvas).toHaveAttribute("data-star-spheres", /Capella Ab/, { timeout: 15_000 });
+    await expect(canvas).toHaveAttribute("data-star-spheres", /Capella Aa/);
+    await page.screenshot({ path: test.info().outputPath("capella.png") });
   });
 });

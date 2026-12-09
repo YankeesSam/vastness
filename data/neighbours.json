@@ -514,16 +514,22 @@
     },
     {
       "id": 9000027,
-      "name": "Capella",
+      "name": "Capella Aa",
       "simbad": "* alf Aur",
       "raDeg": 79.17232794433404,
       "decDeg": 45.99799146983673,
       "plxMas": 76.2,
-      "spType": "G3III:",
+      "spType": "G8III",
       "vmag": 0.08,
       "teff": {
-        "k": 5205,
-        "n": 3
+        "k": 4970,
+        "errK": 50,
+        "bibcode": "2015ApJ...807...26T"
+      },
+      "radius": {
+        "rsun": 11.98,
+        "errRsun": 0.57,
+        "bibcode": "2015ApJ...807...26T"
       }
     },
     {
@@ -628,7 +634,7 @@
       },
       "radius": {
         "rsun": 0.008098,
-        "errRsun": 4.6e-5,
+        "errRsun": 0.000046,
         "bibcode": "2017ApJ...840...70B"
       }
     },
@@ -767,14 +773,94 @@
     },
     {
       "id": 9000038,
-      "name": "Epsilon Indi B",
+      "name": "Epsilon Indi Ba",
       "simbad": "* eps Ind B",
       "raDeg": 331.04414658852124,
       "decDeg": -56.782844195116105,
       "plxMas": 274.8431,
-      "spType": "T1V+T6V",
+      "spType": "T1V",
       "vmag": 24.12,
-      "primary": 9000017
+      "primary": 9000017,
+      "radius": {
+        "rsun": 0.08735,
+        "errRsun": 0.0024,
+        "bibcode": "2022AJ....163..288C",
+        "logL": -4.691,
+        "errLogL": 0.017
+      },
+      "teff": {
+        "k": 1312,
+        "errK": 13,
+        "bibcode": "2022AJ....163..288C"
+      }
+    },
+    {
+      "id": 9000039,
+      "name": "Capella Ab",
+      "simbad": "* alf Aur",
+      "raDeg": 79.17232794433404,
+      "decDeg": 45.99799146983673,
+      "plxMas": 76.2,
+      "spType": "G0III",
+      "primary": 9000027,
+      "orbit": {
+        "wds": "05167+4600",
+        "pair": "ANJ   1Aa,Ab",
+        "periodYr": 0.2848008262658921,
+        "aArcsec": 0.056442,
+        "iDeg": 137.156,
+        "nodeDeg": 40.522,
+        "tPeriYr": 1990.6995045768615,
+        "e": 0.00089,
+        "omegaDeg": 342.6,
+        "grade": 1,
+        "ref": "Trr2015"
+      },
+      "radius": {
+        "rsun": 8.83,
+        "errRsun": 0.33,
+        "bibcode": "2015ApJ...807...26T"
+      },
+      "teff": {
+        "k": 5730,
+        "errK": 60,
+        "bibcode": "2015ApJ...807...26T"
+      }
+    },
+    {
+      "id": 9000040,
+      "name": "Epsilon Indi Bb",
+      "simbad": "* eps Ind B",
+      "raDeg": 331.04414658852124,
+      "decDeg": -56.782844195116105,
+      "plxMas": 274.8431,
+      "spType": "T6V",
+      "primary": 9000038,
+      "orbit": {
+        "wds": "22034-5647",
+        "pair": "VLK   1Ba,Bb",
+        "periodYr": 11.0197,
+        "aArcsec": 0.66158,
+        "iDeg": 77.082,
+        "nodeDeg": 147.959,
+        "tPeriYr": 2010.16,
+        "e": 0.54042,
+        "omegaDeg": 148.27,
+        "ref": "Chen2022",
+        "bibcode": "2022AJ....163..288C"
+      },
+      "radius": {
+        "rsun": 0.08616,
+        "errRsun": 0.003,
+        "bibcode": "2022AJ....163..288C",
+        "logL": -5.224,
+        "errLogL": 0.02
+      },
+      "teff": {
+        "k": 972,
+        "errK": 13,
+        "bibcode": "2022AJ....163..288C"
+      }
     }
   ],
   "blackHoles": [
