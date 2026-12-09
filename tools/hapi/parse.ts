@@ -15,6 +15,9 @@ export interface HapiServer {
   hapi: string;
   name: string;
   credit: string;
+  /** T-133: the server refuses any request reaching outside the dataset's /info range (AMDA, HAPI 1405), so
+   * requests are clamped to it. */
+  clamp?: boolean;
 }
 
 export interface MoreDataset {
@@ -51,6 +54,8 @@ export interface InsituChoice {
 }
 
 export interface HapiInfo {
+  startDate?: string;
+  stopDate?: string;
   parameters: Array<{ name: string; fill?: string | null; size?: number[] }>;
 }
 
@@ -187,6 +192,17 @@ export function skipSpans(
     });
   }
   return out.map(([a, b]) => [iso(a), iso(b)]);
+}
+
+/** The requests cut to the dataset's /info range (startDate, stopDate); those wholly outside it dropped. */
+export function withinInfo(spans: ReadonlyArray<[string, string]>, info: HapiInfo): Array<[string, string]> {
+  const lo = info.startDate ? Date.parse(info.startDate) : -Infinity;
+  const hi = info.stopDate ? Date.parse(info.stopDate) : Infinity;
+  return spans.flatMap(([a, b]): Array<[string, string]> => {
+    const x = Math.max(Date.parse(a), lo);
+    const y = Math.min(Date.parse(b), hi);
+    return x < y ? [[iso(x), iso(y)]] : [];
+  });
 }
 
 /** HAPI 3 asks with dataset/start/stop, HAPI 2 with id/time.min/time.max; parameter names are URL-encoded. */

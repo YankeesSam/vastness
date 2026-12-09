@@ -20,6 +20,7 @@ import {
   type HapiInfo,
   type HapiServer,
   type InsituChoice,
+  withinInfo,
 } from "./parse.ts";
 
 const YEARS_PER_REQUEST = 4;
@@ -63,7 +64,8 @@ async function main(): Promise<void> {
     // Fetch (or find cached) every chunk, keeping only its URL; buildInsitu reads them back one at a time (T-135).
     const urls: string[] = [];
     let retrieved = info.retrieved;
-    for (const span of skipSpans(chunks(d.start, d.stop, YEARS_PER_REQUEST, d.chunk_days), d.skip ?? [])) {
+    const spans = skipSpans(chunks(d.start, d.stop, YEARS_PER_REQUEST, d.chunk_days), d.skip ?? []);
+    for (const span of server.clamp ? withinInfo(spans, parsed) : spans) {
       const url = hapiDataUrl(server.url, d.dataset, params, span, server.hapi);
       const r = await client(serverKey).get(url);
       urls.push(url);

@@ -4,7 +4,8 @@
       "url": "https://amda.irap.omp.eu/service/hapi",
       "hapi": "2",
       "name": "CDPP AMDA HAPI",
-      "credit": "Data from CDPP AMDA (IRAP, CNES)"
+      "credit": "Data from CDPP AMDA (IRAP, CNES)",
+      "clamp": true
     },
     "cdaweb": {
       "url": "https://cdaweb.gsfc.nasa.gov/hapi",
@@ -358,6 +359,133 @@
           "params": {
             "BMAG": "B-FIELD MAGNITUDE"
           }
+        }
+      ]
+    },
+    {
+      "craft": -61,
+      "file": "juno",
+      "server": "amda",
+      "credit": "Juno FGM (J. Connerney, NASA GSFC), NASA Planetary Data System, Planetary Plasma Interactions node: JNO-SS-3-FGM-CAL-V1.0 (cruise), JNO-J-3-FGM-CAL-V1.0 (Jupiter); Data from CDPP AMDA (IRAP, CNES)",
+      "dataset": "juno-fgm-cruise60",
+      "start": "2011-08-25",
+      "stop": "2016-06-30",
+      "chunk_days": 30,
+      "bin_hours": 6,
+      "window_days": 30,
+      "series": [
+        {
+          "param": "juno_fgm_cruise60_mag",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        }
+      ],
+      "events": [
+        {
+          "date": "2013-10-09",
+          "text": "Earth flyby: through Earth's magnetic field, 560 km above South Africa"
+        },
+        {
+          "date": "2016-07-05",
+          "text": "Jupiter orbit insertion"
+        },
+        {
+          "date": "2016-08-27",
+          "text": "First close pass over Jupiter's cloud tops (perijove 1)"
+        },
+        {
+          "date": "2021-06-07",
+          "text": "Ganymede flyby, 1,038 km"
+        },
+        {
+          "date": "2022-09-29",
+          "text": "Europa flyby, 352 km"
+        },
+        {
+          "date": "2023-12-30",
+          "text": "Io flyby, 1,500 km"
+        }
+      ],
+      "more": [
+        {
+          "dataset": "juno-fgm-orb60",
+          "start": "2016-07-07",
+          "stop": "2025-07-28",
+          "chunk_days": 30,
+          "params": {
+            "juno_fgm_cruise60_mag": "juno_fgm_orb60_mag"
+          }
+        }
+      ]
+    },
+    {
+      "craft": -226,
+      "file": "rosetta",
+      "server": "amda",
+      "credit": "Rosetta RPC-MAG (K.-H. Glassmeier, TU Braunschweig) and the RPC team, ESA; inboard sensor resampled to 1 minute (Imperial College); Data from CDPP AMDA (IRAP, CNES)",
+      "dataset": "ros-magib-rsmp",
+      "start": "2004-03-17",
+      "stop": "2016-10-01",
+      "chunk_days": 30,
+      "bin_hours": 6,
+      "window_days": 30,
+      "series": [
+        {
+          "param": "ros_ib_totrsmp",
+          "label": "Magnetic field strength",
+          "units": "nT",
+          "log": true
+        }
+      ],
+      "events": [
+        {
+          "date": "2005-03-04",
+          "text": "First Earth flyby"
+        },
+        {
+          "date": "2007-02-25",
+          "text": "Mars flyby"
+        },
+        {
+          "date": "2007-11-13",
+          "text": "Second Earth flyby"
+        },
+        {
+          "date": "2008-09-05",
+          "text": "Asteroid Steins flyby"
+        },
+        {
+          "date": "2009-11-13",
+          "text": "Third Earth flyby"
+        },
+        {
+          "date": "2010-07-10",
+          "text": "Asteroid Lutetia flyby"
+        },
+        {
+          "date": "2011-06-08",
+          "text": "Enters hibernation for 31 months"
+        },
+        {
+          "date": "2014-01-20",
+          "text": "Wakes from hibernation"
+        },
+        {
+          "date": "2014-08-06",
+          "text": "Arrives at comet 67P/Churyumov-Gerasimenko"
+        },
+        {
+          "date": "2014-11-12",
+          "text": "Philae lands on the comet"
+        },
+        {
+          "date": "2015-08-13",
+          "text": "The comet's perihelion"
+        },
+        {
+          "date": "2016-09-30",
+          "text": "Mission ends: Rosetta sets down on the comet"
         }
       ]
     }

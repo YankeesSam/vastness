@@ -12,6 +12,7 @@ import {
   parseHapiCsv,
   round3,
   skipSpans,
+  withinInfo,
 } from "./parse";
 
 // T-109 (VN-EXT-013): CDAWeb HAPI CSV to the in-situ files: fill values dropped, binned means, 3 significant figures.
@@ -223,5 +224,106 @@ describe("HAPI servers and datasets (T-115..T-117)", () => {
       ["2000-02-19T00:00:00Z", "2000-03-20T00:00:00Z"],
       ["2000-03-20T00:00:00Z", "2000-04-01T00:00:00Z"],
     ]);
+  });
+});
+
+// T-133 (VN-EXT-013): Juno's magnetometer from CDPP AMDA (HAPI 2.0): the cruise and Jupiter 1-minute datasets.
+
+const fixture = (name: string): string => readFileSync(new URL(`../../testdata/hapi/${name}`, import.meta.url), "utf8");
+const junoCruiseInfo = JSON.parse(fixture("juno-cruise-info.json"));
+const junoOrbInfo = JSON.parse(fixture("juno-orb-info.json"));
+const meanOf = (csv: string): number => {
+  const xs = csv
+    .trim()
+    .split("\n")
+    .map((l) => Number(l.split(",")[1]));
+  return xs.reduce((a, b) => a + b, 0) / xs.length;
+};
+
+describe("CDPP AMDA (T-133)", () => {
+  const juno = {
+    craft: -61,
+    file: "juno",
+    server: "amda",
+    dataset: "juno-fgm-cruise60",
+    start: "2013-10-08",
+    stop: "2013-10-10",
+    bin_hours: 6,
+    window_days: 30,
+    more: [
+      {
+        dataset: "juno-fgm-orb60",
+        start: "2016-08-27",
+        stop: "2016-08-28",
+        params: { juno_fgm_cruise60_mag: "juno_fgm_orb60_mag" },
+      },
+    ],
+    series: [{ param: "juno_fgm_cruise60_mag", label: "Magnetic field strength", units: "nT", log: true }],
+    events: [],
+  };
+
+  it("VN-EXT-013: AMDA's fill is -1e31 per parameter, and a span with no data comes back as two fill rows", () => {
+    const { widths, fills } = columns(junoCruiseInfo, ["juno_fgm_cruise60_mag"]);
+    expect(fills).toEqual([-1e31]);
+    // 2013-10-09 19:00-19:30, Earth flyby: the calibrated cruise data stop at midnight before it
+    const empty = parseHapiCsv(fixture("juno-cruise-2013-10-09-empty.csv"), widths, fills);
+    expect(empty.length).toBe(2);
+    expect(empty.every((r) => Number.isNaN(r.v[0]!))).toBe(true);
+    // millisecond timestamps
+    const rows = parseHapiCsv(fixture("juno-cruise-2013-10-08.csv"), widths, fills);
+    expect(rows[0]).toEqual({ t: Date.parse("2013-10-08T23:40:31.472Z"), v: [15.428] });
+  });
+
+  it("VN-EXT-013: Juno: the cruise and the Jupiter datasets feed one field-strength series, 6-hour means", () => {
+    const cruise = fixture("juno-cruise-2013-10-08.csv");
+    const orb = fixture("juno-orb-2016-08-27.csv");
+    const f = buildInsitu(
+      juno,
+      junoCruiseInfo,
+      [cruise, fixture("juno-cruise-2013-10-09-empty.csv")],
+      { retrieved: "2026-12-09", credit: "AMDA", source: "x" },
+      [{ info: junoOrbInfo, csv: [orb], params: juno.more[0]!.params }],
+    );
+    expect(f.dataset).toBe("juno-fgm-cruise60, juno-fgm-orb60");
+    const v = f.series[0]!.values;
+    const bin = (ms: number) => (ms - Date.UTC(2013, 9, 8)) / 21_600_000;
+    expect(v.length).toBe(bin(Date.UTC(2016, 7, 28)));
+    // 18:00-24:00 on 2013-10-08: the 19 rows after 23:40, by hand; the flyby day's fill rows leave no value
+    expect(v[3]).toBe(round3(meanOf(cruise)));
+    expect(v[bin(Date.UTC(2013, 9, 9, 18))]).toBeNull();
+    // perijove 1, 2016-08-27 12:00-12:30: 117,000 to 347,000 nT, the bin's mean by hand
+    expect(v[bin(Date.UTC(2016, 7, 27, 12))]).toBe(round3(meanOf(orb)));
+    expect(v[bin(Date.UTC(2016, 7, 27, 12))]).toBeGreaterThan(100_000);
+  });
+
+  it("VN-EXT-013: AMDA refuses any request reaching outside the /info range (HAPI 1405), so requests are clamped to it", () => {
+    // juno-fgm-cruise60: 2011-08-25T15:19:56Z to 2016-06-29T23:54:31Z
+    const spans = chunks("2011-08-25", "2016-06-30", 4, 30);
+    const clamped = withinInfo(spans, junoCruiseInfo);
+    expect(clamped[0]).toEqual(["2011-08-25T15:19:56Z", "2011-09-24T00:00:00Z"]);
+    expect(clamped.at(-1)).toEqual(["2016-06-29T00:00:00Z", "2016-06-29T23:54:31Z"]);
+    expect(clamped.length).toBe(spans.length);
+    // a request wholly outside the range is dropped; no range in /info leaves the requests as they are
+    expect(withinInfo([["2016-07-01T00:00:00Z", "2016-07-02T00:00:00Z"]], junoCruiseInfo)).toEqual([]);
+    expect(withinInfo(spans, { parameters: [] })).toEqual(spans);
+  });
+
+  it("VN-EXT-013: data/insitu.json: Juno and Rosetta come from AMDA, credited to AMDA and the data's archive", () => {
+    const cfg = JSON.parse(fixture("../../data/insitu.json")) as {
+      servers: Record<string, { credit: string; clamp?: boolean }>;
+      spacecraft: Array<{ craft: number; server?: string; credit?: string; chunk_days?: number }>;
+    };
+    for (const [craft, archive] of [
+      [-61, "JNO-J-3-FGM-CAL-V1.0"],
+      [-226, "RPC-MAG"],
+    ] as const) {
+      const c = cfg.spacecraft.find((s) => s.craft === craft)!;
+      expect(c.server).toBe("amda");
+      expect(cfg.servers.amda!.clamp).toBe(true);
+      expect(c.credit).toContain(cfg.servers.amda!.credit);
+      expect(c.credit).toContain(archive);
+      // 1-minute data: ~46 kB a day, so 30-day requests of ~1.4 MB (measured 2026-12-09)
+      expect(c.chunk_days).toBe(30);
+    }
   });
 });

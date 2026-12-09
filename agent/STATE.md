@@ -3,11 +3,11 @@ project: vastness
 milestone: M9
 phase: 9
 status: ready
-active_task_id: T-133
-active_task: "T-133 CDPP AMDA (VN-EXT-013): Juno FGM and Rosetta MAG via AMDA HAPI 2.0; terms and credits first; measure cache size per year, pick chunk_days and bin_hours"
+active_task_id: T-166
+active_task: "T-166 9P/Tempel 1 rotation and shape: find the source of Horizons' W0 = 180.984 (Chesley et al. 2013 or SSD) before taking it; then SMALL_IDS in tools/rotation/pck.ts and the shape in tools/shapes"
 next_skill: vastness-execute
-session: 63
-updated: 2026-12-09T11:40:00-05:00
+session: 64
+updated: 2026-12-09T13:10:00-05:00
 branch: main
 last_commit: 70d55a9
 push: ok

@@ -51,4 +51,24 @@ test.describe("measured on board", () => {
     );
     expect(errors).toEqual([]);
   });
+
+  test("VN-EXT-013: Juno at its first perijove (T-133): the magnetometer through CDPP AMDA, credited to PDS and AMDA", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("./?t=2016-08-27T12:00:00Z&still=1");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("combobox", { name: "Search objects" });
+    await search.fill("juno");
+    await search.press("Enter");
+    const region = page.getByRole("region", { name: "Measured on board" });
+    await expect(region).toContainText(
+      /Magnetic field strength \(log scale\): [\d,.]+ nT, 6-hour mean from 2016-08-27/,
+    );
+    await expect(region).toContainText("2016-08-27: First close pass over Jupiter's cloud tops");
+    await expect(region).toContainText("JNO-J-3-FGM-CAL-V1.0");
+    await expect(region).toContainText("Data from CDPP AMDA (IRAP, CNES)");
+    expect(errors).toEqual([]);
+  });
 });

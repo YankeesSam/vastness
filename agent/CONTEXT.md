@@ -1,9 +1,9 @@
-# CONTEXT (T-133)
+# CONTEXT (T-166)
 - agent/STATE.md
 - agent/PLAN.md
-- tools/hapi/build.ts
-- tools/hapi/parse.ts
-- tools/hapi/parse.test.ts
-- data/insitu.json (servers and the galileo entry as the pattern)
-- e2e/insitu.spec.ts
+- tools/rotation/pck.ts
+- data/rotation.json
+- src/core/rotation.test.ts
+- tools/shapes/parse.test.ts
 - .claude/skills/vastness-ephemeris/SKILL.md
+- .claude/skills/vastness-scene/SKILL.md

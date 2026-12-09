@@ -126,7 +126,10 @@ export function About({ onClose }: { onClose: () => void }) {
           Deep Space Network activity from <a href="https://eyes.nasa.gov/dsn/dsn.html">DSN Now</a> (NASA/JPL-Caltech),
           one snapshot taken when the app was built. Voyager and Parker Solar Probe measurements from NASA{" "}
           <a href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a> (Space Physics Data Facility, NASA GSFC; COHOWeb merged
-          hourly data from the spacecraft instrument teams).
+          hourly data from the spacecraft instrument teams); Galileo&apos;s magnetometer from the NASA Planetary Data
+          System (<a href="https://pds-ppi.igpp.ucla.edu/">PPI node</a>); Juno&apos;s and Rosetta&apos;s magnetometers
+          through <a href="https://amda.irap.omp.eu/">CDPP AMDA</a> (IRAP, CNES), from NASA PDS and the Rosetta RPC
+          team.
         </p>
         <p>
           Impact risk, new near-Earth objects and fireballs from NASA/JPL&apos;s Center for Near Earth Object Studies (
