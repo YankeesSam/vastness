@@ -24,6 +24,7 @@ tests: "pass (vitest 1018/1018; typecheck, prettier clean; e2e 161/161 chromium 
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-103-g613ff37-nightly ok.
   - Batch s61 (user asked for 3-6 related tasks): T-150 split into T-189..T-192, all small-body touchdowns landed.
   - Sites on shaped bodies sit at the shipped mesh's radius under them (tools/shapes surfaceRadius -> data/shapes.json sitesKm, rebuilt by `npm run shapes`; adding a site on a shaped body needs a shapes rerun). Philae: 2.4751 km vs Heinisch 2017's 2.475 km confirms Cheops frame = pck00011 = SHAP5.
   - Bennu turns by bennu_v16.tpc because Horizons does (v17 differs by up to 10 deg in W). Ryugu has no Horizons rotation (n.a.); ryugu_v10.tpc checked by a kernel-value test instead.
