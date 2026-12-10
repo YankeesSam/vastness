@@ -50,4 +50,59 @@ export const WANTED: Record<number, WantedImage[]> = {
   [8000044]: [{ id: "PIA24543" }], // Curiosity
   [8000045]: [{ id: "PIA22876" }, { id: "PIA25287" }], // InSight
   [8000046]: [{ id: "PIA24542" }, { id: "PIA24744" }], // Perseverance
+  // T-211 (VN-EXT-021 rev T, W-081): natural bodies, photographed by the probes that visited them (or, for comets
+  // no NASA probe met, from the Space Station, a Shuttle or the ground by NASA photographers), chosen from
+  // images-api.nasa.gov on 2026-12-09. NASA-made only: Juno citizen-science processings (CC BY-NC-SA) and ESA's Giotto
+  // Halley, Rosetta 67P and JAXA's Itokawa and Ryugu are left out; Haumea, Makemake, Eris, Pons-Brooks, Larissa and Thebe (its one image is too small) have none.
+  [10]: [{ id: "GSFC_20171208_Archive_e002035", title: "The Sun's full disk on 21 June 2010 (SDO)" }],
+  [199]: [{ id: "PIA15162" }], // MESSENGER
+  [299]: [{ id: "PIA00104" }, { id: "PIA00271" }], // Magellan radar
+  [399]: [
+    { id: "as17-148-22727", title: "The Blue Marble: Earth from Apollo 17, 7 December 1972" },
+    { id: "PIA23645" },
+  ],
+  [301]: [{ id: "PIA13517" }, { id: "PIA00405" }], // LRO, Galileo
+  [401]: [{ id: "PIA10368" }], // Phobos, HiRISE
+  [402]: [{ id: "PIA11826" }], // Deimos, HiRISE
+  [499]: [{ id: "PIA00407" }], // Viking
+  [599]: [{ id: "PIA04866" }, { id: "PIA02873" }], // Cassini
+  [501]: [{ id: "PIA02308" }], // Galileo
+  [502]: [{ id: "PIA19048" }, { id: "PIA03526" }], // Galileo
+  [503]: [{ id: "PIA00716" }, { id: "PIA24681" }], // Galileo, Juno
+  [504]: [{ id: "PIA03456" }], // Galileo
+  [505]: [{ id: "PIA02532" }], // Galileo
+  [699]: [{ id: "PIA06193" }], // Cassini
+  [601]: [{ id: "PIA12570" }], // Cassini
+  [602]: [{ id: "PIA07800" }, { id: "PIA18435" }], // Cassini
+  [603]: [{ id: "PIA07738" }],
+  [604]: [{ id: "PIA19653" }, { id: "PIA12827" }],
+  [605]: [{ id: "PIA07763" }],
+  [606]: [{ id: "PIA19658" }],
+  [608]: [{ id: "PIA11608" }],
+  [609]: [{ id: "PIA06064" }],
+  [610]: [{ id: "PIA12714" }],
+  [611]: [{ id: "PIA09813" }],
+  [616]: [{ id: "PIA12593" }],
+  [617]: [{ id: "PIA12732" }],
+  [799]: [{ id: "PIA18182" }], // Voyager 2
+  [701]: [{ id: "PIA01534" }],
+  [702]: [{ id: "PIA00040" }],
+  [703]: [{ id: "PIA00039" }],
+  [704]: [{ id: "PIA00034" }],
+  [705]: [{ id: "PIA18185" }],
+  [899]: [{ id: "PIA01492", title: "Neptune from Voyager 2, 1989" }],
+  [801]: [{ id: "PIA00317" }],
+  [808]: [{ id: "PIA00062", title: "Proteus (1989N1) from Voyager 2" }],
+  [999]: [{ id: "PIA19952" }], // New Horizons
+  [901]: [{ id: "PIA19968" }],
+  [20000001]: [{ id: "PIA21906" }], // Dawn
+  [20000004]: [{ id: "PIA15678" }], // Dawn
+  [20000433]: [{ id: "PIA02923" }], // NEAR Shoemaker
+  [20101955]: [{ id: "2019-02-25_regolith_image_compilation" }], // OSIRIS-REx
+  [1000025]: [{ id: "PIA17741" }], // Encke from MESSENGER
+  [1000093]: [{ id: "PIA02142" }], // Deep Impact
+  [1000107]: [{ id: "PIA05571" }], // Stardust
+  [1000132]: [{ id: "sts083-410-009" }], // Hale-Bopp from Columbia
+  [1003667]: [{ id: "NHQ202007180001" }], // NEOWISE and the ISS
+  [1003913]: [{ id: "iss072e027484" }], // Tsuchinshan-ATLAS from the ISS
 };

@@ -1,10 +1,10 @@
 schema: 1
-from_session: 69
-to_session: 70
-completed: [T-047, T-060, T-203, T-204, T-205, T-206]
+from_session: 70
+to_session: 71
+completed: [T-207, T-208, T-209, T-210, T-211]
 failed: []
 next_task_id: none
-next_task: "none unblocked: T-194 (Yutu table) needs the user; review docs/content/tour.md (T-060 draft); or new work through the inbox"
+next_task: "none unblocked: T-194 (Yutu table) needs the user; review docs/content/tour.md (T-060 draft); pick from the session 69 ideas (PLAN Later, W-044..W-111) or new work through the inbox"
 next_skill: vastness-plan
 read_next:
   - agent/STATE.md
@@ -15,15 +15,14 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1072/1072; e2e 168 passed + 1 fixed and re-run green (spaceweather+tour 13/13, far-side test 3/3 repeated); typecheck, prettier clean)"
+tests: "pass (vitest 1091/1091; e2e 178/178; typecheck, prettier clean)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch at the user's request (s69 chat): T-047 (setting enabled, verified by API), T-060 draft, W-042 -> D-033 (T-203, T-204), W-043 -> T-205, T-206; REQUIREMENTS rev S (VN-EXT-009, VN-EXT-022).
-  - T-047: first scheduled refresh PR will carry JWST's new prediction (live check: 246 km at its 2027-01-04 seam). PRs opened by the workflow token do not trigger CI; push to the branch or reopen to run it.
-  - T-060: docs/content/tour.md is a draft for the user's review; edit wording freely, keep ids and {braces}.
-  - Sun: 160 far-side companions; the HMI fronts for 2010-07-01 and 2010-10-01 are themselves the 2010-12-06 frame (Helioviewer archive gap, pre-existing from T-145) and share one companion.
-  - Seam between the two hemispheres (90 deg from both image centres) is the plain Sun in the image's colour, faintly mottled (illustrative).
-  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-125-g522cb68-nightly ok.
+  - Batch at the user's request (s70 chat): T-207 CI fix (D-035), then natural-body info from W-080/W-081: T-208 About (D-034), T-209 facts, T-210 Visited by, T-211 photos; REQUIREMENTS rev T (VN-INF-006..008, VN-EXT-021).
+  - Inbox: W-044..W-111 processed; all but W-080/W-081 parked as one PLAN Later block (requirements to be written when planned).
+  - D-035 fix is verified locally only (spaceweather 12/12); the CI run on this push confirms it.
+  - Facts: `npm run bodyfacts` (NSSDCA, JPL SSD, SBDB); JPL lists Io's mean-element period as 1.762732 d (not the familiar 1.769 d sidereal); shown as the source gives it.
+  - nasaimages MAX_TOTAL_BYTES raised 3 MB to 8 MB (not requirement-backed); 117 images, 3.08 MB.
 open_defects_blocking: []
 optimizations_applied: []

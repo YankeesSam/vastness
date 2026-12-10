@@ -12,7 +12,7 @@ export const MAX_SIDE = 480;
 export const QUALITY = 0.82;
 export const MIN_IMAGE_BYTES = 5_000;
 export const MAX_IMAGE_BYTES = 90_000;
-export const MAX_TOTAL_BYTES = 3_000_000;
+export const MAX_TOTAL_BYTES = 8_000_000; // not a requirement: lazy images, outside VN-PRF-004 (raised for T-211)
 export const LIBRARY_CREDIT = "Images from the NASA Image and Video Library (images.nasa.gov).";
 
 export interface ImageMeta {

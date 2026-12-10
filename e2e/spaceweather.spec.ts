@@ -40,6 +40,8 @@ test("VN-EXT-005, VN-EXT-006: the Gannon storm: CMEs in flight with mass from CD
 test("VN-EXT-022: CME clouds, the Parker-spiral wind at a typical speed, one draw each, within the budget", async ({
   page,
 }) => {
+  // the Gannon storm's 24 clouds plus a screenshot: slow under SwiftShader on CI runners
+  test.setTimeout(60_000);
   await page.goto(`./?t=${GANNON}&cam=10,4e8,0,60&still=1&layers=bodies,markers,spaceweather`);
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
@@ -52,8 +54,11 @@ test("VN-EXT-022: CME clouds, the Parker-spiral wind at a typical speed, one dra
   console.log("gannon storm draws:", draws, await canvas.getAttribute("data-quality"));
   // VN-PRF-002: 24 CME shells were 24 draws; the clouds and the wind are one each
   expect(draws).toBeLessThanOrEqual(64);
-  // within SWPC's measured day, the wind runs at the L1 speed
+});
+
+test("VN-EXT-022: within SWPC's measured day, the wind runs at the L1 speed", async ({ page }) => {
   await page.goto(`./?t=2026-11-27T02:30:00Z&cam=10,4e8,0,60&still=1&layers=bodies,spaceweather`);
+  const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
   await expect(canvas).toHaveAttribute("data-solar-wind", /^28\d,L1$/, { timeout: 10_000 });
 });
@@ -112,8 +117,8 @@ test("VN-EXT-009: the image stays on the hemisphere it shows; the far side wears
   page,
   browser,
 }) => {
-  // four views, each waiting for its scene and the image pair
-  test.setTimeout(90_000);
+  // four views, each waiting for its scene and the image pair (CI runners took over 90 s, s69)
+  test.setTimeout(240_000);
   const canvas = page.locator("canvas");
   const face: number[] = [];
   const spread: number[] = [];

@@ -35,6 +35,17 @@ afterEach(() => {
 });
 
 describe("info panel", () => {
+  it("VN-INF-006, D-034: a natural body shows its catalog summary and source links", async () => {
+    render(<InfoPanel selection={499} units="au" onUnits={() => {}} ephemeris={Promise.resolve(fakeEphemeris())} />);
+    const about = await screen.findByRole("region", { name: "About Mars" });
+    expect(about.textContent).toContain("red from iron oxide dust");
+    const link = screen.getByRole("link", { name: "NASA Science: Mars" });
+    expect(link.getAttribute("href")).toBe("https://science.nasa.gov/mars/");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    // the Mission section stays for spacecraft
+    expect(screen.queryByRole("heading", { name: "Mission" })).toBeNull();
+  });
+
   it("VN-INF-001, VN-INF-002: name, type, distances, light-time and speeds for the selected body", async () => {
     render(<InfoPanel selection={499} units="au" onUnits={() => {}} ephemeris={Promise.resolve(fakeEphemeris())} />);
     expect(await screen.findByRole("heading", { name: "Mars" })).toBeTruthy();

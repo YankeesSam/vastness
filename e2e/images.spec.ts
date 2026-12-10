@@ -30,3 +30,28 @@ test("VN-EXT-021: Cassini's panel shows its images, each loaded and credited wit
   expect(files).toEqual(["PIA22766.jpg", "PIA04603.jpg"]);
   expect(errors).toEqual([]);
 });
+
+test("VN-EXT-021 rev T, VN-INF-008: Saturn's panel shows Cassini's portrait, and its visitors lead to Cassini", async ({
+  page,
+}) => {
+  await page.goto("./?t=2010-01-01T00:00:00Z&still=1");
+  await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  const search = page.getByRole("combobox", { name: "Search objects" });
+  await search.fill("saturn");
+  await search.press("Enter");
+  const fig = page.locator("[data-images]");
+  await expect(fig).toHaveAttribute("data-image", "PIA06193");
+  const img = fig.getByRole("img");
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth)).toBe(480);
+  const info = page.getByRole("region", { name: "Info" });
+  await expect(info.getByLabel("Facts about Saturn")).toContainText("Known moons");
+  const visits = info.getByRole("list", { name: "Visited by" });
+  await expect(visits).toContainText("Pioneer 11 flew by, 1979-09-01");
+  await visits.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: test.info().outputPath("saturn-panel.png") });
+  await visits.getByRole("button", { name: "Cassini" }).click();
+  await expect(
+    page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name: "Cassini" }),
+  ).toBeVisible();
+});

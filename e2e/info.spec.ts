@@ -14,6 +14,10 @@ test.describe("info panel", () => {
     const readouts = info.getByLabel("Read-outs");
     await expect(readouts).toContainText(/Distance from the Sun\s*2\d\d,\d{3},\d{3} km/); // 206.6 to 249.3 million km
     await expect(readouts).toContainText(/\d+ m \d\d s/);
+    // VN-INF-006 (D-034): the catalog's summary and sources for a natural body
+    await expect(info.getByRole("region", { name: "About Mars" })).toContainText("iron oxide");
+    // VN-INF-007 (T-209): the facts sheet
+    await expect(info.getByLabel("Facts about Mars")).toContainText(/Mean radius\s*3,396 km/);
     await page.screenshot({ path: test.info().outputPath("info-mars.png") });
     await info.getByRole("combobox", { name: "Distance units" }).selectOption("au");
     await expect(readouts).toContainText(/1\.\d{5} AU/);

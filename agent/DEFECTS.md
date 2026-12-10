@@ -4,6 +4,10 @@ Open then closed. Do not delete rows.
 
 ## Open
 
+- [x] D-035 sev:med type:test task:T-207 src:CI(828b3d5)  CI e2e: spaceweather.spec VN-EXT-022 (two navigations in the 30 s default) and VN-EXT-009 four-view test (90 s) time out under SwiftShader on GitHub runners; main red since session 69  fixed s70 by T-207: the two-navigation test split, longer timeouts for the slow ones
+
+- [x] D-034 sev:med type:ui task:T-208 src:inbox(W-080)  selecting a natural body (Mercury, a moon, a dwarf planet, an asteroid or comet) shows only its type and distances: data/catalog.json has a summary and sources for all of them, but src/app/info/InfoPanel.tsx renders them only inside Mission, for spacecraft and Earth satellites  fixed s70 by T-208: About section for natural bodies (with T-209 facts, T-210 visits, T-211 photos)
+
 - [x] D-033 sev:med type:ui task:T-203 src:inbox(W-042)  with space weather on, the Sun image (SDO/AIA 171 or HMI) covers only the hemisphere that faced Earth at the image time; the other hemisphere is the plain Sun, a flat cream disc with no limb darkening, so orbiting to the far side shows a blank Sun and a hard seam (seen at 2024-05-10, cam=10,4e6,180,15); VN-EXT-009 rev R allowed the far side without imagery, rev S asks for it covered  fix:T-203,T-204 sha:522cb68 s69: each image has a far-side companion half a synodic rotation away (data/sun.json back); the shader blends both and fills what neither sees well with the image's own colour, limb-darkened for the camera
 
 - [x] D-032 sev:low type:ui task:T-181 src:session-59  a stalled frame (about 1.1-1.4 s, seen in the first frames after the scale select at the Earth view, on the base tree too) skipped the whole 1 s scale switch (stepAmount took the frame dt as is), so the user saw a jump and scale-modes.spec VN-SCL-003 failed 3 of 19 after T-181 shifted the stall into the animation (base tree 18 of 18)  fix:T-181 sha:9c960a4 stepAmount advances at most MAX_STEP_S = 0.25 s a frame (src/core/scale/mapping.ts); 15 of 15 under --repeat-each=15

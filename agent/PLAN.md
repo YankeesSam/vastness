@@ -8,7 +8,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-(none unblocked: T-194 needs the user (Yutu table); T-060's texts await the user's review in docs/content/tour.md)
+(none unblocked: T-194 needs the user (Yutu table); T-060's texts await the user's review; the session 69 ideas (Later) await the user's pick)
 
 ## Next
 
@@ -47,6 +47,10 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 (prioritized, session 32: open M9 tasks moved to Next)
 
+### Ideas from session 69 (W-044..W-079, W-082..W-111; not yet planned, requirement written when planned)
+
+- [ ] P2 note: see agent/WORKINGLIST.md W-044..W-079 and W-082..W-111 for the user's wording: refresh-workflow self-check (W-044), weekly refresh of other feeds (W-045), NCEI flare classes (W-046), STEREO far side (W-047), more missions and targets (W-048..W-050, W-075, W-102, W-111), events finder (W-051), famous views (W-052), boresight ride-along (W-053), ground sky and phone sky guide (W-054, W-061, W-063, W-087, W-089), constellations (W-055, W-076), night lights and limbs (W-056), measure and travel time (W-057, W-088), mission stories (W-058), export (W-059), housekeeping D-024/D-001/D-019 (W-060), landing-site photos sweep (W-062), rotating frame, Lagrange points, Hill spheres (W-064, W-065, W-085), charts (W-066, W-073, W-074), rings, OPAL maps, magnetospheres (W-067..W-069), meteor showers (W-070), exoplanet systems and habitable zone (W-071, W-072), languages, embed, challenges (W-077..W-079), relative paths and light-time view (W-082, W-083), Sun wobble (W-084), light sphere and star ages (W-086, W-098), posters and provenance (W-090, W-091), uncertainty clouds (W-092), Mars time (W-093), sound (W-094, W-095), ambient mode (W-096), clocks (W-097), transit zone, golden records, stellar flybys, local bubble (W-099..W-101, W-103), current sheet, dust rings, galactic corkscrew, solar lens, delta-v, vacuum, Earth from here (W-104..W-110)
+
 ### Revisit (user W-017, not yet planned)
 
 - [ ] P2 note: in-situ data not found in any HAPI server (checked 2026-12-02: CDAWeb, PDS PPI, AMDA): JUICE (AMDA has only planned trajectories and raw RADEM housekeeping), Lucy, Psyche, Europa Clipper, LRO, CAPSTONE, OSIRIS-APEX, JWST; recheck as archives add them (JUICE, Europa Clipper)
@@ -54,6 +58,11 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-211 probe photos of natural bodies (VN-EXT-021 rev T, W-081), session 70: 52 NASA-made images for 44 natural bodies in tools/nasaimages/wanted.ts (MESSENGER, Magellan, Galileo, Cassini, Voyager 2, New Horizons, Dawn, NEAR, OSIRIS-REx, Deep Impact, Stardust; comets from the ISS, Columbia and the ground); none for ESA/JAXA-only bodies (Halley, 67P, Itokawa, Ryugu) nor Haumea, Makemake, Eris, Pons-Brooks, Thebe, Larissa; MissionImages shown for natural bodies; MAX_TOTAL_BYTES 3 MB to 8 MB (arbitrary guard, lazy images); e2e images.spec Saturn test
+- [x] T-210 "Visited by" (VN-INF-008, W-081), session 70: core catalog/visits (events whose label names the body or an alias, not inside a compound like Sun-Earth L2; orbiters by parent; landing sites), Visits list with buttons that select and fly; visits.test 5, Visits.test 3
+- [x] T-209 facts sheet (VN-INF-007, W-081), session 70: tools/bodyfacts (NSSDCA planetary and Sun sheets, JPL SSD satellite physical parameters and mean elements, SBDB) to data/bodyfacts.json, 57 of 58 natural bodies (none for Tsuchinshan-ATLAS); core bodyfacts formatting; BodyFacts with sources and read date, derived values starred; parse.test 6, BodyFacts.test 4
+- [x] T-208 fix D-034 (VN-INF-006, W-080), session 70: About section (catalog summary and sources) for natural bodies; InfoPanel.test +1, e2e info.spec
+- [x] T-207 fix D-035, session 70: spaceweather.spec: the L1-wind check split into its own test, 60 s for the Gannon-storm test, 240 s for the four-view Sun test (CI runners took over 90 s)
 - [x] T-206 flares and wind with looks of their own (VN-EXT-022 rev S), session 69: a flare is a camera-facing quad turned (core billboardRoll) so an arcade of loops stands up along the Sun's radial, with a white-hot flash, halo and faint rays, scaled by flareGlow; the wind is LineSegments streaks (core writeWindStreaks: head where writeWind puts the parcel, dark tail 0.025 AU sunward on its Parker stream), alpha 0.16
 - [x] T-205 CMEs as bubbles (VN-EXT-022 rev S), session 69: core cmeBubble (ice-cream-cone sphere: front at the front distance, tangent to the cone); a pool of 24 sphere meshes with a limb-brightened, domain-warped value-noise shader (bright ragged front, faint body open toward the Sun), white leaning 0.55 to the speed class, opacity CME_GAIN 1.1 x shellOpacity; quality cmeParticles became cmeSegments (24/40/64); the point clouds (cmeCloud, writeCme) are gone
 - [x] T-204 the whole Sun from two images (fix D-033, VN-EXT-009 rev S), session 69: SunImage samples the front image and its companion through their own image matrices, core blendWeights (0 below z 0.08, full at 0.35, shared in proportion, the rest the plain Sun), divides out each image's limb darkening and applies the camera's (u 0.6 HMI, 0.5 region-summary disc, 0 EUV); the plain Sun is the image's own disc colour (core discColour) faintly mottled; data-sun-back, panel names the far-side date; e2e: companion date at every azimuth and luminance spread on the disc from all four sides

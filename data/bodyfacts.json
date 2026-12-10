@@ -1,0 +1,2124 @@
+{
+  "retrieved": "2026-12-10",
+  "sources": {
+    "nssdca": {
+      "title": "NASA NSSDCA Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    "nssdca-sun": {
+      "title": "NASA NSSDCA Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    "jpl-sats": {
+      "title": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    },
+    "jpl-elem": {
+      "title": "JPL SSD Planetary Satellite Mean Elements",
+      "url": "https://ssd.jpl.nasa.gov/sats/elem/"
+    },
+    "sbdb": {
+      "title": "JPL Small-Body Database",
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html"
+    }
+  },
+  "bodies": {
+    "10": [
+      {
+        "k": "radius",
+        "v": 695700,
+        "src": "nssdca-sun"
+      },
+      {
+        "k": "mass",
+        "v": 1.9884e30,
+        "src": "nssdca-sun"
+      },
+      {
+        "k": "density",
+        "v": 1408,
+        "src": "nssdca-sun"
+      },
+      {
+        "k": "gravity",
+        "v": 274,
+        "src": "nssdca-sun"
+      },
+      {
+        "k": "escape",
+        "v": 617.6,
+        "src": "nssdca-sun"
+      },
+      {
+        "k": "rotation",
+        "v": 609.12,
+        "src": "nssdca-sun"
+      },
+      {
+        "k": "tilt",
+        "v": 7.25,
+        "src": "nssdca-sun"
+      }
+    ],
+    "199": [
+      {
+        "k": "radius",
+        "v": 2439.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 3.3e23,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 5429,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 3.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 4.3,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 1407.6,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 4222.6,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 88,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 0.034,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": 167,
+        "src": "nssdca"
+      },
+      {
+        "k": "pressure",
+        "v": 0,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 0,
+        "src": "nssdca"
+      }
+    ],
+    "299": [
+      {
+        "k": "radius",
+        "v": 6052,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 4.87e24,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 5243,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 8.9,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 10.4,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": -5832.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 2802,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 224.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 177.4,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": 464,
+        "src": "nssdca"
+      },
+      {
+        "k": "pressure",
+        "v": 92,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 0,
+        "src": "nssdca"
+      }
+    ],
+    "301": [
+      {
+        "k": "radius",
+        "v": 1737.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 7.3e22,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 3340,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 1.6,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 2.4,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 655.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 708.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 27.3,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 6.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -20,
+        "src": "nssdca"
+      },
+      {
+        "k": "pressure",
+        "v": 0,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 0,
+        "src": "nssdca"
+      }
+    ],
+    "399": [
+      {
+        "k": "radius",
+        "v": 6378,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 5.969999999999999e24,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 5514,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 9.8,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 11.2,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 23.9,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 24,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 365.2,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 23.4,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": 15,
+        "src": "nssdca"
+      },
+      {
+        "k": "pressure",
+        "v": 1,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 1,
+        "src": "nssdca"
+      }
+    ],
+    "401": [
+      {
+        "k": "radius",
+        "v": 11.08,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 10618300000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1872,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.00577275,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0113104,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.3187,
+        "src": "jpl-elem"
+      }
+    ],
+    "402": [
+      {
+        "k": "radius",
+        "v": 6.2,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1441350000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1471,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0025026,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.00557066,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 1.2625,
+        "src": "jpl-elem"
+      }
+    ],
+    "499": [
+      {
+        "k": "radius",
+        "v": 3396,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 6.42e23,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 3934,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 3.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 5,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 24.6,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 24.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 687,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 25.2,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -65,
+        "src": "nssdca"
+      },
+      {
+        "k": "pressure",
+        "v": 0.01,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 2,
+        "src": "nssdca"
+      }
+    ],
+    "501": [
+      {
+        "k": "radius",
+        "v": 1821.49,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 8.92965e22,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 3527.6,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 1.79633,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 2.55812,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 1.762732,
+        "src": "jpl-elem"
+      }
+    ],
+    "502": [
+      {
+        "k": "radius",
+        "v": 1560.8,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 4.79857e22,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 3013,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 1.31469,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 2.02582,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 3.525463,
+        "src": "jpl-elem"
+      }
+    ],
+    "503": [
+      {
+        "k": "radius",
+        "v": 2631.2,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.48148e23,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1941.6,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 1.42821,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 2.7415,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 7.155588,
+        "src": "jpl-elem"
+      }
+    ],
+    "504": [
+      {
+        "k": "radius",
+        "v": 2410.3,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.07566e23,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1834,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 1.23577,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 2.44073,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 16.69044,
+        "src": "jpl-elem"
+      }
+    ],
+    "505": [
+      {
+        "k": "radius",
+        "v": 83.5,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 2465580000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1011.1000000000001,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0236021,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0627818,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.499918,
+        "src": "jpl-elem"
+      }
+    ],
+    "514": [
+      {
+        "k": "radius",
+        "v": 49.3,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 451733000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 900,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0124049,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0349732,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.676105,
+        "src": "jpl-elem"
+      }
+    ],
+    "599": [
+      {
+        "k": "radius",
+        "v": 71492,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 1.898e27,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 1326,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 23.1,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 59.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 9.9,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 9.9,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 4331,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 3.1,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -110,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 95,
+        "src": "nssdca"
+      }
+    ],
+    "601": [
+      {
+        "k": "radius",
+        "v": 198.2,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 37509400000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1150.1,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0637292,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.158941,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.942422,
+        "src": "jpl-elem"
+      }
+    ],
+    "602": [
+      {
+        "k": "radius",
+        "v": 252.1,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 108032000000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1609.6999999999998,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.113452,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.23917,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 1.370218,
+        "src": "jpl-elem"
+      }
+    ],
+    "603": [
+      {
+        "k": "radius",
+        "v": 531.1,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 617496000000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 984,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.146112,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.393955,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 1.887802,
+        "src": "jpl-elem"
+      }
+    ],
+    "604": [
+      {
+        "k": "radius",
+        "v": 561.4,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.09549e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1478.1,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.231989,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.51037,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 2.736916,
+        "src": "jpl-elem"
+      }
+    ],
+    "605": [
+      {
+        "k": "radius",
+        "v": 763.5,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 2.30649e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1237.2,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.264082,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.635022,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 4.517503,
+        "src": "jpl-elem"
+      }
+    ],
+    "606": [
+      {
+        "k": "radius",
+        "v": 2574.76,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.34518e23,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1881.3999999999999,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 1.35429,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 2.64083,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 15.945448,
+        "src": "jpl-elem"
+      }
+    ],
+    "608": [
+      {
+        "k": "radius",
+        "v": 734.3,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.80566e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1088.7,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.223509,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.572927,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 79.331002,
+        "src": "jpl-elem"
+      }
+    ],
+    "609": [
+      {
+        "k": "radius",
+        "v": 106.5,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 8312330000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1642.8,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0489136,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.102072,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 550.30391,
+        "src": "jpl-elem"
+      }
+    ],
+    "610": [
+      {
+        "k": "radius",
+        "v": 89.2,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1897130000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 638.1,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0159138,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0532824,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.697353,
+        "src": "jpl-elem"
+      }
+    ],
+    "611": [
+      {
+        "k": "radius",
+        "v": 58.2,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 526497000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 637.5,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0103742,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.03475,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.697012,
+        "src": "jpl-elem"
+      }
+    ],
+    "616": [
+      {
+        "k": "radius",
+        "v": 43.1,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 160466000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 478.4,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.00576547,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0222931,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.615878,
+        "src": "jpl-elem"
+      }
+    ],
+    "617": [
+      {
+        "k": "radius",
+        "v": 40.6,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 138741000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 494.8,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0056177,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0213578,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.631369,
+        "src": "jpl-elem"
+      }
+    ],
+    "699": [
+      {
+        "k": "radius",
+        "v": 60268,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 5.68e26,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 687,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 9,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 35.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 10.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 10.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 10747,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 26.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -140,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 274,
+        "src": "nssdca"
+      }
+    ],
+    "701": [
+      {
+        "k": "radius",
+        "v": 578.9,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.25107e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1539,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.249161,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.537102,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 2.520379,
+        "src": "jpl-elem"
+      }
+    ],
+    "702": [
+      {
+        "k": "radius",
+        "v": 584.7,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.27504e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1523,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.248922,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.539527,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 4.144177,
+        "src": "jpl-elem"
+      }
+    ],
+    "703": [
+      {
+        "k": "radius",
+        "v": 788.9,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 3.39961e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1653,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.364578,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.75844,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 8.705869,
+        "src": "jpl-elem"
+      }
+    ],
+    "704": [
+      {
+        "k": "radius",
+        "v": 761.4,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 3.07598e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1664,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.35413,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.73435,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 13.463237,
+        "src": "jpl-elem"
+      }
+    ],
+    "705": [
+      {
+        "k": "radius",
+        "v": 235.8,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 64426200000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1178,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0773358,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.190975,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 1.413479,
+        "src": "jpl-elem"
+      }
+    ],
+    "799": [
+      {
+        "k": "radius",
+        "v": 25559,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 8.68e25,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 1270,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 8.7,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 21.3,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": -17.2,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 17.2,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 30589,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 97.8,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -195,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 28,
+        "src": "nssdca"
+      }
+    ],
+    "801": [
+      {
+        "k": "radius",
+        "v": 1352.6,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 2.14029e22,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 2064.9,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.780801,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 1.45335,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 5.8792,
+        "src": "jpl-elem"
+      }
+    ],
+    "807": [
+      {
+        "k": "radius",
+        "v": 96,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 3818230000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1030.3,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0276519,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.072864,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 0.5549,
+        "src": "jpl-elem"
+      }
+    ],
+    "808": [
+      {
+        "k": "radius",
+        "v": 208,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 38707000000000000000,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1026.8999999999999,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0597129,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.157609,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 1.1229,
+        "src": "jpl-elem"
+      }
+    ],
+    "899": [
+      {
+        "k": "radius",
+        "v": 24764,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 1.0199999999999999e26,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 1638,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 11,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 23.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": 16.1,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 16.1,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 59800,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 28.3,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -200,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 16,
+        "src": "nssdca"
+      }
+    ],
+    "901": [
+      {
+        "k": "radius",
+        "v": 606,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "mass",
+        "v": 1.58968e21,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1853,
+        "src": "jpl-sats"
+      },
+      {
+        "k": "gravity",
+        "v": 0.288915,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.591747,
+        "src": "jpl-sats",
+        "derived": true
+      },
+      {
+        "k": "period",
+        "v": 6.387222,
+        "src": "jpl-elem"
+      }
+    ],
+    "999": [
+      {
+        "k": "radius",
+        "v": 1188,
+        "src": "nssdca"
+      },
+      {
+        "k": "mass",
+        "v": 1.3e22,
+        "src": "nssdca"
+      },
+      {
+        "k": "density",
+        "v": 1850,
+        "src": "nssdca"
+      },
+      {
+        "k": "gravity",
+        "v": 0.6,
+        "src": "nssdca"
+      },
+      {
+        "k": "escape",
+        "v": 1.2,
+        "src": "nssdca"
+      },
+      {
+        "k": "rotation",
+        "v": -153.3,
+        "src": "nssdca"
+      },
+      {
+        "k": "day",
+        "v": 153.3,
+        "src": "nssdca"
+      },
+      {
+        "k": "period",
+        "v": 90560,
+        "src": "nssdca"
+      },
+      {
+        "k": "tilt",
+        "v": 119.5,
+        "src": "nssdca"
+      },
+      {
+        "k": "temperature",
+        "v": -225,
+        "src": "nssdca"
+      },
+      {
+        "k": "pressure",
+        "v": 0.00001,
+        "src": "nssdca"
+      },
+      {
+        "k": "moons",
+        "v": 5,
+        "src": "nssdca"
+      }
+    ],
+    "1000012": [
+      {
+        "k": "radius",
+        "v": 1.7,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 9921640000000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 533,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.000229135,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.000882643,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 12.76129,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 2350,
+        "src": "sbdb"
+      }
+    ],
+    "1000025": [
+      {
+        "k": "radius",
+        "v": 2.4,
+        "src": "sbdb"
+      },
+      {
+        "k": "rotation",
+        "v": 11.083,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 1210,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.046,
+        "src": "sbdb"
+      }
+    ],
+    "1000036": [
+      {
+        "k": "radius",
+        "v": 5.5,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 27700,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.04,
+        "src": "sbdb"
+      }
+    ],
+    "1000068": [
+      {
+        "k": "period",
+        "v": 26000,
+        "src": "sbdb"
+      }
+    ],
+    "1000093": [
+      {
+        "k": "radius",
+        "v": 3,
+        "src": "sbdb"
+      },
+      {
+        "k": "rotation",
+        "v": 40.7,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 2040,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.05,
+        "src": "sbdb"
+      }
+    ],
+    "1000107": [
+      {
+        "k": "radius",
+        "v": 2,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 2340,
+        "src": "sbdb"
+      }
+    ],
+    "1000132": [
+      {
+        "k": "radius",
+        "v": 30,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 863000,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.04,
+        "src": "sbdb"
+      }
+    ],
+    "1003667": [
+      {
+        "k": "period",
+        "v": 2480000,
+        "src": "sbdb"
+      }
+    ],
+    "20000001": [
+      {
+        "k": "radius",
+        "v": 469.7,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 938352000000000000000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 2162,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.283877,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.516405,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 9.07417,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 1680,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.09,
+        "src": "sbdb"
+      }
+    ],
+    "20000004": [
+      {
+        "k": "radius",
+        "v": 261.385,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 259028000000000000000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 3460,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.253041,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.363706,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 5.3421276322,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 1330,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.4228,
+        "src": "sbdb"
+      }
+    ],
+    "20000433": [
+      {
+        "k": "radius",
+        "v": 8.42,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 6686840000000000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 2670,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0062951,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.0102961,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 5.27,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 643,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.25,
+        "src": "sbdb"
+      }
+    ],
+    "20025143": [
+      {
+        "k": "radius",
+        "v": 0.165,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 31464000000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1900,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.000077135,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.000159545,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 12.132,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 556,
+        "src": "sbdb"
+      }
+    ],
+    "20101955": [
+      {
+        "k": "radius",
+        "v": 0.24222,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 73272100000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1194,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.0000833536,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.000200947,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 4.296061,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 437,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.044,
+        "src": "sbdb"
+      }
+    ],
+    "20136108": [
+      {
+        "k": "rotation",
+        "v": 3.9154,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 103000,
+        "src": "sbdb"
+      }
+    ],
+    "20136199": [
+      {
+        "k": "rotation",
+        "v": 25.9,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 205000,
+        "src": "sbdb"
+      }
+    ],
+    "20136472": [
+      {
+        "k": "rotation",
+        "v": 22.8266,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 112000,
+        "src": "sbdb"
+      }
+    ],
+    "20162173": [
+      {
+        "k": "radius",
+        "v": 0.448,
+        "src": "sbdb"
+      },
+      {
+        "k": "mass",
+        "v": 449485000000,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "density",
+        "v": 1190,
+        "src": "sbdb"
+      },
+      {
+        "k": "gravity",
+        "v": 0.000149474,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "escape",
+        "v": 0.000365963,
+        "src": "sbdb",
+        "derived": true
+      },
+      {
+        "k": "rotation",
+        "v": 7.63262,
+        "src": "sbdb"
+      },
+      {
+        "k": "period",
+        "v": 475,
+        "src": "sbdb"
+      },
+      {
+        "k": "albedo",
+        "v": 0.045,
+        "src": "sbdb"
+      }
+    ]
+  }
+}

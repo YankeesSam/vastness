@@ -48,6 +48,7 @@
     "sun": "node --experimental-strip-types --no-warnings tools/helioviewer/build.ts",
     "gibs": "node --experimental-strip-types --no-warnings tools/gibs/build.ts",
     "epic": "node --experimental-strip-types --no-warnings tools/epic/build.ts",
+    "bodyfacts": "node --experimental-strip-types --no-warnings tools/bodyfacts/build.ts",
     "nasaimages": "node --experimental-strip-types --no-warnings tools/nasaimages/build.ts",
     "shapes": "node --experimental-strip-types --no-warnings tools/shapes/build.ts",
     "neighbours": "node --experimental-strip-types --no-warnings tools/neighbours/build.ts",

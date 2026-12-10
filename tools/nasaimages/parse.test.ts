@@ -116,9 +116,10 @@ describe("NASA Image and Video Library", () => {
     expect(verifyImage(e, new Uint8Array(MIN_IMAGE_BYTES)).join()).toMatch(/not a JPEG/);
   });
 
-  it("VN-EXT-021, VN-EXT-030: every chosen ID belongs to a catalogue spacecraft or a landing site, chosen once", () => {
+  it("VN-EXT-021, VN-EXT-030: every chosen ID belongs to a catalogue spacecraft, natural body (T-211) or landing site, chosen once", () => {
+    const natural = new Set(["spacecraft", "star", "planet", "moon", "dwarf", "asteroid", "comet"]);
     const craft = new Set([
-      ...catalog.objects.filter((o) => o.type === "spacecraft").map((o) => o.id),
+      ...catalog.objects.filter((o) => natural.has(o.type)).map((o) => o.id),
       ...landings.sites.map((s) => s.id),
     ]);
     const ids = Object.values(WANTED).flatMap((w) => w.map((x) => x.id));

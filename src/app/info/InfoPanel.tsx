@@ -29,6 +29,8 @@ import { SignalControl } from "./SignalControl";
 import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
 import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
+import { BodyFacts } from "./BodyFacts";
+import { Visits } from "./Visits";
 import { StarFacts } from "./StarFacts";
 import { LandingFacts } from "./LandingFacts";
 import { bodyName, landingById } from "../../core/landings";
@@ -141,7 +143,6 @@ export function modelText(o: CatalogObject): string {
 }
 
 function Mission({ o, attitude }: { o: CatalogObject; attitude: { text: string; note?: string } | null }) {
-  const links = o.sources.filter((s) => isSafeUrl(s.url));
   return (
     <section className={styles.mission} aria-labelledby="mission-heading">
       <h4 id="mission-heading" className={styles.section}>
@@ -206,22 +207,43 @@ function Mission({ o, attitude }: { o: CatalogObject; attitude: { text: string; 
           </ul>
         </>
       )}
-      {links.length > 0 && (
-        <>
-          <h4 id="sources-heading" className={styles.section}>
-            Sources
-          </h4>
-          <ul className={styles.list} aria-labelledby="sources-heading">
-            {links.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <Sources o={o} />
+    </section>
+  );
+}
+
+/** The catalog's source links; only https URLs are rendered. */
+function Sources({ o }: { o: CatalogObject }) {
+  const links = o.sources.filter((s) => isSafeUrl(s.url));
+  if (links.length === 0) return null;
+  return (
+    <>
+      <h4 id="sources-heading" className={styles.section}>
+        Sources
+      </h4>
+      <ul className={styles.list} aria-labelledby="sources-heading">
+        {links.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/** VN-INF-006 (D-034): the catalog types that are natural bodies. */
+export const NATURAL = new Set(["star", "planet", "moon", "dwarf", "asteroid", "comet"]);
+
+/** VN-INF-006: a natural body's catalog summary and its sources. */
+function About({ o }: { o: CatalogObject }) {
+  return (
+    <section className={styles.mission} aria-label={`About ${o.name}`} data-about={o.id}>
+      <h4 className={styles.section}>About</h4>
+      <p className={styles.summary}>{o.summary}</p>
+      <Sources o={o} />
     </section>
   );
 }
@@ -371,12 +393,16 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
         <SignalControl craft={selection} name={name} eph={eph} />
       )}
-      {(entry?.type === "spacecraft" || entry?.type === "landing") && (
+      {/* T-211 (VN-EXT-021 rev T): natural bodies have their probe photos too */}
+      {(entry?.type === "spacecraft" || entry?.type === "landing" || (entry && NATURAL.has(entry.type))) && (
         <MissionImages key={selection} craft={selection} />
       )}
       {INSITU_CRAFT.has(selection) && <InsituPanel craft={selection} />}
       {entry?.type === "landing" && <LandingFacts site={landingById(selection)!} eph={eph} />}
       {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} attitude={attitude} />}
+      {entry && NATURAL.has(entry.type) && <About o={entry} />}
+      {entry && NATURAL.has(entry.type) && <BodyFacts id={selection} name={name} />}
+      {entry && NATURAL.has(entry.type) && <Visits o={entry} />}
       <label className={styles.units}>
         Units{" "}
         <select aria-label="Distance units" value={units} onChange={(e) => onUnits(e.target.value as DistanceUnit)}>
