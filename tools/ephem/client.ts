@@ -21,6 +21,8 @@ export interface ClientOptions {
   random?: () => number;
   /** A cache miss fails instead of fetching. */
   offline?: boolean;
+  /** T-047 (VN-DAT-006): fetch every query afresh and overwrite the cached copy (the refresh job). */
+  refresh?: boolean;
   /** Network requests allowed in this run, retries included. */
   budget?: number;
   minSpacingMs?: number;
@@ -87,6 +89,7 @@ export class HorizonsClient {
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
       random: Math.random,
       offline: false,
+      refresh: false,
       budget: Infinity,
       minSpacingMs: 1000,
       maxRetries: 5,
@@ -110,7 +113,7 @@ export class HorizonsClient {
   private async load(params: Record<string, string>, endpoint: string): Promise<CachedResponse> {
     const query = describe(params, endpoint);
     const p = this.paths(params, endpoint);
-    if (existsSync(p.body) && existsSync(p.meta)) {
+    if (!this.o.refresh && existsSync(p.body) && existsSync(p.meta)) {
       this.cacheHits++;
       const meta = JSON.parse(readFileSync(p.meta, "utf8")) as Meta;
       return { body: readFileSync(p.body, "utf8"), retrieved: meta.retrieved, fromCache: true, query };

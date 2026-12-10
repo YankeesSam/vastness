@@ -1,5 +1,3 @@
-# Context (session 69)
-
-- agent/STATE.md
-- agent/PLAN.md
-- agent/WORKINGLIST.md
+agent/STATE.md
+agent/PLAN.md
+agent/WORKINGLIST.md

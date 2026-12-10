@@ -1,58 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { AU_KM } from "../constants";
 import {
-  CME_STRIDE,
-  cmeCloud,
+  billboardRoll,
+  cmeBubble,
   flareGlow,
-  FRONT_SHARE,
   SUN_OMEGA,
   windParcels,
-  writeCme,
   writeWind,
+  writeWindStreaks,
   WIND_STRIDE,
 } from "./particles";
 
 describe("space weather particles (T-125)", () => {
-  it("VN-EXT-022: a CME cloud is seeded, keeps within its cone and front, and is brightest at its leading edge", () => {
-    const n = 400;
-    const p = cmeCloud(n, 7);
-    expect(cmeCloud(n, 7)).toEqual(p);
-    expect(cmeCloud(n, 8)).not.toEqual(p);
-    const pos = new Float32Array(3 * n);
-    const glow = new Float32Array(n);
-    const axis = [0, 0, 1];
-    const half = (30 * Math.PI) / 180;
-    const rKm = 0.5 * AU_KM;
-    expect(writeCme(p, n, axis, half, rKm, 0.5, 1.3, 0.4, pos, glow, 0)).toBe(n);
-    let front = 0;
-    let frontGlow = 0;
-    let bodyGlow = 0;
-    for (let i = 0; i < n; i++) {
-      const x = pos[3 * i]!;
-      const y = pos[3 * i + 1]!;
-      const z = pos[3 * i + 2]!;
-      const r = Math.hypot(x, y, z);
-      expect(r).toBeLessThanOrEqual(rKm * 1.031);
-      // within the half-angle and the turbulence (5 percent of it)
-      expect(Math.acos(z / r)).toBeLessThanOrEqual(half * 1.051);
-      if (r > 0.88 * rKm) {
-        front++;
-        frontGlow += glow[i]!;
-      } else bodyGlow += glow[i]!;
+  it("VN-EXT-022 (T-205): a CME bubble's front is at the front distance and its sides touch the cone", () => {
+    for (const half of [0.1, 0.5, 1.2, 1.55]) {
+      const r = 3e7;
+      const b = cmeBubble(r, half);
+      expect(b.centreKm + b.radiusKm).toBeCloseTo(r, 3);
+      // tangent to the cone's lines from the Sun's centre: sin(half) = radius / centre
+      expect(b.radiusKm / b.centreKm).toBeCloseTo(Math.sin(half), 12);
     }
-    expect(front / n).toBeGreaterThan(FRONT_SHARE - 0.05);
-    // the leading edge carries most of the light
-    expect(frontGlow).toBeGreaterThan(3 * bodyGlow);
-    expect(p.length).toBe(CME_STRIDE * n);
-  });
-
-  it("VN-EXT-022: the cloud turns with its axis", () => {
-    const n = 50;
-    const p = cmeCloud(n, 3);
-    const pos = new Float32Array(3 * n);
-    const glow = new Float32Array(n);
-    writeCme(p, n, [1, 0, 0], 0.2, 1e7, 1, 0, 2, pos, glow, 0);
-    for (let i = 0; i < n; i++) expect(pos[3 * i]!).toBeGreaterThan(0.3 * 1e7 * Math.cos(0.22));
+    // a narrow CME is a small bubble near its front, a wide (halo) one fills half the distance
+    expect(cmeBubble(1e7, 0.1).radiusKm).toBeLessThan(0.1 * 1e7);
+    expect(cmeBubble(1e7, Math.PI / 2).radiusKm).toBeCloseTo(0.5e7, 3);
   });
 
   it("VN-EXT-022: a flare brightens over 10 minutes and fades within its 2 hours, an X flare brightest", () => {
@@ -119,5 +89,44 @@ describe("space weather particles (T-125)", () => {
     expect(expected).toBeCloseTo(46.7, 0);
     // the source lies on the solar equator (7.25 deg from the ecliptic), so the angle is near the planar one
     expect(Math.abs(psi - expected)).toBeLessThan(0.5);
+  });
+
+  it("VN-EXT-022 (T-206): each wind parcel is a streak: its head where the parcel is, its tail sunward on its stream, fading out", () => {
+    const n = 40;
+    const p = windParcels(n, 8, 5);
+    const head = new Float32Array(3 * n);
+    const g = new Float32Array(n);
+    const pos = new Float32Array(6 * n);
+    const glow = new Float32Array(2 * n);
+    const r0 = 3e6;
+    const rMax = 2 * AU_KM;
+    const t = 7.8e8;
+    const L = 0.03 * AU_KM;
+    writeWind(p, n, t, 450, r0, rMax, head, g);
+    writeWindStreaks(p, n, t, 450, r0, rMax, L, pos, glow);
+    for (let i = 0; i < n; i++) {
+      for (let k = 0; k < 3; k++) expect(pos[6 * i + k]).toBe(head[3 * i + k]);
+      expect(glow[2 * i]).toBe(g[i]);
+      expect(glow[2 * i + 1]).toBe(0);
+      const rh = Math.hypot(head[3 * i]!, head[3 * i + 1]!, head[3 * i + 2]!);
+      const rt = Math.hypot(pos[6 * i + 3]!, pos[6 * i + 4]!, pos[6 * i + 5]!);
+      expect(rt).toBeCloseTo(Math.max(r0, rh - L), -2);
+      // on the same stream: the tail's direction is the head's, turned back by the Sun's rotation over its lag
+      const c =
+        (head[3 * i]! * pos[6 * i + 3]! + head[3 * i + 1]! * pos[6 * i + 4]! + head[3 * i + 2]! * pos[6 * i + 5]!) /
+        (rh * rt);
+      expect(c).toBeGreaterThan(Math.cos((SUN_OMEGA * L) / 450) - 1e-3);
+    }
+  });
+
+  it("VN-EXT-022 (T-206): a flare's loops stand up from the Sun: the billboard turns its +y to the radial on screen", () => {
+    const right = [1, 0, 0];
+    const up = [0, 1, 0];
+    expect(billboardRoll([0, 1, 0.3], right, up)).toBeCloseTo(0, 12);
+    // radial toward screen right: turn the billboard a quarter turn clockwise
+    expect(billboardRoll([1, 0, 0], right, up)).toBeCloseTo(-Math.PI / 2, 12);
+    expect(Math.abs(billboardRoll([0, -1, 0], right, up))).toBeCloseTo(Math.PI, 12);
+    // straight at the camera there is no "up" on screen: no turn
+    expect(billboardRoll([0, 0, 1], right, up)).toBe(0);
   });
 });

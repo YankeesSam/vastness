@@ -8,11 +8,10 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-(none unblocked: T-047, T-194, T-060 need the user; see HANDOFF.notes)
+(none unblocked: T-194 needs the user (Yutu table); T-060's texts await the user's review in docs/content/tour.md)
 
 ## Next
 
-- [ ] T-047 P1 @phase3 slice: `ephem:refresh` and a scheduled workflow (also `workflow_dispatch` for a manual refresh, OI-7) that reports moved objects and opens a pull request; needs-user: Settings > Actions > "Allow GitHub Actions to create pull requests"  req: VN-DAT-006  files: tools/ephem/refresh.ts, .github/workflows/refresh.yml  test: tools/ephem/refresh.test.ts
 - [ ] T-194 P2 @phase9 slice: (split from T-193, s66) Yutu (Chang'e 3) traverse (VN-EXT-031): Liu Z., Di K., Peng M. et al. 2014 Sci China PMA 58, doi:10.1007/s11433-014-5612-0, Table 3 (waypoints N0101.. in metres from N0101, lander 44.11884 N 19.51256 W by DOM matching, 114.8 m); Springer, ResearchGate and T&F all refuse automated fetches; needs-user: a readable copy of that table (paste it into agent/WORKINGLIST.md, or a PDF in the repo)  req: VN-EXT-031  files: data/traverse/, tools/traverse/, public/traverse/  test: tools/traverse/parse.test.ts
 
 ## Later
@@ -32,7 +31,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### M5 scale and education
 
-- [ ] T-060 P1 @phase5 slice: tour content in docs/content/tour.md wired into steps; needs-user: review of the texts  req: VN-SCL-006  files: docs/content/tour.md, src/app/tour/steps.ts  test: src/app/tour/steps.test.ts
 
 ### M6 visual polish
 
@@ -56,6 +54,12 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-206 flares and wind with looks of their own (VN-EXT-022 rev S), session 69: a flare is a camera-facing quad turned (core billboardRoll) so an arcade of loops stands up along the Sun's radial, with a white-hot flash, halo and faint rays, scaled by flareGlow; the wind is LineSegments streaks (core writeWindStreaks: head where writeWind puts the parcel, dark tail 0.025 AU sunward on its Parker stream), alpha 0.16
+- [x] T-205 CMEs as bubbles (VN-EXT-022 rev S), session 69: core cmeBubble (ice-cream-cone sphere: front at the front distance, tangent to the cone); a pool of 24 sphere meshes with a limb-brightened, domain-warped value-noise shader (bright ragged front, faint body open toward the Sun), white leaning 0.55 to the speed class, opacity CME_GAIN 1.1 x shellOpacity; quality cmeParticles became cmeSegments (24/40/64); the point clouds (cmeCloud, writeCme) are gone
+- [x] T-204 the whole Sun from two images (fix D-033, VN-EXT-009 rev S), session 69: SunImage samples the front image and its companion through their own image matrices, core blendWeights (0 below z 0.08, full at 0.35, shared in proportion, the rest the plain Sun), divides out each image's limb darkening and applies the camera's (u 0.6 HMI, 0.5 region-summary disc, 0 EUV); the plain Sun is the image's own disc colour (core discColour) faintly mottled; data-sun-back, panel names the far-side date; e2e: companion date at every azimuth and luminance spread on the disc from all four sides
+- [x] T-203 far-side Sun images (fix D-033), session 69: tools/helioviewer fetches for each image a companion half a synodic rotation (13.64 d) from the front's own frame, later else earlier, kept only when Helioviewer's frame is within 1 day (archive gaps); 160 companions, 17.1 MB of the 24 MB guard; data/sun.json back and archiveEnd
+- [x] T-060 tour text in docs/content/tour.md (VN-SCL-006), session 69: src/app/tour/content.ts parses `## id` / `### title` / text and fills `{braces}` (unknown or stray braces are errors); steps.ts takes every title and text from it; draft wording for the user's review
+- [x] T-047 ephemeris refresh (VN-DAT-006), session 69: `npm run ephem:refresh` asks Horizons afresh (client option refresh) for spacecraft whose coverage reaches within a year of today, merges them into public/ephem, compares old and new every 6 h and reports moved objects (over tolerance or coverage end changed); .github/workflows/refresh.yml weekly (Mon 07:17 UTC) and workflow_dispatch, also refreshes CelesTrak, opens a PR with the report; a live run on JWST found 246 km at its new 2027-01-04 seam (files restored, left to the workflow)
 - [x] T-200 Milky Way in the scene (VN-SCN-007), session 68: src/scene/stars/MilkyWay.tsx, a back-faced sky sphere around the camera whose shader turns the view direction into ecliptic longitude and latitude and reads public/milkyway.webp there (no mipmaps, repeat in u, so no seam); renderOrder -11 before the stars, added light, dimmed by sky.milkyway and faded with the stars outside the solar system; data-milkyway; test params list every layer through a Record<Layer, true>; e2e: bright towards the Galactic Centre (baseline milkyway-centre.png), dark towards the galactic pole, off by default, slider at 0 leaves the empty sky
 - [x] T-199 Milky Way layer and brightness (VN-SCN-007), session 68: layer milkyway (off, share letter y, Layers > Draw "Milky Way"), sky.milkyway 0..1 (default 0.5) clamped in the store and in saved prefs, "Milky Way brightness" slider; user guide line; vitest 1055
 - [x] T-198 tools/sky/build.ts (VN-SCN-007, VN-DOC-002), session 68: `npm run milkyway`; ESO eso0932a 6000 x 3000 JPEG cached in .cache/milkyway, decoded by Playwright Chromium; the panorama is not exactly galactic: fitted to 517 BSC stars to V 4 its centre is at l 3.233 b -1.657, roll 1.065 deg, then 49 stars to V 2 within 0.227 deg (median 0.093; T CrB, a recurrent nova at V 2.0 in the BSC, not in the photo and left out); public/milkyway.webp 2048 x 1024 400 kB (rebuild byte-identical), data/milkyway.json; DATA_SOURCES row, credit line, About panel credit

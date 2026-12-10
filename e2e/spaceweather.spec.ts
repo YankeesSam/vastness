@@ -81,18 +81,56 @@ test("VN-EXT-009: up close, the Sun wears the nearest SDO image and the panel na
   await expect(page.getByTestId("sun-image")).toContainText("2024-05-09");
 });
 
-test("VN-EXT-009: the image stays on the hemisphere it shows; from the far side the Sun is plain (T-160, D-031)", async ({
+/**
+ * Standard deviation of luminance (0..255) over the middle of the screen, where the Sun's disc sits. Decoded in a
+ * blank page: the app's CSP (img-src, connect-src 'self') refuses data: URLs.
+ */
+async function discSpread(browser: import("@playwright/test").Browser, png: Buffer): Promise<number> {
+  const blank = await browser.newPage();
+  const v = await blank.evaluate(async (b64) => {
+    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const c = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+    c.drawImage(img, 0, 0);
+    const r = Math.min(img.width, img.height) * 0.06;
+    const d = c.getImageData(img.width / 2 - r, img.height / 2 - r, 2 * r, 2 * r).data;
+    let n = 0;
+    let s = 0;
+    let s2 = 0;
+    for (let k = 0; k < d.length; k += 4) {
+      const l = 0.2126 * d[k]! + 0.7152 * d[k + 1]! + 0.0722 * d[k + 2]!;
+      s += l;
+      s2 += l * l;
+      n++;
+    }
+    return Math.sqrt(Math.max(0, s2 / n - (s / n) ** 2));
+  }, png.toString("base64"));
+  await blank.close();
+  return v;
+}
+
+test("VN-EXT-009: the image stays on the hemisphere it shows; the far side wears its companion image (T-160, D-031, D-033)", async ({
   page,
+  browser,
 }) => {
+  // four views, each waiting for its scene and the image pair
+  test.setTimeout(90_000);
   const canvas = page.locator("canvas");
   const face: number[] = [];
+  const spread: number[] = [];
+  const shots: Buffer[] = [];
   for (const az of [0, 90, 180, 270]) {
     await page.goto(`./?t=${GANNON}&cam=10,1.2e7,${az},0&still=1&layers=bodies,spaceweather`);
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-sun-face", /^-?\d/, { timeout: 15_000 });
+    // T-204: the far-side companion, half a rotation after the eruption image of 2024-05-09
+    await expect(canvas).toHaveAttribute("data-sun-back", /^2024-05-2\d/, { timeout: 15_000 });
     face.push(Number(await canvas.getAttribute("data-sun-face")));
-    await page.screenshot({ path: `test-results/sun-az${az}.png` });
+    shots.push(await page.screenshot({ path: `test-results/sun-az${az}.png` }));
   }
+  // decoded after the loop: a second page in the context would send the app's page to the background
+  for (const shot of shots) spread.push(await discSpread(browser, shot));
+  // D-033: from every side the disc shows structure, not one flat colour (luminance spread inside the disc)
+  for (const s of spread) expect(s).toBeGreaterThan(6);
   // a disc that faces the camera would read 1 from every side
   expect(Math.max(...face)).toBeGreaterThan(0.6);
   expect(Math.min(...face)).toBeLessThan(-0.6);

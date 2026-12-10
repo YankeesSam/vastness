@@ -1,8 +1,17 @@
 {
+  "archiveEnd": "2026-11-27",
   "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; Sun images rendered by Helioviewer.org (The Helioviewer Project)",
   "imageScale": 9.6,
   "images": [
     {
+      "back": {
+        "bytes": 79571,
+        "diskFraction": 0.7816,
+        "file": "20100617-0842.png",
+        "imageDate": "2010-06-18T00:00:11Z",
+        "requested": "2010-06-17T08:42Z",
+        "sha256": "8aae388067c19531d2b18e26fb9eb623ab20b3fdad3cee4279e67e5697848873"
+      },
       "bytes": 68878,
       "diskFraction": 0.781,
       "file": "20100701-0000.png",
@@ -12,6 +21,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 71959,
+        "diskFraction": 0.7808,
+        "file": "20101014-1512.png",
+        "imageDate": "2010-10-14T15:12:00Z",
+        "requested": "2010-10-14T15:12Z",
+        "sha256": "27ba46081496b278237db8c0b2fa8817dedb8c6ba43a73a064dedfb2d4720c15"
+      },
       "bytes": 78095,
       "diskFraction": 0.7808,
       "file": "20101001-0000.png",
@@ -21,6 +38,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 71197,
+        "diskFraction": 0.7822,
+        "file": "20110114-1517.png",
+        "imageDate": "2011-01-13T23:59:48Z",
+        "requested": "2011-01-14T15:17Z",
+        "sha256": "30f2b8df877d1c35c4e32c39debcb6c6101d166785c17b3e151d4a0a90c4923e"
+      },
       "bytes": 71660,
       "diskFraction": 0.7822,
       "file": "20110101-0000.png",
@@ -30,6 +55,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 80280,
+        "diskFraction": 0.7822,
+        "file": "20110414-1517.png",
+        "imageDate": "2011-04-14T15:16:48Z",
+        "requested": "2011-04-14T15:17Z",
+        "sha256": "1c298ce98280e835e2f529a108f74f90de886603e97bd619ce1a972c317917b4"
+      },
       "bytes": 75563,
       "diskFraction": 0.7822,
       "file": "20110401-0000.png",
@@ -39,6 +72,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 78360,
+        "diskFraction": 0.7822,
+        "file": "20110714-1518.png",
+        "imageDate": "2011-07-14T15:18:00Z",
+        "requested": "2011-07-14T15:18Z",
+        "sha256": "686d1d1f76406ec8f1f8e2fd6bb032b69e49ce93aaee228ddfd5ed9198c5dbff"
+      },
       "bytes": 76804,
       "diskFraction": 0.7822,
       "file": "20110701-0000.png",
@@ -48,6 +89,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77841,
+        "diskFraction": 0.7822,
+        "file": "20110817-1928.png",
+        "imageDate": "2011-08-17T19:28:00Z",
+        "requested": "2011-08-17T19:28Z",
+        "sha256": "cffa628791d8764211a3d0ede7f0ae03ecc45c0fee2c8e4cde86c54c0ea3a426"
+      },
       "bytes": 80445,
       "diskFraction": 0.7822,
       "file": "20110804-0410.png",
@@ -57,6 +106,14 @@
       "why": "eruption before the Kp 8 storm of 2011-08-05"
     },
     {
+      "back": {
+        "bytes": 79934,
+        "diskFraction": 0.7822,
+        "file": "20111014-1518.png",
+        "imageDate": "2011-10-14T15:18:00Z",
+        "requested": "2011-10-14T15:18Z",
+        "sha256": "501ec365667078e43da57d045c26a2891031c3677d1e9b48338758cdd1c02368"
+      },
       "bytes": 84619,
       "diskFraction": 0.7822,
       "file": "20111001-0000.png",
@@ -66,6 +123,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77794,
+        "diskFraction": 0.781,
+        "file": "20120114-1518.png",
+        "imageDate": "2012-01-14T15:18:00Z",
+        "requested": "2012-01-14T15:18Z",
+        "sha256": "69ff19fe7fa694771573c83205b58268a651740f919b8c3ce2dfbe94c4246b9f"
+      },
       "bytes": 78291,
       "diskFraction": 0.781,
       "file": "20120101-0000.png",
@@ -75,6 +140,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 79556,
+        "diskFraction": 0.781,
+        "file": "20120414-1518.png",
+        "imageDate": "2012-04-14T15:18:00Z",
+        "requested": "2012-04-14T15:18Z",
+        "sha256": "f84e6ddcd305058e96764737ac1413eced5e6d38549753e758c2161d04b3e6ab"
+      },
       "bytes": 76841,
       "diskFraction": 0.781,
       "file": "20120401-0000.png",
@@ -84,6 +157,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 78605,
+        "diskFraction": 0.7822,
+        "file": "20120714-1518.png",
+        "imageDate": "2012-07-14T15:18:00Z",
+        "requested": "2012-07-14T15:18Z",
+        "sha256": "5ac8fc6f297665f6909353a5c8bb2d5d0c66d14380b5fe173cf9021459f4b3e9"
+      },
       "bytes": 79271,
       "diskFraction": 0.7822,
       "file": "20120701-0000.png",
@@ -93,6 +174,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 76127,
+        "diskFraction": 0.7816,
+        "file": "20121014-1517.png",
+        "imageDate": "2012-10-14T15:16:59Z",
+        "requested": "2012-10-14T15:17Z",
+        "sha256": "3a4b23422183fc9dc300b8c758f710d0c50c74944b0941d2419cc01b57bf9a08"
+      },
       "bytes": 83400,
       "diskFraction": 0.7816,
       "file": "20121001-0000.png",
@@ -102,6 +191,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77301,
+        "diskFraction": 0.7816,
+        "file": "20130114-1517.png",
+        "imageDate": "2013-01-14T15:16:47Z",
+        "requested": "2013-01-14T15:17Z",
+        "sha256": "98a7844a481c317cb586fc64b218bdad7bbecb78865ea281ea8a27374d048ce7"
+      },
       "bytes": 75572,
       "diskFraction": 0.7816,
       "file": "20130101-0000.png",
@@ -111,6 +208,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 79108,
+        "diskFraction": 0.7816,
+        "file": "20130414-1518.png",
+        "imageDate": "2013-04-14T15:17:47Z",
+        "requested": "2013-04-14T15:18Z",
+        "sha256": "9946e306c81b34ac26e9efb838d8a1d12ef66df2361b789570c1ed3f57e0eda5"
+      },
       "bytes": 72339,
       "diskFraction": 0.7816,
       "file": "20130401-0000.png",
@@ -120,6 +225,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 78731,
+        "diskFraction": 0.7816,
+        "file": "20130714-1518.png",
+        "imageDate": "2013-07-14T15:17:59Z",
+        "requested": "2013-07-14T15:18Z",
+        "sha256": "fdcb72feb1134ea3a49884df96dc24e55daffd207e5dbb77fba7fff2e422a9b8"
+      },
       "bytes": 76767,
       "diskFraction": 0.7816,
       "file": "20130701-0000.png",
@@ -129,6 +242,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 74954,
+        "diskFraction": 0.7816,
+        "file": "20131014-1517.png",
+        "imageDate": "2013-10-14T15:16:47Z",
+        "requested": "2013-10-14T15:17Z",
+        "sha256": "8a69732dfee2b54d8dfb8b3329aff33bec6c5ba745afb7b0447f84863e68312e"
+      },
       "bytes": 78673,
       "diskFraction": 0.7816,
       "file": "20131001-0000.png",
@@ -138,6 +259,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77913,
+        "diskFraction": 0.7816,
+        "file": "20140114-1518.png",
+        "imageDate": "2014-01-14T15:18:11Z",
+        "requested": "2014-01-14T15:18Z",
+        "sha256": "914a3161abd67e9b23fe8478ead920f8349961063bab9ed1e8a98981c4c0eab5"
+      },
       "bytes": 77015,
       "diskFraction": 0.7816,
       "file": "20140101-0000.png",
@@ -147,6 +276,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 81403,
+        "diskFraction": 0.7816,
+        "file": "20140414-1518.png",
+        "imageDate": "2014-04-14T15:18:11Z",
+        "requested": "2014-04-14T15:18Z",
+        "sha256": "83334fac04ba7952ee0d1747ff9f0826db7412182234a5f5aa319340dc7c51de"
+      },
       "bytes": 77421,
       "diskFraction": 0.7816,
       "file": "20140401-0000.png",
@@ -156,6 +293,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 79521,
+        "diskFraction": 0.7816,
+        "file": "20140714-1517.png",
+        "imageDate": "2014-07-14T15:16:47Z",
+        "requested": "2014-07-14T15:17Z",
+        "sha256": "8ad4d7c958bacdc48d544c6364f9246e282996db5b4b1340c8ed5ee82bdc1f47"
+      },
       "bytes": 81948,
       "diskFraction": 0.7816,
       "file": "20140701-0000.png",
@@ -165,6 +310,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 76163,
+        "diskFraction": 0.7816,
+        "file": "20141014-1517.png",
+        "imageDate": "2014-10-14T15:17:11Z",
+        "requested": "2014-10-14T15:17Z",
+        "sha256": "e46303cd12e7fd6da5915d38507a4a14cce9493b9004f72b2fe41911a5090c52"
+      },
       "bytes": 82883,
       "diskFraction": 0.7816,
       "file": "20141001-0000.png",
@@ -174,6 +327,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77551,
+        "diskFraction": 0.7816,
+        "file": "20150114-1518.png",
+        "imageDate": "2015-01-14T15:17:47Z",
+        "requested": "2015-01-14T15:18Z",
+        "sha256": "53c7390e1e00bdd6020dd0d6c995b62e84bbb1311e64171a6adeded1a29102f1"
+      },
       "bytes": 75420,
       "diskFraction": 0.7816,
       "file": "20150101-0000.png",
@@ -183,6 +344,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 74808,
+        "diskFraction": 0.7816,
+        "file": "20150328-1717.png",
+        "imageDate": "2015-03-28T17:16:47Z",
+        "requested": "2015-03-28T17:17Z",
+        "sha256": "a6f9c445fea463c65b67b4712087ddc3096902b162a9832fc10ad023973d86b5"
+      },
       "bytes": 72257,
       "diskFraction": 0.7816,
       "file": "20150315-0200.png",
@@ -192,6 +361,14 @@
       "why": "eruption before the Kp 8 storm of 2015-03-17"
     },
     {
+      "back": {
+        "bytes": 79379,
+        "diskFraction": 0.7816,
+        "file": "20150414-1518.png",
+        "imageDate": "2015-04-14T15:17:59Z",
+        "requested": "2015-04-14T15:18Z",
+        "sha256": "3db5ea1c4a310a1718a0c2be23ef13e8a01675b391649389d659a1acd2c703c9"
+      },
       "bytes": 73033,
       "diskFraction": 0.7816,
       "file": "20150401-0000.png",
@@ -201,6 +378,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 78393,
+        "diskFraction": 0.7816,
+        "file": "20150704-1805.png",
+        "imageDate": "2015-07-04T18:04:46Z",
+        "requested": "2015-07-04T18:05Z",
+        "sha256": "2c16b49d17d65cdec5a56a7b9efe0ec730f0ef25318250fab2137b3eb0265f35"
+      },
       "bytes": 78445,
       "diskFraction": 0.7816,
       "file": "20150621-0248.png",
@@ -210,6 +395,14 @@
       "why": "eruption before the Kp 8 storm of 2015-06-22"
     },
     {
+      "back": {
+        "bytes": 79710,
+        "diskFraction": 0.7816,
+        "file": "20150714-1518.png",
+        "imageDate": "2015-07-14T15:17:58Z",
+        "requested": "2015-07-14T15:18Z",
+        "sha256": "210373a5603bc3f83f81462bf175facf99f83d367331bfdc7af129d70b83469c"
+      },
       "bytes": 78054,
       "diskFraction": 0.7816,
       "file": "20150701-0000.png",
@@ -219,6 +412,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 71702,
+        "diskFraction": 0.7816,
+        "file": "20151014-1518.png",
+        "imageDate": "2015-10-14T15:17:58Z",
+        "requested": "2015-10-14T15:18Z",
+        "sha256": "f6fed3b49cb4cf0375ec3a04a96ed531eb58c1cb9b5ae2d5932cf147a822341c"
+      },
       "bytes": 76653,
       "diskFraction": 0.7816,
       "file": "20151001-0000.png",
@@ -228,6 +429,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 70985,
+        "diskFraction": 0.7816,
+        "file": "20160114-1517.png",
+        "imageDate": "2016-01-14T15:17:10Z",
+        "requested": "2016-01-14T15:17Z",
+        "sha256": "51e963f225ce16b291871e42dd04b530d3c4217aaa0c6b979b04d8abd6a3a324"
+      },
       "bytes": 70572,
       "diskFraction": 0.7816,
       "file": "20160101-0000.png",
@@ -237,6 +446,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 72541,
+        "diskFraction": 0.7816,
+        "file": "20160414-1517.png",
+        "imageDate": "2016-04-14T15:16:58Z",
+        "requested": "2016-04-14T15:17Z",
+        "sha256": "dd2e20e278a545a741fa579895bcd1d084802abc559a46de762bacbd8f6e3609"
+      },
       "bytes": 66059,
       "diskFraction": 0.7816,
       "file": "20160401-0000.png",
@@ -246,6 +463,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 74118,
+        "diskFraction": 0.7816,
+        "file": "20160714-1517.png",
+        "imageDate": "2016-07-14T15:17:10Z",
+        "requested": "2016-07-14T15:17Z",
+        "sha256": "b6586717b088cef8ed4ecaf329787afef44d1a1fdd658539be81ccfe754305da"
+      },
       "bytes": 70534,
       "diskFraction": 0.7816,
       "file": "20160701-0000.png",
@@ -255,6 +480,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 68575,
+        "diskFraction": 0.781,
+        "file": "20161014-1517.png",
+        "imageDate": "2016-10-14T15:16:58Z",
+        "requested": "2016-10-14T15:17Z",
+        "sha256": "d0af7282a25526efaa337a66df05a29d55b387fa892a2f753770a1f635440494"
+      },
       "bytes": 71388,
       "diskFraction": 0.7816,
       "file": "20161001-0000.png",
@@ -264,6 +497,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 63768,
+        "diskFraction": 0.781,
+        "file": "20170114-1517.png",
+        "imageDate": "2017-01-14T15:16:57Z",
+        "requested": "2017-01-14T15:17Z",
+        "sha256": "f37e50da0462e9e0a63794164d4bfd97a3432d7b8df724babab6bb385c209664"
+      },
       "bytes": 65299,
       "diskFraction": 0.781,
       "file": "20170101-0000.png",
@@ -273,6 +514,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 68209,
+        "diskFraction": 0.781,
+        "file": "20170414-1517.png",
+        "imageDate": "2017-04-14T17:59:45Z",
+        "requested": "2017-04-14T15:17Z",
+        "sha256": "cad03b534537f712bc45473798ac56297889f1304b2c66dd4971fc06ccd256fa"
+      },
       "bytes": 62799,
       "diskFraction": 0.781,
       "file": "20170401-0000.png",
@@ -282,6 +531,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 70410,
+        "diskFraction": 0.781,
+        "file": "20170714-1518.png",
+        "imageDate": "2017-07-14T15:18:09Z",
+        "requested": "2017-07-14T15:18Z",
+        "sha256": "0a6331cffb5b936817b748d75e1906d209b8d3a2dba0bb1b0c8ce104f8469901"
+      },
       "bytes": 68337,
       "diskFraction": 0.781,
       "file": "20170701-0000.png",
@@ -291,6 +548,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 68742,
+        "diskFraction": 0.781,
+        "file": "20170920-0341.png",
+        "imageDate": "2017-09-20T03:40:45Z",
+        "requested": "2017-09-20T03:41Z",
+        "sha256": "282639a82858421194300ca4d165ce24d250e18ed86312eafc2479c589b8bd57"
+      },
       "bytes": 71241,
       "diskFraction": 0.781,
       "file": "20170906-1224.png",
@@ -300,6 +565,14 @@
       "why": "eruption before the Kp 8 storm of 2017-09-07"
     },
     {
+      "back": {
+        "bytes": 63998,
+        "diskFraction": 0.781,
+        "file": "20171014-1517.png",
+        "imageDate": "2017-10-14T15:16:45Z",
+        "requested": "2017-10-14T15:17Z",
+        "sha256": "1dd2f4a4e436339731ce5a717c23c75039e862d082516f8b3ed9729c106081e5"
+      },
       "bytes": 70836,
       "diskFraction": 0.781,
       "file": "20171001-0000.png",
@@ -309,6 +582,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 63475,
+        "diskFraction": 0.781,
+        "file": "20180114-1517.png",
+        "imageDate": "2018-01-14T15:17:09Z",
+        "requested": "2018-01-14T15:17Z",
+        "sha256": "eede2947106a7140649cc5c78fc3f6911443266c33ea0a59cebe7544cf8af86f"
+      },
       "bytes": 62895,
       "diskFraction": 0.781,
       "file": "20180101-0000.png",
@@ -318,6 +599,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 65980,
+        "diskFraction": 0.7816,
+        "file": "20180414-1517.png",
+        "imageDate": "2018-04-14T15:16:45Z",
+        "requested": "2018-04-14T15:17Z",
+        "sha256": "39ef3be5faae4e60691645a970fd40332d53071dfaaaa989a13451d26fd20ee2"
+      },
       "bytes": 60154,
       "diskFraction": 0.781,
       "file": "20180401-0000.png",
@@ -327,6 +616,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 67843,
+        "diskFraction": 0.7816,
+        "file": "20180714-1517.png",
+        "imageDate": "2018-07-14T15:17:09Z",
+        "requested": "2018-07-14T15:17Z",
+        "sha256": "6b644941a0c1f479fed799f1ebd31658f21fc6dcd9bfef710f61ecd494f30ec8"
+      },
       "bytes": 67308,
       "diskFraction": 0.7816,
       "file": "20180701-0000.png",
@@ -336,6 +633,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 63027,
+        "diskFraction": 0.7816,
+        "file": "20181014-1518.png",
+        "imageDate": "2018-10-14T15:17:57Z",
+        "requested": "2018-10-14T15:18Z",
+        "sha256": "75e9fcb50798148fb8fba684992d790d39446bd57e2bc0ff1bfbb97bbc037ab6"
+      },
       "bytes": 66033,
       "diskFraction": 0.7816,
       "file": "20181001-0000.png",
@@ -345,6 +650,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 61310,
+        "diskFraction": 0.7816,
+        "file": "20190114-1517.png",
+        "imageDate": "2019-01-14T15:16:45Z",
+        "requested": "2019-01-14T15:17Z",
+        "sha256": "59db95050baab711860d41e15cd6aa8eb84c7f9212ed1a073e9b815d5ae68ac7"
+      },
       "bytes": 61926,
       "diskFraction": 0.7816,
       "file": "20190101-0000.png",
@@ -354,6 +667,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 66930,
+        "diskFraction": 0.7816,
+        "file": "20190414-1517.png",
+        "imageDate": "2019-04-14T15:16:57Z",
+        "requested": "2019-04-14T15:17Z",
+        "sha256": "ca16fce09293bca6e48df58739a35f2c1dd3b41b4f90490ceb7adbddbdbddb59"
+      },
       "bytes": 59330,
       "diskFraction": 0.7816,
       "file": "20190401-0000.png",
@@ -363,6 +684,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 65844,
+        "diskFraction": 0.781,
+        "file": "20190714-1517.png",
+        "imageDate": "2019-07-14T15:17:09Z",
+        "requested": "2019-07-14T15:17Z",
+        "sha256": "6a2e3cbcedb9e1686afac7a943a10f3bd54eac38c74050696ba417551599dc2b"
+      },
       "bytes": 66493,
       "diskFraction": 0.781,
       "file": "20190701-0000.png",
@@ -372,6 +701,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 61350,
+        "diskFraction": 0.781,
+        "file": "20191014-1518.png",
+        "imageDate": "2019-10-14T15:17:57Z",
+        "requested": "2019-10-14T15:18Z",
+        "sha256": "277e0e5b58f971489d4b5052afffb7e1b0211ed232fa511acabf09c0ec6a61cc"
+      },
       "bytes": 65777,
       "diskFraction": 0.781,
       "file": "20191001-0000.png",
@@ -381,6 +718,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 62677,
+        "diskFraction": 0.781,
+        "file": "20200114-1518.png",
+        "imageDate": "2020-01-14T15:17:45Z",
+        "requested": "2020-01-14T15:18Z",
+        "sha256": "9ba581601a53dc31297b13004c5d70b406fb306329868eacf2ae1388df3a8b2a"
+      },
       "bytes": 61252,
       "diskFraction": 0.781,
       "file": "20200101-0000.png",
@@ -390,6 +735,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 66043,
+        "diskFraction": 0.781,
+        "file": "20200414-1518.png",
+        "imageDate": "2020-04-14T15:17:45Z",
+        "requested": "2020-04-14T15:18Z",
+        "sha256": "3143feacbb130b2f93933897d876347b853ada9fcbd5e7356bdf66ffe983f0e1"
+      },
       "bytes": 59791,
       "diskFraction": 0.781,
       "file": "20200401-0000.png",
@@ -399,6 +752,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 66339,
+        "diskFraction": 0.781,
+        "file": "20200714-1517.png",
+        "imageDate": "2020-07-14T15:16:45Z",
+        "requested": "2020-07-14T15:17Z",
+        "sha256": "4b5c7beaf084cba751df540d5b6c3f33fbfbe67226b52f82ba1ea97ce41d5175"
+      },
       "bytes": 66609,
       "diskFraction": 0.781,
       "file": "20200701-0000.png",
@@ -408,6 +769,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 62916,
+        "diskFraction": 0.781,
+        "file": "20201014-1518.png",
+        "imageDate": "2020-10-14T15:17:45Z",
+        "requested": "2020-10-14T15:18Z",
+        "sha256": "8abb54faa1dafc317aadeff49c1ce32b0fe0c5ee27ffe300a511c55259c26efd"
+      },
       "bytes": 67526,
       "diskFraction": 0.781,
       "file": "20201001-0000.png",
@@ -417,6 +786,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 62917,
+        "diskFraction": 0.781,
+        "file": "20210114-1518.png",
+        "imageDate": "2021-01-14T15:17:57Z",
+        "requested": "2021-01-14T15:18Z",
+        "sha256": "a6f6032418091429688a2f7a5974b6e580a0d96bb0e4bc38f309bc57640e80ee"
+      },
       "bytes": 64999,
       "diskFraction": 0.781,
       "file": "20210101-0000.png",
@@ -426,6 +803,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 1924,
+        "diskFraction": 0.781,
+        "file": "20210414-1518.png",
+        "imageDate": "2021-04-14T15:17:51Z",
+        "requested": "2021-04-14T15:18Z",
+        "sha256": "e32b79737627a7f2842db3f00f84a14c448cc0f5b2d35e6c02a0af001c71a23a"
+      },
       "bytes": 61799,
       "diskFraction": 0.781,
       "file": "20210401-0000.png",
@@ -435,6 +820,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 2541,
+        "diskFraction": 0.781,
+        "file": "20210714-1518.png",
+        "imageDate": "2021-07-14T15:18:01Z",
+        "requested": "2021-07-14T15:18Z",
+        "sha256": "dddc3531379560c6f4baad1a67025d0848bbca8c34506d04d2a5c5ba8ad4c2b4"
+      },
       "bytes": 70741,
       "diskFraction": 0.781,
       "file": "20210701-0000.png",
@@ -444,6 +837,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 67548,
+        "diskFraction": 0.781,
+        "file": "20211014-1311.png",
+        "imageDate": "2021-10-14T13:11:09Z",
+        "requested": "2021-10-14T13:11Z",
+        "sha256": "07af4ac0ec0a91a7cdba40111c1108bec1ad5c9baa6f4e564c58823dcb7ff3c0"
+      },
       "bytes": 72620,
       "diskFraction": 0.781,
       "file": "20211001-0000.png",
@@ -453,6 +854,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 70989,
+        "diskFraction": 0.781,
+        "file": "20220114-1522.png",
+        "imageDate": "2022-01-14T15:20:33Z",
+        "requested": "2022-01-14T15:22Z",
+        "sha256": "e890ebb037b69cab5a0ac9a334a848b922dc19671d1704a208d3c112d83c8e83"
+      },
       "bytes": 68281,
       "diskFraction": 0.781,
       "file": "20220101-0000.png",
@@ -462,6 +871,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 74488,
+        "diskFraction": 0.781,
+        "file": "20220414-1518.png",
+        "imageDate": "2022-04-14T15:17:45Z",
+        "requested": "2022-04-14T15:18Z",
+        "sha256": "46dcb93a27e2efca73c2c2e0b47e11dbe152e65feca99a582f549f7603866114"
+      },
       "bytes": 70074,
       "diskFraction": 0.781,
       "file": "20220401-0000.png",
@@ -471,6 +888,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77419,
+        "diskFraction": 0.781,
+        "file": "20220714-1517.png",
+        "imageDate": "2022-07-14T15:16:57Z",
+        "requested": "2022-07-14T15:17Z",
+        "sha256": "bcec985693ea53b1b15a525c89973a81af8781ee276590985bea481af9eb168c"
+      },
       "bytes": 75178,
       "diskFraction": 0.781,
       "file": "20220701-0000.png",
@@ -480,6 +905,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 72216,
+        "diskFraction": 0.781,
+        "file": "20221014-1518.png",
+        "imageDate": "2022-10-14T15:18:09Z",
+        "requested": "2022-10-14T15:18Z",
+        "sha256": "9039637d960c8da97e14de0108dfcd32922a52596060109854f15e8ca73346f8"
+      },
       "bytes": 76594,
       "diskFraction": 0.781,
       "file": "20221001-0000.png",
@@ -489,6 +922,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77991,
+        "diskFraction": 0.781,
+        "file": "20230114-1518.png",
+        "imageDate": "2023-01-14T15:17:45Z",
+        "requested": "2023-01-14T15:18Z",
+        "sha256": "282c95e0c74d6f8fc01e2a6e3ac7e19cc2eda32a1bafbc8c409bf689d334625c"
+      },
       "bytes": 75532,
       "diskFraction": 0.781,
       "file": "20230101-0000.png",
@@ -498,6 +939,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 73345,
+        "diskFraction": 0.781,
+        "file": "20230403-0600.png",
+        "imageDate": "2023-04-03T05:59:57Z",
+        "requested": "2023-04-03T06:00Z",
+        "sha256": "a8e42cecea6038cfe5404b42332ccec2961cd91b4f3b20efcef6983217db418f"
+      },
       "bytes": 75896,
       "diskFraction": 0.781,
       "file": "20230320-1442.png",
@@ -507,6 +956,14 @@
       "why": "eruption before the Kp 8 storm of 2023-03-23"
     },
     {
+      "back": {
+        "bytes": 80462,
+        "diskFraction": 0.781,
+        "file": "20230414-1518.png",
+        "imageDate": "2023-04-14T15:18:09Z",
+        "requested": "2023-04-14T15:18Z",
+        "sha256": "0940abbcdad24281b8bc6ff12e5cef1aa283d0067967b71a8a0ad99cbf55a166"
+      },
       "bytes": 73562,
       "diskFraction": 0.781,
       "file": "20230401-0000.png",
@@ -516,6 +973,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77802,
+        "diskFraction": 0.781,
+        "file": "20230505-0929.png",
+        "imageDate": "2023-05-05T09:28:57Z",
+        "requested": "2023-05-05T09:29Z",
+        "sha256": "cf527291391ae3634e504e7da5d1db13b3f722ab9ce7fef1cffef57090a4f711"
+      },
       "bytes": 79463,
       "diskFraction": 0.781,
       "file": "20230421-1812.png",
@@ -525,6 +990,14 @@
       "why": "eruption before the Kp 8 storm of 2023-04-23"
     },
     {
+      "back": {
+        "bytes": 80497,
+        "diskFraction": 0.781,
+        "file": "20230714-1518.png",
+        "imageDate": "2023-07-14T15:18:09Z",
+        "requested": "2023-07-14T15:18Z",
+        "sha256": "6bd6b85b25efda53bf9b7f73b060c0115e3507c8319f6efee327dae61ec922c3"
+      },
       "bytes": 79597,
       "diskFraction": 0.781,
       "file": "20230701-0000.png",
@@ -534,6 +1007,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 75708,
+        "diskFraction": 0.781,
+        "file": "20231014-1518.png",
+        "imageDate": "2023-10-14T15:17:45Z",
+        "requested": "2023-10-14T15:18Z",
+        "sha256": "f6fd10653ddf9baa51ccaf0bc15f919f47b70f5b430e05197088728c154ea932"
+      },
       "bytes": 80681,
       "diskFraction": 0.781,
       "file": "20231001-0000.png",
@@ -543,6 +1024,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 77599,
+        "diskFraction": 0.781,
+        "file": "20240114-1518.png",
+        "imageDate": "2024-01-14T15:18:09Z",
+        "requested": "2024-01-14T15:18Z",
+        "sha256": "570953bffa41f65250e5bb8371efa1e69000f7c604f0173f5e95548792932240"
+      },
       "bytes": 74507,
       "diskFraction": 0.781,
       "file": "20240101-0000.png",
@@ -552,6 +1041,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 78358,
+        "diskFraction": 0.781,
+        "file": "20240405-1706.png",
+        "imageDate": "2024-04-05T17:06:09Z",
+        "requested": "2024-04-05T17:06Z",
+        "sha256": "2265a3296f0bd1be0de1e992a4f6f9ae911140e6011727b394c1f3075f449922"
+      },
       "bytes": 76235,
       "diskFraction": 0.781,
       "file": "20240323-0148.png",
@@ -561,6 +1058,14 @@
       "why": "eruption before the Kp 8 storm of 2024-03-24"
     },
     {
+      "back": {
+        "bytes": 83299,
+        "diskFraction": 0.781,
+        "file": "20240414-1518.png",
+        "imageDate": "2024-04-14T15:18:09Z",
+        "requested": "2024-04-14T15:18Z",
+        "sha256": "3964db0e0e8be4f9f13d4f72c28dc759be0294d8fddc13d82a67cf1adc8a7b7f"
+      },
       "bytes": 74547,
       "diskFraction": 0.781,
       "file": "20240401-0000.png",
@@ -570,6 +1075,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 84430,
+        "diskFraction": 0.781,
+        "file": "20240523-0042.png",
+        "imageDate": "2024-05-23T00:42:09Z",
+        "requested": "2024-05-23T00:42Z",
+        "sha256": "42a200d30dfcf9797ee6900ef97ebd5d530cf7ef5204bd722ad096e26a8732f1"
+      },
       "bytes": 82312,
       "diskFraction": 0.781,
       "file": "20240509-0924.png",
@@ -579,6 +1092,14 @@
       "why": "eruption before the Kp 9 storm of 2024-05-10"
     },
     {
+      "back": {
+        "bytes": 85091,
+        "diskFraction": 0.781,
+        "file": "20240714-1518.png",
+        "imageDate": "2024-07-14T15:18:09Z",
+        "requested": "2024-07-14T15:18Z",
+        "sha256": "cf2b15db1fea91d3c0f335af8c30844142f4dfed87fb5bd83de1095240ca5a00"
+      },
       "bytes": 84272,
       "diskFraction": 0.781,
       "file": "20240701-0000.png",
@@ -588,6 +1109,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 81779,
+        "diskFraction": 0.781,
+        "file": "20240822-1118.png",
+        "imageDate": "2024-08-22T11:18:09Z",
+        "requested": "2024-08-22T11:18Z",
+        "sha256": "f2362d7479b37505f277b2b2013e8e1a4bc3c01cf3c3d33a5aca628aac0de082"
+      },
       "bytes": 83984,
       "diskFraction": 0.781,
       "file": "20240808-2000.png",
@@ -597,6 +1126,14 @@
       "why": "eruption before the Kp 8 storm of 2024-08-12"
     },
     {
+      "back": {
+        "bytes": 75123,
+        "diskFraction": 0.781,
+        "file": "20241014-1517.png",
+        "imageDate": "2024-10-14T15:16:57Z",
+        "requested": "2024-10-14T15:17Z",
+        "sha256": "543946a6a2a8ff1caaef33bd57c6bdc672e1d1bf5996bb730b8b6175ae548820"
+      },
       "bytes": 82497,
       "diskFraction": 0.781,
       "file": "20241001-0000.png",
@@ -606,6 +1143,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 75372,
+        "diskFraction": 0.781,
+        "file": "20241022-1730.png",
+        "imageDate": "2024-10-22T17:30:09Z",
+        "requested": "2024-10-22T17:30Z",
+        "sha256": "8f2a247831ded4fdd1e99077a243b8d93c27a2f8bd0bb57619c4a7c79b978e7e"
+      },
       "bytes": 75195,
       "diskFraction": 0.781,
       "file": "20241009-0212.png",
@@ -615,6 +1160,14 @@
       "why": "eruption before the Kp 8.67 storm of 2024-10-10"
     },
     {
+      "back": {
+        "bytes": 75256,
+        "diskFraction": 0.781,
+        "file": "20250111-2142.png",
+        "imageDate": "2025-01-11T21:42:09Z",
+        "requested": "2025-01-11T21:42Z",
+        "sha256": "1d58277d03b61c4645c030586cf09de2aa56abf025ebf105e35f66119abfad2c"
+      },
       "bytes": 76400,
       "diskFraction": 0.781,
       "file": "20241229-0624.png",
@@ -624,6 +1177,14 @@
       "why": "eruption before the Kp 8 storm of 2025-01-01"
     },
     {
+      "back": {
+        "bytes": 76433,
+        "diskFraction": 0.781,
+        "file": "20250114-1518.png",
+        "imageDate": "2025-01-14T15:17:57Z",
+        "requested": "2025-01-14T15:18Z",
+        "sha256": "f1628321b8de8771c242f4c913fe3ff0d84227ffa4c2455a79c151e2221abcf5"
+      },
       "bytes": 78159,
       "diskFraction": 0.781,
       "file": "20250101-0000.png",
@@ -633,6 +1194,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 78001,
+        "diskFraction": 0.781,
+        "file": "20250414-1517.png",
+        "imageDate": "2025-04-14T15:16:45Z",
+        "requested": "2025-04-14T15:17Z",
+        "sha256": "8c2d1375c2fe7d79c8b8e390600b6b709cbd62920322d79b91900d6bd5b40ce9"
+      },
       "bytes": 70448,
       "diskFraction": 0.781,
       "file": "20250401-0000.png",
@@ -642,6 +1211,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 74151,
+        "diskFraction": 0.781,
+        "file": "20250614-0540.png",
+        "imageDate": "2025-06-14T05:39:45Z",
+        "requested": "2025-06-14T05:40Z",
+        "sha256": "1cf1c2464f5c43c8d99612213cd0301b62ccca8495020cbf62c21be38b3edf10"
+      },
       "bytes": 73394,
       "diskFraction": 0.781,
       "file": "20250531-1423.png",
@@ -651,6 +1228,14 @@
       "why": "eruption before the Kp 8 storm of 2025-06-01"
     },
     {
+      "back": {
+        "bytes": 74771,
+        "diskFraction": 0.781,
+        "file": "20250714-1518.png",
+        "imageDate": "2025-07-14T15:18:09Z",
+        "requested": "2025-07-14T15:18Z",
+        "sha256": "dd15f6321dcbebb19df47211a1c70a44c16f0523aad749044c49fda43e1435dc"
+      },
       "bytes": 75046,
       "diskFraction": 0.781,
       "file": "20250701-0000.png",
@@ -660,6 +1245,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 70439,
+        "diskFraction": 0.781,
+        "file": "20251014-1518.png",
+        "imageDate": "2025-10-14T15:18:09Z",
+        "requested": "2025-10-14T15:18Z",
+        "sha256": "992448709e2ba686b62dbcc2c7900eb51a26513c5e31274937af0520e2da3352"
+      },
       "bytes": 77485,
       "diskFraction": 0.781,
       "file": "20251001-0000.png",
@@ -669,6 +1262,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 70474,
+        "diskFraction": 0.781,
+        "file": "20251124-0053.png",
+        "imageDate": "2025-11-24T00:52:57Z",
+        "requested": "2025-11-24T00:53Z",
+        "sha256": "014cefa1404c554e07661265d086d10008ffa05a9e8c48ddf9a0c64e2f1cdcf5"
+      },
       "bytes": 71578,
       "diskFraction": 0.781,
       "file": "20251110-0936.png",
@@ -678,6 +1279,14 @@
       "why": "eruption before the Kp 8.67 storm of 2025-11-12"
     },
     {
+      "back": {
+        "bytes": 70765,
+        "diskFraction": 0.781,
+        "file": "20260114-1518.png",
+        "imageDate": "2026-01-14T15:17:57Z",
+        "requested": "2026-01-14T15:18Z",
+        "sha256": "60c7686dd6304b63c75078ab271810b1aceb28d306a2cbca499e4156955a416e"
+      },
       "bytes": 73212,
       "diskFraction": 0.781,
       "file": "20260101-0000.png",
@@ -687,6 +1296,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 71805,
+        "diskFraction": 0.781,
+        "file": "20260201-0926.png",
+        "imageDate": "2026-02-01T09:25:45Z",
+        "requested": "2026-02-01T09:26Z",
+        "sha256": "448659803a777ec3ea4805cd99c72c9c5183946e272ec001a0201cd738aad908"
+      },
       "bytes": 72997,
       "diskFraction": 0.781,
       "file": "20260118-1809.png",
@@ -696,6 +1313,14 @@
       "why": "eruption before the Kp 8.67 storm of 2026-01-19"
     },
     {
+      "back": {
+        "bytes": 70654,
+        "diskFraction": 0.781,
+        "file": "20260414-1517.png",
+        "imageDate": "2026-04-14T15:16:57Z",
+        "requested": "2026-04-14T15:17Z",
+        "sha256": "ebeb6f75000568f5569dca966f8d3aeb1990834bb10e5b5e492ae8e5f8cde7dc"
+      },
       "bytes": 69122,
       "diskFraction": 0.781,
       "file": "20260401-0000.png",
@@ -705,6 +1330,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 72360,
+        "diskFraction": 0.781,
+        "file": "20260714-1517.png",
+        "imageDate": "2026-07-14T15:16:45Z",
+        "requested": "2026-07-14T15:17Z",
+        "sha256": "2aa3340f70c8e269ab5649504436b52d8927ef3f482a78cb04bfe632bacbb80e"
+      },
       "bytes": 74777,
       "diskFraction": 0.781,
       "file": "20260701-0000.png",
@@ -714,6 +1347,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 56942,
+        "diskFraction": 0.781,
+        "file": "20261014-1518.png",
+        "imageDate": "2026-10-14T15:18:11Z",
+        "requested": "2026-10-14T15:18Z",
+        "sha256": "b903056a033353bf94016f5489f935c67e80b0debb2d6f73d41a752ccc37733e"
+      },
       "bytes": 70572,
       "diskFraction": 0.781,
       "file": "20261001-0000.png",
@@ -724,11 +1365,19 @@
     }
   ],
   "layer": "[SDO,AIA,AIA,171,1,100] (SDO AIA 171 Angstrom)",
-  "retrieved": "2026-12-04",
+  "retrieved": "2026-12-09",
   "sizePx": 256,
   "source": "https://api.helioviewer.org/v2 (takeScreenshot, getClosestImage)",
   "visible": [
     {
+      "back": {
+        "bytes": 32903,
+        "diskFraction": 0.781,
+        "file": "hmi-20101219-2211.png",
+        "imageDate": "2010-12-19T02:54:26Z",
+        "requested": "2010-12-19T22:11Z",
+        "sha256": "9f91ec5b7c12b2cd5b3e7266011148ac80e918d10bebca2a5c1cecdad2ea86fe"
+      },
       "bytes": 34595,
       "diskFraction": 0.781,
       "file": "hmi-20100701-0000.png",
@@ -738,6 +1387,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 32903,
+        "diskFraction": 0.781,
+        "file": "hmi-20101219-2211.png",
+        "imageDate": "2010-12-19T02:54:26Z",
+        "requested": "2010-12-19T22:11Z",
+        "sha256": "9f91ec5b7c12b2cd5b3e7266011148ac80e918d10bebca2a5c1cecdad2ea86fe"
+      },
       "bytes": 34595,
       "diskFraction": 0.781,
       "file": "hmi-20101001-0000.png",
@@ -747,6 +1404,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34595,
+        "diskFraction": 0.781,
+        "file": "hmi-20101205-1136.png",
+        "imageDate": "2010-12-06T06:53:41Z",
+        "requested": "2010-12-05T11:36Z",
+        "sha256": "509c912bcfd9313b1db811e7f811214b8f62f6f715f00011404cb90ab2c32cb7"
+      },
       "bytes": 32903,
       "diskFraction": 0.781,
       "file": "hmi-20110101-0000.png",
@@ -756,6 +1421,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33061,
+        "diskFraction": 0.781,
+        "file": "hmi-20110318-0841.png",
+        "imageDate": "2011-03-18T08:41:01Z",
+        "requested": "2011-03-18T08:41Z",
+        "sha256": "503ad277a1f4296d469fa6d47cbf6559a31b00d35651aacdb1c8bbaf2925f89e"
+      },
       "bytes": 35066,
       "diskFraction": 0.781,
       "file": "hmi-20110401-0000.png",
@@ -765,6 +1438,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36162,
+        "diskFraction": 0.781,
+        "file": "hmi-20110714-1517.png",
+        "imageDate": "2011-07-14T15:17:12Z",
+        "requested": "2011-07-14T15:17Z",
+        "sha256": "43b57b43d65cfc1c96e0145b7b7f1be6dc7939e8e8ae4f4b4aca98751cf72df5"
+      },
       "bytes": 35713,
       "diskFraction": 0.781,
       "file": "hmi-20110701-0000.png",
@@ -774,6 +1455,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35949,
+        "diskFraction": 0.781,
+        "file": "hmi-20110817-1927.png",
+        "imageDate": "2011-08-17T19:18:40Z",
+        "requested": "2011-08-17T19:27Z",
+        "sha256": "842615f2a7a3ace231b65b28867bfe913855b418661fe1c510179ac516ab41d8"
+      },
       "bytes": 36275,
       "diskFraction": 0.781,
       "file": "hmi-20110804-0410.png",
@@ -783,6 +1472,14 @@
       "why": "eruption before the Kp 8 storm of 2011-08-05"
     },
     {
+      "back": {
+        "bytes": 34531,
+        "diskFraction": 0.781,
+        "file": "hmi-20111014-1517.png",
+        "imageDate": "2011-10-14T15:17:02Z",
+        "requested": "2011-10-14T15:17Z",
+        "sha256": "95c4388117a9b82a67784c79a3139f22a179af5576d7e21922426a44c91dadb6"
+      },
       "bytes": 35472,
       "diskFraction": 0.781,
       "file": "hmi-20111001-0000.png",
@@ -792,6 +1489,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33810,
+        "diskFraction": 0.781,
+        "file": "hmi-20111218-0841.png",
+        "imageDate": "2011-12-18T08:40:56Z",
+        "requested": "2011-12-18T08:41Z",
+        "sha256": "b6c54a36ad275fab131329fe116d9d29485b27d65eb04b3bf48a4b46893ca7fe"
+      },
       "bytes": 33938,
       "diskFraction": 0.781,
       "file": "hmi-20120101-0000.png",
@@ -801,6 +1506,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35259,
+        "diskFraction": 0.781,
+        "file": "hmi-20120413-0831.png",
+        "imageDate": "2012-04-13T08:31:20Z",
+        "requested": "2012-04-13T08:31Z",
+        "sha256": "7303f4deb9f1964030290815af28c67c66c1d34d45c93cfc96e13a67ff332c27"
+      },
       "bytes": 34481,
       "diskFraction": 0.781,
       "file": "hmi-20120401-0000.png",
@@ -810,6 +1523,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36593,
+        "diskFraction": 0.781,
+        "file": "hmi-20120714-1517.png",
+        "imageDate": "2012-07-14T15:17:12Z",
+        "requested": "2012-07-14T15:17Z",
+        "sha256": "e15f4cd8d2795ec154c0de387210054c84add6d2ddca63616a46307212749646"
+      },
       "bytes": 36432,
       "diskFraction": 0.781,
       "file": "hmi-20120701-0000.png",
@@ -819,6 +1540,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34238,
+        "diskFraction": 0.781,
+        "file": "hmi-20121014-1517.png",
+        "imageDate": "2012-10-14T20:39:31Z",
+        "requested": "2012-10-14T15:17Z",
+        "sha256": "89649c104adc85bb3ad60da230df908e120fb3b81198f9775cb4c7ffdce7d8b9"
+      },
       "bytes": 35925,
       "diskFraction": 0.781,
       "file": "hmi-20121001-0000.png",
@@ -828,6 +1557,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34364,
+        "diskFraction": 0.781,
+        "file": "hmi-20130114-1517.png",
+        "imageDate": "2013-01-14T15:16:54Z",
+        "requested": "2013-01-14T15:17Z",
+        "sha256": "a37b5041636831e3533e08b9d507138c25624431fe6f90bd6c7ec794de99669f"
+      },
       "bytes": 33700,
       "diskFraction": 0.781,
       "file": "hmi-20130101-0000.png",
@@ -837,6 +1574,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33732,
+        "diskFraction": 0.781,
+        "file": "hmi-20130414-1517.png",
+        "imageDate": "2013-04-14T15:17:04Z",
+        "requested": "2013-04-14T15:17Z",
+        "sha256": "021abea5f530570ee7bc298e7cb756ec8151f6ecc5f03a1bfd41426d97938935"
+      },
       "bytes": 35477,
       "diskFraction": 0.781,
       "file": "hmi-20130401-0000.png",
@@ -846,6 +1591,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35763,
+        "diskFraction": 0.781,
+        "file": "hmi-20130714-1517.png",
+        "imageDate": "2013-07-14T13:44:56Z",
+        "requested": "2013-07-14T15:17Z",
+        "sha256": "f689c82e2939ab0ce010c54ea9979c35cb90f7e0cf50164c0e0e4526ebc43b20"
+      },
       "bytes": 35746,
       "diskFraction": 0.781,
       "file": "hmi-20130701-0000.png",
@@ -855,6 +1608,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34167,
+        "diskFraction": 0.781,
+        "file": "hmi-20131014-1517.png",
+        "imageDate": "2013-10-14T15:17:01Z",
+        "requested": "2013-10-14T15:17Z",
+        "sha256": "5253f3c965182c1dba4d9120cad8b5d6eb940743c3899d5a926ee7c5fbb19485"
+      },
       "bytes": 36065,
       "diskFraction": 0.781,
       "file": "hmi-20131001-0000.png",
@@ -864,6 +1625,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34174,
+        "diskFraction": 0.781,
+        "file": "hmi-20140114-1518.png",
+        "imageDate": "2014-01-15T00:00:24Z",
+        "requested": "2014-01-14T15:18Z",
+        "sha256": "3df31e9f1994aff444bdd2ff040e3b09d70a159f80ae3ea20af2797f8800d675"
+      },
       "bytes": 34066,
       "diskFraction": 0.781,
       "file": "hmi-20140101-0000.png",
@@ -873,6 +1642,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 37108,
+        "diskFraction": 0.781,
+        "file": "hmi-20140414-1517.png",
+        "imageDate": "2014-04-14T15:17:04Z",
+        "requested": "2014-04-14T15:17Z",
+        "sha256": "284e155ca3ecde784db58cc83debb2bdc1133545a4d9ef0401a0c951bcc49fb6"
+      },
       "bytes": 35790,
       "diskFraction": 0.781,
       "file": "hmi-20140401-0000.png",
@@ -882,6 +1659,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36239,
+        "diskFraction": 0.781,
+        "file": "hmi-20140714-0728.png",
+        "imageDate": "2014-07-14T07:27:41Z",
+        "requested": "2014-07-14T07:28Z",
+        "sha256": "98b4f70dcf1fe96e265f92b8db4de7847d8168018c387c714fa49044893b08c6"
+      },
       "bytes": 36054,
       "diskFraction": 0.781,
       "file": "hmi-20140701-0000.png",
@@ -891,6 +1676,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34102,
+        "diskFraction": 0.781,
+        "file": "hmi-20141014-1517.png",
+        "imageDate": "2014-10-14T15:17:01Z",
+        "requested": "2014-10-14T15:17Z",
+        "sha256": "5780a0a103ef546e8ba52d828ba244d612ce799d9798bf6e240de4c03d3a139b"
+      },
       "bytes": 37291,
       "diskFraction": 0.781,
       "file": "hmi-20141001-0000.png",
@@ -900,6 +1693,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34148,
+        "diskFraction": 0.781,
+        "file": "hmi-20150114-1516.png",
+        "imageDate": "2015-01-14T15:16:09Z",
+        "requested": "2015-01-14T15:16Z",
+        "sha256": "446a335bfdbfd6b753c6b2194857983b99fbc6cfe3d02be103e0fe92b8a30830"
+      },
       "bytes": 34928,
       "diskFraction": 0.781,
       "file": "hmi-20150101-0000.png",
@@ -909,6 +1710,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35091,
+        "diskFraction": 0.781,
+        "file": "hmi-20150328-1717.png",
+        "imageDate": "2015-03-28T17:17:01Z",
+        "requested": "2015-03-28T17:17Z",
+        "sha256": "f6b7a6a5a6133ab927f47a8ece418f3747d226ca96d74b6bb5c3b1a7e7df2aac"
+      },
       "bytes": 34702,
       "diskFraction": 0.781,
       "file": "hmi-20150315-0200.png",
@@ -918,6 +1727,14 @@
       "why": "eruption before the Kp 8 storm of 2015-03-17"
     },
     {
+      "back": {
+        "bytes": 36233,
+        "diskFraction": 0.781,
+        "file": "hmi-20150414-1517.png",
+        "imageDate": "2015-04-14T15:17:04Z",
+        "requested": "2015-04-14T15:17Z",
+        "sha256": "16cb963f8afd32f017960169c401a7ff8bebb4ac7c5114bdabd995901dbb2b2d"
+      },
       "bytes": 35765,
       "diskFraction": 0.781,
       "file": "hmi-20150401-0000.png",
@@ -927,6 +1744,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35745,
+        "diskFraction": 0.781,
+        "file": "hmi-20150704-1805.png",
+        "imageDate": "2015-07-04T18:05:11Z",
+        "requested": "2015-07-04T18:05Z",
+        "sha256": "7c676471ec77e27448b54731462ba0435a0864fd03a2be248a018ea1fb6ae3b8"
+      },
       "bytes": 36284,
       "diskFraction": 0.781,
       "file": "hmi-20150621-0248.png",
@@ -936,6 +1761,14 @@
       "why": "eruption before the Kp 8 storm of 2015-06-22"
     },
     {
+      "back": {
+        "bytes": 35692,
+        "diskFraction": 0.781,
+        "file": "hmi-20150714-1517.png",
+        "imageDate": "2015-07-14T15:17:11Z",
+        "requested": "2015-07-14T15:17Z",
+        "sha256": "7f955417b245d92c3b0ea3df4eb2121062e051ae54045852cd9a0b125e8aee8c"
+      },
       "bytes": 35834,
       "diskFraction": 0.781,
       "file": "hmi-20150701-0000.png",
@@ -945,6 +1778,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33487,
+        "diskFraction": 0.781,
+        "file": "hmi-20151014-1517.png",
+        "imageDate": "2015-10-14T15:17:00Z",
+        "requested": "2015-10-14T15:17Z",
+        "sha256": "2d6e8eab4720fb4f3a6da2e40b58828e58d13c726f3b4849348014885cc6d5e0"
+      },
       "bytes": 36562,
       "diskFraction": 0.781,
       "file": "hmi-20151001-0000.png",
@@ -954,6 +1795,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33823,
+        "diskFraction": 0.781,
+        "file": "hmi-20160114-1517.png",
+        "imageDate": "2016-01-14T15:16:53Z",
+        "requested": "2016-01-14T15:17Z",
+        "sha256": "853e813d6a21f09572f074958ecfe901b6eb49259674804e5eec34ce97a2d353"
+      },
       "bytes": 34228,
       "diskFraction": 0.781,
       "file": "hmi-20160101-0000.png",
@@ -963,6 +1812,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36832,
+        "diskFraction": 0.781,
+        "file": "hmi-20160414-1517.png",
+        "imageDate": "2016-04-14T15:17:03Z",
+        "requested": "2016-04-14T15:17Z",
+        "sha256": "ea94abba8be2b10ca6b8dd18470c692ed3488a95511244637220104219a044a4"
+      },
       "bytes": 35251,
       "diskFraction": 0.781,
       "file": "hmi-20160401-0000.png",
@@ -972,6 +1829,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35768,
+        "diskFraction": 0.781,
+        "file": "hmi-20160714-1517.png",
+        "imageDate": "2016-07-14T15:17:10Z",
+        "requested": "2016-07-14T15:17Z",
+        "sha256": "71121e9ef2a261aade7892f9c3adc398d538d757132801b8e974a700365d1f43"
+      },
       "bytes": 35536,
       "diskFraction": 0.781,
       "file": "hmi-20160701-0000.png",
@@ -981,6 +1846,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33654,
+        "diskFraction": 0.781,
+        "file": "hmi-20161014-1517.png",
+        "imageDate": "2016-10-14T15:17:00Z",
+        "requested": "2016-10-14T15:17Z",
+        "sha256": "de0172ef2a859809fee4719c90ad3b58378a3eeb641f6055cd03c95b5e5a3f14"
+      },
       "bytes": 35692,
       "diskFraction": 0.781,
       "file": "hmi-20161001-0000.png",
@@ -990,6 +1863,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33905,
+        "diskFraction": 0.781,
+        "file": "hmi-20170114-1504.png",
+        "imageDate": "2017-01-14T15:04:07Z",
+        "requested": "2017-01-14T15:04Z",
+        "sha256": "965ab8c210b72410188cc8bef5a1aad7e444c4c4fb6c1eca69dae0662f1dcd95"
+      },
       "bytes": 33858,
       "diskFraction": 0.781,
       "file": "hmi-20170101-0000.png",
@@ -999,6 +1880,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35819,
+        "diskFraction": 0.781,
+        "file": "hmi-20170414-1517.png",
+        "imageDate": "2017-04-14T18:02:47Z",
+        "requested": "2017-04-14T15:17Z",
+        "sha256": "59aab4ed36a6704f435cd3d0285e04a340820cba650e44c3e91aad08f8762a6a"
+      },
       "bytes": 35560,
       "diskFraction": 0.781,
       "file": "hmi-20170401-0000.png",
@@ -1008,6 +1897,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35810,
+        "diskFraction": 0.781,
+        "file": "hmi-20170714-1517.png",
+        "imageDate": "2017-07-14T15:17:09Z",
+        "requested": "2017-07-14T15:17Z",
+        "sha256": "028cd73e6e0324a98c2e68e22bf7830251cf8aa2112dc7496afe6ff25bb15789"
+      },
       "bytes": 35505,
       "diskFraction": 0.781,
       "file": "hmi-20170701-0000.png",
@@ -1017,6 +1914,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35713,
+        "diskFraction": 0.781,
+        "file": "hmi-20170920-0341.png",
+        "imageDate": "2017-09-20T03:41:03Z",
+        "requested": "2017-09-20T03:41Z",
+        "sha256": "40a8c1e6c1e7e82a5e2178ec2bdac6811b9425fe2614b88d01c4c84f034bc99b"
+      },
       "bytes": 36508,
       "diskFraction": 0.781,
       "file": "hmi-20170906-1224.png",
@@ -1026,6 +1931,14 @@
       "why": "eruption before the Kp 8 storm of 2017-09-07"
     },
     {
+      "back": {
+        "bytes": 33139,
+        "diskFraction": 0.781,
+        "file": "hmi-20171014-1518.png",
+        "imageDate": "2017-10-14T15:17:44Z",
+        "requested": "2017-10-14T15:18Z",
+        "sha256": "12ad31779571e269ee968d5ec7ff4a87a89825489882896274eb54961f83ffd7"
+      },
       "bytes": 33361,
       "diskFraction": 0.781,
       "file": "hmi-20171001-0000.png",
@@ -1035,6 +1948,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33250,
+        "diskFraction": 0.781,
+        "file": "hmi-20180114-1518.png",
+        "imageDate": "2018-01-14T15:18:22Z",
+        "requested": "2018-01-14T15:18Z",
+        "sha256": "98d8d6c370dba21e71570adf5047a155de0c0956425824259819228e192bf296"
+      },
       "bytes": 33598,
       "diskFraction": 0.781,
       "file": "hmi-20180101-0000.png",
@@ -1044,6 +1965,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36059,
+        "diskFraction": 0.781,
+        "file": "hmi-20180414-1517.png",
+        "imageDate": "2018-04-14T15:17:02Z",
+        "requested": "2018-04-14T15:17Z",
+        "sha256": "b4c1338249688fa9c65c91eec29afb056a32e3474037ed54e04b03aab36b3354"
+      },
       "bytes": 34963,
       "diskFraction": 0.781,
       "file": "hmi-20180401-0000.png",
@@ -1053,6 +1982,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35732,
+        "diskFraction": 0.781,
+        "file": "hmi-20180714-1517.png",
+        "imageDate": "2018-07-14T15:17:09Z",
+        "requested": "2018-07-14T15:17Z",
+        "sha256": "423c7d344cc35cccbe1e35e55148eb3ba7b64796d2907b37585456c020d06b90"
+      },
       "bytes": 35695,
       "diskFraction": 0.781,
       "file": "hmi-20180701-0000.png",
@@ -1062,6 +1999,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33264,
+        "diskFraction": 0.781,
+        "file": "hmi-20181014-1517.png",
+        "imageDate": "2018-10-14T15:16:59Z",
+        "requested": "2018-10-14T15:17Z",
+        "sha256": "35b41df4954389b1c193a6932f451fe4b53dc082fb2087899126ba68d164979d"
+      },
       "bytes": 35433,
       "diskFraction": 0.781,
       "file": "hmi-20181001-0000.png",
@@ -1071,6 +2016,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33833,
+        "diskFraction": 0.781,
+        "file": "hmi-20190114-1518.png",
+        "imageDate": "2019-01-14T15:18:22Z",
+        "requested": "2019-01-14T15:18Z",
+        "sha256": "5debd23fc6bf790ea6a7c64b66000e9ed59d7d7d7e10b3777e1976fe0514ff62"
+      },
       "bytes": 33757,
       "diskFraction": 0.781,
       "file": "hmi-20190101-0000.png",
@@ -1080,6 +2033,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35496,
+        "diskFraction": 0.781,
+        "file": "hmi-20190414-1517.png",
+        "imageDate": "2019-04-14T15:17:02Z",
+        "requested": "2019-04-14T15:17Z",
+        "sha256": "78cd99648b4ac6908ddfa78d18f59e749c28d9dae4de64de189727bd12538326"
+      },
       "bytes": 34613,
       "diskFraction": 0.781,
       "file": "hmi-20190401-0000.png",
@@ -1089,6 +2050,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35386,
+        "diskFraction": 0.781,
+        "file": "hmi-20190714-1517.png",
+        "imageDate": "2019-07-14T15:17:09Z",
+        "requested": "2019-07-14T15:17Z",
+        "sha256": "64ac27cbc5169676a446ee419ae43feb57e489afd862800760d9c5c0d26588da"
+      },
       "bytes": 35472,
       "diskFraction": 0.781,
       "file": "hmi-20190701-0000.png",
@@ -1098,6 +2067,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33420,
+        "diskFraction": 0.781,
+        "file": "hmi-20191014-1517.png",
+        "imageDate": "2019-10-14T15:16:59Z",
+        "requested": "2019-10-14T15:17Z",
+        "sha256": "e5748cd16079ea611e60d54fdf52be245b9ec86f8c3e90e68a4efdd39ad351d5"
+      },
       "bytes": 35473,
       "diskFraction": 0.781,
       "file": "hmi-20191001-0000.png",
@@ -1107,6 +2084,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33614,
+        "diskFraction": 0.781,
+        "file": "hmi-20200114-1518.png",
+        "imageDate": "2020-01-14T15:18:22Z",
+        "requested": "2020-01-14T15:18Z",
+        "sha256": "b221a187cb4629a61372c3b3f5cf2f7cc9302e22c85547a5a7e73eb7ce7d4e17"
+      },
       "bytes": 33710,
       "diskFraction": 0.781,
       "file": "hmi-20200101-0000.png",
@@ -1116,6 +2101,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36214,
+        "diskFraction": 0.781,
+        "file": "hmi-20200414-1517.png",
+        "imageDate": "2020-04-14T15:17:02Z",
+        "requested": "2020-04-14T15:17Z",
+        "sha256": "6eede93d67771e2d30493f620708480462841f0999abbafa7345f47ef69380b7"
+      },
       "bytes": 35233,
       "diskFraction": 0.781,
       "file": "hmi-20200401-0000.png",
@@ -1125,6 +2118,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35352,
+        "diskFraction": 0.781,
+        "file": "hmi-20200714-1517.png",
+        "imageDate": "2020-07-14T15:17:09Z",
+        "requested": "2020-07-14T15:17Z",
+        "sha256": "3e40f818bc9a428576d3e53eb0dda72309264c46529cd3c1e8276bc98f467c08"
+      },
       "bytes": 35437,
       "diskFraction": 0.781,
       "file": "hmi-20200701-0000.png",
@@ -1134,6 +2135,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33575,
+        "diskFraction": 0.781,
+        "file": "hmi-20201014-1517.png",
+        "imageDate": "2020-10-14T15:16:59Z",
+        "requested": "2020-10-14T15:17Z",
+        "sha256": "08da8f6f241116b7152065e9401a32626d709fbced44ba99cc0e36b056441a75"
+      },
       "bytes": 35688,
       "diskFraction": 0.781,
       "file": "hmi-20201001-0000.png",
@@ -1143,6 +2152,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33327,
+        "diskFraction": 0.781,
+        "file": "hmi-20210114-1518.png",
+        "imageDate": "2021-01-14T15:18:22Z",
+        "requested": "2021-01-14T15:18Z",
+        "sha256": "0d04946139d412f4674a8d8bf9ca2a25cadb0d11efa25f45faaa2e2ec5afe0e7"
+      },
       "bytes": 34104,
       "diskFraction": 0.781,
       "file": "hmi-20210101-0000.png",
@@ -1152,6 +2169,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36199,
+        "diskFraction": 0.781,
+        "file": "hmi-20210414-1517.png",
+        "imageDate": "2021-04-14T12:57:32Z",
+        "requested": "2021-04-14T15:17Z",
+        "sha256": "f2b5ce893830cb79f4d1715ddec4f8a8bc434348d7588670e0c844d8b1e25c86"
+      },
       "bytes": 35097,
       "diskFraction": 0.781,
       "file": "hmi-20210401-0000.png",
@@ -1161,6 +2186,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35586,
+        "diskFraction": 0.781,
+        "file": "hmi-20210714-1517.png",
+        "imageDate": "2021-07-14T16:58:24Z",
+        "requested": "2021-07-14T15:17Z",
+        "sha256": "47dac31fa935a822d992ee4f9fad8e2d012593d0db067a7c2f3bd90559c46ee5"
+      },
       "bytes": 36060,
       "diskFraction": 0.781,
       "file": "hmi-20210701-0000.png",
@@ -1170,6 +2203,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34060,
+        "diskFraction": 0.781,
+        "file": "hmi-20211014-1517.png",
+        "imageDate": "2021-10-14T15:16:59Z",
+        "requested": "2021-10-14T15:17Z",
+        "sha256": "118e476733243e54764f01946bfc1f4026703ba5d10da31d8a6c617eb3f73664"
+      },
       "bytes": 35895,
       "diskFraction": 0.781,
       "file": "hmi-20211001-0000.png",
@@ -1179,6 +2220,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33782,
+        "diskFraction": 0.781,
+        "file": "hmi-20220114-1518.png",
+        "imageDate": "2022-01-14T15:19:52Z",
+        "requested": "2022-01-14T15:18Z",
+        "sha256": "1ac902cd6334500d525d61018fb5255f897c3ff16cfd9b2ebf0708b252377a92"
+      },
       "bytes": 34317,
       "diskFraction": 0.781,
       "file": "hmi-20220101-0000.png",
@@ -1188,6 +2237,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36024,
+        "diskFraction": 0.781,
+        "file": "hmi-20220414-1517.png",
+        "imageDate": "2022-04-14T15:15:32Z",
+        "requested": "2022-04-14T15:17Z",
+        "sha256": "de1dbe903dd64d90a3733cce8538e5200253eb1bf40a7971b7c5b1cf658bbc2c"
+      },
       "bytes": 36368,
       "diskFraction": 0.781,
       "file": "hmi-20220401-0000.png",
@@ -1197,6 +2254,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36817,
+        "diskFraction": 0.781,
+        "file": "hmi-20220714-1517.png",
+        "imageDate": "2022-07-14T15:17:09Z",
+        "requested": "2022-07-14T15:17Z",
+        "sha256": "2c3fa7ea877c8d5d5f784a473f1f54ebe91464b3d542775f4a466609ade87352"
+      },
       "bytes": 35893,
       "diskFraction": 0.781,
       "file": "hmi-20220701-0000.png",
@@ -1206,6 +2271,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 33949,
+        "diskFraction": 0.781,
+        "file": "hmi-20221014-1517.png",
+        "imageDate": "2022-10-14T15:16:59Z",
+        "requested": "2022-10-14T15:17Z",
+        "sha256": "1d317f61002c188fcec1104c1dc50d574c2871b786e41dc47dfb75fb3396864b"
+      },
       "bytes": 36510,
       "diskFraction": 0.781,
       "file": "hmi-20221001-0000.png",
@@ -1215,6 +2288,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34954,
+        "diskFraction": 0.781,
+        "file": "hmi-20230114-1518.png",
+        "imageDate": "2023-01-14T15:18:22Z",
+        "requested": "2023-01-14T15:18Z",
+        "sha256": "526d57bcd933da3b47f28ee32e2bde95fdcb30c47fe8e5e931c5711148dbfba1"
+      },
       "bytes": 34865,
       "diskFraction": 0.781,
       "file": "hmi-20230101-0000.png",
@@ -1224,6 +2305,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35576,
+        "diskFraction": 0.781,
+        "file": "hmi-20230403-0559.png",
+        "imageDate": "2023-04-03T05:59:00Z",
+        "requested": "2023-04-03T05:59Z",
+        "sha256": "43aa4d29027211c49c481efce5ccd8210e37e345a73a8b26bec0ed4b74dada13"
+      },
       "bytes": 34452,
       "diskFraction": 0.781,
       "file": "hmi-20230320-1442.png",
@@ -1233,6 +2322,14 @@
       "why": "eruption before the Kp 8 storm of 2023-03-23"
     },
     {
+      "back": {
+        "bytes": 36798,
+        "diskFraction": 0.781,
+        "file": "hmi-20230414-1517.png",
+        "imageDate": "2023-04-14T15:17:02Z",
+        "requested": "2023-04-14T15:17Z",
+        "sha256": "187dff51fa504cfbfd600752a422fff108497f38e1056108e7ff78cc4412b6e1"
+      },
       "bytes": 35789,
       "diskFraction": 0.781,
       "file": "hmi-20230401-0000.png",
@@ -1242,6 +2339,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36579,
+        "diskFraction": 0.781,
+        "file": "hmi-20230505-0929.png",
+        "imageDate": "2023-05-05T09:29:05Z",
+        "requested": "2023-05-05T09:29Z",
+        "sha256": "b00debab864e2e4b59cf6b4446c61fc3b66766976f598e3031be9691cf98b87b"
+      },
       "bytes": 36433,
       "diskFraction": 0.781,
       "file": "hmi-20230421-1812.png",
@@ -1251,6 +2356,14 @@
       "why": "eruption before the Kp 8 storm of 2023-04-23"
     },
     {
+      "back": {
+        "bytes": 36803,
+        "diskFraction": 0.781,
+        "file": "hmi-20230714-1517.png",
+        "imageDate": "2023-07-14T15:17:09Z",
+        "requested": "2023-07-14T15:17Z",
+        "sha256": "ea0d8e66e754aa7c5b2eb99bb570e2ecf38207c48fb7fe144a5d0deefae4f9d3"
+      },
       "bytes": 36753,
       "diskFraction": 0.781,
       "file": "hmi-20230701-0000.png",
@@ -1260,6 +2373,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34346,
+        "diskFraction": 0.781,
+        "file": "hmi-20231014-1517.png",
+        "imageDate": "2023-10-14T15:16:59Z",
+        "requested": "2023-10-14T15:17Z",
+        "sha256": "90bd58108367babb0c0df0937a3488958998f51be8122fd464cc12fc20283d2c"
+      },
       "bytes": 36451,
       "diskFraction": 0.781,
       "file": "hmi-20231001-0000.png",
@@ -1269,6 +2390,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34544,
+        "diskFraction": 0.781,
+        "file": "hmi-20240114-1518.png",
+        "imageDate": "2024-01-14T15:18:22Z",
+        "requested": "2024-01-14T15:18Z",
+        "sha256": "0e2cab4a882a62429aa0a8c68035dac69e1aa810f3e46ba059c43b21ee51a5d2"
+      },
       "bytes": 34064,
       "diskFraction": 0.781,
       "file": "hmi-20240101-0000.png",
@@ -1278,6 +2407,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 35688,
+        "diskFraction": 0.781,
+        "file": "hmi-20240405-1705.png",
+        "imageDate": "2024-04-05T17:05:01Z",
+        "requested": "2024-04-05T17:05Z",
+        "sha256": "a3e8966b21632f7290bacf4e519d4061c1bd101aae6130744dc8b93c546d5ec6"
+      },
       "bytes": 35377,
       "diskFraction": 0.781,
       "file": "hmi-20240323-0148.png",
@@ -1287,6 +2424,14 @@
       "why": "eruption before the Kp 8 storm of 2024-03-24"
     },
     {
+      "back": {
+        "bytes": 37053,
+        "diskFraction": 0.781,
+        "file": "hmi-20240414-1517.png",
+        "imageDate": "2024-04-14T15:17:02Z",
+        "requested": "2024-04-14T15:17Z",
+        "sha256": "7a9bd8b0d302a8e983dc3e3e22e183d190854669c6943ca7d219790a77ebb063"
+      },
       "bytes": 35448,
       "diskFraction": 0.781,
       "file": "hmi-20240401-0000.png",
@@ -1296,6 +2441,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 37283,
+        "diskFraction": 0.781,
+        "file": "hmi-20240523-0041.png",
+        "imageDate": "2024-05-23T00:41:07Z",
+        "requested": "2024-05-23T00:41Z",
+        "sha256": "c881252c4ce24700a1c46b0bf72d396294e30bb3ded71b2d4a662041f7c67c66"
+      },
       "bytes": 37569,
       "diskFraction": 0.781,
       "file": "hmi-20240509-0924.png",
@@ -1305,6 +2458,14 @@
       "why": "eruption before the Kp 9 storm of 2024-05-10"
     },
     {
+      "back": {
+        "bytes": 37066,
+        "diskFraction": 0.781,
+        "file": "hmi-20240714-1517.png",
+        "imageDate": "2024-07-14T15:17:09Z",
+        "requested": "2024-07-14T15:17Z",
+        "sha256": "61805e106c1d94a0e4ee3d7bd10da1f55aa7ba54b77ad62deaf93a840bf20352"
+      },
       "bytes": 36943,
       "diskFraction": 0.781,
       "file": "hmi-20240701-0000.png",
@@ -1314,6 +2475,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 37947,
+        "diskFraction": 0.781,
+        "file": "hmi-20240822-1117.png",
+        "imageDate": "2024-08-22T11:17:06Z",
+        "requested": "2024-08-22T11:17Z",
+        "sha256": "e48dd496b6ddb2eba713a66ae841186eee8603bc748b0b55b929357c46814a61"
+      },
       "bytes": 38451,
       "diskFraction": 0.781,
       "file": "hmi-20240808-2000.png",
@@ -1323,6 +2492,14 @@
       "why": "eruption before the Kp 8 storm of 2024-08-12"
     },
     {
+      "back": {
+        "bytes": 34344,
+        "diskFraction": 0.781,
+        "file": "hmi-20241014-1517.png",
+        "imageDate": "2024-10-14T15:16:59Z",
+        "requested": "2024-10-14T15:17Z",
+        "sha256": "628450cc1129c8ab838010250547a62da76c4a8a8035e035d702214d188a7c53"
+      },
       "bytes": 37107,
       "diskFraction": 0.781,
       "file": "hmi-20241001-0000.png",
@@ -1332,6 +2509,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 34640,
+        "diskFraction": 0.781,
+        "file": "hmi-20241022-1729.png",
+        "imageDate": "2024-10-22T17:28:58Z",
+        "requested": "2024-10-22T17:29Z",
+        "sha256": "972767ad4ffcb0836e4a63d1382ed9e2691c33a11c7ae99a53cab25161a5ddc4"
+      },
       "bytes": 36870,
       "diskFraction": 0.781,
       "file": "hmi-20241009-0212.png",
@@ -1341,6 +2526,14 @@
       "why": "eruption before the Kp 8.67 storm of 2024-10-10"
     },
     {
+      "back": {
+        "bytes": 34218,
+        "diskFraction": 0.781,
+        "file": "hmi-20250111-1517.png",
+        "imageDate": "2025-01-11T15:16:52Z",
+        "requested": "2025-01-11T15:17Z",
+        "sha256": "1856349baa95061bb48cd71cf06c8c4f058cdc0753ac2e738b8fd29cad872682"
+      },
       "bytes": 35695,
       "diskFraction": 0.781,
       "file": "hmi-20241229-0624.png",
@@ -1350,6 +2543,14 @@
       "why": "eruption before the Kp 8 storm of 2025-01-01"
     },
     {
+      "back": {
+        "bytes": 34284,
+        "diskFraction": 0.781,
+        "file": "hmi-20250114-1518.png",
+        "imageDate": "2025-01-14T15:18:22Z",
+        "requested": "2025-01-14T15:18Z",
+        "sha256": "735143f82ac8445078c34617a00d4bd5f4a326375fd286289b57e8a3bab96d92"
+      },
       "bytes": 35697,
       "diskFraction": 0.781,
       "file": "hmi-20250101-0000.png",
@@ -1359,6 +2560,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36653,
+        "diskFraction": 0.781,
+        "file": "hmi-20250414-1517.png",
+        "imageDate": "2025-04-14T15:17:02Z",
+        "requested": "2025-04-14T15:17Z",
+        "sha256": "2bf8baed9dafcf54541cff1643d92079d8563cf0d4f63d172d841aee225447e9"
+      },
       "bytes": 36464,
       "diskFraction": 0.781,
       "file": "hmi-20250401-0000.png",
@@ -1368,6 +2577,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 36642,
+        "diskFraction": 0.781,
+        "file": "hmi-20250614-0541.png",
+        "imageDate": "2025-06-14T05:41:08Z",
+        "requested": "2025-06-14T05:41Z",
+        "sha256": "96303b14adc8ef52ff395db9a99302d7671c95103066376bb4ee14cea0e1a224"
+      },
       "bytes": 32503,
       "diskFraction": 0.781,
       "file": "hmi-20250531-1423.png",
@@ -1377,6 +2594,14 @@
       "why": "eruption before the Kp 8 storm of 2025-06-01"
     },
     {
+      "back": {
+        "bytes": 36371,
+        "diskFraction": 0.781,
+        "file": "hmi-20250714-1517.png",
+        "imageDate": "2025-07-14T15:17:09Z",
+        "requested": "2025-07-14T15:17Z",
+        "sha256": "9000a939c2b061b0ae7b4884828fc17cc7990a065d51affd4401c1099e3d51be"
+      },
       "bytes": 36485,
       "diskFraction": 0.781,
       "file": "hmi-20250701-0000.png",
@@ -1386,6 +2611,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 32654,
+        "diskFraction": 0.781,
+        "file": "hmi-20251014-1517.png",
+        "imageDate": "2025-10-14T15:16:59Z",
+        "requested": "2025-10-14T15:17Z",
+        "sha256": "f258ed443516ce41f4f80d621a1e2dbef0ab2707e440875ecbef8164c68e2ea3"
+      },
       "bytes": 34389,
       "diskFraction": 0.781,
       "file": "hmi-20251001-0000.png",
@@ -1395,6 +2628,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 32699,
+        "diskFraction": 0.781,
+        "file": "hmi-20251124-0053.png",
+        "imageDate": "2025-11-24T00:52:54Z",
+        "requested": "2025-11-24T00:53Z",
+        "sha256": "641ad8afd9c18dd87070ead6ab88d28dffebb9c9a4a0e7f0cb51a70cf20b9eb0"
+      },
       "bytes": 33220,
       "diskFraction": 0.781,
       "file": "hmi-20251110-0936.png",
@@ -1404,6 +2645,14 @@
       "why": "eruption before the Kp 8.67 storm of 2025-11-12"
     },
     {
+      "back": {
+        "bytes": 32896,
+        "diskFraction": 0.781,
+        "file": "hmi-20260114-1518.png",
+        "imageDate": "2026-01-14T15:18:22Z",
+        "requested": "2026-01-14T15:18Z",
+        "sha256": "d53b8d33799f33d646962cf3f2354e543ed3d3b09fba26b437fe039e701b4356"
+      },
       "bytes": 33162,
       "diskFraction": 0.781,
       "file": "hmi-20260101-0000.png",
@@ -1413,6 +2662,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 32688,
+        "diskFraction": 0.781,
+        "file": "hmi-20260201-0927.png",
+        "imageDate": "2026-02-01T09:26:38Z",
+        "requested": "2026-02-01T09:27Z",
+        "sha256": "1c97ad968f1cb7a8145f9ba40bc08fdc4b85aeb8fb11e8b807ff0fc5516ae306"
+      },
       "bytes": 33146,
       "diskFraction": 0.781,
       "file": "hmi-20260118-1809.png",
@@ -1422,6 +2679,14 @@
       "why": "eruption before the Kp 8.67 storm of 2026-01-19"
     },
     {
+      "back": {
+        "bytes": 33066,
+        "diskFraction": 0.781,
+        "file": "hmi-20260414-1517.png",
+        "imageDate": "2026-04-14T15:17:02Z",
+        "requested": "2026-04-14T15:17Z",
+        "sha256": "a1bb911c7e2181a431944332cfc6695a8c69f6394e89695722c74000879526a2"
+      },
       "bytes": 33434,
       "diskFraction": 0.781,
       "file": "hmi-20260401-0000.png",
@@ -1431,6 +2696,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 32818,
+        "diskFraction": 0.781,
+        "file": "hmi-20260714-1517.png",
+        "imageDate": "2026-07-14T15:17:09Z",
+        "requested": "2026-07-14T15:17Z",
+        "sha256": "0428f474e957388ab1bc37c4cdc51c16cde5b4a95fc93c89f2aabb9ef56cb31a"
+      },
       "bytes": 34565,
       "diskFraction": 0.781,
       "file": "hmi-20260701-0000.png",
@@ -1440,6 +2713,14 @@
       "why": "quarterly series"
     },
     {
+      "back": {
+        "bytes": 32186,
+        "diskFraction": 0.781,
+        "file": "hmi-20261014-1517.png",
+        "imageDate": "2026-10-14T14:52:59Z",
+        "requested": "2026-10-14T15:17Z",
+        "sha256": "242252c9e44318d08df4318c6c1100b9edc3cac09f2ee0aafee00397410d65f0"
+      },
       "bytes": 32935,
       "diskFraction": 0.781,
       "file": "hmi-20261001-0000.png",

@@ -100,6 +100,29 @@ describe("polite Horizons client (T-016)", () => {
     expect(h.calls).toHaveLength(3);
   });
 
+  it("VN-DAT-006 (T-047): refresh fetches a cached query afresh and overwrites the cached copy", async () => {
+    const h = harness([200, 200]);
+    await h.client.get(EARTH);
+    const again = new HorizonsClient({ cacheDir: h.cacheDir, offline: true });
+    expect((await again.get(EARTH)).fromCache).toBe(true);
+    const fresh = harness([200]);
+    const r = new HorizonsClient({
+      cacheDir: h.cacheDir,
+      refresh: true,
+      fetch: (async (...a: Parameters<typeof fetch>) => {
+        fresh.calls.push({ url: String(a[0]), start: 0, headers: {} });
+        return new Response(body("earth-2000-01"), { headers: { date: "Wed, 09 Dec 2026 12:00:00 GMT" } });
+      }) as typeof fetch,
+      sleep: async () => undefined,
+    });
+    const got = await r.get(EARTH);
+    expect(got.fromCache).toBe(false);
+    expect(fresh.calls).toHaveLength(1);
+    expect(got.retrieved).toBe("2026-12-09");
+    // the next ordinary run reads the new copy
+    expect((await again.get(EARTH)).retrieved).toBe("2026-12-09");
+  });
+
   it("VN-DAT-002: other HTTP errors are not retried", async () => {
     const h = harness([400]);
     await expect(h.client.get(EARTH)).rejects.toThrow(ClientError);

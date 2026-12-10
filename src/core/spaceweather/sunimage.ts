@@ -114,3 +114,65 @@ export function imageMatrix(ti: number, t: number, out: Float64Array): Float64Ar
   }
   return out;
 }
+
+// T-204 (VN-EXT-009, D-033): the whole sphere from two images, the second taken about half a synodic rotation from the
+// first. A point takes each image by how squarely that image saw it (z, the cosine from that image's centre): the
+// weight rises from 0 near the image's limb (WEIGHT_START_Z) to 1 at WEIGHT_FULL_Z, where the image is no longer foreshortened; where
+// both see it the two share it in proportion; what neither sees well (the poles, a gap between the hemispheres) is
+// the plain Sun in the view's colour. The shader in src/scene/sun/SunImage.tsx does the same per fragment.
+
+/** z below which an image is not used: its last few degrees before the limb, where 171 Angstrom images brighten. */
+export const WEIGHT_START_Z = 0.08;
+/** z from an image's centre at which it takes a point fully. */
+export const WEIGHT_FULL_Z = 0.35;
+
+const smooth = (e0: number, e1: number, x: number): number => {
+  const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return k * k * (3 - 2 * k);
+};
+
+export function blendWeights(zFront: number, zBack: number): { front: number; back: number; base: number } {
+  const f = smooth(WEIGHT_START_Z, WEIGHT_FULL_Z, zFront);
+  const b = smooth(WEIGHT_START_Z, WEIGHT_FULL_Z, zBack);
+  const sum = f + b;
+  if (sum >= 1) return { front: f / sum, back: b / sum, base: 0 };
+  return { front: f, back: b, base: 1 - sum };
+}
+
+/** Linear limb-darkening coefficient of the visible photosphere (I(mu) / I(1) = 1 - u (1 - mu)). */
+export const LIMB_U_VISIBLE = 0.6;
+
+/**
+ * Brightness relative to the disc centre at mu (the cosine between the surface normal and the line of sight) for a
+ * linear law with coefficient u: LIMB_U_VISIBLE for HMI images, DISC.limbDarkening for a disc drawn from a region
+ * summary, 0 for the optically thin 171 Angstrom corona. The images carry the darkening of the observer's view; the
+ * shader divides it out and applies it again for the camera's.
+ */
+export function limbDarkening(mu: number, u: number): number {
+  return 1 - u * (1 - Math.min(1, Math.max(0, mu)));
+}
+
+/**
+ * The mean colour (sRGB bytes, 0..255) of the middle of a Sun image's disc, within half the disc radius: the colour of
+ * the plain Sun where no image covers a point. `diskFraction` is the disc radius over the image half-width.
+ */
+export function discColour(rgba: ArrayLike<number>, size: number, diskFraction: number): [number, number, number] {
+  const r = 0.5 * diskFraction;
+  let n = 0;
+  let sr = 0;
+  let sg = 0;
+  let sb = 0;
+  for (let j = 0; j < size; j++) {
+    const y = ((j + 0.5) / size) * 2 - 1;
+    for (let i = 0; i < size; i++) {
+      const x = ((i + 0.5) / size) * 2 - 1;
+      if (x * x + y * y > r * r) continue;
+      const k = 4 * (j * size + i);
+      sr += rgba[k]!;
+      sg += rgba[k + 1]!;
+      sb += rgba[k + 2]!;
+      n++;
+    }
+  }
+  return n === 0 ? [0, 0, 0] : [sr / n, sg / n, sb / n];
+}

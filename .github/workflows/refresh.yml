@@ -1,0 +1,72 @@
+# T-047 (VN-DAT-006, OI-7): refreshes the predicted spacecraft ephemerides and the CelesTrak Earth satellite
+# elements (VN-DAT-009) once a week, and on demand (Actions > Ephemeris refresh > Run workflow). Horizons is asked
+# afresh for every spacecraft whose stored coverage reaches within a year of today (tools/ephem/refresh.ts, serial
+# and polite, ADR-0002); the objects that moved by more than their fit tolerance are listed in the pull request it
+# opens. Nothing is merged here: the pull request is reviewed like any other change. A pull request opened with the
+# workflow token does not start other workflows, so CI runs when the branch is next pushed or the PR is reopened.
+
+name: Ephemeris refresh
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ephem-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Refresh spacecraft ephemerides (Horizons)
+        run: npm run ephem:refresh -- --report="$RUNNER_TEMP/report.md"
+
+      - name: Refresh Earth satellite elements (CelesTrak)
+        run: npm run gp -- --refresh
+
+      - name: Open a pull request when anything changed
+        run: |
+          if git diff --quiet -- public/ephem data/satellites.json; then
+            echo "nothing changed"
+            exit 0
+          fi
+          branch="refresh/ephem-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add public/ephem data/satellites.json
+          git commit -m "ephem:refresh $(date -u +%Y-%m-%d) (VN-DAT-006)"
+          git push --force origin "$branch"
+          {
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo "Earth satellite elements refreshed from CelesTrak (VN-DAT-009): see the data/satellites.json diff."
+            echo
+            echo "Opened by .github/workflows/refresh.yml. Run \`npm run ephem:check\` and the e2e suite before merging."
+          } > "$RUNNER_TEMP/body.md"
+          if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$branch" --title "Ephemeris refresh $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"
+          fi

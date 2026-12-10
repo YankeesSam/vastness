@@ -1,6 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import {
+  Color,
   DataTexture,
   LinearFilter,
   LinearMipmapLinearFilter,
@@ -17,8 +18,15 @@ import { loadAsset } from "../../app/assets/loader";
 import { viewStore } from "../../app/store/view";
 import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { tdbFromIso } from "../../core/spaceweather/cme";
-import { imageMatrix, nearestIndex } from "../../core/spaceweather/sunimage";
-import { hmiNear, rasterDisc, regionSpots, sunB0 } from "../../core/spaceweather/srs";
+import {
+  discColour,
+  imageMatrix,
+  LIMB_U_VISIBLE,
+  nearestIndex,
+  WEIGHT_FULL_Z,
+  WEIGHT_START_Z,
+} from "../../core/spaceweather/sunimage";
+import { DISC, hmiNear, rasterDisc, regionSpots, sunB0 } from "../../core/spaceweather/srs";
 import { srsReportAt } from "../../app/assets/srs";
 import type { SunView } from "../../app/store/view";
 import type { BodyFrame } from "../bodies/Bodies";
@@ -29,12 +37,26 @@ import { PRIORITY } from "../Scene";
 // T-104 (VN-EXT-009): the real Sun. With the space weather layer on and the Sun drawn larger than MIN_PX, the
 // Helioviewer SDO/AIA 171 image nearest the time shown (data/sun.json, public/sun) lies on the Sun's sphere over the
 // hemisphere that faced the observer at the image time, turned with the Sun's rotation to the time shown (T-160,
-// D-031); the far side stays the plain Sun and the corona beyond the limb is not drawn. One image is held at a time and only fetched when needed; the image date is on the canvas (data-sun-image) and in
-// the space weather panel.
+// D-031). T-204 (D-033): its far-side companion, taken half a synodic rotation away, covers the other hemisphere; the
+// two blend where both see a point, and what neither sees well is the plain Sun in the image's own colour, so there
+// is no blank side and no seam. The corona beyond the limb is not drawn. One pair is held at a time and only fetched
+// when needed; the dates are on the canvas (data-sun-image, data-sun-back) and in the space weather panel.
 
-export const SUN_IMAGES = sun.images.map((i) => ({ ...i, t: tdbFromIso(i.imageDate), view: "euv" as SunView }));
+/** One image entry of data/sun.json (tools/helioviewer/select.ts SunImage), with its far-side companion (T-203). */
+interface SunEntry {
+  file: string;
+  imageDate: string;
+  diskFraction: number;
+  back?: { file: string; imageDate: string; diskFraction: number };
+}
+
+export const SUN_IMAGES = (sun.images as SunEntry[]).map((i) => ({
+  ...i,
+  t: tdbFromIso(i.imageDate),
+  view: "euv" as SunView,
+}));
 /** T-145 (VN-EXT-033): SDO/HMI continuum images for the same dates (visible light, sunspots). */
-export const SUN_VISIBLE = (sun.visible ?? []).map((i) => ({
+export const SUN_VISIBLE = ((sun.visible ?? []) as SunEntry[]).map((i) => ({
   ...i,
   t: tdbFromIso(i.imageDate),
   view: "visible" as SunView,
@@ -86,32 +108,92 @@ const vertex = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vDir;
+varying float vMu;
 void main() {
   vDir = position;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  // cosine between the surface normal and the line of sight, for the camera's limb darkening
+  vMu = dot(normalize(normalMatrix * position), normalize(-mv.xyz));
+  gl_Position = projectionMatrix * mv;
   #include <logdepthbuf_vertex>
 }
 `;
 
-// T-160: each fragment's direction from the Sun's centre (scene axes, the mesh is not rotated) goes through the
-// image matrix to where that surface point was in the image; the far hemisphere is left to the plain Sun, and the
-// image fades out over the last few degrees before its limb, where it is foreshortened.
+// T-160, T-204: each fragment's direction from the Sun's centre (scene axes, the mesh is not rotated) goes through
+// each image's matrix to where that surface point was in that image. The weights are blendWeights in
+// src/core/spaceweather/sunimage.ts; each image's limb darkening (law ldU) is divided out and the camera's applied.
 const fragment = /* glsl */ `
 #include <logdepthbuf_pars_fragment>
 uniform sampler2D map;
+uniform sampler2D mapBack;
 uniform float disk;
+uniform float diskBack;
+uniform float hasBack;
+uniform float ldU;
+uniform vec3 base;
 uniform mat3 toImage;
+uniform mat3 toBack;
 varying vec3 vDir;
+varying float vMu;
+float ld(float mu) { return 1.0 - ldU * (1.0 - clamp(mu, 0.0, 1.0)); }
+float hash(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float noise(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y),
+    f.z);
+}
 void main() {
   #include <logdepthbuf_fragment>
-  vec3 q = toImage * normalize(vDir);
-  if (q.z <= 0.0) discard;
-  vec2 uv = 0.5 + 0.5 * disk * q.xy;
-  vec4 c = texture2D(map, uv);
-  gl_FragColor = vec4(c.rgb, smoothstep(0.0, 0.12, q.z));
+  vec3 d = normalize(vDir);
+  vec3 qf = toImage * d;
+  vec3 qb = toBack * d;
+  float wf = smoothstep(${WEIGHT_START_Z.toFixed(3)}, ${WEIGHT_FULL_Z.toFixed(3)}, qf.z);
+  float wb = hasBack * smoothstep(${WEIGHT_START_Z.toFixed(3)}, ${WEIGHT_FULL_Z.toFixed(3)}, qb.z);
+  float sum = wf + wb;
+  float wBase = 0.0;
+  if (sum >= 1.0) { wf /= sum; wb /= sum; } else { wBase = 1.0 - sum; }
+  // the plain Sun: the image's own colour, faintly mottled (illustrative, not data) so it does not read as a flat band
+  float mottle = 0.55 * noise(d * 18.0) + 0.3 * noise(d * 41.0) + 0.15 * noise(d * 90.0);
+  vec3 c = wBase * base * (0.75 + 0.5 * mottle);
+  if (wf > 0.0) c += wf * texture2D(map, 0.5 + 0.5 * disk * qf.xy).rgb / ld(qf.z);
+  if (wb > 0.0) c += wb * texture2D(mapBack, 0.5 + 0.5 * diskBack * qb.xy).rgb / ld(qb.z);
+  gl_FragColor = vec4(c * ld(vMu), 1.0);
   #include <colorspace_fragment>
 }
 `;
+
+/** Bitmap pixels for the plain Sun's colour: the image drawn small. */
+const COLOUR_PX = 32;
+
+function bitmapColour(bitmap: ImageBitmap, diskFraction: number, out: Color): Color {
+  const c = new OffscreenCanvas(COLOUR_PX, COLOUR_PX).getContext("2d", { willReadFrequently: true });
+  if (!c) return out.setRGB(1, 0.9, 0.7, SRGBColorSpace);
+  c.drawImage(bitmap, 0, 0, COLOUR_PX, COLOUR_PX);
+  const [r, g, b] = discColour(c.getImageData(0, 0, COLOUR_PX, COLOUR_PX).data, COLOUR_PX, diskFraction);
+  return out.setRGB(r / 255, g / 255, b / 255, SRGBColorSpace);
+}
+
+async function decode(file: string): Promise<ImageBitmap> {
+  const buf = await loadAsset(`sun/${file}`);
+  // ImageBitmaps ignore Texture.flipY: flip while decoding (three.js maps v = 0 to the bottom row).
+  return createImageBitmap(new Blob([buf], { type: "image/png" }), { imageOrientation: "flipY" });
+}
+
+function bitmapTexture(bitmap: ImageBitmap): Texture {
+  const t = new Texture(bitmap);
+  t.flipY = false;
+  t.colorSpace = SRGBColorSpace;
+  t.needsUpdate = true;
+  return t;
+}
 
 export function SunImage({ frame }: { frame: BodyFrame }) {
   const rig = useRig();
@@ -125,8 +207,10 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       srsDate: "",
       srsT: 0,
       texture: null as Texture | null,
+      backTexture: null as Texture | null,
       rel: new Float64Array(3),
       m: new Float64Array(9),
+      mb: new Float64Array(9),
     }),
     [],
   );
@@ -136,9 +220,17 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       new ShaderMaterial({
         vertexShader: vertex,
         fragmentShader: fragment,
-        uniforms: { map: { value: null }, disk: { value: 0.78 }, toImage: { value: new Matrix3() } },
-        transparent: true,
-        depthWrite: false,
+        uniforms: {
+          map: { value: null },
+          mapBack: { value: null },
+          disk: { value: 0.78 },
+          diskBack: { value: 0.78 },
+          hasBack: { value: 0 },
+          ldU: { value: 0 },
+          base: { value: new Color(1, 0.9, 0.7) },
+          toImage: { value: new Matrix3() },
+          toBack: { value: new Matrix3() },
+        },
       }),
     );
     m.name = "sun-image";
@@ -152,32 +244,40 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       mesh.geometry.dispose();
       mesh.material.dispose();
       st.texture?.dispose();
+      st.backTexture?.dispose();
     },
     [mesh, st],
   );
 
+  const setBack = (t: Texture | null) => {
+    st.backTexture?.dispose();
+    st.backTexture = t;
+    const u = mesh.material.uniforms;
+    u.mapBack!.value = t;
+    u.hasBack!.value = t ? 1 : 0;
+  };
+
   const load = (i: number) => {
     st.loading = i;
-    loadAsset(`sun/${ALL[i]!.file}`)
-      .then((buf) =>
-        // ImageBitmaps ignore Texture.flipY: flip while decoding (three.js maps v = 0 to the bottom row).
-        createImageBitmap(new Blob([buf], { type: "image/png" }), { imageOrientation: "flipY" }),
-      )
-      .then((bitmap) => {
+    const img = ALL[i]!;
+    Promise.all([decode(img.file), img.back ? decode(img.back.file) : Promise.resolve(null)])
+      .then(([front, back]) => {
         if (st.loading !== i) {
-          bitmap.close();
+          front.close();
+          back?.close();
           return;
         }
-        const t = new Texture(bitmap);
-        t.flipY = false;
-        t.colorSpace = SRGBColorSpace;
-        t.needsUpdate = true;
+        const u = mesh.material.uniforms;
+        bitmapColour(front, img.diskFraction, u.base!.value as Color);
         st.texture?.dispose();
-        st.texture = t;
+        st.texture = bitmapTexture(front);
         st.shown = i;
         st.loading = -1;
-        mesh.material.uniforms.map!.value = t;
-        mesh.material.uniforms.disk!.value = ALL[i]!.diskFraction;
+        u.map!.value = st.texture;
+        u.disk!.value = img.diskFraction;
+        u.ldU!.value = img.view === "visible" ? LIMB_U_VISIBLE : 0;
+        setBack(back ? bitmapTexture(back) : null);
+        if (img.back) u.diskBack!.value = img.back.diskFraction;
       })
       .catch((e: unknown) => {
         console.error("sun image:", e);
@@ -205,8 +305,14 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
     st.loading = -1;
     st.srsDate = day.date;
     st.srsT = t;
-    mesh.material.uniforms.map!.value = tex;
-    mesh.material.uniforms.disk!.value = 1;
+    const u = mesh.material.uniforms;
+    u.map!.value = tex;
+    u.disk!.value = 1;
+    // the drawn disc's own darkening law; its far side is the plain photosphere in the disc's colour
+    u.ldU!.value = DISC.limbDarkening;
+    const [r, g, b] = discColour(tex.image.data as Uint8Array, SRS_SIZE, 1);
+    (u.base!.value as Color).setRGB(r / 255, g / 255, b / 255, SRGBColorSpace);
+    setBack(null);
   };
 
   useFrame(() => {
@@ -232,6 +338,7 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
           st.texture?.dispose();
           st.texture = null;
           st.shown = -1;
+          setBack(null);
         }
         const want = keyAt(v.t, v.sunView);
         if (want !== st.shown && want !== st.loading) load(want);
@@ -246,6 +353,9 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
     if (canvas.dataset.sunView !== viewTag) canvas.dataset.sunView = viewTag;
     if (canvas.dataset.sunImage !== tag) canvas.dataset.sunImage = tag;
     if (canvas.dataset.sunSource !== sourceTag) canvas.dataset.sunSource = sourceTag;
+    const backImg = on && !fromSrs && st.backTexture ? ALL[st.shown]!.back : undefined;
+    const backTag = backImg?.imageDate ?? "";
+    if (canvas.dataset.sunBack !== backTag) canvas.dataset.sunBack = backTag;
     if (!on) {
       if (canvas.dataset.sunFace) canvas.dataset.sunFace = "";
       return;
@@ -262,6 +372,20 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       m[7]!,
       m[8]!,
     );
+    if (backImg) {
+      const mb = imageMatrix(tdbFromIso(backImg.imageDate), v.t, st.mb);
+      (mesh.material.uniforms.toBack!.value as Matrix3).set(
+        mb[0]!,
+        mb[1]!,
+        mb[2]!,
+        mb[3]!,
+        mb[4]!,
+        mb[5]!,
+        mb[6]!,
+        mb[7]!,
+        mb[8]!,
+      );
+    }
     // how squarely the camera looks at the imaged hemisphere: the cosine between the camera's direction from the
     // Sun and the image centre now (for tests and the panel)
     const face = (-(m[6]! * st.rel[0]! + m[7]! * st.rel[1]! + m[8]! * st.rel[2]!) / d).toFixed(1);

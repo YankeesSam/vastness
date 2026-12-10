@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import earthRef from "../../../testdata/reference/399.json";
 import { tdbFromIso } from "./cme";
-import { earthDirection, imageMatrix, nearestIndex, outlineRadius, SUN_SIDEREAL_DAYS } from "./sunimage";
+import sun from "../../../data/sun.json";
+import {
+  blendWeights,
+  earthDirection,
+  imageMatrix,
+  discColour,
+  limbDarkening,
+  LIMB_U_VISIBLE,
+  nearestIndex,
+  outlineRadius,
+  SUN_SIDEREAL_DAYS,
+} from "./sunimage";
 
 describe("Sun image (T-104)", () => {
   it("VN-EXT-009: the image nearest the time, ends included", () => {
@@ -72,5 +83,72 @@ describe("T-160: the Sun image on the Sun's sphere (VN-EXT-009)", () => {
     const now = [0, 1, 2].map((c) => q[c]! * 0 + q[3 + c]! * 0 + q[6 + c]! * 1);
     const back = apply(imageMatrix(ti, ti, new Float64Array(9)), now);
     expect(back[0]).toBeGreaterThan(0.9);
+  });
+});
+
+describe("T-204: the whole Sun from two images (VN-EXT-009, D-033)", () => {
+  it("VN-EXT-009: each shipped image and its far-side companion face nearly opposite ways on the Sun", () => {
+    const fronts = [...sun.images, ...(sun.visible ?? [])] as Array<{
+      imageDate: string;
+      back?: { imageDate: string };
+    }>;
+    expect(fronts.length).toBeGreaterThan(0);
+    const t = tdbFromIso("2024-05-10T12:00:00Z");
+    const a = new Float64Array(9);
+    const b = new Float64Array(9);
+    for (const f of fronts.filter((x) => x.back)) {
+      imageMatrix(tdbFromIso(f.imageDate), t, a);
+      imageMatrix(tdbFromIso(f.back!.imageDate), t, b);
+      // the third rows are each image's centre (the observer's direction then) in today's scene axes
+      const cos = a[6]! * b[6]! + a[7]! * b[7]! + a[8]! * b[8]!;
+      expect(cos, f.imageDate).toBeLessThan(-0.9);
+    }
+  });
+
+  it("VN-EXT-009: blend weights: one image where only it sees the point, shared across the seam, the plain Sun where neither sees it", () => {
+    expect(blendWeights(1, -1)).toEqual({ front: 1, back: 0, base: 0 });
+    expect(blendWeights(-1, 0.8)).toEqual({ front: 0, back: 1, base: 0 });
+    expect(blendWeights(0, 0)).toEqual({ front: 0, back: 0, base: 1 });
+    const mid = blendWeights(0.2, 0.2);
+    expect(mid.front).toBeCloseTo(mid.back, 12);
+    for (const [f, b] of [
+      [0.05, 0.1],
+      [0.3, 0.01],
+      [0.6, 0.6],
+      [0.02, -0.5],
+    ] as const) {
+      const w = blendWeights(f, b);
+      expect(w.front + w.back + w.base).toBeCloseTo(1, 12);
+      expect(Math.min(w.front, w.back, w.base)).toBeGreaterThanOrEqual(0);
+    }
+    // continuous: a small step in z is a small step in weight (no seam)
+    let last = blendWeights(-0.01, 0.2).front;
+    for (let z = 0; z <= 0.5; z += 0.005) {
+      const w = blendWeights(z, 0.2 - z / 2).front;
+      expect(Math.abs(w - last)).toBeLessThan(0.08);
+      last = w;
+    }
+  });
+
+  it("VN-EXT-009: limb darkening in visible light (linear law, u 0.6) and none for the optically thin EUV corona", () => {
+    expect(limbDarkening(1, LIMB_U_VISIBLE)).toBeCloseTo(1, 12);
+    expect(limbDarkening(0, LIMB_U_VISIBLE)).toBeCloseTo(0.4, 12);
+    expect(limbDarkening(0.5, LIMB_U_VISIBLE)).toBeCloseTo(0.7, 12);
+    expect(limbDarkening(-0.3, LIMB_U_VISIBLE)).toBeCloseTo(0.4, 12);
+    expect(limbDarkening(0.2, 0)).toBe(1);
+  });
+
+  it("VN-EXT-009: the plain Sun's colour is the mean of the middle of the image's disc, not its dark surroundings", () => {
+    const size = 8;
+    const px = new Uint8Array(4 * size * size);
+    for (let j = 0; j < size; j++)
+      for (let i = 0; i < size; i++) {
+        const x = ((i + 0.5) / size) * 2 - 1;
+        const y = ((j + 0.5) / size) * 2 - 1;
+        const inner = x * x + y * y <= 0.4 * 0.4;
+        px.set(inner ? [200, 120, 40, 255] : [0, 0, 0, 255], 4 * (j * size + i));
+      }
+    expect(discColour(px, size, 0.8)).toEqual([200, 120, 40]);
+    expect(discColour(px, size, 0)).toEqual([0, 0, 0]);
   });
 });

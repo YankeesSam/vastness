@@ -4,10 +4,10 @@ milestone: M6
 phase: 6
 status: done
 active_task_id: none
-active_task: "none unblocked: T-047, T-194, T-060 need the user"
+active_task: "none unblocked: T-194 needs the user; T-060 tour texts await review"
 next_skill: vastness-plan
-session: 68
-updated: 2026-12-09T17:00:00-05:00
+session: 69
+updated: 2026-12-09T21:00:00-05:00
 branch: main
 last_commit: 85d30f2
 push: ok

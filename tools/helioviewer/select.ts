@@ -30,6 +30,34 @@ export const STORM_KP = 8;
 export const MAX_IMAGE_BYTES = 120_000;
 export const MAX_TOTAL_BYTES = 24_000_000;
 
+/**
+ * T-203 (VN-EXT-009, D-033): half the Sun's mean synodic rotation (27.2753 days, Carrington): an image taken this long
+ * after (or before) another shows, from Earth, the hemisphere that was then on the far side.
+ */
+export const HALF_SYNODIC_DAYS = 27.2753 / 2;
+
+/** The far-side companion's candidate dates for an image asked for at `date`: half a rotation later (when not past
+ * `end`), then half a rotation earlier. */
+export function backDates(date: string, end: string): string[] {
+  const t = Date.parse(`${date.slice(0, 16)}:00Z`);
+  const h = HALF_SYNODIC_DAYS * 86_400_000;
+  const minute = (ms: number) => `${new Date(Math.round(ms / 60_000) * 60_000).toISOString().slice(0, 16)}Z`;
+  const later = t + h;
+  return Date.parse(`${end}T23:59:59Z`) >= later ? [minute(later), minute(t - h)] : [minute(t - h)];
+}
+
+/**
+ * Helioviewer serves the frame nearest the date asked for, which in an archive gap can be days away: a companion
+ * further than this from its date would not show the far side of the time, and is not used.
+ */
+export const MAX_BACK_OFFSET_DAYS = 1;
+
+/** Whether a frame at `imageDate` (ISO) is close enough to the date asked for (`requested`, "...T15:18Z"). */
+export function backUsable(requested: string, imageDate: string): boolean {
+  const d = Math.abs(Date.parse(imageDate) - Date.parse(`${requested.slice(0, 16)}:00Z`));
+  return d <= MAX_BACK_OFFSET_DAYS * 86_400_000;
+}
+
 export interface SunImage {
   file: string;
   /** The date asked for, "2024-05-08T05:36Z". */
@@ -41,6 +69,11 @@ export interface SunImage {
   diskFraction: number;
   sha256: string;
   bytes: number;
+  /**
+   * T-203: the far-side companion, taken about half a synodic rotation from this one (no `why` of its own); absent
+   * when Helioviewer has no frame within MAX_BACK_OFFSET_DAYS of either candidate date.
+   */
+  back?: Omit<SunImage, "why" | "back">;
 }
 
 export interface SunManifest {
@@ -54,6 +87,8 @@ export interface SunManifest {
   /** T-145: HMI continuum images for the same dates (requested matches images[i].requested). */
   visibleLayer?: string;
   visible?: SunImage[];
+  /** T-203: the last day a far-side companion may be taken (DONKI's span end at the build). */
+  archiveEnd?: string;
 }
 
 export interface Wanted {
@@ -140,7 +175,7 @@ export function pngSize(b: Uint8Array): { width: number; height: number } | null
 }
 
 /** Problems with one image's bytes against its entry; empty when it matches. */
-export function verifyImage(e: SunImage, b: Uint8Array): string[] {
+export function verifyImage(e: Pick<SunImage, "file" | "sha256" | "bytes">, b: Uint8Array): string[] {
   const out: string[] = [];
   const sha = createHash("sha256").update(b).digest("hex");
   if (sha !== e.sha256) out.push(`${e.file}: sha256 ${sha}, expected ${e.sha256}`);

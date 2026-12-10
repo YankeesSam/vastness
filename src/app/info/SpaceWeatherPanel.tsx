@@ -307,8 +307,11 @@ function SunImageNote({ t }: { t: number }) {
       ) : (
         <p className={styles.note} data-testid="sun-image">
           The Sun up close: {SUN_VIEW_TEXT[view]} image of {img.imageDate.replace("T", " ").replace("Z", " UTC")} (the
-          nearest of {SUN_IMAGE_COUNT} in the build), on the hemisphere that faced SDO then, shown once the Sun is drawn
-          larger than {MIN_PX} px.
+          nearest of {SUN_IMAGE_COUNT} in the build), on the hemisphere that faced SDO then
+          {img.back
+            ? `; the far side from the image of ${img.back.imageDate.replace("T", " ").replace("Z", " UTC")}, half a rotation away`
+            : ""}
+          , shown once the Sun is drawn larger than {MIN_PX} px.
         </p>
       )}
     </>

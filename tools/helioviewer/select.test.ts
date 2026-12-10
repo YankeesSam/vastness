@@ -2,7 +2,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { DonkiFile } from "../../src/core/spaceweather/types";
 import {
+  backDates,
+  backUsable,
   closestUrl,
+  HALF_SYNODIC_DAYS,
+  MAX_BACK_OFFSET_DAYS,
   fileName,
   IMAGE_SCALE,
   MAX_IMAGE_BYTES,
@@ -70,8 +74,10 @@ describe("Helioviewer selection (T-104)", () => {
   it("VN-DOC-002, VN-PRF-004: every file in public/sun is in data/sun.json, matches it, and fits the budget", () => {
     if (!existsSync(new URL("data/sun.json", root))) return;
     const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
-    const all = [...m.images, ...(m.visible ?? [])];
-    expect(readdirSync(new URL("public/sun/", root)).sort()).toEqual(all.map((i) => i.file).sort());
+    const fronts = [...m.images, ...(m.visible ?? [])];
+    const all = [...fronts, ...fronts.flatMap((i) => (i.back ? [i.back] : []))];
+    // two fronts in one archive gap can share a companion (T-203): files listed once
+    expect(readdirSync(new URL("public/sun/", root)).sort()).toEqual([...new Set(all.map((i) => i.file))].sort());
     let total = 0;
     for (const e of all) {
       const b = new Uint8Array(readFileSync(new URL(`public/sun/${e.file}`, root)));
@@ -103,5 +109,46 @@ describe("Helioviewer selection (T-104)", () => {
     const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
     expect(m.visible?.map((i) => i.requested)).toEqual(m.images.map((i) => i.requested));
     expect(m.visibleLayer).toContain("HMI");
+  });
+});
+
+describe("far-side companions (T-203, D-033)", () => {
+  it("VN-EXT-009: the far side is imaged half a synodic rotation later, else earlier; never past the archive", () => {
+    expect(HALF_SYNODIC_DAYS).toBeCloseTo(27.2753 / 2, 4);
+    expect(backDates("2024-05-10T12:00Z", "2026-11-27")).toEqual(["2024-05-24T03:18Z", "2024-04-26T20:42Z"]);
+    expect(backDates("2026-11-20T00:00Z", "2026-11-27")).toEqual(["2026-11-06T08:42Z"]);
+    expect(fileName("2024-05-24T03:18Z", "visible")).toBe("hmi-20240524-0318.png");
+  });
+
+  it("VN-EXT-009: a companion Helioviewer serves from days away (an archive gap) is not used", () => {
+    expect(MAX_BACK_OFFSET_DAYS).toBe(1);
+    expect(backUsable("2024-05-24T03:18Z", "2024-05-24T03:18:09Z")).toBe(true);
+    expect(backUsable("2024-05-24T03:18Z", "2024-05-25T02:00:00Z")).toBe(true);
+    // recorded: HMI's nearest frame to 2010-07-14T15:18 is of 2010-12-06
+    expect(backUsable("2010-07-14T15:18Z", "2010-12-06T06:53:41Z")).toBe(false);
+  });
+
+  it("VN-EXT-009: data/sun.json pairs nearly every image with a usable far-side companion, each with its own file", () => {
+    if (!existsSync(new URL("data/sun.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
+    const fronts = [...m.images, ...(m.visible ?? [])];
+    const paired = fronts.filter((i) => i.back);
+    expect(paired.length).toBeGreaterThanOrEqual(0.9 * fronts.length);
+    for (const i of paired) {
+      // timed from the front's own frame, which an archive gap can put days from its date
+      expect(backDates(i.imageDate, m.archiveEnd!)).toContain(i.back!.requested);
+      expect(backUsable(i.back!.requested, i.back!.imageDate), i.back!.file).toBe(true);
+    }
+    // a companion never overwrites a front; two fronts in one archive gap (HMI 2010-07 and 2010-10 both resolve to
+    // the frame of 2010-12-06) may share one companion, the same entry
+    const frontFiles = new Set(fronts.map((i) => i.file));
+    expect(frontFiles.size).toBe(fronts.length);
+    const backs = new Map<string, string>();
+    for (const i of paired) {
+      expect(frontFiles.has(i.back!.file), i.back!.file).toBe(false);
+      const json = JSON.stringify(i.back);
+      expect(backs.get(i.back!.file) ?? json).toBe(json);
+      backs.set(i.back!.file, json);
+    }
   });
 });

@@ -3,16 +3,27 @@ import { presetCamera } from "../../core/camera/presets";
 import { boundary, LY_AU } from "../../core/heliosphere";
 import { travelYears, yearsText, type JourneyFacts } from "../../core/journey";
 import { LY_PC, NEIGHBOURS, neighbourPc } from "../../core/neighbours";
+import source from "../../../docs/content/tour.md?raw";
+import { fillText, parseTourText } from "./content";
 import type { TourStep } from "./tour";
 
-// VN-SCL-006: the tour's steps. Provisional text until T-060 moves it to docs/content/tour.md for the user's review.
-// Steps keep the current time and set only the rate, so the tour works on any date.
+// VN-SCL-006: the tour's steps: what each does to the view is here, its words in docs/content/tour.md (T-060),
+// filled with the numbers worked out below. Steps keep the current time and set only the rate, so the tour works on
+// any date.
+
+const TEXT = parseTourText(source);
+
+/** A step's title and text from tour.md, its braces filled. */
+function words(id: string, values: Readonly<Record<string, string>> = {}): { title: string; body: string } {
+  const t = TEXT.get(id);
+  if (!t) throw new Error(`tour.md: no step ${id}`);
+  return { title: t.title, body: fillText(t.body, values) };
+}
 
 const NEAR_STEPS: readonly TourStep[] = [
   {
     id: "light-earth",
-    title: "Light leaves the Sun",
-    body: "The ring spreading from the Sun moves at the speed of light. It takes about 8 minutes 20 seconds to reach Earth, 150 million km away. Time here runs at one minute per second.",
+    ...words("light-earth"),
     camera: presetCamera("inner"),
     time: { rate: 60, paused: false },
     layers: { orbits: true, labels: true },
@@ -21,16 +32,14 @@ const NEAR_STEPS: readonly TourStep[] = [
   },
   {
     id: "light-neptune",
-    title: "Out to Neptune",
-    body: "The same light needs about 4 hours to reach Neptune, 30 times farther out than Earth. Time now runs at one hour per second.",
+    ...words("light-neptune"),
     camera: presetCamera("outer"),
     time: { rate: 3600, paused: false },
     pulse: 10,
   },
   {
     id: "planet-gaps",
-    title: "Planets beside the gaps",
-    body: "Jupiter, the largest planet, is 143,000 km across. About 5,400 Jupiters would fit side by side between it and the Sun. In true scale every planet here is smaller than a pixel.",
+    ...words("planet-gaps"),
     camera: presetCamera("outer"),
     time: { rate: 1, paused: true },
     pulse: null,
@@ -38,8 +47,7 @@ const NEAR_STEPS: readonly TourStep[] = [
   },
   {
     id: "voyager-signal",
-    title: "Voyager 1's signal",
-    body: "Voyager 1, launched in 1977, is the farthest spacecraft from Earth. Its radio signal, moving at the speed of light, takes most of a day to reach us.",
+    ...words("voyager-signal"),
     camera: presetCamera("heliopause"),
     time: { rate: 1, paused: true },
     select: -31,
@@ -64,15 +72,20 @@ function starSteps(f: JourneyFacts | null): TourStep[] {
   const oo = boundary("oort-outer").noseAu;
   const ly = lyOf(PROXIMA);
   const alphaLy = lyOf(ALPHA_A);
+  const proxima = words("proxima", { proxima_ly: two(ly), proxima_light: yearsText(ly) });
   const compare =
     f === null
       ? ""
-      : ` Voyager 1, moving out at ${one(f.voyagerKmS)} km/s, would need ${yearsText(travelYears(ly, f.voyagerKmS))}. Even Parker Solar Probe at its record ${Math.round(f.parkerKmS)} km/s, reached close to the Sun in December 2024, would need ${yearsText(travelYears(ly, f.parkerKmS))}.`;
+      : words("proxima-compare", {
+          voyager_kms: one(f.voyagerKmS),
+          voyager_years: yearsText(travelYears(ly, f.voyagerKmS)),
+          parker_kms: String(Math.round(f.parkerKmS)),
+          parker_years: yearsText(travelYears(ly, f.parkerKmS)),
+        }).body;
   return [
     {
       id: "heliopause",
-      title: "Past the heliopause",
-      body: `About ${au(hp)} out, the Sun's wind gives way to the gas between the stars: the heliopause, which Voyager 1 crossed in 2012 and Voyager 2 in 2018. The shells mark the termination shock, the heliopause and the bow wave ahead of them.`,
+      ...words("heliopause", { heliopause_au: au(hp) }),
       camera: { target: 10, distanceKm: 670 * AU_KM, azimuth: 0, elevation: 0.35 },
       time: { rate: 1, paused: true },
       layers: { heliosphere: true },
@@ -80,22 +93,20 @@ function starSteps(f: JourneyFacts | null): TourStep[] {
     },
     {
       id: "oort-cloud",
-      title: "The Oort cloud",
-      body: `Far beyond, from about ${au(oi)} to ${au(oo)} (${one(oo / LY_AU)} light-years), a vast cloud of icy bodies is thought to surround the Sun: the source of the long-period comets. None has been seen out there; the points are a model.`,
+      ...words("oort-cloud", { oort_inner_au: au(oi), oort_outer_au: au(oo), oort_outer_ly: one(oo / LY_AU) }),
       camera: { target: 10, distanceKm: 670_000 * AU_KM, azimuth: 0, elevation: 0.35 },
       layers: { heliosphere: true },
     },
     {
       id: "proxima",
-      title: "The nearest star",
-      body: `Proxima Centauri, a small red star, is ${two(ly)} light-years away: its light takes ${yearsText(ly)} to reach us.${compare}`,
+      title: proxima.title,
+      body: compare ? `${proxima.body} ${compare}` : proxima.body,
       camera: { target: PROXIMA, distanceKm: 1.2e14, azimuth: 0, elevation: 0.35 },
       select: PROXIMA,
     },
     {
       id: "alpha-centauri",
-      title: "Alpha Centauri",
-      body: `Proxima's neighbours Alpha Centauri A and B, two stars much like the Sun orbiting each other, are ${two(alphaLy)} light-years away. Proxima is bound to the pair. Beyond them lie hundreds of billions more stars in our galaxy alone.`,
+      ...words("alpha-centauri", { alpha_ly: two(alphaLy) }),
       camera: { target: ALPHA_A, distanceKm: 1e13, azimuth: 0.6, elevation: 0.35 },
       select: ALPHA_A,
     },

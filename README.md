@@ -24,6 +24,7 @@ Status: **early development (M0, bootstrap).** See [docs/ROADMAP.md](docs/ROADMA
     npm run e2e          # Playwright
     npm run ephem        # regenerate ephemerides (calls Horizons, cached)
     npm run ephem:check  # accuracy against Horizons reference samples
+    npm run ephem:refresh  # re-ask Horizons for predicted spacecraft, report what moved (weekly PR workflow)
 
 ## Data
 

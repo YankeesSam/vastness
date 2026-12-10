@@ -22,8 +22,8 @@ export interface QualitySettings {
   smallBodies: number;
   /** Oort cloud model comets drawn when the heliosphere layer shows them (VN-EXT-028). */
   oortComets: number;
-  /** T-125 (VN-EXT-022): particles per CME cloud, and solar wind parcels, when the space weather layer is on. */
-  cmeParticles: number;
+  /** T-205 (VN-EXT-022): segments around a CME bubble, and solar wind parcels, when the space weather layer is on. */
+  cmeSegments: number;
   windParcels: number;
 }
 
@@ -35,7 +35,7 @@ export const QUALITY: Record<QualityTier, QualitySettings> = {
     starMagLimit: 5,
     smallBodies: 5000,
     oortComets: 3000,
-    cmeParticles: 150,
+    cmeSegments: 24,
     windParcels: 1500,
   },
   medium: {
@@ -45,7 +45,7 @@ export const QUALITY: Record<QualityTier, QualitySettings> = {
     starMagLimit: 6,
     smallBodies: 20_000,
     oortComets: 8000,
-    cmeParticles: 300,
+    cmeSegments: 40,
     windParcels: 3000,
   },
   high: {
@@ -55,7 +55,7 @@ export const QUALITY: Record<QualityTier, QualitySettings> = {
     starMagLimit: 6.5,
     smallBodies: 50_000,
     oortComets: 20_000,
-    cmeParticles: 600,
+    cmeSegments: 64,
     windParcels: 6000,
   },
 };
