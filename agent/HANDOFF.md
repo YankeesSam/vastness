@@ -24,6 +24,6 @@ notes:
   - T-060: docs/content/tour.md is a draft for the user's review; edit wording freely, keep ids and {braces}.
   - Sun: 160 far-side companions; the HMI fronts for 2010-07-01 and 2010-10-01 are themselves the 2010-12-06 frame (Helioviewer archive gap, pre-existing from T-145) and share one companion.
   - Seam between the two hemispheres (90 deg from both image centres) is the plain Sun in the image's colour, faintly mottled (illustrative).
-  - WEB_LINE
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-125-g522cb68-nightly ok.
 open_defects_blocking: []
 optimizations_applied: []
