@@ -1,11 +1,11 @@
 schema: 1
-from_session: 75
-to_session: 76
-completed: [T-228, T-229, T-230, T-231]
+from_session: 76
+to_session: 77
+completed: []
 failed: []
-next_task_id: none
-next_task: "none unblocked: T-194 (Yutu table) needs the user; review docs/content/tour.md (T-060 draft); pick from the session 69 ideas (PLAN Later) or new work through the inbox"
-next_skill: vastness-plan
+next_task_id: T-232
+next_task: "fix D-024 first-render perf flake (W-060); then the P1 tasks in PLAN Next in order"
+next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
@@ -19,10 +19,9 @@ tests: "pass (vitest 1183/1183; e2e 194/194; typecheck, prettier clean)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch at the user's request (s75 chat: "a batch of 3-6 related tasks"); the agent picked charts from the session 69 ideas: W-066 (speed and distance), W-073 (solar cycle), W-074 (Kirkwood gaps); REQUIREMENTS rev Y (VN-INF-018..020).
-  - Claims were checked on the shipped data before going into the requirements: SESC smoothed maxima 2002-03, 2014-04, 2024-10 and minima 2008-11, 2019-12; Kirkwood gap depths 3:1 7%, 5:2 11%, 7:3 22%, 2:1 3% of their surroundings.
-  - Charts are SVG in the app (no new dependency): src/app/charts/LineChart is shared by the profile and solar cycle charts; every chart is opened on request and has a text summary with dates that move the time.
-  - The small-body layer now opens the inspector with an "Asteroid belt" tab (like the other data layers).
-  - USER_GUIDE word cap raised 1600 -> 1800 in tests/docs.test.ts: VN-DOC-004 only says "short", so the cap was a test budget (user's standing preference: raise arbitrary budgets); the guide is 1664 words.
+  - Planning-only session at the user's request (s76 chat: "plan the ideas that were added from the working list"): every remaining session 69 idea (51 items) is now T-232..T-293 in PLAN Next, P1 first; REQUIREMENTS rev Z adds VN-DAT-010/011, VN-SCN-016..033, VN-CAM-007, VN-CAT-009..014, VN-INF-021..026, VN-TIM-006, VN-SCL-008/009, VN-UI-007..011, VN-ACC-005, VN-WEB-006..009, VN-EXT-034..038.
+  - Reference values in the new requirements are the published ones (cited in each); check them against the shipped data when each task starts, as s73..s75 did, and change the wording through the inbox if the data disagrees.
+  - needs-user inside tasks: T-254 constellation line source if none has a redistributable licence; T-259 mission story texts reviewed; T-272 a reviewer per language. D-024, D-019, D-001 now point at T-232..T-234.
+  - VN-INF-018..020 method letters corrected from the revision letter to T (section 3 convention).
 open_defects_blocking: []
 optimizations_applied: []

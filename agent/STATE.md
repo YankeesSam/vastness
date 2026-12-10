@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: done
-active_task_id: none
-active_task: "none unblocked: T-194 needs the user; T-060 tour texts await review; session 69 ideas await a pick"
-next_skill: vastness-plan
-session: 75
-updated: 2026-12-10T19:00:00-05:00
+status: ready
+active_task_id: T-232
+active_task: "fix D-024 first-render perf flake (W-060)"
+next_skill: vastness-execute
+session: 76
+updated: 2026-12-10T19:30:00-05:00
 branch: main
 last_commit: 10aa246
 push: ok
