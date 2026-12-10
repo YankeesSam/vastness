@@ -5,6 +5,7 @@ import { EXO_HOSTS } from "../../core/exoplanets";
 import { InfoPanel } from "./InfoPanel";
 import { viewStore } from "../store/view";
 import { StarFacts } from "./StarFacts";
+import { parseUtc } from "../../core/time/scales";
 
 afterEach(cleanup);
 
@@ -31,6 +32,17 @@ describe("star facts (VN-EXT-032)", () => {
       "https://ui.adsabs.harvard.edu/abs/2003A%26A...397L...5S",
     ]);
     for (const a of links) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+
+  it("VN-INF-016: the moment of Earth's history whose light reaches the star at the time shown", () => {
+    viewStore.getState().setTime(parseUtc("2026-07-01T00:00:00Z"));
+    render(<StarFacts star={by("Proxima Centauri")} />);
+    expect(value("Earth's light arriving now")).toMatch(/^left Earth in about 2022Light takes a year/);
+    cleanup();
+    render(<StarFacts star={by("Gaia BH1")} />);
+    // its parallax's distance in light-years before 2026.5
+    const year = Math.floor(2026.5 - (1000 / by("Gaia BH1").plxMas) * 3.261563777);
+    expect(value("Earth's light arriving now")).toMatch(new RegExp(`^left Earth in about ${year}Light`));
   });
 
   it("VN-EXT-032: a star without a measured diameter says so, and has no luminosity", () => {

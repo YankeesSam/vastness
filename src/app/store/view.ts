@@ -1,4 +1,5 @@
 import { useStore } from "zustand";
+import { DEFAULT_LIGHT_FROM } from "../../core/lighttime";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { advanceTime, clampToRange, MAX_FRAME_DT_S, PLANET_COVERAGE, reverse, stepRate } from "../../core/time/clock";
 import { tdbFromUtc } from "../../core/time/scales";
@@ -32,6 +33,8 @@ export { advanceTime, MAX_FRAME_DT_S };
  * exoplanets: VN-EXT-014 the star field's exoplanet hosts marked and labelled, and pickable (off by default).
  * milkyway: VN-SCN-007 the Milky Way image behind the stars (optional, off by default).
  * gravity: VN-SCN-011 Lagrange points and Hill spheres (off by default).
+ * lighttime: VN-SCN-012 solar-system objects drawn where Earth sees them, light-time behind (off by default).
+ * lightsphere: VN-SCN-013 the light sphere from a chosen date and the radio bubble (off by default).
  */
 export type Layer =
   | "bodies"
@@ -55,7 +58,9 @@ export type Layer =
   | "heliosphere"
   | "exoplanets"
   | "milkyway"
-  | "gravity";
+  | "gravity"
+  | "lighttime"
+  | "lightsphere";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -105,6 +110,9 @@ export interface ViewState {
   /** VN-EXT-033: the Sun image shown up close: extreme ultraviolet (SDO/AIA 171) or visible light (SDO/HMI). */
   sunView: SunView;
   setSunView(view: SunView): void;
+  /** VN-SCN-013: the date (TDB s) the light sphere's light left Earth. */
+  lightFrom: number;
+  setLightFrom(t: number): void;
   tick(dtRealS: number): void;
   setTime(t: number): void;
   setRate(rate: number): void;
@@ -177,11 +185,15 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       exoplanets: false,
       milkyway: false,
       gravity: false,
+      lighttime: false,
+      lightsphere: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",
     sunView: "euv",
     setSunView: (sunView) => set({ sunView }),
+    lightFrom: DEFAULT_LIGHT_FROM,
+    setLightFrom: (lightFrom) => set({ lightFrom }),
     trailDays: TRAIL_DEFAULT_DAYS,
     scale: "true",
     pulse: null,

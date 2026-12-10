@@ -11,7 +11,7 @@ import { Bodies, createBodyFrame, type BodyFrame } from "./bodies/Bodies";
 import { amountFor, stepAmount } from "../core/scale/mapping";
 import { viewWidthKm } from "../core/scale/indicator";
 import { viewReadout } from "../app/scale/readout";
-import { DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./bodies/positions";
+import { apparentPositions, DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./bodies/positions";
 
 /** Indices of the spacecraft in SCENE_OBJECTS (not the dwarf planets or comets, T-084, T-107). */
 const SPACECRAFT = SCENE_OBJECTS.flatMap((o, i) => (o.kind === "spacecraft" ? [i] : []));
@@ -47,6 +47,7 @@ import { SunImage } from "./sun/SunImage";
 import { AuroraOvals } from "./spaceweather/Aurora";
 import { L1Marker } from "./spaceweather/L1";
 import { GravityLayer } from "./gravity/Gravity";
+import { LightSphereLayer } from "./stars/LightSphere";
 import { Storms } from "./spaceweather/Storms";
 import { SmallBodyCloud } from "./smallbodies/SmallBodyCloud";
 import { CometTails } from "./comets/Tails";
@@ -78,6 +79,13 @@ function BodyStates({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame })
     first.done = true;
     wantMoons(frame, st, rig.cam); // T-114: moons far from the camera are not asked for
     if (eph) worldPositions(eph, st.t, frame.truth, frame.ok, frame.outside, frame.illustrative, frame.wanted);
+    // VN-SCN-012: where Earth sees them; the canvas carries data-lighttime with the number moved
+    const moved =
+      eph && st.layers.lighttime
+        ? String(apparentPositions(eph, st.t, frame.truth, frame.ok, frame.illustrative))
+        : null;
+    if (moved === null) delete canvas.dataset.lighttime;
+    else if (canvas.dataset.lighttime !== moved) canvas.dataset.lighttime = moved;
     drawnPositions(frame.scale.amount, frame.truth, frame.ok, frame.world, frame.radius);
     // For e2e specs: the scale amount, 2 decimals.
     const a = frame.scale.amount.toFixed(2);
@@ -227,6 +235,7 @@ export function SceneView() {
           <CometTails eph={eph} frame={frame} />
           <L1Marker frame={frame} />
           <GravityLayer eph={eph} frame={frame} board={deep} />
+          <LightSphereLayer frame={frame} board={deep} />
           <AuroraOvals frame={frame} />
           <Orbits eph={eph} frame={frame} />
           <Trails eph={eph} frame={frame} />

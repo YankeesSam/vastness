@@ -238,12 +238,13 @@ export function Shell() {
   const spaceWeather = useView((s) => s.layers.spaceweather);
   const dsn = useView((s) => s.layers.dsn);
   const hazard = useView((s) => s.layers.hazard);
+  const lightSphere = useView((s) => s.layers.lightsphere);
   const isNarrow = useNarrow();
   // VN-UI-001 (T-151): the inspector opens on a selection or a data layer, and ✕ or Escape closes it until the next
   const [inspectorClosed, setInspectorClosed] = useState(false);
   const targetSeq = useView((s) => s.targetSeq); // choosing the selected object again counts too
-  useEffect(() => setInspectorClosed(false), [selection, targetSeq, spaceWeather, dsn, hazard]);
-  const inspectorOpen = !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard);
+  useEffect(() => setInspectorClosed(false), [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere]);
+  const inspectorOpen = !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard || lightSphere);
   const topRef = useRef<HTMLElement>(null);
   const sideRef = useRef<HTMLElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -305,6 +306,7 @@ export function Shell() {
       spaceWeather={spaceWeather}
       dsn={dsn}
       hazard={hazard}
+      lightSphere={lightSphere}
       onClose={() => setInspectorClosed(true)}
     />
   );

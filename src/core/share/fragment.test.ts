@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MAX_DISTANCE_KM } from "../camera/orbit";
 import { PLANET_COVERAGE } from "../time/clock";
+import { DEFAULT_LIGHT_FROM } from "../lighttime";
 import { parseUtc } from "../time/scales";
 import { decodeFragment, encodeFragment, FRAGMENT_VERSION, type ViewFragment } from "./fragment";
 
@@ -36,6 +37,8 @@ const view: ViewFragment = {
     exoplanets: false,
     milkyway: false,
     gravity: false,
+    lighttime: false,
+    lightsphere: false,
   },
 };
 
@@ -98,6 +101,8 @@ describe("view fragment", () => {
         exoplanets: false,
         milkyway: false,
         gravity: false,
+        lighttime: false,
+        lightsphere: true, // q (T-223)
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -127,6 +132,8 @@ describe("view fragment", () => {
       exoplanets: false,
       milkyway: false,
       gravity: false,
+      lighttime: false,
+      lightsphere: false,
     });
   });
 
@@ -156,6 +163,23 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-z]*y/);
     expect(decodeFragment(text, known).layers!.milkyway).toBe(true);
     expect(decodeFragment("v=1&l=bmowar", known).layers!.milkyway).toBe(false);
+  });
+
+  it("VN-SCN-012, VN-SCN-013: the light-time layer is j and the light sphere q; links made before them open with them off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, lighttime: true, lightsphere: true } });
+    expect(text).toMatch(/&l=[a-z]*j[a-z]*q/);
+    const back = decodeFragment(text, known).layers!;
+    expect([back.lighttime, back.lightsphere]).toEqual([true, true]);
+    expect(decodeFragment("v=1&l=bmowar", known).layers!.lightsphere).toBe(false);
+  });
+
+  it("VN-SCN-013: the light sphere's date is y=YYYY-MM-DD, left out at the default; bad dates are dropped", () => {
+    expect(encodeFragment({ ...view, lightFrom: DEFAULT_LIGHT_FROM })).not.toContain("y=");
+    const text = encodeFragment({ ...view, lightFrom: parseUtc("1986-05-04T00:00:00Z") });
+    expect(text).toContain("&y=1986-05-04");
+    expect(decodeFragment(text, known).lightFrom).toBe(parseUtc("1986-05-04T00:00:00Z"));
+    for (const bad of ["1986-5-4", "0999-12-31", "1986-13-01", "x"])
+      expect(decodeFragment(`v=1&y=${bad}`, known).lightFrom).toBeUndefined();
   });
 
   it("VN-EXT-025: the heliosphere layer is e; links made before it open with it off", () => {

@@ -20,7 +20,8 @@ import {
   planetsOf,
   sizeText,
 } from "../../core/exoplanets";
-import { viewStore } from "../store/view";
+import { emittedText, starLy } from "../../core/lighttime";
+import { useView, viewStore } from "../store/view";
 import styles from "./InfoPanel.module.css";
 
 // T-144 (VN-EXT-032): the info panel's facts for a neighbour star (or Gaia BH1): spectral type and distance (SIMBAD),
@@ -90,6 +91,7 @@ export function StarFacts({ star }: { star: Neighbour }) {
   const l = neighbourLuminosity(star);
   const links = (SOURCES.get(star.id) ?? []).filter((s) => isSafeUrl(s.url));
   const planets = planetsOf(star.id);
+  const seeing = useView((v) => emittedText(v.t, starLy(star)));
   return (
     <>
       <dl className={styles.readouts} aria-label="Star facts">
@@ -104,6 +106,15 @@ export function StarFacts({ star }: { star: Neighbour }) {
               : star.primary !== undefined
                 ? `From ${neighbourById(star.primary)?.name ?? "its primary"}'s parallax, ${star.plxMas} mas (SIMBAD): one distance for the system.`
                 : `From its parallax, ${star.plxMas} mas (SIMBAD).`}
+          </small>
+        </dd>
+        {/* T-222 (VN-INF-016) */}
+        <dt>Earth's light arriving now</dt>
+        <dd>
+          {seeing.endsWith("ago") ? `left Earth ${seeing}` : `left Earth in about ${seeing}`}
+          <small className={styles.note}>
+            Light takes a year to cross each light-year, so from {star.name} Earth is seen as it was then; the year is
+            as good as the distance.
           </small>
         </dd>
         {isBlackHole(star) && (

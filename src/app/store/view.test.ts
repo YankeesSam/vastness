@@ -79,6 +79,8 @@ describe("view store", () => {
       exoplanets: false,
       milkyway: false,
       gravity: false,
+      lighttime: false,
+      lightsphere: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);

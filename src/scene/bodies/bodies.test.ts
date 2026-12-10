@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { BODIES } from "../../core/constants";
 import { createEphemeris, type Ephemeris, type EphemerisManifest } from "../../core/ephem/ephemeris";
 import { parseUtc } from "../../core/time/scales";
-import { DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./positions";
+import { apparentPositions, DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./positions";
+import { C_KM_S } from "../../core/constants";
 import { withLandings } from "../../core/landings";
 
 const dir = new URL("../../../public/ephem/", import.meta.url);
@@ -54,6 +55,32 @@ describe("bodies", () => {
     expect([...out.subarray(3 * e, 3 * e + 3)]).toEqual([1e8, 3e3, -2e7]);
     expect(ok[e]).toBe(1);
     expect(ok[DRAWN_BODIES.findIndex((b) => b.horizonsId === 499)]).toBe(0);
+  });
+
+  it("VN-SCN-012: as seen from Earth, Neptune is drawn where it was one light-time ago; Earth and the stars stay", async () => {
+    const eph = realEphemeris();
+    const t = parseUtc("2026-06-01T00:00:00Z");
+    await eph.load(t);
+    await eph.load(t - 86_400);
+    const n = SCENE_OBJECTS.length;
+    const out = new Float64Array(3 * n);
+    const ok = new Uint8Array(n);
+    worldPositions(eph, t, out, ok);
+    const before = out.slice();
+    expect(apparentPositions(eph, t, out, ok)).toBeGreaterThan(5);
+    const at = (a: Float64Array, i: number) => [a[3 * i]!, a[3 * i + 1]!, a[3 * i + 2]!];
+    const e = SCENE_OBJECTS.findIndex((o) => o.id === 399);
+    const nep = SCENE_OBJECTS.findIndex((o) => o.id === 899);
+    expect(at(out, e)).toEqual(at(before, e));
+    // its drawn place is c tau from Earth, tau 4.0 to 4.3 hours (VN-INF-015), and it moved by Neptune's motion over tau
+    const d = Math.hypot(...at(out, nep).map((x, k) => x - at(out, e)[k]!));
+    const tau = d / C_KM_S;
+    expect(tau / 3600).toBeGreaterThan(4);
+    expect(tau / 3600).toBeLessThan(4.3);
+    const moved = Math.hypot(...at(out, nep).map((x, k) => x - at(before, nep)[k]!));
+    expect(moved / tau).toBeGreaterThan(5);
+    expect(moved / tau).toBeLessThan(6);
+    for (let i = 0; i < n; i++) if (SCENE_OBJECTS[i]!.kind === "star") expect(at(out, i)).toEqual(at(before, i));
   });
 
   it("VN-EPH-011: an orbiter outside its span is placed on its illustrative orbit and flagged, never as exact", () => {

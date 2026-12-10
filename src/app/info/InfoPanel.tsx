@@ -23,7 +23,7 @@ import { parseUtc } from "../../core/time/scales";
 import { loadEphemeris } from "../assets/loader";
 import { isSafeUrl, type CatalogObject } from "../../core/catalog/schema";
 import { CATALOG_BY_ID, launchTdb } from "../catalog";
-import { viewStore } from "../store/view";
+import { useView, viewStore } from "../store/view";
 import styles from "./InfoPanel.module.css";
 import { SignalControl } from "./SignalControl";
 import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
@@ -34,6 +34,7 @@ import { Visits } from "./Visits";
 import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
 import { Gravity } from "./Gravity";
+import { SeenFromEarth } from "./SeenFromEarth";
 import { StarFacts } from "./StarFacts";
 import { LandingFacts } from "./LandingFacts";
 import { bodyName, landingById } from "../../core/landings";
@@ -328,12 +329,14 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
     return () => clearInterval(timer);
   }, [eph, selection]);
 
+  const lighttime = useView((s) => s.layers.lighttime);
   const name = selection === null ? undefined : (CATALOG_BY_ID.get(selection)?.name ?? BODIES[selection as 10]?.name);
   if (selection === null || name === undefined) {
     return <p data-muted>Select an object to see its details.</p>;
   }
   const isEarth = selection === EARTH;
   const isSun = selection === 10;
+  const apparent = lighttime && !isEarth; // VN-SCN-012
   const entry = CATALOG_BY_ID.get(selection);
   const star = neighbourById(selection); // VN-EXT-032
   if (star) {
@@ -399,6 +402,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
         <Measure key={`measure-${selection}`} selection={selection} eph={eph} units={units} />
       )}
       {/* T-214 (VN-INF-011): not for Earth, the Sun (no angle from itself) or Earth satellites (too close) */}
+      {eph && shown.status === "ok" && apparent && <SeenFromEarth selection={selection} name={name} eph={eph} />}
       {eph && shown.status === "ok" && !isEarth && !isSun && entry?.type !== "satellite" && (
         <EarthFromHere selection={selection} name={name} eph={eph} />
       )}

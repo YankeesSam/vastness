@@ -4,6 +4,7 @@ import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
 import { moonParent } from "../../core/moons";
 import { neighbourById, neighbourRadiusKm } from "../../core/neighbours";
+import { lightTime } from "../../core/lighttime";
 import { bodyRadiusKm, landingById } from "../../core/landings";
 import { mapBodies, mapSmall, moonRadius, scaleTable } from "../../core/scale/mapping";
 import { CRAFT_MODELS } from "../spacecraft/catalog";
@@ -162,6 +163,39 @@ export function worldPositions(
       ok[i] = 1;
       n++;
     } else ok[i] = 0;
+  }
+  return n;
+}
+
+const earthState = new Float64Array(6);
+const retarded = new Float64Array(6);
+/** Scene index of Earth. */
+const EARTH = SCENE_OBJECTS.findIndex((o) => o.id === 399);
+
+/**
+ * VN-SCN-012: moves the placed solar-system objects (not the stars, not Earth) of `out` to where an observer at Earth's
+ * centre sees them at TDB t: each at its state at t - tau, tau its one-way light-time (VN-INF-015). An object whose
+ * retarded state is not to hand (its chunk loading, an illustrative orbit) keeps its geometric place. Allocates nothing.
+ * Returns how many were moved.
+ */
+export function apparentPositions(
+  eph: Ephemeris,
+  t: number,
+  out: Float64Array,
+  ok: Uint8Array,
+  illustrative?: Uint8Array,
+): number {
+  if (EARTH < 0 || ok[EARTH] !== 1 || eph.state(399, t, earthState) !== "ok") return 0;
+  let n = 0;
+  for (let i = 0; i < SCENE_OBJECTS.length; i++) {
+    if (i === EARTH || ok[i] !== 1 || (illustrative && illustrative[i] === 1)) continue;
+    if (SCENE_OBJECTS[i]!.kind === "star") continue;
+    if (lightTime(eph, SCENE_OBJECTS[i]!.id, t, earthState, retarded).status !== "ok") continue;
+    sceneFromEcliptic(retarded, scene);
+    out[3 * i] = scene[0]!;
+    out[3 * i + 1] = scene[1]!;
+    out[3 * i + 2] = scene[2]!;
+    n++;
   }
   return n;
 }

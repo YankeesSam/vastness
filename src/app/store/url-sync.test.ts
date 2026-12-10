@@ -66,6 +66,8 @@ describe("url sync", () => {
           exoplanets: false,
           milkyway: false,
           gravity: false,
+          lighttime: false,
+          lightsphere: false,
         },
       }),
     );
@@ -102,6 +104,8 @@ describe("url sync", () => {
       exoplanets: false,
       milkyway: false,
       gravity: false,
+      lighttime: false,
+      lightsphere: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

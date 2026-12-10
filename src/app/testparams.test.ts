@@ -37,6 +37,8 @@ describe("test params (F5)", () => {
       exoplanets: false,
       milkyway: false,
       gravity: false,
+      lighttime: false,
+      lightsphere: false,
     });
   });
 
@@ -83,6 +85,8 @@ describe("test params (F5)", () => {
       exoplanets: false,
       milkyway: false,
       gravity: false,
+      lighttime: false,
+      lightsphere: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));

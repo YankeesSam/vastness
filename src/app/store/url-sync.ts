@@ -34,6 +34,7 @@ export function currentFragment(store: StoreApi<ViewState>): string {
     cam: cameraSource?.() ?? null,
     layers: s.layers,
     scale: s.scale,
+    lightFrom: s.lightFrom,
   });
 }
 
@@ -47,6 +48,7 @@ export function applyFragment(hash: string, store: StoreApi<ViewState>): void {
   if (f.selection !== undefined) patch.selection = f.selection;
   if (f.layers) patch.layers = f.layers;
   if (f.scale) patch.scale = f.scale;
+  if (f.lightFrom !== undefined) patch.lightFrom = f.lightFrom;
   store.setState(patch);
   if (f.cam) store.getState().setCamera(f.cam);
 }

@@ -1,7 +1,7 @@
 schema: 1
-from_session: 72
-to_session: 73
-completed: [T-216, T-217, T-218, T-219]
+from_session: 73
+to_session: 74
+completed: [T-220, T-221, T-222, T-223]
 failed: []
 next_task_id: none
 next_task: "none unblocked: T-194 (Yutu table) needs the user; review docs/content/tour.md (T-060 draft); pick from the session 69 ideas (PLAN Later) or new work through the inbox"
@@ -15,15 +15,15 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1129/1129; e2e 187/187; typecheck, prettier clean)"
+tests: "pass (vitest 1145/1145; e2e 189/189; typecheck, prettier clean)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch at the user's request (s72 chat: "a batch of 3-6 related tasks"); the agent picked gravity's geometry from the session 69 ideas: W-065 Lagrange points (T-216 core, T-217 layer), W-085 Hill spheres (T-218 panel, T-219 crossings); REQUIREMENTS rev V (VN-SCN-011, VN-INF-013, VN-INF-014). W-064 (rotating frame) left for later: it reworks the trail pipeline.
-  - References: Earth-Moon CR3BP collinear points (mu 0.012150585609624; L1 0.836915121, L2 1.155682169, L3 -1.005062645) reproduced to 1e-6; Curtis 2020 Table 8.1 spheres of influence within 2 %.
-  - Real-data results: JWST on 2026-01-01 is just outside Earth's Hill sphere (L2 lies at 1.51 million km, the sphere 1.50) and near Sun-Earth L2; Juno left Earth's Hill sphere 2011-08-08, Earth flyby 2013-10-08..11, entered Jupiter's 2016-03-29.
-  - Crossing scan steps are shortened near a sphere (rate bound from relative speed), so short passes (the Moon's 61,500 km sphere in hours) are not missed.
-  - W-065's "Trojan swarms" are not drawn by the new layer; the small bodies layer shows the asteroids.
-  - USER_GUIDE word cap (1600): the layer got one short line; the heliosphere bullet lost its termination-shock gloss to make room.
+  - Batch at the user's request (s73 chat: "a batch of 3-6 related tasks"); the agent picked light travel from the session 69 ideas: W-083 (T-221 layer "Where Earth sees them"), W-098 (T-222 star year), W-086 (T-223 light sphere and radio bubble), core T-220; REQUIREMENTS rev W (VN-SCN-012, VN-SCN-013, VN-INF-015, VN-INF-016).
+  - VN-INF-015's Voyager reference was first drafted as "about 23.6 h at end of 2026"; the ephemeris gives 24.05 h on 2026-12-31 (Earth on the far side), so the requirement now cites NASA's "one light-day in November 2026": 23.99 h on 2026-11-15.
+  - Light-time layer moves only the drawn places; orbits, trails, callouts and read-outs stay geometric (the panel says so).
+  - Radio bubble from 1936-08-01 (Berlin Olympics TV broadcast); the light sphere's default date is 2000-01-01, share field y.
+  - Share letters: j light-time, q light sphere (an old fragment test used q as a junk letter; updated).
+  - USER_GUIDE word cap (1600): exoplanet-host and heliosphere bullets trimmed to fit the two new layer lines.
 open_defects_blocking: []
 optimizations_applied: []

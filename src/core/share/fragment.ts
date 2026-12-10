@@ -2,6 +2,7 @@ import { MAX_DISTANCE_KM, MAX_ELEVATION, MIN_DISTANCE_KM } from "../camera/orbit
 import type { ScaleMode } from "../scale/mapping";
 import { PLANET_COVERAGE, RATE_LADDER } from "../time/clock";
 import { formatUtc, parseUtc } from "../time/scales";
+import { DEFAULT_LIGHT_FROM } from "../lighttime";
 
 // VN-UI-002, VN-WEB-002: the view state as a URL fragment, so a link reopens the same view. The fragment never
 // reaches a server. It is versioned (v=1 first), compact and readable:
@@ -15,7 +16,9 @@ import { formatUtc, parseUtc } from "../time/scales";
 //      w space weather (VN-EXT-005; links made before it open with it off), k comets (VN-EXT-015, likewise),
 //      f dwarf planets (VN-SCN-008, likewise), n major moons (VN-SCN-008, likewise), g surface names (VN-EXT-008, likewise),
 //      h topography (VN-SCN-006, likewise), a small bodies (VN-EXT-010, likewise),
-//      r Deep Space Network snapshot (VN-EXT-012, likewise), p Lagrange points and Hill spheres (VN-SCN-011, likewise)
+//      r Deep Space Network snapshot (VN-EXT-012, likewise), p Lagrange points and Hill spheres (VN-SCN-011, likewise),
+//      j drawn where Earth sees them (VN-SCN-012, likewise), q light sphere (VN-SCN-013, likewise)
+//   y  the light sphere's date, YYYY-MM-DD (VN-SCN-013); left out for the default, 2000-01-01
 //   x  scale: e exaggerated, t true; left out for true scale (links made before it still open, VN-SCL-002)
 //
 // Decoding checks each field on its own and drops what does not pass, so a damaged link still opens what it can.
@@ -48,7 +51,9 @@ export type FragmentLayer =
   | "heliosphere"
   | "exoplanets"
   | "milkyway"
-  | "gravity";
+  | "gravity"
+  | "lighttime"
+  | "lightsphere";
 
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
@@ -73,6 +78,8 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["exoplanets", "x"],
   ["milkyway", "y"],
   ["gravity", "p"],
+  ["lighttime", "j"],
+  ["lightsphere", "q"],
 ];
 
 export interface FragmentCamera {
@@ -94,7 +101,12 @@ export interface ViewFragment {
   layers: Record<FragmentLayer, boolean>;
   /** Absent means true scale. */
   scale?: ScaleMode;
+  /** VN-SCN-013: the light sphere's date, TDB s (a UTC midnight); absent means the default. */
+  lightFrom?: number;
 }
+
+/** VN-SCN-013: the earliest light sphere date a link may give. */
+const LIGHT_FROM_MIN = parseUtc("1000-01-01T00:00:00Z");
 
 const DEG = Math.PI / 180;
 const MAX_RATE = RATE_LADDER[RATE_LADDER.length - 1]!.rate;
@@ -119,6 +131,8 @@ export function encodeFragment(v: ViewFragment): string {
       .join("")}`,
   );
   if (v.scale === "exaggerated") parts.push("x=e");
+  if (v.lightFrom !== undefined && v.lightFrom !== DEFAULT_LIGHT_FROM)
+    parts.push(`y=${formatUtc(v.lightFrom, 0).slice(0, 10)}`);
   return parts.join("&");
 }
 
@@ -194,5 +208,14 @@ export function decodeFragment(s: string, known: (id: number) => boolean): Parti
   }
   const x = f.get("x");
   if (x === "e" || x === "t") out.scale = x === "e" ? "exaggerated" : "true";
+  const y = f.get("y");
+  if (y !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(y)) {
+    try {
+      const v = parseUtc(`${y}T00:00:00Z`);
+      if (v >= LIGHT_FROM_MIN && v <= PLANET_COVERAGE.end) out.lightFrom = v;
+    } catch {
+      // dropped
+    }
+  }
   return out;
 }
