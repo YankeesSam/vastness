@@ -46,6 +46,7 @@ import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
 import { AuroraOvals } from "./spaceweather/Aurora";
 import { L1Marker } from "./spaceweather/L1";
+import { GravityLayer } from "./gravity/Gravity";
 import { Storms } from "./spaceweather/Storms";
 import { SmallBodyCloud } from "./smallbodies/SmallBodyCloud";
 import { CometTails } from "./comets/Tails";
@@ -225,6 +226,7 @@ export function SceneView() {
           <SmallBodyCloud frame={frame} />
           <CometTails eph={eph} frame={frame} />
           <L1Marker frame={frame} />
+          <GravityLayer eph={eph} frame={frame} board={deep} />
           <AuroraOvals frame={frame} />
           <Orbits eph={eph} frame={frame} />
           <Trails eph={eph} frame={frame} />

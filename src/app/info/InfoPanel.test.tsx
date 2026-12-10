@@ -81,12 +81,12 @@ describe("info panel", () => {
       await Promise.resolve();
     });
     const first = spy.mock.calls.length;
-    expect(first).toBe(7); // the read-outs and Measure (T-212) two states each, Earth from here (T-214) three
+    expect(first).toBe(9); // the read-outs, Measure (T-212) and Gravity (T-218) two states each, Earth from here (T-214) three
     act(() => {
       for (let i = 0; i < 60; i++) viewStore.getState().tick(1 / 60);
       vi.advanceTimersByTime(1000);
     });
-    expect(spy.mock.calls.length - first).toBe(7 * 4);
+    expect(spy.mock.calls.length - first).toBe(9 * 4);
   });
 
   it("VN-EPH-007: a spacecraft outside its coverage shows why instead of read-outs", async () => {

@@ -35,6 +35,7 @@ const view: ViewFragment = {
     heliosphere: false,
     exoplanets: false,
     milkyway: false,
+    gravity: false,
   },
 };
 
@@ -96,6 +97,7 @@ describe("view fragment", () => {
         heliosphere: false,
         exoplanets: false,
         milkyway: false,
+        gravity: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -124,6 +126,7 @@ describe("view fragment", () => {
       heliosphere: false,
       exoplanets: false,
       milkyway: false,
+      gravity: false,
     });
   });
 

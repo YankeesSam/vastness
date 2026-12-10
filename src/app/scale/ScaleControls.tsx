@@ -64,6 +64,7 @@ const NAMES: Record<Layer, string> = {
   hazard: "Impact hazard (Sentry, Scout, fireballs)",
   heliosphere: "Heliosphere and Oort cloud",
   exoplanets: "Exoplanet hosts",
+  gravity: "Lagrange points and Hill spheres",
 };
 
 /** VN-UI-003 (T-152): the layers in the groups the Layers popover shows them in; each layer in exactly one. */
@@ -71,7 +72,7 @@ export const LAYER_GROUPS: readonly (readonly [string, readonly Layer[]])[] = [
   ["Draw", ["bodies", "textures", "markers", "labels", "orbits", "trails", "callouts", "stars", "milkyway"]],
   ["Objects", ["moons", "dwarfs", "asteroids", "comets", "smallbodies", "exoplanets"]],
   ["Surfaces", ["topography", "names"]],
-  ["Data", ["spaceweather", "dsn", "hazard", "heliosphere"]],
+  ["Data", ["spaceweather", "dsn", "hazard", "heliosphere", "gravity"]],
 ];
 
 /**

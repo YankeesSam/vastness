@@ -31,6 +31,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * heliosphere: VN-EXT-025 termination shock, heliopause, bow wave and Oort cloud shells, shown when zoomed out past them (on by default).
  * exoplanets: VN-EXT-014 the star field's exoplanet hosts marked and labelled, and pickable (off by default).
  * milkyway: VN-SCN-007 the Milky Way image behind the stars (optional, off by default).
+ * gravity: VN-SCN-011 Lagrange points and Hill spheres (off by default).
  */
 export type Layer =
   | "bodies"
@@ -53,7 +54,8 @@ export type Layer =
   | "hazard"
   | "heliosphere"
   | "exoplanets"
-  | "milkyway";
+  | "milkyway"
+  | "gravity";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -174,6 +176,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       heliosphere: true,
       exoplanets: false,
       milkyway: false,
+      gravity: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",

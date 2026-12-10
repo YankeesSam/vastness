@@ -47,6 +47,48 @@ test.describe("info panel", () => {
     await measure.screenshot({ path: test.info().outputPath("info-measure.png") });
   });
 
+  test("VN-INF-013: Mars' Hill sphere, and JWST in the Sun's domain near Sun-Earth L2", async ({ page }) => {
+    await page.goto("./?t=2026-01-01T00:00:00Z&still=1");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const info = page.getByRole("region", { name: "Info" });
+    await page.getByRole("button", { name: "Mars", exact: true }).click();
+    // Mars 1.38 to 1.67 AU from the Sun: Hill sphere 0.98 to 1.18 million km, sphere of influence 530,000 to 640,000 km
+    const mars = info.getByLabel("Gravity of Mars");
+    await expect(mars).toContainText(/Hill sphere radius\s*1,(0[0-9]|1[0-8])0,000 km/);
+    await expect(mars).toContainText(/Sphere of influence\s*(5[3-9]|6[0-4])\d,000 km/);
+    const search = page.getByRole("combobox", { name: "Search objects" });
+    await search.fill("James Webb");
+    await search.press("Enter");
+    // JWST's halo orbit about L2 has an amplitude of about 800,000 km (NASA)
+    const jwst = info.getByLabel("Gravity at James Webb Space Telescope");
+    await expect(jwst).toContainText(/Nearest Lagrange point\s*Sun-Earth L2, [1-9]\d{0,2},\d00 km/);
+  });
+
+  test("VN-INF-014: Juno's Hill sphere crossings: Earth at launch and its 2013 flyby, Jupiter from 2016", async ({
+    page,
+  }) => {
+    test.slow(); // the whole track, 2011 on, is loaded and searched
+    await page.goto("./?t=2026-01-01T00:00:00Z&still=1");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    const search = page.getByRole("combobox", { name: "Search objects" });
+    await search.fill("Juno");
+    await search.press("Enter");
+    const info = page.getByRole("region", { name: "Info" });
+    await info.getByRole("button", { name: "Find Hill sphere crossings" }).click();
+    const list = info.getByRole("list", { name: "Hill sphere crossings" });
+    await expect(list).toBeVisible({ timeout: 60_000 });
+    await expect(info.getByText(/At the start of its stored track: inside Earth's Hill sphere/)).toBeVisible();
+    await expect(list).toContainText(/2011-08-\d\d \d\d:\d\d UTC: left Earth's Hill sphere/); // launched 2011-08-05
+    // the Earth flyby of 2013-10-09 (NASA)
+    await expect(list).toContainText(/2013-(09|10)-\d\d \d\d:\d\d UTC: entered Earth's Hill sphere/);
+    await expect(list).toContainText(/2013-10-\d\d \d\d:\d\d UTC: left Earth's Hill sphere/);
+    // Jupiter orbit insertion 2016-07-05 (NASA); Jupiter's Hill sphere is about 53 million km in radius, crossed at
+    // 5 to 7 km/s on approach: 88 to 123 days before, 2016-03-04 to 2016-04-08
+    await expect(list).toContainText(/2016-0[34]-\d\d \d\d:\d\d UTC: entered Jupiter's Hill sphere/);
+    await expect(list).not.toContainText(/left Jupiter's/);
+    await list.screenshot({ path: test.info().outputPath("juno-crossings.png") });
+  });
+
   test("VN-EXT-017: Earth's panel shows the EPIC image nearest the time shown, loaded, with its capture time", async ({
     page,
   }) => {

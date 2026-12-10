@@ -33,6 +33,7 @@ import { BodyFacts } from "./BodyFacts";
 import { Visits } from "./Visits";
 import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
+import { Gravity } from "./Gravity";
 import { StarFacts } from "./StarFacts";
 import { LandingFacts } from "./LandingFacts";
 import { bodyName, landingById } from "../../core/landings";
@@ -239,6 +240,9 @@ function Sources({ o }: { o: CatalogObject }) {
 /** VN-INF-006 (D-034): the catalog types that are natural bodies. */
 export const NATURAL = new Set(["star", "planet", "moon", "dwarf", "asteroid", "comet"]);
 
+/** T-218: the objects the Gravity section is shown for. */
+const GRAVITY_TYPES = new Set(["planet", "moon", "dwarf", "asteroid", "comet", "spacecraft", "satellite"]);
+
 /** VN-INF-006: a natural body's catalog summary and its sources. */
 function About({ o }: { o: CatalogObject }) {
   return (
@@ -397,6 +401,17 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       {/* T-214 (VN-INF-011): not for Earth, the Sun (no angle from itself) or Earth satellites (too close) */}
       {eph && shown.status === "ok" && !isEarth && !isSun && entry?.type !== "satellite" && (
         <EarthFromHere selection={selection} name={name} eph={eph} />
+      )}
+      {/* T-218 (VN-INF-013): planets, moons, small bodies and spacecraft; not the Sun, stars or landing sites */}
+      {eph && shown.status === "ok" && entry && GRAVITY_TYPES.has(entry.type) && (
+        <Gravity
+          key={`gravity-${selection}`}
+          selection={selection}
+          name={name}
+          eph={eph}
+          units={units}
+          crossings={entry.type === "spacecraft"}
+        />
       )}
       {elements(selection, age)}
       {entry?.type === "spacecraft" && eph && shown.status === "ok" && (

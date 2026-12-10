@@ -55,6 +55,7 @@ const LAYER_SET: Record<Layer, true> = {
   heliosphere: true,
   exoplanets: true,
   milkyway: true,
+  gravity: true,
 };
 const LAYERS = Object.keys(LAYER_SET) as readonly Layer[];
 const DEG = Math.PI / 180;
@@ -106,6 +107,7 @@ export function parseTestParams(search: string): TestParams {
       heliosphere: false,
       exoplanets: false,
       milkyway: false,
+      gravity: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }

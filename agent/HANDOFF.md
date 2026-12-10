@@ -1,7 +1,7 @@
 schema: 1
-from_session: 71
-to_session: 72
-completed: [T-212, T-213, T-214, T-215]
+from_session: 72
+to_session: 73
+completed: [T-216, T-217, T-218, T-219]
 failed: []
 next_task_id: none
 next_task: "none unblocked: T-194 (Yutu table) needs the user; review docs/content/tour.md (T-060 draft); pick from the session 69 ideas (PLAN Later) or new work through the inbox"
@@ -15,14 +15,15 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1111/1111; e2e 181/181; typecheck, prettier clean)"
+tests: "pass (vitest 1129/1129; e2e 187/187; typecheck, prettier clean)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch at the user's request (s71 chat: "a batch of 3-6 related tasks"); the agent picked four info-panel read-outs from the session 69 ideas needing no new data: W-057 measure (T-212), W-088 travel times (T-213), W-110 Earth from here (T-214), W-093 Mars local time (T-215); REQUIREMENTS rev U (VN-INF-009..012).
-  - Sources checked: Mars24 algorithm page (NASA GISS, both worked examples reproduced); Mallama and Hilton 2018 section 3.3 Eq. 5 and the 4.3 Venus examples.
-  - Earth's magnitude near phase 180 deg (e.g. from the Moon at new Earth) is the paper's polynomial, which the paper says is unreliable there; the panel notes the uncertainty past 90 deg.
-  - Mission sol numbers were left out of T-215: data/landings.json holds landing dates without times, and missions number their first sol differently (MER from 1, Curiosity and Perseverance from 0); adding landing UTC times would allow it.
-  - Bug avoided: two siblings with key={selection} in InfoPanel (MissionImages) duplicated the Measure section; keys are now prefixed.
+  - Batch at the user's request (s72 chat: "a batch of 3-6 related tasks"); the agent picked gravity's geometry from the session 69 ideas: W-065 Lagrange points (T-216 core, T-217 layer), W-085 Hill spheres (T-218 panel, T-219 crossings); REQUIREMENTS rev V (VN-SCN-011, VN-INF-013, VN-INF-014). W-064 (rotating frame) left for later: it reworks the trail pipeline.
+  - References: Earth-Moon CR3BP collinear points (mu 0.012150585609624; L1 0.836915121, L2 1.155682169, L3 -1.005062645) reproduced to 1e-6; Curtis 2020 Table 8.1 spheres of influence within 2 %.
+  - Real-data results: JWST on 2026-01-01 is just outside Earth's Hill sphere (L2 lies at 1.51 million km, the sphere 1.50) and near Sun-Earth L2; Juno left Earth's Hill sphere 2011-08-08, Earth flyby 2013-10-08..11, entered Jupiter's 2016-03-29.
+  - Crossing scan steps are shortened near a sphere (rate bound from relative speed), so short passes (the Moon's 61,500 km sphere in hours) are not missed.
+  - W-065's "Trojan swarms" are not drawn by the new layer; the small bodies layer shows the asteroids.
+  - USER_GUIDE word cap (1600): the layer got one short line; the heliosphere bullet lost its termination-shock gloss to make room.
 open_defects_blocking: []
 optimizations_applied: []

@@ -15,7 +15,7 @@ import { formatUtc, parseUtc } from "../time/scales";
 //      w space weather (VN-EXT-005; links made before it open with it off), k comets (VN-EXT-015, likewise),
 //      f dwarf planets (VN-SCN-008, likewise), n major moons (VN-SCN-008, likewise), g surface names (VN-EXT-008, likewise),
 //      h topography (VN-SCN-006, likewise), a small bodies (VN-EXT-010, likewise),
-//      r Deep Space Network snapshot (VN-EXT-012, likewise)
+//      r Deep Space Network snapshot (VN-EXT-012, likewise), p Lagrange points and Hill spheres (VN-SCN-011, likewise)
 //   x  scale: e exaggerated, t true; left out for true scale (links made before it still open, VN-SCL-002)
 //
 // Decoding checks each field on its own and drops what does not pass, so a damaged link still opens what it can.
@@ -47,7 +47,8 @@ export type FragmentLayer =
   | "hazard"
   | "heliosphere"
   | "exoplanets"
-  | "milkyway";
+  | "milkyway"
+  | "gravity";
 
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
@@ -71,6 +72,7 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["heliosphere", "e"],
   ["exoplanets", "x"],
   ["milkyway", "y"],
+  ["gravity", "p"],
 ];
 
 export interface FragmentCamera {
