@@ -226,7 +226,9 @@ export function Orbits({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       }
       const a = tr.anchor;
       const anchored = a < 0 || frame.ok[a] === 1;
-      tr.line.visible = st.layers.orbits && anchored && s.missing < s.n;
+      // VN-SCN-014: while the paths are seen from a body, the planets and the Moon have trails in that frame instead
+      const centred = tr.moon < 0 && st.pathFrame.centre !== null;
+      tr.line.visible = st.layers.orbits && !centred && anchored && s.missing < s.n;
       if (!tr.line.visible) continue;
       const u = tr.line.material.uniforms;
       // VN-SCL-002: the Moon's path is stretched about Earth with the Moon (1 in true scale: exact as before)

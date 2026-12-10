@@ -18,7 +18,7 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 - **Views**: ready-made viewpoints: Whole system, Inner planets, Outer planets, Heliopause (Voyagers), Earth and Moon.
 - **Objects**: the Sun, planets and Moon from the Sun outwards, then spacecraft, moons, dwarf planets and comets. The search box in the top bar filters this list.
 
-The **Layers** button in the top bar opens two tabs. **Layers** switches parts of the view on and off (listed below), grouped as Draw, Objects, Surfaces and Data; under Trails, how far back and ahead spacecraft trails reach. **Sky and quality** holds:
+The **Layers** button in the top bar opens two tabs. **Layers** switches parts of the view on and off (listed below), grouped as Draw, Objects, Surfaces and Data; under Trails, how far back and ahead trails reach, and **Paths seen from** a planet or the Moon (the planets get trails; Mars loops backwards seen from Earth), optionally turning with it (JWST circles L2). **Sky and quality** holds:
 
 - **Sky**: star and Milky Way brightness and the Sun's glow.
 - **Quality**: Auto picks a level for your device; choose low, medium or high yourself if the view is slow or you want more detail.
@@ -27,7 +27,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 ## Layers
 
 - **Bodies** and **Surface textures**: the planets and moons as spheres, plain or with maps of their surfaces.
-- **Markers** and **Labels**: dots and names that keep small things findable. Turn both off at true scale to see how empty space is.
+- **Markers** and **Labels**: dots and names that keep small things findable. Turn both off at true scale to see emptiness.
 - **Orbits** and **Trails**: planetary orbits and the paths spacecraft actually flew.
 - **Distances to the Sun and Earth**: lines with distances from the selected object.
 - **Stars**: the bright stars, in their real directions.
@@ -38,7 +38,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
 - **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.
 - **Impact hazard (Sentry, Scout, fireballs)**: fireballs reported since 1988 as dots on Earth, larger for more energy; for each unconfirmed new object on Scout's list, one of the many orbits that fit its few observations; and in the panel, the objects with the highest impact risk on Sentry's list and Scout's new objects.
-- **Heliosphere and Oort cloud** (on): zoomed out past the planets, faint shells for the termination shock, the heliopause (where it meets the interstellar medium; both Voyagers crossed it near 120 AU), the bow wave ahead of them, and, further out, the estimated inner and outer edges of the Oort cloud (2,000 and 100,000 AU; never observed). The sizes are published estimates. Further out still, the Oort cloud is filled with faint points: a model of its comets (denser inward), not an observation.
+- **Heliosphere and Oort cloud** (on): zoomed out past the planets, faint shells for the termination shock, the heliopause (where it meets the interstellar medium; both Voyagers crossed it near 120 AU), the bow wave ahead of them, and, further out, the estimated inner and outer edges of the Oort cloud (2,000 and 100,000 AU; never observed). The sizes are published estimates. Beyond, faint points model the Oort cloud's comets (denser inward); not an observation.
 - **Exoplanet hosts** (off): rings on the stars known to have planets, from the NASA Exoplanet Archive: the named neighbour stars with planets (Proxima Centauri, Epsilon Eridani, Tau Ceti, ...) and the stars of the star field (to magnitude 6.5) that host them, labelled with how many. Search finds a host by name, HD or HR number; its info panel lists each planet's period, size or mass, and discovery.
 - **Lagrange points and Hill spheres** (off): Lagrange points of Sun-Earth, Earth-Moon and Sun-Jupiter; Hill sphere rings.
 - **Where Earth sees them (light-time)** (off): each object drawn where its light now reaching Earth left it.
@@ -54,7 +54,7 @@ The time bar at the bottom shows the date and time, in UTC or your local time zo
 - **Now**: the Now button or `N` jumps to the present and plays at real time.
 - **Timeline**: with an object selected, a strip shows when it has data and marks its launch, flybys and arrivals; click a mark to jump to it.
 
-A spacecraft is drawn only while Horizons has a trajectory for it. Before launch or after its mission ends, its inspector says why it is not shown.
+A spacecraft is drawn only while Horizons has a trajectory for it; otherwise its inspector says why.
 
 ## Scale
 

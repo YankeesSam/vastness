@@ -3,6 +3,7 @@ import type { ScaleMode } from "../scale/mapping";
 import { PLANET_COVERAGE, RATE_LADDER } from "../time/clock";
 import { formatUtc, parseUtc } from "../time/scales";
 import { DEFAULT_LIGHT_FROM } from "../lighttime";
+import { PATH_CENTRES, type PathFrame } from "../pathframe";
 
 // VN-UI-002, VN-WEB-002: the view state as a URL fragment, so a link reopens the same view. The fragment never
 // reaches a server. It is versioned (v=1 first), compact and readable:
@@ -103,6 +104,8 @@ export interface ViewFragment {
   scale?: ScaleMode;
   /** VN-SCN-013: the light sphere's date, TDB s (a UTC midnight); absent means the default. */
   lightFrom?: number;
+  /** VN-SCN-014, VN-SCN-015: the body the paths are seen from (z=399, z=399r turning); absent means none. */
+  pathFrame?: PathFrame;
 }
 
 /** VN-SCN-013: the earliest light sphere date a link may give. */
@@ -133,6 +136,8 @@ export function encodeFragment(v: ViewFragment): string {
   if (v.scale === "exaggerated") parts.push("x=e");
   if (v.lightFrom !== undefined && v.lightFrom !== DEFAULT_LIGHT_FROM)
     parts.push(`y=${formatUtc(v.lightFrom, 0).slice(0, 10)}`);
+  if (v.pathFrame && v.pathFrame.centre !== null)
+    parts.push(`z=${v.pathFrame.centre}${v.pathFrame.rotating ? "r" : ""}`);
   return parts.join("&");
 }
 
@@ -217,5 +222,8 @@ export function decodeFragment(s: string, known: (id: number) => boolean): Parti
       // dropped
     }
   }
+  const z = f.get("z");
+  const zm = z === undefined ? null : /^(\d+)(r?)$/.exec(z);
+  if (zm && PATH_CENTRES.includes(Number(zm[1]))) out.pathFrame = { centre: Number(zm[1]), rotating: zm[2] === "r" };
   return out;
 }

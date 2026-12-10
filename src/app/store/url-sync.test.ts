@@ -114,6 +114,18 @@ describe("url sync", () => {
     expect(store.getState().selection).toBe(-32);
   });
 
+  it("VN-SCN-014, VN-SCN-015: the paths' centre goes into the link and comes back from it", () => {
+    const store = createViewStore({ t: T0 });
+    store.getState().setPathFrame({ centre: 399, rotating: true });
+    expect(currentFragment(store)).toContain("&z=399r");
+    const other = createViewStore({ t: T0 });
+    applyFragment(currentFragment(store), other);
+    expect(other.getState().pathFrame).toEqual({ centre: 399, rotating: true });
+    store.getState().setPathFrame({ centre: null, rotating: true });
+    expect(store.getState().pathFrame).toEqual({ centre: null, rotating: false });
+    expect(currentFragment(store)).not.toContain("z=");
+  });
+
   it("VN-UI-002: start applies the link, then mirrors the view to the fragment without adding history", () => {
     vi.useFakeTimers();
     const store = createViewStore({ t: 0 });

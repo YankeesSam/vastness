@@ -1,5 +1,6 @@
 import { TRAIL_RANGES_DAYS, TRAIL_WHOLE } from "../../core/trails/sample";
 import type { QualitySetting, QualityTier } from "../../core/quality";
+import { PathFrameControl } from "../scale/PathFrameControl";
 import { PulseControl } from "../scale/PulseControl";
 import { LayerGroups } from "../scale/ScaleControls";
 import { QualitySelect } from "../settings/QualitySelect";
@@ -59,7 +60,17 @@ export function LayersButton({
             label: "Layers",
             panel: (
               <div className={styles.groups}>
-                <LayerGroups className={styles.group} after={{ trails: <TrailRangeSelect /> }} />
+                <LayerGroups
+                  className={styles.group}
+                  after={{
+                    trails: (
+                      <>
+                        <TrailRangeSelect />
+                        <PathFrameControl className={styles.sub} />
+                      </>
+                    ),
+                  }}
+                />
               </div>
             ),
           },

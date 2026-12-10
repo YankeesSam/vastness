@@ -1,12 +1,13 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { BufferAttribute, BufferGeometry, Color, Line, ShaderMaterial, Vector3 } from "three";
+import { BufferAttribute, BufferGeometry, Color, Line, Matrix3, ShaderMaterial, Vector3 } from "three";
 import { CATALOG_BY_ID } from "../../app/catalog";
 import { useView, viewStore } from "../../app/store/view";
 import { QUALITY } from "../../core/quality";
 import { mapTrail } from "../../core/scale/mapping";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
+import { frameAxes, pathPoint, type PathFrame, type StateOf } from "../../core/pathframe";
 import { splitDouble, type Evaluate } from "../../core/orbits/sample";
 import {
   createTrailSamples,
@@ -25,17 +26,22 @@ import { PRIORITY } from "../Scene";
 // simulation time is solid and the predicted part after it dashed (dashes in time, so they do not crawl as the camera
 // moves), over the range in the view store. Relative-to-eye vertices as for the orbits (VN-SCN-004, ADR-0004).
 // Like the orbits, trails read only chunks in memory until the first complete frame, then load what they need.
+// VN-SCN-014, VN-SCN-015: with the paths seen from a body, each vertex holds the frame coordinates of its point
+// (relative to the centre at its own time, in turning axes when co-rotating); the basis uniform turns them into the
+// scene's axes as they are at the time shown and the offset places them about the centre's drawn place. The planets
+// and the Moon have trails only then (their orbits are hidden). Not pushed out of enlarged bodies in that view.
 
 const vertex = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_vertex>
 attribute vec3 low;
 attribute float u;
+uniform mat3 basis;
 uniform vec3 offHigh;
 uniform vec3 offLow;
 varying float vU;
 void main() {
-  vec3 rel = (position + offHigh) + (low + offLow);
+  vec3 rel = (basis * position + offHigh) + (basis * low + offLow);
   vU = u;
   gl_Position = projectionMatrix * viewMatrix * vec4(rel, 1.0);
   #include <logdepthbuf_vertex>
@@ -56,6 +62,10 @@ void main() {
 }
 `;
 
+const IDENTITY = new Matrix3();
+/** VN-SCN-015: frame coordinates to scene axes at the time shown (shared by all trails, set each frame). */
+const basisMatrix = new Matrix3();
+
 /** Frames between retries of a trail whose last sample had positions missing. */
 const RETRY_FRAMES = 10;
 
@@ -63,6 +73,10 @@ interface Trail {
   index: number;
   /** VN-EXT-015, VN-SCN-008: comets and dwarf planets show only with their layer. */
   layer: "comets" | "dwarfs" | "asteroids" | null;
+  /** VN-SCN-014: a planet or the Moon, trailed only while the paths are seen from a body. */
+  body: boolean;
+  /** The frame the samples were taken in ("" heliocentric, else centre and "r" when turning). */
+  frameKey: string;
   id: number;
   coverage: { start: number; end: number } | null;
   range: TrailRange;
@@ -98,6 +112,14 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
   const rig = useRig();
   const canvas = useThree((s) => s.gl.domElement);
   const gate = useMemo(() => ({ open: false }), []);
+  // VN-SCN-014: the frame the trails are being sampled in, and states read as the gate allows
+  const look = useMemo(() => {
+    const l: { frame: PathFrame; stateOf: StateOf } = {
+      frame: { centre: null, rotating: false },
+      stateOf: (id, t, out, o) => !!eph && (gate.open ? eph.state(id, t, out, o) : eph.peek(id, t, out, o)) === "ok",
+    };
+    return l;
+  }, [eph, gate]);
   // VN-PRF-003: the tier sets each trail's point budget
   const points = useView((s) => QUALITY[s.quality].trailPoints);
 
@@ -107,7 +129,11 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
     SCENE_OBJECTS.forEach((o, index) => {
       // VN-EXT-015: comets have trails too, shown with the comets layer
       if (
-        (o.kind !== "spacecraft" && o.kind !== "comet" && o.kind !== "dwarf" && o.kind !== "asteroid") ||
+        (o.kind !== "spacecraft" &&
+          o.kind !== "comet" &&
+          o.kind !== "dwarf" &&
+          o.kind !== "asteroid" &&
+          o.kind !== "body") ||
         !eph.has(o.id)
       )
         return;
@@ -124,6 +150,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         vertexShader: vertex,
         fragmentShader: fragment,
         uniforms: {
+          basis: { value: new Matrix3() },
           offHigh: { value: new Vector3() },
           offLow: { value: new Vector3() },
           color: { value: new Color(CATALOG_BY_ID.get(o.id)?.colour ?? "#ffffff") },
@@ -138,6 +165,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       const st = new Float64Array(6);
       const sc = new Float64Array(3);
       const evaluate: Evaluate = (t, p, k) => {
+        if (look.frame.centre !== null) return pathPoint(look.stateOf, o.id, t, look.frame, p, k);
         if ((gate.open ? eph.state(o.id, t, st) : eph.peek(o.id, t, st)) !== "ok") return false;
         sceneFromEcliptic(st, sc);
         p[k] = sc[0]!;
@@ -148,6 +176,8 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       out.push({
         index,
         id: o.id,
+        body: o.kind === "body",
+        frameKey: "",
         layer:
           o.kind === "comet" ? "comets" : o.kind === "dwarf" ? "dwarfs" : o.kind === "asteroid" ? "asteroids" : null,
         coverage: eph.coverage(o.id),
@@ -172,7 +202,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       });
     });
     return out;
-  }, [eph, gate, points]);
+  }, [eph, gate, look, points]);
 
   useEffect(
     () => () => {
@@ -225,6 +255,9 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
     };
   }, [eph, gate]);
   const off = useMemo(() => new Float64Array(3), []);
+  const axes = useMemo(() => new Float64Array(9), []);
+  const col = useMemo(() => new Float64Array(3), []);
+  const centreIndex = useMemo(() => new Map(SCENE_OBJECTS.map((o, i) => [o.id, i])), []);
 
   useFrame(() => {
     const st = viewStore.getState();
@@ -236,10 +269,38 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
     let shown = 0;
     let pending = 0;
     let gap = 0;
+    // VN-SCN-014, VN-SCN-015: the frame now, its axes at the time shown (as scene columns) and the centre's drawn place
+    const pf = st.pathFrame;
+    look.frame = pf;
+    const key = pf.centre === null ? "" : `${pf.centre}${pf.rotating ? "r" : ""}`;
+    const ci = pf.centre === null ? -1 : (centreIndex.get(pf.centre) ?? -1);
+    const framed = key !== "" && ci >= 0 && frame.ok[ci] === 1 && frameAxes(look.stateOf, pf, st.t, axes);
+    if (framed) {
+      const e = basisMatrix.elements;
+      for (let k = 0; k < 3; k++) {
+        sceneFromEcliptic(axes.subarray(3 * k, 3 * k + 3), col);
+        // column k: the scene direction of frame axis k
+        e[3 * k] = col[0]!;
+        e[3 * k + 1] = col[1]!;
+        e[3 * k + 2] = col[2]!;
+      }
+    }
+    const dk = framed ? key : "none";
+    if (canvas.dataset.pathFrame !== dk) canvas.dataset.pathFrame = dk;
     for (const tr of trails) {
       const cov = tr.coverage;
+      if (tr.frameKey !== key) {
+        // a new frame: what was drawn is in other coordinates
+        tr.frameKey = key;
+        tr.samples.count = 0;
+        tr.complete = false;
+        tr.drawn = 0;
+        tr.line.geometry.setDrawRange(0, 0);
+      }
       if (
         !st.layers.trails ||
+        (key !== "" && !framed) ||
+        (tr.body && (key === "" || tr.id === pf.centre)) ||
         (tr.layer !== null && !st.layers[tr.layer]) ||
         !cov ||
         !trailRange(st.t, st.trailDays, st.trailDays, cov, tr.range)
@@ -277,11 +338,12 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       }
       // D-002: in exaggerated scale (or on the way there) each vertex is pushed out of enlarged bodies as the marker
       // is, against the bodies at the vertex's own time; their positions are kept per vertex, so a switch only remaps.
-      const amount = frame.scale.amount;
+      const amount = key === "" ? frame.scale.amount : 0;
       if (upload || amount !== tr.amount || (amount > 0 && !tr.bodies)) {
         if (amount > 0 && !tr.bodies) tr.bodies = fillBodies(tr);
         tr.amount = amount;
-        mapTrail(SCALE_TABLE, amount, tr.bodyTruth, tr.bodyOk, tr.pos, tr.drawn, tr.mapped);
+        if (key === "") mapTrail(SCALE_TABLE, amount, tr.bodyTruth, tr.bodyOk, tr.pos, tr.drawn, tr.mapped);
+        else tr.mapped.set(tr.pos.subarray(0, 3 * tr.drawn));
         // World positions as high and low float32 parts; the camera offset goes in the uniforms.
         for (let i = 0; i < 3 * tr.drawn; i++) {
           splitDouble(tr.mapped[i]!, split, 0);
@@ -298,7 +360,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       if (!tr.line.visible) continue;
       shown++;
       // For e2e specs (D-002): how far the trail's point at its sampling time lies from the marker drawn now.
-      if (frame.ok[tr.index] && tr.t[tr.split] === st.t) {
+      if (key === "" && frame.ok[tr.index] && tr.t[tr.split] === st.t) {
         const m = 3 * tr.split;
         const w = 3 * tr.index;
         gap = Math.max(
@@ -313,8 +375,9 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       const u = tr.line.material.uniforms;
       const hi = u.offHigh!.value as Vector3;
       const lo = u.offLow!.value as Vector3;
+      (u.basis!.value as Matrix3).copy(key === "" ? IDENTITY : basisMatrix);
       for (let k = 0; k < 3; k++) {
-        off[k] = -rig.cam[k]!; // float64 on the CPU
+        off[k] = (key === "" ? 0 : frame.world[3 * ci + k]!) - rig.cam[k]!; // float64 on the CPU
         splitDouble(off[k]!, split, 0);
         hi.setComponent(k, split[0]!);
         lo.setComponent(k, split[1]!);

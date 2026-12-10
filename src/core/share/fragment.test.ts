@@ -182,6 +182,19 @@ describe("view fragment", () => {
       expect(decodeFragment(`v=1&y=${bad}`, known).lightFrom).toBeUndefined();
   });
 
+  it("VN-SCN-014, VN-SCN-015: the paths' centre is z=<id>, r when turning, left out when none; others are dropped", () => {
+    expect(encodeFragment({ ...view, pathFrame: { centre: null, rotating: false } })).not.toContain("z=");
+    const text = encodeFragment({ ...view, pathFrame: { centre: 399, rotating: false } });
+    expect(text).toContain("&z=399");
+    expect(decodeFragment(text, known).pathFrame).toEqual({ centre: 399, rotating: false });
+    const turning = encodeFragment({ ...view, pathFrame: { centre: 301, rotating: true } });
+    expect(turning).toContain("&z=301r");
+    expect(decodeFragment(turning, known).pathFrame).toEqual({ centre: 301, rotating: true });
+    for (const bad of ["10", "-170", "399x", "r", "3990"])
+      expect(decodeFragment(`v=1&z=${bad}`, known).pathFrame).toBeUndefined();
+    expect(decodeFragment("v=1&l=bmo", known).pathFrame).toBeUndefined();
+  });
+
   it("VN-EXT-025: the heliosphere layer is e; links made before it open with it off", () => {
     const text = encodeFragment({ ...view, layers: { ...view.layers, heliosphere: true } });
     expect(text).toMatch(/&l=[a-z]*e/);

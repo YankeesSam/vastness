@@ -34,6 +34,7 @@ import { Visits } from "./Visits";
 import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
 import { Gravity } from "./Gravity";
+import { FramePlace } from "./FramePlace";
 import { SeenFromEarth } from "./SeenFromEarth";
 import { StarFacts } from "./StarFacts";
 import { LandingFacts } from "./LandingFacts";
@@ -403,6 +404,8 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       )}
       {/* T-214 (VN-INF-011): not for Earth, the Sun (no angle from itself) or Earth satellites (too close) */}
       {eph && shown.status === "ok" && apparent && <SeenFromEarth selection={selection} name={name} eph={eph} />}
+      {/* T-227 (VN-INF-017): its place in the frame the paths are seen from */}
+      {eph && shown.status === "ok" && !isSun && <FramePlace selection={selection} eph={eph} />}
       {eph && shown.status === "ok" && !isEarth && !isSun && entry?.type !== "satellite" && (
         <EarthFromHere selection={selection} name={name} eph={eph} />
       )}

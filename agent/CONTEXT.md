@@ -1,4 +1,4 @@
-# CONTEXT (from HANDOFF.read_next)
+# CONTEXT
 
 - agent/STATE.md
 - agent/PLAN.md

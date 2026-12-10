@@ -1,3 +1,4 @@
+import { NO_FRAME, type PathFrame } from "../../core/pathframe";
 import { useStore } from "zustand";
 import { DEFAULT_LIGHT_FROM } from "../../core/lighttime";
 import { createStore, type StoreApi } from "zustand/vanilla";
@@ -113,6 +114,9 @@ export interface ViewState {
   /** VN-SCN-013: the date (TDB s) the light sphere's light left Earth. */
   lightFrom: number;
   setLightFrom(t: number): void;
+  /** VN-SCN-014, VN-SCN-015: the body the paths are seen from, and whether they turn with it. */
+  pathFrame: PathFrame;
+  setPathFrame(frame: PathFrame): void;
   tick(dtRealS: number): void;
   setTime(t: number): void;
   setRate(rate: number): void;
@@ -194,6 +198,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     setSunView: (sunView) => set({ sunView }),
     lightFrom: DEFAULT_LIGHT_FROM,
     setLightFrom: (lightFrom) => set({ lightFrom }),
+    pathFrame: NO_FRAME,
+    setPathFrame: (f) => set({ pathFrame: f.centre === null ? NO_FRAME : { centre: f.centre, rotating: f.rotating } }),
     trailDays: TRAIL_DEFAULT_DAYS,
     scale: "true",
     pulse: null,
