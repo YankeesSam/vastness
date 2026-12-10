@@ -35,6 +35,7 @@ import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
 import { Gravity } from "./Gravity";
 import { FramePlace } from "./FramePlace";
+import { PROFILE_TYPES, ProfileChart } from "./ProfileChart";
 import { SeenFromEarth } from "./SeenFromEarth";
 import { StarFacts } from "./StarFacts";
 import { LandingFacts } from "./LandingFacts";
@@ -418,6 +419,17 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
           eph={eph}
           units={units}
           crossings={entry.type === "spacecraft"}
+        />
+      )}
+      {/* T-229 (VN-INF-018): speed and distance over the stored span, on request */}
+      {eph && shown.status === "ok" && entry && PROFILE_TYPES.has(entry.type) && (
+        <ProfileChart
+          key={`profile-${selection}`}
+          selection={selection}
+          name={name}
+          eph={eph}
+          units={units}
+          spacecraft={entry.type === "spacecraft"}
         />
       )}
       {elements(selection, age)}

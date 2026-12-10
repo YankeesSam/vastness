@@ -239,12 +239,14 @@ export function Shell() {
   const dsn = useView((s) => s.layers.dsn);
   const hazard = useView((s) => s.layers.hazard);
   const lightSphere = useView((s) => s.layers.lightsphere);
+  const belt = useView((s) => s.layers.smallbodies); // T-231 (VN-INF-020)
   const isNarrow = useNarrow();
   // VN-UI-001 (T-151): the inspector opens on a selection or a data layer, and ✕ or Escape closes it until the next
   const [inspectorClosed, setInspectorClosed] = useState(false);
   const targetSeq = useView((s) => s.targetSeq); // choosing the selected object again counts too
-  useEffect(() => setInspectorClosed(false), [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere]);
-  const inspectorOpen = !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard || lightSphere);
+  useEffect(() => setInspectorClosed(false), [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere, belt]);
+  const inspectorOpen =
+    !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard || lightSphere || belt);
   const topRef = useRef<HTMLElement>(null);
   const sideRef = useRef<HTMLElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -307,6 +309,7 @@ export function Shell() {
       dsn={dsn}
       hazard={hazard}
       lightSphere={lightSphere}
+      belt={belt}
       onClose={() => setInspectorClosed(true)}
     />
   );

@@ -60,3 +60,20 @@ export function srsDayAt(t: number): SrsDay | null {
   const ix = year(yearOf(t));
   return ix && dayAt(ix, t);
 }
+
+let record: Promise<SrsDay[]> | null = null;
+
+/** T-230 (VN-INF-019): every shipped day, for the solar cycle chart; fetched only when it is asked for. */
+export function loadSrsRecord(): Promise<SrsDay[]> {
+  record ??= Promise.all(
+    srsData.years.map((y) =>
+      loadAsset(`spaceweather/srs/${y}.json`).then(
+        (buf) => (JSON.parse(new TextDecoder().decode(buf)) as SrsYearFile).days,
+      ),
+    ),
+  ).then((years) => years.flat());
+  record.catch(() => {
+    record = null; // a later request tries again
+  });
+  return record;
+}

@@ -5,6 +5,7 @@ import { CATALOG_BY_ID } from "../catalog";
 import { DsnPanel } from "../info/DsnPanel";
 import { HazardPanel } from "../info/HazardPanel";
 import { InfoPanel } from "../info/InfoPanel";
+import { BeltPanel } from "../info/BeltPanel";
 import { LightSpherePanel } from "../info/LightSpherePanel";
 import { SpaceWeatherPanel } from "../info/SpaceWeatherPanel";
 import { Tabs, type Tab } from "../ui/Tabs";
@@ -12,7 +13,7 @@ import styles from "./Inspector.module.css";
 
 // VN-UI-001, VN-INF-001, VN-ACC-002 (T-151): the inspector: what the chosen object is, in its own panel (right on a
 // desktop, the first thing in the sheet on a phone). Its header names the object and closes the panel (✕, or Escape
-// while focus is inside it). Space weather, the Deep Space Network and the impact hazard (and the light sphere, VN-SCN-013) are tabs beside Info while
+// while focus is inside it). Space weather, the Deep Space Network and the impact hazard (and the light sphere, VN-SCN-013, and the asteroid belt, VN-INF-020) are tabs beside Info while
 // their layer is on; a tab that appears is selected, and a new selection goes back to Info.
 
 export interface InspectorProps {
@@ -24,6 +25,8 @@ export interface InspectorProps {
   hazard: boolean;
   /** VN-SCN-013 */
   lightSphere?: boolean;
+  /** VN-INF-020: the asteroid belt's histogram while the small-body layer is on */
+  belt?: boolean;
   onClose(): void;
   className?: string | undefined;
 }
@@ -38,6 +41,7 @@ export function Inspector({
   dsn,
   hazard,
   lightSphere = false,
+  belt = false,
   onClose,
   className,
 }: InspectorProps) {
@@ -89,6 +93,17 @@ export function Inspector({
       panel: (
         <section aria-label="Light sphere">
           <LightSpherePanel />
+        </section>
+      ),
+    });
+
+  if (belt)
+    tabs.push({
+      id: "belt",
+      label: "Asteroid belt",
+      panel: (
+        <section aria-label="Asteroid belt">
+          <BeltPanel />
         </section>
       ),
     });

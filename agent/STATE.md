@@ -6,8 +6,8 @@ status: done
 active_task_id: none
 active_task: "none unblocked: T-194 needs the user; T-060 tour texts await review; session 69 ideas await a pick"
 next_skill: vastness-plan
-session: 74
-updated: 2026-12-10T17:00:00-05:00
+session: 75
+updated: 2026-12-10T19:00:00-05:00
 branch: main
 last_commit: 2c5fc48
 push: ok

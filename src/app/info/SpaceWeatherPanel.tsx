@@ -30,6 +30,7 @@ const SUN_VIEW_TEXT = {
   euv: "SDO/AIA 171 Å (extreme ultraviolet: the corona's loops)",
   visible: "SDO/HMI continuum (visible light: the photosphere and its sunspots)",
 } as const;
+import { SolarCycleChart } from "./SolarCycleChart";
 import styles from "./InfoPanel.module.css";
 
 // T-101, T-102 (VN-EXT-005..007): the space weather panel, shown while the layer is on: the CMEs in flight with
@@ -162,6 +163,8 @@ export function SpaceWeatherPanel() {
         </p>
       ) : null}
       <SunspotNumber t={now.t} />
+      {/* T-230 (VN-INF-019) */}
+      <SolarCycleChart storms={sw.storms} />
       <h3 className={styles.name}>CMEs in flight ({now.cmes.length})</h3>
       {now.cmes.length === 0 ? (
         <p className={styles.note}>None within 2 AU of the Sun at this time.</p>
