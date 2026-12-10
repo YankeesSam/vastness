@@ -38,6 +38,16 @@
   font-size: 0.85rem;
 }
 
+/* T-212: a long object list keeps its label on one line */
+.units select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pick {
+  white-space: nowrap;
+}
+
 .mission {
   margin: 0 0 0.75rem;
 }

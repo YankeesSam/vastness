@@ -1,6 +1,6 @@
 # Vastness requirements
 
-Document VN-SRS-001, revision S (draft), 2026-12-09.
+Document VN-SRS-001, revision U (draft), 2026-12-10.
 Requirement IDs are stable. A retired requirement is struck through and kept; its ID is never reused.
 
 | Rev | Date | Change |
@@ -8,6 +8,7 @@ Requirement IDs are stable. A retired requirement is struck through and kept; it
 | A | 2026-11-26 | Initial baseline, from the Vastness Project Design Document v1.0 (2026-11-26) and the seeding chat; hosted on GitHub (user's choice in the seeding chat) |
 | B | 2026-11-26 | Lunar orbiters stored as orbital elements, measured before choosing full mission or window (seeding chat): VN-EPH-003 adds a 2 km tolerance, VN-EPH-009 reworded, new VN-EPH-011, OI-6 reworded |
 | C | 2026-11-26 | Open items answered through WORKINGLIST (W-001..W-009): OI-1 Apache-2.0 (VN-GEN-007), OI-3 GitHub Pages, OI-4 list is a minimum plus JWST (VN-CAT-002) and Earth satellites (new VN-CAT-007, VN-DAT-009), OI-5 default kept, OI-7 build time plus a manual refresh run (VN-DAT-006), OI-8 NASA public domain and CC BY with credit, OI-9 reference machine recorded (VN-PRF-001), OI-10 order confirmed |
+| U | 2026-12-10 | Session 71 (the user asked for a batch of related tasks; picked from the session 69 ideas W-057, W-088, W-110, W-093): new VN-INF-009 distance and light-time between any two objects, VN-INF-010 travel times over a distance, VN-INF-011 Earth's apparent size, brightness and elongation from the selected object, VN-INF-012 Mars local time and season at Mars landing sites |
 | T | 2026-12-09 | User (session 70 chat, W-080, W-081, D-034): new VN-INF-006 natural bodies show their catalog summary and sources, VN-INF-007 a facts sheet of physical values with their sources, VN-INF-008 the missions that visited the body; VN-EXT-021 adds probe photos of natural bodies |
 | S | 2026-12-09 | User (session 69 chat, W-042, W-043, D-033): VN-EXT-009 covers the whole Sun: the far hemisphere from a second image taken about half a synodic rotation from the first (the hemisphere then facing Earth), each hemisphere's date shown, and where no image covers a point the photosphere (visible) or quiet corona (EUV) drawn in the same view's colour with limb darkening, without a seam; VN-EXT-022 gives each kind of event its own look: a CME as a glowing, limb-brightened bubble with a turbulent front, a flare as a flash and loop glow at its source, the solar wind as faint streaks along the Parker spiral, not as scattered dots |
 | R | 2026-12-04 | User (session 50 chat, W-041, D-031): VN-EXT-009 maps the Sun image on the Sun's sphere over the hemisphere that faced the observer at the image time, turning with the Sun's rotation, instead of on the disc facing the camera |
@@ -142,6 +143,10 @@ Out of scope (non-goals)
 - **VN-INF-006** (T, M9) For a natural body (the Sun, planets, moons, dwarf planets, asteroids, comets) the panel shows its catalog summary and source links, as for spacecraft.
 - **VN-INF-007** (T, M9) For a natural body the panel shows a facts sheet: mean radius, mass, mean density, surface gravity, escape speed, rotation period, orbital period, and where the source gives them axial tilt, mean temperature, albedo and number of known moons; each value from a public-domain source fetched at build time (NASA NSSDCA planetary fact sheets, JPL SSD satellite physical parameters, JPL SBDB), with the source and retrieval date named.
 - **VN-INF-008** (T, M9) For a natural body the panel lists the catalogue missions that visited it (orbited, flew by or landed on it), each with its date and kind, selectable to fly to the mission.
+- **VN-INF-009** (T, M9) The panel can measure from the selected object to any other object with a position: the distance between them in the user's unit and the one-way light-time, at the time shown, updated as the read-outs are (VN-INF-004).
+- **VN-INF-010** (T, M9) The panel shows how long the distance from Earth (or the measured distance, VN-INF-009) takes to cross at constant speed in a straight line, on foot (5 km/h), by car (100 km/h), by airliner (900 km/h), at Voyager 1's speed (17 km/s relative to the Sun, NASA), at Parker Solar Probe's record speed (191.7 km/s, NASA, 2024-12-24) and at the speed of light; the note says the distance is today's and the objects move.
+- **VN-INF-011** (T, M9) For an object other than Earth, Earth satellites and the Sun, the panel shows Earth as seen from it: Earth's apparent diameter (2 asin(R/d), R Earth's mean radius from the body table, IAU WGCCRE 2015), its visual magnitude from Mallama and Hilton 2018 (Astronomy and Computing 25, 10, Eq. 5: V = 5 log10(r d) - 3.99 - 1.060e-3 a + 2.054e-4 a^2, r and d in AU, a the phase angle in degrees), whether that is bright enough for the naked eye (magnitude 6 in a dark sky), and Earth's angular distance from the Sun.
+- **VN-INF-012** (T, M9) For a landing site on Mars the panel shows the local mean solar time, local true solar time, Mars Sol Date and the season (areocentric solar longitude Ls with the northern season it falls in) at the time shown, from the Mars24 algorithm (Allison and McEwen 2000, Planet. Space Sci. 48, 215; NASA GISS Mars24 algorithm page), matching its worked examples to within 1 s of time and 0.001 degree of Ls.
 
 ### 4.8 Time control (TIM)
 

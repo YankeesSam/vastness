@@ -31,6 +31,8 @@ import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
 import { BodyFacts } from "./BodyFacts";
 import { Visits } from "./Visits";
+import { Measure } from "./Measure";
+import { EarthFromHere } from "./EarthFromHere";
 import { StarFacts } from "./StarFacts";
 import { LandingFacts } from "./LandingFacts";
 import { bodyName, landingById } from "../../core/landings";
@@ -389,6 +391,13 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
         </p>
       )}
       {isEarth && <EpicImage />}
+      {eph && shown.status === "ok" && (
+        <Measure key={`measure-${selection}`} selection={selection} eph={eph} units={units} />
+      )}
+      {/* T-214 (VN-INF-011): not for Earth, the Sun (no angle from itself) or Earth satellites (too close) */}
+      {eph && shown.status === "ok" && !isEarth && !isSun && entry?.type !== "satellite" && (
+        <EarthFromHere selection={selection} name={name} eph={eph} />
+      )}
       {elements(selection, age)}
       {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
         <SignalControl craft={selection} name={name} eph={eph} />

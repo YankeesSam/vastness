@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { LANDINGS, surfaceOffset } from "../../core/landings";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { bodyType } from "./InfoPanel";
+import { tdbFromUtc } from "../../core/time/scales";
 import { LandingFacts } from "./LandingFacts";
 
 afterEach(cleanup);
@@ -81,5 +82,19 @@ describe("local night at a landing site (T-155)", () => {
     cleanup();
     render(<LandingFacts site={site} eph={sunAt(site, 1)} />);
     expect(screen.queryByText(/Local night/)).toBeNull();
+  });
+  it("VN-INF-012: a Mars site shows Mars local time and season (Mars24 worked example 2)", () => {
+    // 2004-01-03 13:46:31 UTC at 184.702 W (175.298 E): LMST 00:51:07, LTST 00:00:00 (0.9 s), Ls 327.32416
+    viewStore.getState().setTime(tdbFromUtc(2004, 1, 3, 13 * 3600 + 46 * 60 + 31));
+    render(<LandingFacts site={{ ...by("Spirit"), lon: 175.298 }} />);
+    expect(value("Local mean solar time")).toMatch(/^00:51:07/);
+    expect(value("Local true solar time")).toMatch(/^00:00:01/);
+    expect(value("Season")).toMatch(/^Ls 327\.3°, northern winter \(southern summer\)/);
+    expect(value("Mars Sol Date")).toBe((1109173.16537 / 24).toFixed(3));
+  });
+
+  it("VN-INF-012: no Mars time at a site elsewhere", () => {
+    render(<LandingFacts site={by("Venera 13")} />);
+    expect(screen.queryByText("Local mean solar time")).toBeNull();
   });
 });

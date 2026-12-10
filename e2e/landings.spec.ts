@@ -171,6 +171,16 @@ test.describe("landing sites", () => {
     await expect(page.locator("[data-driven]")).toContainText(/^451 m by sol 60, the latest published waypoint/);
   });
 
+  // T-215 (VN-INF-012): Mars local time at a Mars site, from the Mars24 algorithm
+  test("VN-INF-012: Curiosity's panel gives Mars local time and the season", async ({ page }) => {
+    await page.goto("./?t=2026-01-01T00:00:00Z&cam=499,30000,0,10&still=1");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await choose(page, "curiosity", "Curiosity");
+    await expect(page.locator("[data-lmst]")).toContainText(/^\d\d:\d\d:\d\d/);
+    await expect(page.locator("[data-ltst]")).toContainText(/^\d\d:\d\d:\d\d/);
+    await expect(page.locator("[data-mars-season]")).toContainText(/^Ls \d+\.\d°, northern \w+ \(southern \w+\)/);
+  });
+
   test("VN-EXT-031: on Mars, Sojourner is 59 m along its way on sol 41 (T-193)", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     // landing 1997-07-04 16:57 UT; the rover camera index dates each position by its image

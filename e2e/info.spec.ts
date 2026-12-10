@@ -26,6 +26,27 @@ test.describe("info panel", () => {
     await expect(page.getByRole("region", { name: "Info" }).getByLabel("Read-outs")).toContainText(/1\.\d{5} AU/);
   });
 
+  // T-212..T-214 (VN-INF-009..011): measure to another object, travel times, and Earth as seen from the selection
+  test("VN-INF-009, VN-INF-010, VN-INF-011: Mars measures to Jupiter, with travel times and Earth from Mars", async ({
+    page,
+  }) => {
+    await page.goto("./?t=2026-01-01T00:00:00Z&still=1");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await page.getByRole("button", { name: "Mars", exact: true }).click();
+    const info = page.getByRole("region", { name: "Info" });
+    const measure = info.getByRole("region", { name: "Measure" });
+    await expect(measure.getByLabel("Measured")).toContainText(/Mars to Earth\s*[\d,]+ km/);
+    await measure.getByRole("combobox", { name: "Measure to" }).selectOption({ label: "Jupiter" });
+    // Mars to Jupiter is 3.4 to 6.4 AU: 500 to 960 million km, 28 to 54 light-minutes
+    await expect(measure.getByLabel("Measured")).toContainText(/Mars to Jupiter\s*[5-9]\d\d,\d{3},\d{3} km/);
+    await expect(measure.getByRole("list", { name: "Travel time" })).toContainText(/Light: \d\d min \d+ s/);
+    await expect(measure.getByRole("list", { name: "Travel time" })).toContainText(/On foot: [\d,]+ years/);
+    const earth = info.getByLabel("Earth seen from Mars");
+    await expect(earth).toContainText(/Apparent size\s*[\d.]+″ across/);
+    await expect(earth).toContainText(/magnitude -?\d\.\d, bright enough for the naked eye/);
+    await measure.screenshot({ path: test.info().outputPath("info-measure.png") });
+  });
+
   test("VN-EXT-017: Earth's panel shows the EPIC image nearest the time shown, loaded, with its capture time", async ({
     page,
   }) => {
