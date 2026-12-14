@@ -35,8 +35,12 @@ const NUT: readonly (readonly number[])[] = [
 const m = new Float64Array(9);
 const tmp = new Float64Array(3);
 
-/** Rotation matrix TEME -> J2000 ecliptic at TT Julian centuries `ttt` from J2000, into m (row-major). */
-function matrix(ttt: number): void {
+/**
+ * T-248: IAU 1976 precession P (J2000 mean equator to mean equator of date) and IAU 1980 nutation N (mean to true
+ * equator of date), as row-major passive rotations, and the equation of the equinoxes (rad), at TT Julian centuries
+ * `ttt` from J2000.
+ */
+export function precessionNutation(ttt: number): { P: number[]; N: number[]; eqe: number } {
   const t2 = ttt * ttt;
   const t3 = t2 * ttt;
   // Delaunay arguments (IAU 1980), rad.
@@ -61,23 +65,29 @@ function matrix(ttt: number): void {
   const theta = (2004.3109 * ttt - 0.42665 * t2 - 0.041833 * t3) * AS;
   const z = (2306.2181 * ttt + 1.09468 * t2 + 0.018203 * t3) * AS;
   const eqe = dpsi * Math.cos(epsMean);
-
-  // Build M = E * P^T * N^T * R3(-eqe), applied to TEME column vectors (E: J2000 equator -> ecliptic).
-  // Each step as a 3x3 product; small and run once per call.
-  const r3 = (a: number): number[] => [Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 1];
-  const r1 = (a: number): number[] => [1, 0, 0, 0, Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a)];
-  const r2 = (a: number): number[] => [Math.cos(a), 0, -Math.sin(a), 0, 1, 0, Math.sin(a), 0, Math.cos(a)];
-  const mul = (a: number[], b: number[]): number[] => {
-    const o = new Array<number>(9);
-    for (let i = 0; i < 3; i++)
-      for (let j = 0; j < 3; j++)
-        o[3 * i + j] = a[3 * i]! * b[j]! + a[3 * i + 1]! * b[3 + j]! + a[3 * i + 2]! * b[6 + j]!;
-    return o;
-  };
-  const tr = (a: number[]): number[] => [a[0]!, a[3]!, a[6]!, a[1]!, a[4]!, a[7]!, a[2]!, a[5]!, a[8]!];
   // Passive rotations: P (J2000 -> mean of date) = R3(-z) R2(theta) R3(-zeta); N (mean -> true) = R1(-eps) R3(-dpsi) R1(epsMean).
   const P = mul(r3(-z), mul(r2(theta), r3(-zeta)));
   const N = mul(r1(-eps), mul(r3(-dpsi), r1(epsMean)));
+  return { P, N, eqe };
+}
+
+const r3 = (a: number): number[] => [Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 1];
+const r1 = (a: number): number[] => [1, 0, 0, 0, Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a)];
+const r2 = (a: number): number[] => [Math.cos(a), 0, -Math.sin(a), 0, 1, 0, Math.sin(a), 0, Math.cos(a)];
+/** 3x3 row-major product a b. */
+export const mul = (a: number[], b: number[]): number[] => {
+  const o = new Array<number>(9);
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 3; j++)
+      o[3 * i + j] = a[3 * i]! * b[j]! + a[3 * i + 1]! * b[3 + j]! + a[3 * i + 2]! * b[6 + j]!;
+  return o;
+};
+const tr = (a: number[]): number[] => [a[0]!, a[3]!, a[6]!, a[1]!, a[4]!, a[7]!, a[2]!, a[5]!, a[8]!];
+
+/** Rotation matrix TEME -> J2000 ecliptic at TT Julian centuries `ttt` from J2000, into m (row-major). */
+function matrix(ttt: number): void {
+  // Build M = E * P^T * N^T * R3(-eqe), applied to TEME column vectors (E: J2000 equator -> ecliptic).
+  const { P, N, eqe } = precessionNutation(ttt);
   // TEME -> true of date: the true equinox is eqe east of the mean one along the equator.
   const Q = r3(-eqe);
   const E = r1(OBLIQUITY_J2000_ARCSEC * AS);

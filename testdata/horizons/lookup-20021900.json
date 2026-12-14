@@ -1,0 +1,1 @@
+{"signature":{"version":"1.1","source":"NASA/JPL Horizons Lookup API"},"count":2,"result":[{"alias":[],"name":null,"type":"asteroid barycenter","pdes":null,"spkid":"20021900"},{"pdes":"1999 VQ10","spkid":"20021900","name":"21900 Orus","alias":["1998 VD18","50024521","3024498","2021900","J99V10Q"],"type":"asteroid (integrated barycenter)"}]}

@@ -4,6 +4,8 @@ Open then closed. Do not delete rows.
 
 ## Open
 
+- [ ] D-036 sev:med type:acc task:T-294 src:T-240  Apophis's fit (public/ephem, 1 h samples, data/bodies.json step_hours 1) misses the 10 km planet tolerance by 114 km around its 2029-04-13 Earth pass (manifest misses, 1); bodies have no finer refetch like the spacecraft ladder, and a whole decade at 15 min would pass Horizons' 90,000-line limit; ephem:check passes (no F2 epoch at the pass) and the pass distance holds 38,000 +- 1,000 km, but the position there is off by up to 114 km
+
 - [x] D-035 sev:med type:test task:T-207 src:CI(828b3d5)  CI e2e: spaceweather.spec VN-EXT-022 (two navigations in the 30 s default) and VN-EXT-009 four-view test (90 s) time out under SwiftShader on GitHub runners; main red since session 69  fixed s70 by T-207: the two-navigation test split, longer timeouts for the slow ones
 
 - [x] D-034 sev:med type:ui task:T-208 src:inbox(W-080)  selecting a natural body (Mercury, a moon, a dwarf planet, an asteroid or comet) shows only its type and distances: data/catalog.json has a summary and sources for all of them, but src/app/info/InfoPanel.tsx renders them only inside Mission, for spacecraft and Earth satellites  fixed s70 by T-208: About section for natural bodies (with T-209 facts, T-210 visits, T-211 photos)

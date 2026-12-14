@@ -441,14 +441,22 @@ export function mergeFiles(base: ManifestFile, part: ReadonlyMap<string, Uint8Ar
 }
 
 interface CatalogFile {
-  objects: Array<{ id: number; name: string; type: string; parent?: number }>;
+  objects: Array<{ id: number; name: string; type: string; parent?: number; ephem_until?: string }>;
 }
 
-/** Catalog spacecraft that move around the Sun; orbiters of planets and the Moon come from data/orbiters.json. */
+/**
+ * Catalog spacecraft that move around the Sun; orbiters of planets and the Moon come from data/orbiters.json. An
+ * `ephem_until` (T-238) ends the span at that TDB date (0h) or time.
+ */
 export function heliocentricSpacecraft(catalog: CatalogFile): SpacecraftSpec[] {
   return catalog.objects
     .filter((o) => o.type === "spacecraft" && o.parent === 10)
-    .map((o) => ({ id: o.id, name: o.name }))
+    .map((o) => {
+      if (o.ephem_until === undefined) return { id: o.id, name: o.name };
+      const [y, m, d, h = 0, min = 0] = o.ephem_until.split(/[-T:]/).map(Number) as number[];
+      const until = (calendarToJd(y!, m!, d!, 0) - J2000_JD) * SECONDS_PER_DAY + h * 3600 + min * 60;
+      return { id: o.id, name: o.name, until };
+    })
     .sort((a, b) => a.id - b.id);
 }
 

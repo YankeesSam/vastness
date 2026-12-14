@@ -1,6 +1,7 @@
 import { lazy, type RefObject, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { PRESETS, presetCamera } from "../../core/camera/presets";
+import { FamousViews } from "../presets/FamousViews";
 import { DRAWN_BODIES } from "../../scene/bodies/positions";
 import { CATALOG, CATALOG_BY_ID } from "../catalog";
 import { OBJECT_LIST_ID, OBJECT_SEARCH_ID, ObjectList, ObjectSearch } from "../objects/ObjectList";
@@ -501,6 +502,7 @@ export function Shell() {
               </li>
             ))}
           </ul>
+          <FamousViews className={styles.objects} noteClassName={styles.note} />
         </Section>
         <Section title="Objects">
           <ObjectList

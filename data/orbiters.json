@@ -3,7 +3,12 @@
   "window_days": 30,
   "budget_bytes": 5000000,
   "orbiters": [
-    { "id": -61, "name": "Juno", "center": 599, "tolerance": "cruise" },
+    {
+      "id": -61,
+      "name": "Juno",
+      "center": 599,
+      "tolerance": "cruise"
+    },
     {
       "id": -77,
       "name": "Galileo",
@@ -20,7 +25,46 @@
       "ends_in_parent": true,
       "cruise_until": "2004-01-01"
     },
-    { "id": -85, "name": "LRO", "center": 301, "tolerance": "lunarOrbit" },
-    { "id": -1176, "name": "CAPSTONE", "center": 301, "tolerance": "lunarOrbit" }
+    {
+      "id": -85,
+      "name": "LRO",
+      "center": 301,
+      "tolerance": "lunarOrbit"
+    },
+    {
+      "id": -1176,
+      "name": "CAPSTONE",
+      "center": 301,
+      "tolerance": "lunarOrbit"
+    },
+    {
+      "id": -74,
+      "name": "Mars Reconnaissance Orbiter",
+      "center": 499,
+      "tolerance": "cruise",
+      "cruise_until": "2006-03-01"
+    },
+    {
+      "id": -202,
+      "name": "MAVEN",
+      "center": 499,
+      "tolerance": "cruise",
+      "cruise_until": "2014-09-01"
+    },
+    {
+      "id": -41,
+      "name": "Mars Express",
+      "center": 499,
+      "tolerance": "cruise",
+      "cruise_until": "2003-12-01"
+    },
+    {
+      "id": -236,
+      "name": "MESSENGER",
+      "center": 199,
+      "tolerance": "cruise",
+      "ends_in_parent": true,
+      "cruise_until": "2011-03-01"
+    }
   ]
 }

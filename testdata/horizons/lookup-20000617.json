@@ -1,0 +1,1 @@
+{"signature":{"version":"1.1","source":"NASA/JPL Horizons Lookup API"},"count":2,"result":[{"spkid":"20000617","pdes":null,"type":"asteroid barycenter","alias":[],"name":"Patroclus (system barycenter)"},{"spkid":"20000617","pdes":"A906 UL","type":"asteroid (integrated barycenter)","name":"617 Patroclus","alias":["1962 NB","1941 XC","2000617","J06U00L"]}]}

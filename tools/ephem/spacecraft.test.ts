@@ -332,7 +332,28 @@ describe("pipeline wiring", () => {
     const { heliocentricSpacecraft } = await import("./main.ts");
     const catalog = JSON.parse(readFileSync(new URL("../../data/catalog.json", import.meta.url), "utf8"));
     const ids = heliocentricSpacecraft(catalog).map((s) => s.id);
-    expect(ids).toEqual([-255, -226, -170, -159, -98, -96, -64, -49, -32, -31, -28, -24, -23]); // T-085: Rosetta, Pioneer 10 and 11
+    // T-085: Rosetta, Pioneer 10 and 11; T-238 (VN-CAT-009): the W-048 cruisers (Mars and Mercury orbiters are orbiters).
+    expect(ids).toEqual([
+      -9901491, -1023, -255, -226, -203, -170, -159, -144, -135, -121, -98, -96, -91, -64, -55, -49, -37, -32, -31, -28,
+      -24, -23,
+    ]);
+  });
+
+  it("VN-CAT-009: a catalog ephem_until ends the stored span at that TDB date or time (DART at its impact)", async () => {
+    const { heliocentricSpacecraft } = await import("./main.ts");
+    const { J2000_JD, SECONDS_PER_DAY, calendarToJd } = await import("../../src/core/time/scales.ts");
+    const specs = heliocentricSpacecraft({
+      objects: [
+        { id: -135, name: "DART", type: "spacecraft", parent: 10, ephem_until: "2022-09-26T23:10" },
+        { id: -203, name: "Dawn", type: "spacecraft", parent: 10, ephem_until: "2018-11-01" },
+        { id: -31, name: "Voyager 1", type: "spacecraft", parent: 10 },
+      ],
+    });
+    expect(specs).toEqual([
+      { id: -203, name: "Dawn", until: (calendarToJd(2018, 11, 1, 0) - J2000_JD) * SECONDS_PER_DAY },
+      { id: -135, name: "DART", until: (calendarToJd(2022, 9, 26, 0) - J2000_JD) * SECONDS_PER_DAY + 23 * 3600 + 600 },
+      { id: -31, name: "Voyager 1" },
+    ]);
   });
 
   it("VN-EPH-008: spacecraft reference epochs lie inside coverage, off the grid, and visit refined windows", async () => {

@@ -1006,6 +1006,303 @@
       "horizons_name": "162173 Ryugu"
     },
     {
+      "id": 20099942,
+      "name": "Apophis",
+      "aliases": ["99942 Apophis"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A near-Earth asteroid about 340 metres across. Soon after its discovery in 2004 it briefly looked like it might hit Earth in 2029; better orbits ruled that out. On 13 April 2029 it will pass about 38,000 km from Earth's centre, inside the ring of geostationary satellites, bright enough to see without a telescope, and OSIRIS-APEX will meet it soon after.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 99942",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=99942"
+        },
+        {
+          "title": "NASA Science: Apophis",
+          "url": "https://science.nasa.gov/solar-system/asteroids/apophis/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#9a8f84",
+      "priority": 55,
+      "radius_km": 0.17,
+      "horizons_name": "99942 Apophis"
+    },
+    {
+      "id": 20486958,
+      "name": "Arrokoth",
+      "aliases": ["486958 Arrokoth", "2014 MU69", "Ultima Thule"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A small Kuiper belt object about 36 km long, made of two flattened lobes that came together gently early in the solar system's history. New Horizons flew past it on 1 January 2019, 6.6 billion km from the Sun, the most distant object a spacecraft has visited.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 486958",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=486958"
+        },
+        {
+          "title": "NASA Science: Arrokoth",
+          "url": "https://science.nasa.gov/solar-system/kuiper-belt/arrokoth-2014-mu69/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#b06a4a",
+      "priority": 55,
+      "radius_km": 9.65,
+      "horizons_name": "486958 Arrokoth"
+    },
+    {
+      "id": 20065803,
+      "name": "Didymos",
+      "aliases": ["65803 Didymos", "Dimorphos"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A near-Earth asteroid about 780 metres across with a small moon, Dimorphos, circling it every 11.9 hours. DART crashed into Dimorphos in September 2022 and shortened that orbit by about 33 minutes; ESA's Hera is on its way to study the aftermath. The moon stays within about 1.2 km of Didymos, too close to show apart here.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 65803",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=65803"
+        },
+        {
+          "title": "NASA Science: Didymos and Dimorphos",
+          "url": "https://science.nasa.gov/solar-system/asteroids/didymos/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#8c857c",
+      "priority": 55,
+      "radius_km": 0.39,
+      "horizons_name": "65803 Didymos"
+    },
+    {
+      "id": 20000016,
+      "name": "16 Psyche",
+      "aliases": [],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "One of the largest asteroids in the main belt, about 220 km across and unusually dense and metal-rich; it may be part of the exposed core of a small early planet. NASA's Psyche spacecraft is on its way and is due to arrive in 2029.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 16",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=16"
+        },
+        {
+          "title": "NASA Science: 16 Psyche",
+          "url": "https://science.nasa.gov/solar-system/asteroids/16-psyche/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#a3a39a",
+      "priority": 60,
+      "radius_km": 111,
+      "horizons_name": "16 16 Psyche"
+    },
+    {
+      "id": 20152830,
+      "name": "Dinkinesh",
+      "aliases": ["152830 Dinkinesh"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A small main-belt asteroid about 720 metres across, added to Lucy's route as a test of its tracking. When Lucy flew past on 1 November 2023 it found a moon, Selam, which is itself two lobes stuck together.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 152830",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=152830"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#8f877c",
+      "priority": 45,
+      "radius_km": 0.36,
+      "horizons_name": "152830 Dinkinesh"
+    },
+    {
+      "id": 20052246,
+      "name": "Donaldjohanson",
+      "aliases": ["52246 Donaldjohanson"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A main-belt asteroid a few kilometres across, named after the discoverer of the fossil Lucy. The Lucy spacecraft flew past it on 20 April 2025 on the way to the Trojans and found an elongated body shaped like two lobes joined by a neck.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 52246",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=52246"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#93897d",
+      "priority": 45,
+      "radius_km": 1.95,
+      "horizons_name": "52246 Donaldjohanson"
+    },
+    {
+      "id": 20003548,
+      "name": "Eurybates",
+      "aliases": ["3548 Eurybates"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A Jupiter Trojan about 64 km across in the swarm that leads Jupiter, with a small moon, Queta. It is the first Trojan on Lucy's tour, which is due to fly past it in August 2027.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 3548",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3548"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#7d6f66",
+      "priority": 45,
+      "radius_km": 31.9,
+      "horizons_name": "3548 Eurybates"
+    },
+    {
+      "id": 20015094,
+      "name": "Polymele",
+      "aliases": ["15094 Polymele"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A Jupiter Trojan about 21 km across in the leading swarm, with a small moon named Shaun. Lucy is due to fly past it in September 2027.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 15094",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=15094"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#7a6d65",
+      "priority": 40,
+      "radius_km": 10.5,
+      "horizons_name": "15094 Polymele"
+    },
+    {
+      "id": 20011351,
+      "name": "Leucus",
+      "aliases": ["11351 Leucus"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A Jupiter Trojan about 34 km across in the leading swarm that rotates very slowly, once every 446 hours. Lucy is due to fly past it in April 2028.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 11351",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=11351"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#776a62",
+      "priority": 40,
+      "radius_km": 17.1,
+      "horizons_name": "11351 Leucus"
+    },
+    {
+      "id": 20021900,
+      "name": "Orus",
+      "aliases": ["21900 Orus"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A Jupiter Trojan about 51 km across in the leading swarm. Lucy is due to fly past it in November 2028, the last of the leading swarm on its tour.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 21900",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21900"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#74675f",
+      "priority": 40,
+      "radius_km": 25.4,
+      "horizons_name": "21900 Orus"
+    },
+    {
+      "id": 20000617,
+      "name": "Patroclus",
+      "aliases": ["617 Patroclus", "Menoetius"],
+      "type": "asteroid",
+      "parent": 10,
+      "summary": "A pair of Jupiter Trojans, Patroclus and Menoetius, each about 100 km across, orbiting each other every 4.3 days in the swarm that trails Jupiter. Lucy is due to fly past the pair in March 2033 at the end of its tour. Shown here as one point at the primary.",
+      "goals": [],
+      "sources": [
+        {
+          "title": "JPL Small-Body Database: 617",
+          "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=617"
+        },
+        {
+          "title": "NASA Science: Lucy",
+          "url": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#7a6c60",
+      "priority": 45,
+      "radius_km": 70.2,
+      "horizons_name": "617 Patroclus"
+    },
+    {
       "id": 999,
       "name": "Pluto",
       "aliases": ["134340 Pluto"],
@@ -2181,6 +2478,685 @@
       ],
       "colour": "#8fe0d0",
       "priority": 55
+    },
+    {
+      "id": -144,
+      "name": "Solar Orbiter",
+      "aliases": ["SolO"],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2020-02-10",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14"
+      },
+      "events": [
+        {
+          "date": "2020-12-27",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2021-08-09",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2021-11-27",
+          "kind": "flyby",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2022-09-04",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2023-02-18",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2025-02-18",
+          "kind": "flyby",
+          "label": "Venus flyby, orbit tilted to 17 degrees"
+        }
+      ],
+      "agency": "ESA and NASA",
+      "summary": "Solar Orbiter studies the Sun from inside the orbit of Mercury, pairing cameras that image the surface and corona with instruments that sample the solar wind as it passes. Repeated Venus flybys tilt its orbit out of the ecliptic so that it can look down on the Sun's poles, which no camera had seen before.",
+      "goals": [
+        "Link solar wind measured at the spacecraft to the regions on the Sun it came from",
+        "Image the Sun's polar regions from higher latitudes",
+        "Study how the corona is heated and how solar storms start"
+      ],
+      "sources": [
+        {
+          "title": "ESA: Solar Orbiter",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#ffb347",
+      "priority": 50
+    },
+    {
+      "id": -121,
+      "name": "BepiColombo",
+      "horizons_name": "MPO-BepiColombo",
+      "aliases": ["MPO", "Mio"],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2018-10-20",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14"
+      },
+      "events": [
+        {
+          "date": "2020-04-10",
+          "kind": "flyby",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2020-10-15",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2021-08-10",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2021-10-01",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2022-06-23",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2023-06-19",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2024-09-04",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2024-12-01",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2025-01-08",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        }
+      ],
+      "agency": "ESA and JAXA",
+      "summary": "BepiColombo carries two orbiters to Mercury, one built by ESA and one by JAXA, stacked on a transfer module with ion engines. Getting into orbit around the innermost planet takes many gravity assists to shed speed, so the stack flew past Earth once, Venus twice and Mercury six times before its arrival.",
+      "goals": [
+        "Map Mercury's surface, composition and interior",
+        "Study Mercury's magnetic field and its interaction with the solar wind",
+        "Test general relativity with precise tracking near the Sun"
+      ],
+      "sources": [
+        {
+          "title": "ESA: BepiColombo",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#c9a0ff",
+      "priority": 50
+    },
+    {
+      "id": -37,
+      "name": "Hayabusa2",
+      "horizons_name": "Hayabusa 2",
+      "aliases": ["Hayabusa 2"],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2014-12-03",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14"
+      },
+      "events": [
+        {
+          "date": "2015-12-03",
+          "kind": "flyby",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2018-06-27",
+          "kind": "arrival",
+          "label": "Arrival at Ryugu"
+        },
+        {
+          "date": "2019-02-21",
+          "kind": "milestone",
+          "label": "First touchdown on Ryugu"
+        },
+        {
+          "date": "2019-04-05",
+          "kind": "milestone",
+          "label": "Impactor makes a crater on Ryugu"
+        },
+        {
+          "date": "2019-07-11",
+          "kind": "milestone",
+          "label": "Second touchdown on Ryugu"
+        },
+        {
+          "date": "2019-11-13",
+          "kind": "milestone",
+          "label": "Departure from Ryugu"
+        },
+        {
+          "date": "2020-12-05",
+          "kind": "milestone",
+          "label": "Sample capsule lands in Australia"
+        }
+      ],
+      "agency": "JAXA",
+      "summary": "Hayabusa2 spent a year and a half at the small asteroid Ryugu, touching down twice and firing a copper projectile to dig a crater so that it could collect material from below the surface. It dropped the samples off at Earth in a capsule in 2020 and flew on toward another small asteroid, 1998 KY26.",
+      "goals": [
+        "Return samples of a carbon-rich asteroid",
+        "Collect material from under the surface by making an artificial crater",
+        "Visit the fast-spinning asteroid 1998 KY26 in an extended mission"
+      ],
+      "sources": [
+        {
+          "title": "JAXA: Hayabusa2",
+          "url": "https://www.hayabusa2.jaxa.jp/en/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#7fd4ff",
+      "priority": 45
+    },
+    {
+      "id": -135,
+      "name": "DART",
+      "aliases": ["Double Asteroid Redirection Test"],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2021-11-24",
+      "status": {
+        "state": "ended",
+        "as_of": "2026-12-14",
+        "note": "Ended by design when it struck Dimorphos on 26 September 2022; the stored path stops at the impact."
+      },
+      "events": [
+        {
+          "date": "2022-09-26",
+          "kind": "milestone",
+          "label": "Impact on Dimorphos"
+        }
+      ],
+      "agency": "NASA",
+      "summary": "The Double Asteroid Redirection Test flew a spacecraft into Dimorphos, the small moon of the asteroid Didymos, to see whether a deliberate impact can change an asteroid's path. The collision shortened Dimorphos's orbit around Didymos by about 33 minutes, far more than the minimum the mission had set as success.",
+      "goals": [
+        "Hit Dimorphos and measure the change in its orbit around Didymos",
+        "Test kinetic impact as a way to deflect an asteroid"
+      ],
+      "sources": [
+        {
+          "title": "NASA: DART",
+          "url": "https://science.nasa.gov/mission/dart/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#ff7a7a",
+      "priority": 45,
+      "ephem_until": "2022-09-26T23:10"
+    },
+    {
+      "id": -91,
+      "name": "Hera",
+      "aliases": [],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2024-10-07",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14"
+      },
+      "events": [
+        {
+          "date": "2025-03-12",
+          "kind": "flyby",
+          "label": "Mars flyby, close look at Deimos"
+        }
+      ],
+      "agency": "ESA",
+      "summary": "Hera is ESA's follow-up to DART: it is on its way to the asteroid pair Didymos and Dimorphos to survey the crater DART left, measure the mass of Dimorphos and turn the impact experiment into a well-understood technique. On the way it flew past Mars and took pictures of its small moon Deimos.",
+      "goals": [
+        "Measure the mass and shape of Dimorphos after DART's impact",
+        "Map the crater and the changes the impact made",
+        "Release two cubesats to study the asteroids up close"
+      ],
+      "sources": [
+        {
+          "title": "ESA: Hera",
+          "url": "https://www.esa.int/Space_Safety/Hera"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#ffd27f",
+      "priority": 45
+    },
+    {
+      "id": -74,
+      "name": "Mars Reconnaissance Orbiter",
+      "aliases": ["MRO"],
+      "type": "spacecraft",
+      "parent": 499,
+      "launch": "2005-08-12",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14"
+      },
+      "events": [
+        {
+          "date": "2006-03-10",
+          "kind": "arrival",
+          "label": "Mars orbit insertion"
+        }
+      ],
+      "agency": "NASA",
+      "summary": "The Mars Reconnaissance Orbiter carries the most powerful camera ever sent to another planet, able to pick out objects about a metre across. It has mapped landing sites, watched avalanches and seasonal frost, searched for signs of past water and relays data from rovers on the surface to Earth.",
+      "goals": [
+        "Map the surface in high resolution and pick safe landing sites",
+        "Trace the history of water on Mars",
+        "Relay data from landers and rovers"
+      ],
+      "sources": [
+        {
+          "title": "NASA: Mars Reconnaissance Orbiter",
+          "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#ff9a6b",
+      "priority": 45
+    },
+    {
+      "id": -202,
+      "name": "MAVEN",
+      "aliases": ["Mars Atmosphere and Volatile Evolution"],
+      "type": "spacecraft",
+      "parent": 499,
+      "launch": "2013-11-18",
+      "status": {
+        "state": "unclear",
+        "as_of": "2026-12-14",
+        "note": "Contact was lost on 6 December 2025 and NASA's recovery attempts had not restored it by this check; Horizons' trajectory ends on 1 March 2026."
+      },
+      "events": [
+        {
+          "date": "2014-09-22",
+          "kind": "arrival",
+          "label": "Mars orbit insertion"
+        }
+      ],
+      "agency": "NASA",
+      "summary": "MAVEN, the Mars Atmosphere and Volatile Evolution mission, studied how Mars lost most of its air to space. Dipping into the upper atmosphere on each orbit, it measured how the solar wind and solar storms strip gas away, which helps explain how a once wetter planet became cold and dry.",
+      "goals": [
+        "Measure how fast the upper atmosphere escapes to space",
+        "Find how the Sun drives that loss",
+        "Relay data from rovers on the surface"
+      ],
+      "sources": [
+        {
+          "title": "NASA: MAVEN",
+          "url": "https://science.nasa.gov/mission/maven/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#e07fa5",
+      "priority": 40
+    },
+    {
+      "id": -41,
+      "name": "Mars Express",
+      "aliases": ["MEX"],
+      "type": "spacecraft",
+      "parent": 499,
+      "launch": "2003-06-02",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14"
+      },
+      "events": [
+        {
+          "date": "2003-12-25",
+          "kind": "arrival",
+          "label": "Mars orbit insertion; Beagle 2 lands but is not heard from"
+        }
+      ],
+      "agency": "ESA",
+      "summary": "Mars Express was ESA's first mission to another planet. Its stereo camera has mapped most of Mars in colour and 3D, and its radar was the first to probe below the surface, finding water ice in the polar layers. The British lander Beagle 2, which it released, reached the surface but never phoned home.",
+      "goals": [
+        "Map the surface in 3D and colour",
+        "Sound the subsurface with radar for ice and water",
+        "Study the atmosphere and the moon Phobos"
+      ],
+      "sources": [
+        {
+          "title": "ESA: Mars Express",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#ff6b3d",
+      "priority": 40
+    },
+    {
+      "id": -9901491,
+      "name": "Tianwen-1",
+      "aliases": ["Tianwen 1"],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2020-07-23",
+      "status": {
+        "state": "operating",
+        "as_of": "2026-12-14",
+        "note": "Horizons has the cruise only, from launch to orbit insertion on 10 February 2021."
+      },
+      "events": [
+        {
+          "date": "2021-02-10",
+          "kind": "arrival",
+          "label": "Mars orbit insertion"
+        },
+        {
+          "date": "2021-05-14",
+          "kind": "milestone",
+          "label": "Zhurong rover lands on Utopia Planitia"
+        }
+      ],
+      "agency": "CNSA",
+      "summary": "Tianwen-1 was China's first independent mission to Mars and the first to send an orbiter, a lander and a rover in a single launch. After entering orbit it released the lander, which set the rover Zhurong down on Utopia Planitia; the orbiter went on to map the planet and relay the rover's data.",
+      "goals": [
+        "Orbit, land and rove on Mars in one mission",
+        "Map the surface and study its geology and ice",
+        "Relay data from the Zhurong rover"
+      ],
+      "sources": [
+        {
+          "title": "CNSA: Tianwen-1",
+          "url": "https://www.cnsa.gov.cn/english/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#ff4f4f",
+      "priority": 40
+    },
+    {
+      "id": -203,
+      "name": "Dawn",
+      "aliases": [],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2007-09-27",
+      "status": {
+        "state": "ended",
+        "as_of": "2026-12-14",
+        "note": "Ran out of hydrazine and fell silent on 31 October 2018; it stays in orbit around Ceres, and the stored path stops on 1 November 2018."
+      },
+      "events": [
+        {
+          "date": "2009-02-18",
+          "kind": "flyby",
+          "label": "Mars flyby"
+        },
+        {
+          "date": "2011-07-16",
+          "kind": "arrival",
+          "label": "Arrival at Vesta"
+        },
+        {
+          "date": "2012-09-05",
+          "kind": "milestone",
+          "label": "Departure from Vesta"
+        },
+        {
+          "date": "2015-03-06",
+          "kind": "arrival",
+          "label": "Arrival at Ceres"
+        }
+      ],
+      "agency": "NASA",
+      "summary": "Dawn was the first spacecraft to orbit two different worlds beyond the Earth and Moon. Using ion engines it spent a year at the giant asteroid Vesta, then moved on to the dwarf planet Ceres, where it found bright salt deposits in Occator crater left by brine from below. It ran out of fuel in 2018 and remains in orbit around Ceres.",
+      "goals": [
+        "Map the asteroid Vesta and the dwarf planet Ceres",
+        "Compare a dry rocky world with an icy one from the early solar system",
+        "Show that ion propulsion can take a spacecraft to several targets"
+      ],
+      "sources": [
+        {
+          "title": "NASA: Dawn",
+          "url": "https://science.nasa.gov/mission/dawn/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#9fd8a0",
+      "priority": 45,
+      "ephem_until": "2018-11-01"
+    },
+    {
+      "id": -236,
+      "name": "MESSENGER",
+      "aliases": ["MErcury Surface, Space ENvironment, GEochemistry, and Ranging"],
+      "type": "spacecraft",
+      "parent": 199,
+      "launch": "2004-08-03",
+      "status": {
+        "state": "ended",
+        "as_of": "2026-12-14",
+        "note": "Ended when it struck Mercury on 30 April 2015."
+      },
+      "events": [
+        {
+          "date": "2005-08-02",
+          "kind": "flyby",
+          "label": "Earth flyby"
+        },
+        {
+          "date": "2006-10-24",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2007-06-05",
+          "kind": "flyby",
+          "label": "Venus flyby"
+        },
+        {
+          "date": "2008-01-14",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2008-10-06",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2009-09-29",
+          "kind": "flyby",
+          "label": "Mercury flyby"
+        },
+        {
+          "date": "2011-03-18",
+          "kind": "arrival",
+          "label": "Mercury orbit insertion"
+        },
+        {
+          "date": "2015-04-30",
+          "kind": "milestone",
+          "label": "Impact on Mercury"
+        }
+      ],
+      "agency": "NASA",
+      "summary": "MESSENGER was the first spacecraft to orbit Mercury. After flybys of Earth, Venus and Mercury itself it entered orbit in 2011 and spent four years mapping the whole planet, finding water ice in permanently shadowed polar craters and a magnetic field offset to the north. Out of fuel, it struck the surface in 2015.",
+      "goals": [
+        "Map the whole of Mercury",
+        "Find what the polar deposits are made of",
+        "Measure Mercury's magnetic field and thin exosphere"
+      ],
+      "sources": [
+        {
+          "title": "NASA: MESSENGER",
+          "url": "https://science.nasa.gov/mission/messenger/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#d9b38c",
+      "priority": 45
+    },
+    {
+      "id": -55,
+      "name": "Ulysses",
+      "aliases": [],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "1990-10-06",
+      "status": {
+        "state": "ended",
+        "as_of": "2026-12-14",
+        "note": "Switched off on 30 June 2009; the stored path follows Horizons' coasting orbit beyond that."
+      },
+      "events": [
+        {
+          "date": "1992-02-08",
+          "kind": "flyby",
+          "label": "Jupiter flyby, orbit tilted out of the ecliptic"
+        },
+        {
+          "date": "1994-09-13",
+          "kind": "milestone",
+          "label": "First pass over the Sun's south pole"
+        },
+        {
+          "date": "2004-02-04",
+          "kind": "flyby",
+          "label": "Distant Jupiter pass"
+        }
+      ],
+      "agency": "ESA and NASA",
+      "summary": "Ulysses was the first spacecraft to fly over the Sun's poles. A close pass by Jupiter flung it out of the plane of the planets into an orbit tilted 80 degrees, and over almost two decades it passed over both poles three times, mapping the solar wind in three dimensions across the solar cycle.",
+      "goals": [
+        "Measure the solar wind and magnetic field above the Sun's poles",
+        "Follow how the heliosphere changes over the solar cycle"
+      ],
+      "sources": [
+        {
+          "title": "ESA: Ulysses",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Ulysses_overview"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#b0c4ff",
+      "priority": 40
+    },
+    {
+      "id": -1023,
+      "name": "Artemis I Orion",
+      "horizons_name": "Artemis 1",
+      "aliases": ["Orion", "Artemis 1"],
+      "type": "spacecraft",
+      "parent": 10,
+      "launch": "2022-11-16",
+      "status": {
+        "state": "ended",
+        "as_of": "2026-12-14",
+        "note": "Splashed down on 11 December 2022."
+      },
+      "events": [
+        {
+          "date": "2022-11-21",
+          "kind": "flyby",
+          "label": "Outbound powered flyby of the Moon"
+        },
+        {
+          "date": "2022-11-25",
+          "kind": "arrival",
+          "label": "Enters distant retrograde orbit"
+        },
+        {
+          "date": "2022-12-05",
+          "kind": "flyby",
+          "label": "Return powered flyby of the Moon"
+        },
+        {
+          "date": "2022-12-11",
+          "kind": "milestone",
+          "label": "Splashdown in the Pacific"
+        }
+      ],
+      "agency": "NASA",
+      "summary": "Artemis I was the first flight of NASA's Space Launch System and an uncrewed test of the Orion capsule. Orion swung close past the Moon, spent several days in a distant retrograde orbit far beyond it, then returned to Earth, testing its heat shield in a reentry at almost 11 kilometres per second.",
+      "goals": [
+        "Test Orion and the Space Launch System before crewed flights",
+        "Fly a distant retrograde orbit around the Moon",
+        "Test the heat shield in a lunar-return reentry"
+      ],
+      "sources": [
+        {
+          "title": "NASA: Artemis I",
+          "url": "https://www.nasa.gov/mission/artemis-i/"
+        },
+        {
+          "title": "JPL Horizons System",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
+        }
+      ],
+      "colour": "#e8e8e8",
+      "priority": 50
     },
     {
       "id": -125544,

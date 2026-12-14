@@ -249,6 +249,105 @@
       "step_hours": 12,
       "tolerance": "planet",
       "initial_intervals": 512
+    },
+    {
+      "id": 20099942,
+      "name": "Apophis",
+      "designation": "99942",
+      "center": 10,
+      "step_hours": 1,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20486958,
+      "name": "Arrokoth",
+      "designation": "486958",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20065803,
+      "name": "Didymos",
+      "designation": "65803",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20000016,
+      "name": "16 Psyche",
+      "designation": "16",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20152830,
+      "name": "Dinkinesh",
+      "designation": "152830",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20052246,
+      "name": "Donaldjohanson",
+      "designation": "52246",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20003548,
+      "name": "Eurybates",
+      "designation": "3548",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20015094,
+      "name": "Polymele",
+      "designation": "15094",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20011351,
+      "name": "Leucus",
+      "designation": "11351",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20021900,
+      "name": "Orus",
+      "designation": "21900",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20000617,
+      "name": "Patroclus",
+      "designation": "617",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
     }
   ]
 }

@@ -27,6 +27,7 @@ import { useView, viewStore } from "../store/view";
 import styles from "./InfoPanel.module.css";
 import { SignalControl } from "./SignalControl";
 import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
+import { DeltaV } from "./DeltaV";
 import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
 import { BodyFacts } from "./BodyFacts";
@@ -446,6 +447,8 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       {entry && NATURAL.has(entry.type) && <About o={entry} />}
       {entry && NATURAL.has(entry.type) && <BodyFacts id={selection} name={name} />}
       {entry && NATURAL.has(entry.type) && <Visits o={entry} />}
+      {/* T-292 (VN-INF-025) */}
+      {isSun && <DeltaV />}
       <label className={styles.units}>
         Units{" "}
         <select aria-label="Distance units" value={units} onChange={(e) => onUnits(e.target.value as DistanceUnit)}>

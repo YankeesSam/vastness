@@ -58,6 +58,70 @@ describe("catalog schema", () => {
     }
   });
 
+  it("VN-CAT-009: lists the missions added in W-048, each a spacecraft with an agency and a status", () => {
+    const c = validateCatalog(catalogJson);
+    const craft = new Map(c.objects.filter((o) => o.type === "spacecraft").map((o) => [o.name, o]));
+    const want: [string, number][] = [
+      ["Solar Orbiter", -144],
+      ["BepiColombo", -121],
+      ["Hayabusa2", -37],
+      ["DART", -135],
+      ["Hera", -91],
+      ["Mars Reconnaissance Orbiter", -74],
+      ["MAVEN", -202],
+      ["Mars Express", -41],
+      ["Tianwen-1", -9901491],
+      ["Dawn", -203],
+      ["MESSENGER", -236],
+      ["Ulysses", -55],
+      ["Artemis I Orion", -1023],
+    ];
+    for (const [name, id] of want) expect(craft.get(name)?.id, name).toBe(id);
+  });
+
+  it("VN-CAT-010: lists the mission targets as asteroids around the Sun, with their mean radii", () => {
+    const c = byId(validateCatalog(catalogJson));
+    const want: [number, string][] = [
+      [20099942, "Apophis"],
+      [20486958, "Arrokoth"],
+      [20065803, "Didymos"],
+      [20000016, "16 Psyche"],
+      [20152830, "Dinkinesh"],
+      [20052246, "Donaldjohanson"],
+      [20003548, "Eurybates"],
+      [20015094, "Polymele"],
+      [20011351, "Leucus"],
+      [20021900, "Orus"],
+      [20000617, "Patroclus"],
+    ];
+    for (const [id, name] of want) {
+      expect(c.get(id)?.name, name).toBe(name);
+      expect(c.get(id)!.type).toBe("asteroid");
+      expect(c.get(id)!.parent).toBe(10);
+    }
+    // SBDB: Apophis 0.34 km (Brozovic et al. 2018), Psyche 222 km (Shepard et al. 2021), Dinkinesh 0.719 km
+    expect(c.get(20099942)!.radius_km).toBe(0.17);
+    expect(c.get(20000016)!.radius_km).toBe(111);
+    expect(c.get(20152830)!.radius_km).toBe(0.36);
+    // every one is a body the pipeline fits (data/bodies.json)
+    for (const [id] of want)
+      expect(
+        bodiesJson.bodies.some((b) => b.id === id),
+        String(id),
+      ).toBe(true);
+  });
+
+  it("VN-CAT-009: ephem_until ends a spacecraft's stored span at a date or grid time after launch (DART's impact)", () => {
+    expect(check(craft({ ephem_until: "2022-09-27" }))).not.toThrow();
+    expect(check(craft({ ephem_until: "1977-01-01" }))).toThrow(/ephem_until is before launch/);
+    expect(check(craft({ ephem_until: "2022-09-26T23:10" }))).not.toThrow();
+    expect(check(craft({ ephem_until: "2022-9-27" }))).toThrow(/ephem_until must be a YYYY-MM-DD date/);
+    expect(check(craft({ ephem_until: "2022-09-26T23:15" }))).toThrow(/10 min grid/);
+    expect(check({ ...sun, id: 399, name: "Earth", type: "planet", parent: 10, ephem_until: "2022-09-27" })).toThrow(
+      /only spacecraft have ephem_until/,
+    );
+  });
+
   it("VN-CAT-001: every body in data/bodies.json has a catalog entry; spacecraft IDs are negative", () => {
     const c = byId(validateCatalog(catalogJson));
     for (const b of bodiesJson.bodies) expect(c.has(b.id), `body ${b.id}`).toBe(true);

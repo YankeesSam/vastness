@@ -136,4 +136,16 @@ test.describe("info panel", () => {
       page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name: "Earth" }),
     ).toBeVisible();
   });
+
+  test("VN-INF-025: the Sun's panel charts the delta-v from Earth's orbit (T-292)", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await page.getByRole("button", { name: "Sun", exact: true }).click();
+    const chart = page.getByRole("list", { name: "Delta-v from Earth's orbit" });
+    await chart.scrollIntoViewIfNeeded();
+    await expect(chart.getByRole("listitem")).toHaveCount(10);
+    await expect(chart).toContainText("Leave the solar system12.3 km/s");
+    await expect(chart).toContainText("Reach the Sun's surface26.9 km/s");
+    await page.screenshot({ path: test.info().outputPath("deltav.png") });
+  });
 });

@@ -16,14 +16,16 @@ test.describe("spacecraft", () => {
     // Voyager 1 and 2, New Horizons, Parker, Europa Clipper, JUICE, Lucy, Psyche, OSIRIS-APEX, JWST; and the
     // orbiters (T-089): Juno, CAPSTONE and, over its whole mission (T-097), LRO;
     // Pioneer 10 and 11 still coasting (T-085). Galileo (into Jupiter 2003),
-    // Cassini (into Saturn 2017) and Rosetta (onto 67P 2016) are not drawn.
-    await expect(canvas).toHaveAttribute("data-spacecraft", "15");
+    // Cassini (into Saturn 2017) and Rosetta (onto 67P 2016) are not drawn. T-238: Solar Orbiter, BepiColombo,
+    // Hayabusa2, Hera, Ulysses (coasting), MRO, MAVEN (to 2026-03-01) and Mars Express; not DART, Dawn, MESSENGER,
+    // Tianwen-1 (cruise only) or Artemis I Orion.
+    await expect(canvas).toHaveAttribute("data-spacecraft", "23");
     // VN-CAT-007: every satellite has been launched by 2026; their elements are from November 2026, more than 14 days
     // away, so all 13 are on illustrative orbits.
     await expect(canvas).toHaveAttribute("data-satellites", "13");
     const illustrative = /^International Space Station(,[^,]+){12}$/;
     await expect(canvas).toHaveAttribute("data-illustrative", illustrative, { timeout: 10_000 });
-    await expect(canvas).toHaveAttribute("data-trails", "15", { timeout: 15_000 }); // no trail on an illustrative orbit
+    await expect(canvas).toHaveAttribute("data-trails", "23", { timeout: 15_000 }); // no trail on an illustrative orbit
     expect(errors).toEqual([]);
   });
 
@@ -45,7 +47,7 @@ test.describe("spacecraft", () => {
     await page.goto("./?t=2000-01-01T00:00:00Z");
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
-    await expect(canvas).toHaveAttribute("data-spacecraft", "6"); // the Voyagers, the Pioneers, Galileo (T-085) and Cassini (T-113)
+    await expect(canvas).toHaveAttribute("data-spacecraft", "7"); // the Voyagers, the Pioneers, Galileo (T-085), Cassini (T-113) and Ulysses (T-238)
     // VN-CAT-007: of the satellites, only the ISS and Hubble were in orbit, both on illustrative orbits.
     await expect(canvas).toHaveAttribute("data-satellites", "2");
     // T-153: the Spacecraft group is closed at first

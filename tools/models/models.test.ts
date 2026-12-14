@@ -166,8 +166,11 @@ describe("spacecraft models (T-096)", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(all).toContain(id);
     expect([...CRAFT_MODELS.keys()].sort()).toEqual([...ids].sort());
-    // none published with stated terms: JUICE, Lucy, Psyche, CAPSTONE keep the generic model
-    expect(craft.filter((id) => !ids.includes(id)).sort((a, b) => a - b)).toEqual([-1176, -255, -49, -28]);
+    // none published with stated terms: JUICE, Lucy, Psyche, CAPSTONE keep the generic model; T-238's 13 missions
+    // keep it until T-239 adds the models whose terms allow
+    expect(craft.filter((id) => !ids.includes(id)).sort((a, b) => a - b)).toEqual([
+      -9901491, -1176, -1023, -255, -236, -203, -202, -144, -135, -121, -91, -74, -55, -49, -41, -37, -28,
+    ]);
     for (const [, e] of models) {
       expect(Math.hypot(...e.primary.axis)).toBe(1);
       expect(Math.hypot(...e.secondary.axis)).toBe(1);

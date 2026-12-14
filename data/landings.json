@@ -854,7 +854,7 @@
     },
     {
       "agency": "CNSA",
-      "aliases": ["Tianwen-1"],
+      "aliases": [],
       "body": 499,
       "date": "2021-05-14",
       "frame": "Mars IAU 2000, planetocentric, east longitude",
@@ -949,7 +949,7 @@
     },
     {
       "agency": "JAXA",
-      "aliases": ["Hayabusa2", "Hayabusa2 first touchdown", "L08-E1"],
+      "aliases": ["Hayabusa2 first touchdown", "L08-E1"],
       "body": 20162173,
       "date": "2019-02-21",
       "frame": "Ryugu body-fixed (ryugu_v10.tpc, the Hayabusa2 SPC frame), planetocentric, east longitude (published as 206.47 E)",

@@ -48,7 +48,7 @@ describe("visits", () => {
       ["OSIRIS-APEX", "orbit"],
       ["Nightingale", "landing"],
     ]);
-    expect(of(10).map((x) => x.name)).toEqual(["Parker Solar Probe"]);
+    expect(of(10).map((x) => x.name)).toEqual(["Ulysses", "Parker Solar Probe"]); // T-238: Ulysses over the poles
     const dates = of(599).map((x) => x.date);
     expect(dates).toEqual([...dates].sort());
   });

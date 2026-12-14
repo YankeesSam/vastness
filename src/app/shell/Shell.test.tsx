@@ -152,7 +152,7 @@ describe("app shell", () => {
     // T-114: the Moon and the 20 major moons, from the Sun outwards; T-168: nine small moons with measured shapes
     expect(group("Moons")).toHaveLength(30);
     expect(group("Moons").slice(0, 4)).toEqual(["Moon", "Phobos", "Deimos", "Io"]);
-    expect(group("Spacecraft")).toHaveLength(18); // T-085: Cassini, Galileo, Rosetta, Pioneer 10 and 11
+    expect(group("Spacecraft")).toHaveLength(31); // T-085: Cassini, Galileo, Rosetta, Pioneer 10 and 11; T-238: 13 more
     expect(group("Comets")).toHaveLength(9); // T-107
     expect(group("Dwarf planets")).toEqual(["Ceres", "Pluto", "Haumea", "Makemake", "Eris"]); // T-084, from the Sun outwards
     const seq = viewStore.getState().targetSeq;
@@ -380,7 +380,7 @@ describe("inspector (T-151)", () => {
     const tabs = within(inspector)
       .getAllByRole("tab")
       .map((t) => t.textContent);
-    expect(tabs).toEqual(["Info", "DSN"]);
+    expect(tabs).toEqual(["Info", "Events", "DSN"]); // T-246: Events is always beside Info
     expect(within(inspector).getByRole("tab", { name: "DSN" }).getAttribute("aria-selected")).toBe("true");
     expect(within(inspector).getByRole("region", { name: "Deep Space Network" })).toBeTruthy();
     act(() => viewStore.getState().setLayer("dsn", false));

@@ -91,6 +91,13 @@ export interface CatalogObject {
    * measures and where it is published. The drawn model's bounding radius is half of it.
    */
   size?: { m: number; what: string; source: string };
+  /**
+   * T-238 (VN-CAT-009): spacecraft only: the pipeline stores states up to this TDB time (YYYY-MM-DD for 0h, or
+   * YYYY-MM-DDTHH:MM on the pipeline's 10 min grid), where
+   * Horizons goes on past the end of the craft (DART after its impact) or its later years would not fit the data
+   * budget (Dawn's derelict orbit of Ceres to 2043).
+   */
+  ephem_until?: string;
 }
 
 export interface Catalog {
@@ -99,6 +106,7 @@ export interface Catalog {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const COLOUR = /^#[0-9a-f]{6}$/;
+const UNTIL = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):([0-5]\d))?$/;
 
 function isDate(s: unknown): s is string {
   if (typeof s !== "string" || !DATE.test(s)) return false;
@@ -138,6 +146,7 @@ const KEYS = new Set([
   "priority",
   "radius_km",
   "size",
+  "ephem_until",
 ]);
 
 /** VN-TIM-005: dated, known kind, labelled, in order, between launch and the status check (no planned events). */
@@ -214,10 +223,17 @@ export function validateCatalog(json: unknown): Catalog {
       }
       if (!isStr(o.agency)) bad("agency missing");
       if (o.events !== undefined) checkEvents(o, bad);
+      if (o.ephem_until !== undefined) {
+        const m = typeof o.ephem_until === "string" ? UNTIL.exec(o.ephem_until) : null;
+        if (!m || !isDate(m[1]) || (m[2] !== undefined && (Number(m[2]) > 23 || Number(m[3]) % 10 !== 0)))
+          bad("ephem_until must be a YYYY-MM-DD date or YYYY-MM-DDTHH:MM on a 10 min grid");
+        else if (isDate(o.launch) && m[1]! <= o.launch) bad("ephem_until is before launch");
+      }
     } else {
       if (o.launch !== undefined) bad("only spacecraft and satellites have a launch date");
       if (o.status !== undefined) bad("only spacecraft and satellites have a mission status");
     }
+    if (o.ephem_until !== undefined && o.type !== "spacecraft") bad("only spacecraft have ephem_until");
     if (o.events !== undefined && o.type !== "spacecraft") {
       bad("only spacecraft have events");
     }

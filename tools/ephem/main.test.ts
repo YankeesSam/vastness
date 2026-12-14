@@ -148,7 +148,11 @@ describe("npm run ephem (T-018)", () => {
     const by = new Map(BODIES_JSON.bodies.map((b) => [b.id, b]));
     const comets = [1000012, 1000025, 1000036, 1000068, 1000093, 1000107, 1000132, 1003667, 1003913]; // T-107
     const dwarfs = [999, 20000001, 20136108, 20136199, 20136472]; // T-084
-    const asteroids = [20000004, 20000433, 20025143, 20101955, 20162173]; // T-186: Vesta; T-190..T-192
+    const asteroids = [
+      ...[20000004, 20000433, 20025143, 20101955, 20162173], // T-186: Vesta; T-190..T-192
+      // T-240 (VN-CAT-010): Apophis, Arrokoth, Didymos, Psyche, Dinkinesh, Donaldjohanson and Lucy's Trojans
+      ...[20099942, 20486958, 20065803, 20000016, 20152830, 20052246, 20003548, 20015094, 20011351, 20021900, 20000617],
+    ];
     expect([...by.keys()].sort((a, b) => a - b)).toEqual(
       [10, 199, 299, 301, 399, 499, 599, 699, 799, 899, ...dwarfs, ...asteroids, ...comets].sort((a, b) => a - b),
     );
@@ -157,6 +161,8 @@ describe("npm run ephem (T-018)", () => {
     expect(by.get(999)).toMatchObject({ barycenter: 9, step_hours: 6 }); // Charon swings Pluto round the barycentre
     for (const id of comets)
       expect(by.get(id)).toMatchObject({ center: 10, tolerance: "planet", initial_intervals: 512 });
+    // Apophis passes 38,000 km from Earth's centre on 2029-04-13: 1 h samples follow it.
+    expect(by.get(20099942)!.step_hours).toBe(1);
     // Wild 2 passed 0.006 au from Jupiter in 1974: 2 h samples follow it.
     expect(by.get(1000107)!.step_hours).toBe(2);
     for (const id of [...dwarfs.slice(1), ...asteroids]) expect(by.get(id)!.designation).toBe(String(id - 20_000_000));

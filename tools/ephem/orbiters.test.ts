@@ -427,6 +427,11 @@ describe("orbiters in the pipeline (T-089)", () => {
     expect(Object.fromEntries(cfg.orbiters.filter((o) => o.cruise_until).map((o) => [o.id, o.cruise_until]))).toEqual({
       "-77": "1995-01-01",
       "-82": "2004-01-01",
+      // T-238 (VN-CAT-009): MRO, MAVEN, Mars Express before Mars orbit insertion; MESSENGER before Mercury's.
+      "-74": "2006-03-01",
+      "-202": "2014-09-01",
+      "-41": "2003-12-01",
+      "-236": "2011-03-01",
     });
     expect(cfg.budget_bytes).toBe(5_000_000);
     expect(cfg.window_days).toBe(30);

@@ -96,7 +96,7 @@ describe("ObjectList", () => {
   it("VN-CAT-003: type-ahead filters the grouped list as you type", () => {
     render(<Harness onChoose={() => {}} />);
     const box = screen.getByRole("combobox", { name: "Search objects" });
-    fireEvent.change(box, { target: { value: "vo" } });
+    fireEvent.change(box, { target: { value: "voy" } }); // "vo" also finds MAVEN by its alias (T-238)
     expect(screen.queryByRole("region", { name: "Sun and planets" })).toBeNull();
     const craft = screen.getByRole("region", { name: "Spacecraft" });
     expect(

@@ -15,7 +15,7 @@ The ☰ button opens and closes the side panel; on a phone it opens as a sheet f
 
 ## The side panel
 
-- **Views**: ready-made viewpoints: Whole system, Inner planets, Outer planets, Heliopause (Voyagers), Earth and Moon.
+- **Views**: ready-made viewpoints: Whole system, Inner planets, Outer planets, Heliopause (Voyagers), Earth and Moon. Below them, famous views set the time and put you where a spacecraft took a celebrated picture: **Pale Blue Dot** (Voyager 1, 1990) and **The Day the Earth Smiled** (Cassini, 2013). (Earthrise waits for an Apollo 8 trajectory.)
 - **Objects**: the Sun, planets and Moon from the Sun outwards, then spacecraft, moons, dwarf planets and comets. The search box in the top bar filters this list.
 
 The **Layers** button in the top bar opens two tabs. **Layers** switches parts of the view on and off (listed below), grouped as Draw, Objects, Surfaces and Data; under Trails, how far back and ahead trails reach, and **Paths seen from** a planet or the Moon (the planets get trails; Mars loops backwards seen from Earth), optionally turning with it (JWST circles L2). **Sky and quality** holds:
@@ -33,7 +33,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Stars**: the bright stars, in their real directions.
 - **Milky Way** (off): a photograph of the Milky Way (ESO/S. Brunier) behind the stars, in its real place; dim it under Sky.
 - **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown.
-- **Comets and their tails**, **Dwarf planets**, **Visited asteroids** (Vesta, Eros, Itokawa, Bennu, Ryugu), **Major moons**: more objects.
+- **Comets and their tails**, **Dwarf planets**, **Mission asteroids** (visited or targeted, from Vesta and Bennu to Apophis and Lucy's Trojans), **Major moons**: more objects.
 - **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
 - **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.
@@ -67,7 +67,7 @@ The scale bar in the corner shows a distance on screen. The "How vast is it?" bu
 
 ## The inspector
 
-Choosing an object opens the inspector right of the view (on a phone, atop the sheet); ✕ or `Esc` closes it. The **Space weather**, **Deep Space Network** and **Impact hazard** layers add tabs to it, and the asteroids layer an **Asteroid belt** tab: a histogram of their orbit sizes with the Kirkwood gaps Jupiter clears. Its **Info** tab shows the read-outs: distance from the Sun and from Earth, light-time from Earth, speed around the Sun and relative to Earth, and its orbital elements. Distance units can be km, AU or miles. Spacecraft also show their agency, launch, status and, where a record exists, which way they point (attitude). **Chart speed and distance** plots its speed and its distances from the Sun and Earth over its whole record (gravity assists show as steps); click a chart to go to that time. The Space weather tab can chart the solar cycle since 1996 with the strongest storms. For Voyager 1 and 2 and Parker Solar Probe, "Measured on board" plots what their instruments recorded, such as the magnetic field and particle counts.
+Choosing an object opens the inspector right of the view (on a phone, atop the sheet); ✕ or `Esc` closes it. The **Space weather**, **Deep Space Network** and **Impact hazard** layers add tabs to it, and the asteroids layer an **Asteroid belt** tab: a histogram of their orbit sizes with the Kirkwood gaps Jupiter clears. Its **Events** tab is the **Events finder**: eclipses, oppositions, conjunctions and mission flybys within a year of the time shown. **Go** jumps to an event (the clock pauses), and **Previous event** and **Next event** step through them. Its **Info** tab shows the read-outs: distance from the Sun and from Earth, light-time from Earth, speed around the Sun and relative to Earth, and its orbital elements. Distance units can be km, AU or miles. The Sun's panel charts the **delta-v from Earth's orbit**: the speed changes to reach each planet, to leave the solar system and to fall into the Sun, which costs the most. Spacecraft also show their agency, launch, status and, where a record exists, which way they point (attitude). **Chart speed and distance** plots its speed and its distances from the Sun and Earth over its whole record (gravity assists show as steps); click a chart to go to that time. The Space weather tab can chart the solar cycle since 1996 with the strongest storms. For Voyager 1 and 2 and Parker Solar Probe, "Measured on board" plots what their instruments recorded, such as the magnetic field and particle counts.
 
 ## Sharing a view
 
