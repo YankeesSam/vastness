@@ -32,5 +32,6 @@ notes:
   - VN-EPH-010's 1 MB test now counts what the app loads first (ids under 1,000,000, no moons), as loader.ts firstFrame does; with all positive ids it was 1.04 MB.
   - Kamo'oalewa's farthest from Earth over 2000-2030 is 0.3000 AU on F3; companions.test holds 0.301 (the plan said 0.3).
   - Fixed catalog horizons_name "16 16 Psyche" (check-ids had failed on it since T-240).
+  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-146-gff95517-nightly ok.
 open_defects_blocking: []
 optimizations_applied: []
