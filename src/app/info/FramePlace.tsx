@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { AU_KM } from "../../core/constants";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
-import { pathPoint, primaryOf, type PathFrame, type StateOf } from "../../core/pathframe";
+import {
+  EARTH_COMPANIONS,
+  EARTH_TURNING,
+  pathPoint,
+  primaryOf,
+  type PathFrame,
+  type StateOf,
+} from "../../core/pathframe";
 import { READOUT_INTERVAL_MS } from "../../core/readouts";
 import { CATALOG_BY_ID } from "../catalog";
 import { useView, viewStore } from "../store/view";
@@ -61,6 +68,30 @@ export function FramePlace({ selection, eph }: { selection: number; eph: Ephemer
             `${placeLength(z)} ${z >= 0 ? "north" : "south"} of its orbital plane (in the frame turning with it).`
           : "."}
       </p>
+    </section>
+  );
+}
+
+/**
+ * T-243 (VN-CAT-013): for one of Earth's companions, an offer to see its path from Earth turning with the Sun-Earth
+ * line (VN-SCN-015), where Kamo'oalewa loops around Earth and Cruithne draws its horseshoe. Hidden once that frame is on.
+ */
+export function CompanionFrameOffer({ selection }: { selection: number }) {
+  const frame = useView((s) => s.pathFrame);
+  if (!EARTH_COMPANIONS.has(selection)) return null;
+  if (frame.centre === EARTH_TURNING.centre && frame.rotating) return null;
+  return (
+    <section className={styles.mission} aria-labelledby="companion-frame-heading">
+      <h4 id="companion-frame-heading" className={styles.section}>
+        Earth's companion
+      </h4>
+      <p className={styles.note}>
+        It goes around the Sun in step with Earth. Its path is clearest seen from Earth, in a frame that turns with the
+        Sun-Earth line.
+      </p>
+      <button type="button" onClick={() => viewStore.getState().setPathFrame(EARTH_TURNING)}>
+        Show its path from Earth, turning with Earth
+      </button>
     </section>
   );
 }

@@ -152,8 +152,9 @@ describe("app shell", () => {
     // T-114: the Moon and the 20 major moons, from the Sun outwards; T-168: nine small moons with measured shapes
     expect(group("Moons")).toHaveLength(30);
     expect(group("Moons").slice(0, 4)).toEqual(["Moon", "Phobos", "Deimos", "Io"]);
-    expect(group("Spacecraft")).toHaveLength(31); // T-085: Cassini, Galileo, Rosetta, Pioneer 10 and 11; T-238: 13 more
-    expect(group("Comets")).toHaveLength(9); // T-107
+    expect(group("Spacecraft")).toHaveLength(35); // T-085: Cassini, Galileo, Rosetta, Pioneer 10 and 11; T-238: 13 more; T-242: 4
+    expect(group("Spent hardware")).toHaveLength(8); // T-244 (VN-CAT-014)
+    expect(group("Comets")).toHaveLength(11); // T-107; T-241: 2I/Borisov, 3I/ATLAS
     expect(group("Dwarf planets")).toEqual(["Ceres", "Pluto", "Haumea", "Makemake", "Eris"]); // T-084, from the Sun outwards
     const seq = viewStore.getState().targetSeq;
     const mars = screen.getByRole("button", { name: "Mars" });

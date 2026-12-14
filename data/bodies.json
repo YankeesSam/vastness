@@ -348,6 +348,90 @@
       "step_hours": 12,
       "tolerance": "planet",
       "initial_intervals": 512
+    },
+    {
+      "id": 50788063,
+      "name": "'Oumuamua",
+      "designation": "A/2017 U1",
+      "command": "1I",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 1003639,
+      "name": "Borisov",
+      "designation": "C/2019 Q4",
+      "command": "2I",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 1004083,
+      "name": "ATLAS",
+      "designation": "C/2025 N1",
+      "command": "3I",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20469219,
+      "name": "Kamo`oalewa",
+      "designation": "469219",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 54466137,
+      "name": "2024 PT5",
+      "designation": "2024 PT5",
+      "command": "DES=2024 PT5;",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20003753,
+      "name": "Cruithne",
+      "designation": "3753",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20706765,
+      "name": "Ushas",
+      "designation": "706765",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 20614689,
+      "name": "2020 XL5",
+      "designation": "614689",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
+    },
+    {
+      "id": 0,
+      "name": "Solar System Barycenter",
+      "center": 10,
+      "step_hours": 12,
+      "tolerance": "planet",
+      "initial_intervals": 512
     }
   ]
 }

@@ -20,6 +20,15 @@ export interface PathFrame {
 
 export const NO_FRAME: PathFrame = { centre: null, rotating: false };
 
+/**
+ * T-243 (VN-CAT-013): Earth's companions, whose paths make sense in the frame turning with Earth: the quasi-moon
+ * Kamo'oalewa, the 2024 minimoon 2024 PT5, Cruithne's horseshoe and the Earth Trojans Ushas (2010 TK7) and 2020 XL5.
+ */
+export const EARTH_COMPANIONS: ReadonlySet<number> = new Set([20469219, 54466137, 20003753, 20706765, 20614689]);
+
+/** The frame the panel offers for a companion: Earth, turning with the Sun-Earth line. */
+export const EARTH_TURNING: PathFrame = { centre: 399, rotating: true };
+
 /** The body a centre turns about: Earth for the Moon, the planet for its other moons, the Sun otherwise. */
 export function primaryOf(centre: number): number {
   if (centre === 301) return 399;

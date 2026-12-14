@@ -10,6 +10,7 @@ export type Group =
   | "Moons"
   | "Comets"
   | "Spacecraft"
+  | "Spent hardware"
   | "Earth satellites"
   | "Neighbour stars"
   | "Exoplanet hosts"
@@ -21,6 +22,7 @@ export const GROUPS: readonly Group[] = [
   "Moons",
   "Comets",
   "Spacecraft",
+  "Spent hardware",
   "Earth satellites",
   "Neighbour stars",
   "Exoplanet hosts",
@@ -29,6 +31,7 @@ export const GROUPS: readonly Group[] = [
 
 export function groupOf(o: Pick<CatalogObject, "type" | "id">): Group {
   if (o.type === "satellite") return "Earth satellites";
+  if (o.type === "hardware") return "Spent hardware"; // VN-CAT-014
   if (o.type === "landing") return "Landing sites"; // VN-EXT-029
   if (o.type === "neighbour" && isExoHostId(o.id)) return "Exoplanet hosts"; // VN-EXT-014
   if (o.type === "neighbour") return "Neighbour stars"; // VN-EXT-032
@@ -104,7 +107,10 @@ export function searchObjects(
   return out;
 }
 
-/** The object Enter picks: the best match across groups (lowest rank; ties to the earlier group). */
+/**
+ * The object Enter picks: one whose name is the query (T-244: "apollo 11" is the landing site, not the Apollo 11
+ * S-IVB in the earlier group), else the best match across groups (lowest rank; ties to the earlier group).
+ */
 export function firstMatch(
   objects: readonly CatalogObject[],
   query: string,
@@ -112,7 +118,13 @@ export function firstMatch(
 ): CatalogObject | null {
   let best: CatalogObject | null = null;
   let bestR = Infinity;
-  for (const g of searchObjects(objects, query, order)) {
+  const groups = searchObjects(objects, query, order);
+  const q = fold(query);
+  for (const g of groups) {
+    const exact = q === "" ? undefined : g.objects.find((o) => fold(o.name) === q);
+    if (exact) return exact;
+  }
+  for (const g of groups) {
     const o = g.objects[0]!;
     const r = matchRank(o, query);
     if (r < bestR) {
@@ -123,14 +135,19 @@ export function firstMatch(
   return best;
 }
 
-/** T-153 (VN-CAT-003): the combobox's options: every match, best rank first, then in group order. */
+/**
+ * T-153 (VN-CAT-003): the combobox's options: every match, best rank first, then in group order; a name that is the
+ * query comes before every other (T-244: "apollo 11" lists the landing site before the Apollo 11 S-IVB).
+ */
 export function searchResults(
   objects: readonly CatalogObject[],
   query: string,
   order: readonly number[],
 ): { object: CatalogObject; group: Group }[] {
+  const q = fold(query);
+  const rank = (o: CatalogObject): number => (q !== "" && fold(o.name) === q ? -1 : matchRank(o, query));
   return searchObjects(objects, query, order)
-    .flatMap((g) => g.objects.map((o) => ({ object: o, group: g.group, r: matchRank(o, query) })))
+    .flatMap((g) => g.objects.map((o) => ({ object: o, group: g.group, r: rank(o) })))
     .sort((a, b) => a.r - b.r)
     .map(({ object, group }) => ({ object, group }));
 }

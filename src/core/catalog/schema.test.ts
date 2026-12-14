@@ -111,6 +111,54 @@ describe("catalog schema", () => {
       ).toBe(true);
   });
 
+  it("VN-CAT-011: lists the interstellar visitors, each a body the pipeline fits", () => {
+    const c = byId(validateCatalog(catalogJson));
+    expect(c.get(50788063)).toMatchObject({ name: "'Oumuamua", type: "asteroid", parent: 10 });
+    expect(c.get(1003639)).toMatchObject({ name: "2I/Borisov", type: "comet", parent: 10 });
+    expect(c.get(1004083)).toMatchObject({ name: "3I/ATLAS", type: "comet", parent: 10 });
+    for (const id of [50788063, 1003639, 1004083]) expect(bodiesJson.bodies.some((b) => b.id === id)).toBe(true);
+  });
+
+  it("VN-CAT-012: lists the historic missions Horizons serves (Mariner 2, Pioneer 6 and 8, ICE)", () => {
+    const c = byId(validateCatalog(catalogJson));
+    for (const [id, name, launch] of [
+      [-2, "Mariner 2", "1962-08-27"],
+      [-6, "Pioneer 6", "1965-12-16"],
+      [-20, "Pioneer 8", "1967-12-13"],
+      [-111, "ICE", "1978-08-12"],
+    ] as const) {
+      expect(c.get(id), name).toMatchObject({ name, type: "spacecraft", parent: 10, launch });
+      expect(c.get(id)!.status!.state).toBe("ended");
+    }
+    expect(c.get(-2)!.events).toEqual([
+      { date: "1962-12-14", kind: "flyby", label: "Venus flyby, the first of another planet" },
+    ]);
+  });
+
+  it("VN-CAT-014: human hardware in solar orbit is of type hardware, with what it is and its launch", () => {
+    const c = byId(validateCatalog(catalogJson));
+    const want: [number, string, string][] = [
+      [-143205, "Tesla Roadster", "2018-02-06"],
+      [-399080, "Apollo 8 S-IVB", "1968-12-21"],
+      [-399090, "Apollo 9 S-IVB", "1969-03-03"],
+      [-399100, "Apollo 10 S-IVB", "1969-05-18"],
+      [-399101, "Snoopy (Apollo 10 LM)", "1969-05-18"],
+      [-399110, "Apollo 11 S-IVB", "1969-07-16"],
+      [-399120, "Apollo 12 S-IVB", "1969-11-14"],
+      [-54054450, "Surveyor 2 Centaur", "1966-09-20"],
+    ];
+    for (const [id, name, launch] of want) {
+      expect(c.get(id), name).toMatchObject({ name, type: "hardware", parent: 10, launch });
+      expect(c.get(id)!.summary.length).toBeGreaterThan(80);
+    }
+    expect(c.get(-399120)!.aliases).toContain("J002E3");
+    // the schema: hardware needs a launch, a status and an agency like a spacecraft, but no goals, and goes round the Sun
+    expect(check(craft({ type: "hardware", goals: [] }))).not.toThrow();
+    const { launch: _launch, ...noLaunch } = craft({ type: "hardware" });
+    expect(check(noLaunch)).toThrow(/launch/);
+    expect(check(craft({ type: "hardware", parent: 399 }))).toThrow(/hardware's parent is the Sun/);
+  });
+
   it("VN-CAT-009: ephem_until ends a spacecraft's stored span at a date or grid time after launch (DART's impact)", () => {
     expect(check(craft({ ephem_until: "2022-09-27" }))).not.toThrow();
     expect(check(craft({ ephem_until: "1977-01-01" }))).toThrow(/ephem_until is before launch/);
@@ -124,7 +172,8 @@ describe("catalog schema", () => {
 
   it("VN-CAT-001: every body in data/bodies.json has a catalog entry; spacecraft IDs are negative", () => {
     const c = byId(validateCatalog(catalogJson));
-    for (const b of bodiesJson.bodies) expect(c.has(b.id), `body ${b.id}`).toBe(true);
+    // T-275: the solar-system barycentre (0) is stored for the Sun's wobble but is no catalog object
+    for (const b of bodiesJson.bodies) if (b.id !== 0) expect(c.has(b.id), `body ${b.id}`).toBe(true);
     for (const o of c.values()) if (o.type === "spacecraft") expect(o.id).toBeLessThan(0);
   });
 
@@ -229,7 +278,7 @@ describe("catalog schema", () => {
 
   it("rejects a launch date on a planet", () => {
     const planet = { ...sun, id: 399, name: "Earth", type: "planet", parent: 10, launch: "2000-01-01" };
-    expect(check(planet)).toThrow(/only spacecraft and satellites have a launch date/);
+    expect(check(planet)).toThrow(/only spacecraft, satellites and hardware have a launch date/);
   });
 
   it("VN-CAT-007: a satellite carries its NORAD number, id -(100000 + NORAD) and Earth as parent", () => {

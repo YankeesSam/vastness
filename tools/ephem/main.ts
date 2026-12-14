@@ -17,11 +17,19 @@ import { ELEMENTS_NS_FILE_VERSION, POSITION_FILE_VERSION, writeEphemeris } from 
 import type { ManifestObject } from "../../src/core/ephem/ephemeris.ts";
 import { J2000_JD, SECONDS_PER_DAY, calendarToJd } from "../../src/core/time/scales.ts";
 import { HorizonsClient, type CachedResponse } from "./client.ts";
-import { TOLERANCE_KM, fitAdaptive, type FitResult } from "./fit.ts";
+import { TOLERANCE_KM, fitAdaptive, type FitResult, type Miss, type Sample } from "./fit.ts";
 import { HorizonsError, parseVectors, vectorParams, type VectorResponse } from "./horizons.ts";
 import { addIllustrativeEdges } from "./edges.ts";
 import { generateOrbiters, type OrbitersFile } from "./orbiters.ts";
-import { generateSpacecraft, type SpacecraftSpec } from "./spacecraft.ts";
+import {
+  MAX_INTERVALS,
+  generateSpacecraft,
+  maxError,
+  missRuns,
+  tdbText,
+  type Refined,
+  type SpacecraftSpec,
+} from "./spacecraft.ts";
 
 export interface BodySpec {
   id: number;
@@ -45,6 +53,12 @@ export interface BodySpec {
    * a segment can span months where nothing needs it shorter; subdivision still halves where the tolerance needs.
    */
   initial_intervals?: number;
+  /**
+   * T-241: the COMMAND when the designation query does not find the object: interstellar visitors are asked for by
+   * their "nI" number ('Oumuamua is catalogued as an asteroid, so a comets-only DES search misses it). The header is
+   * still checked against `designation` and `name`.
+   */
+  command?: string;
   /** T-192: the first year to fit, on the chunk grid, where Horizons' solution starts after the coverage (Bennu). */
   from_year?: number;
 }
@@ -53,12 +67,14 @@ export interface BodySpec {
 const numbered = (designation: string): boolean => /^\d+$/.test(designation);
 
 /** The Horizons COMMAND for a body: its ID, or a small body's designation query (T-107, T-084). */
-export const horizonsCommand = (b: Pick<BodySpec, "id" | "designation">): string =>
-  b.designation === undefined
-    ? String(b.id)
-    : numbered(b.designation)
-      ? `${b.designation};`
-      : `DES=${b.designation};CAP;NOFRAG`;
+export const horizonsCommand = (b: Pick<BodySpec, "id" | "designation" | "command">): string =>
+  b.command !== undefined
+    ? b.command
+    : b.designation === undefined
+      ? String(b.id)
+      : numbered(b.designation)
+        ? `${b.designation};`
+        : `DES=${b.designation};CAP;NOFRAG`;
 
 /** T-107: a small body's header names it by designation and name ("1P/Halley", "1 Ceres (A801 AA)"), no ID. */
 function namesComet(target: string, designation: string, name: string): boolean {
@@ -154,6 +170,8 @@ interface Chunk {
   start: number;
   end: number;
   fit: FitResult;
+  /** T-294: windows fetched again at a finer step around misses. */
+  refined: Refined[];
   query: Record<string, string>;
   retrieved: string;
   source: string;
@@ -165,7 +183,7 @@ async function fetchChunk(
   body: BodySpec,
   year: number,
   endYear: number,
-): Promise<Omit<Chunk, "fit"> & { response: VectorResponse }> {
+): Promise<Omit<Chunk, "fit" | "refined"> & { response: VectorResponse }> {
   const center = body.center!;
   const step = body.step_hours!;
   const start = yearStart(year);
@@ -218,6 +236,115 @@ async function fetchChunk(
   }
 }
 
+/**
+ * T-294 (VN-EPH-003): finer steps (minutes) for a body's missed segments, coarse to fine; the last is the step limit.
+ * A whole decade at the finest would pass Horizons' 90,000-line limit, so only the misses are fetched again (Apophis's
+ * 2029 Earth pass misses at 1 h). Steps not finer than the body's own are skipped.
+ */
+export const BODY_LADDER_MIN = [60, 10, 1] as const;
+
+/** Samples [t0, t1] (bounds kept exactly, so refitted segments join their neighbours) at `stepMin`, in requests of at most MAX_INTERVALS. */
+async function fetchBodyWindow(
+  o: GenerateOptions,
+  body: BodySpec,
+  command: number,
+  t0: number,
+  t1: number,
+  stepMin: number,
+): Promise<Sample[]> {
+  const step = stepMin * 60;
+  const a0 = Math.round(t0 / 60) * 60;
+  const n = Math.round((t1 - t0) / step);
+  if (Math.abs(a0 + n * step - t1) > 1e-3 || n % 2 !== 0) {
+    throw new RangeError(`${body.name}: window ${t0}..${t1} is not an even number of ${stepMin} min steps`);
+  }
+  const comet = command === body.id && body.designation !== undefined;
+  const out: Sample[] = [];
+  for (let i = 0; i < n; i += MAX_INTERVALS) {
+    const a = a0 + i * step;
+    const b = a0 + Math.min(n, i + MAX_INTERVALS) * step;
+    const res = await o.client.get(
+      vectorParams({
+        command: comet ? horizonsCommand(body) : String(command),
+        center: `500@${body.center!}`,
+        start: tdbText(a),
+        stop: tdbText(b),
+        step: `${stepMin} m`,
+      }),
+    );
+    const v = parseVectors(res.body, res.query);
+    checkHeader(
+      v,
+      command,
+      body.center!,
+      res.query,
+      comet ? { designation: body.designation!, name: body.name } : undefined,
+    );
+    const want = Math.round((b - a) / step) + 1;
+    if (v.records.length !== want || Math.abs(v.records[0]!.t - a) > 1e-3 || Math.abs(v.records.at(-1)!.t - b) > 1e-3) {
+      throw new HorizonsError(
+        "format",
+        `expected ${want} records from ${a} to ${b}, got ${v.records.length}`,
+        res.query,
+      );
+    }
+    v.records.forEach((r, j) => {
+      if (out.length > 0 && j === 0) return; // the shared epoch, kept from the request before
+      const k = i + j;
+      out.push({ ...r, t: k === 0 ? t0 : k === n ? t1 : a0 + k * step });
+    });
+  }
+  return out;
+}
+
+/**
+ * T-294: each run of missed segments fetched again at the next finer step and refitted at the chunk's degree, down
+ * the ladder until none misses; what still misses at 1 min stays listed. The error is then measured on every sample
+ * fetched (fitted and held out, at every step), as for spacecraft.
+ */
+async function refineMisses(
+  o: GenerateOptions,
+  body: BodySpec,
+  command: number,
+  records: readonly Sample[],
+  fit: FitResult,
+  tolerance: number,
+): Promise<{ fit: FitResult; refined: Refined[] }> {
+  if (fit.misses.length === 0) return { fit, refined: [] };
+  let segments = fit.segments;
+  let misses: Miss[] = fit.misses;
+  const samples: Sample[] = [...records];
+  const refined: Refined[] = [];
+  for (const stepMin of BODY_LADDER_MIN.filter((m) => m < body.step_hours! * 60)) {
+    if (misses.length === 0) break;
+    const runs = missRuns(misses);
+    const next = segments.filter((s) => !runs.some((r) => s.t0 >= r.t0 && s.t1 <= r.t1));
+    misses = [];
+    for (const r of runs) {
+      const s = await fetchBodyWindow(o, body, command, r.t0, r.t1, stepMin);
+      samples.push(...s);
+      const f = fitAdaptive(s, {
+        toleranceKm: tolerance,
+        targetKm: tolerance * FIT_TARGET_FRACTION,
+        degrees: [fit.degree],
+        initialIntervals: Math.min(64, s.length - 1),
+      });
+      next.push(...f.segments);
+      misses.push(...f.misses);
+      refined.push({ t0: r.t0, t1: r.t1, step_minutes: stepMin });
+      o.log?.(
+        `${body.name}: refit ${tdbText(Math.round(r.t0 / 60) * 60)} at ${stepMin} min, ${f.misses.length} misses`,
+      );
+    }
+    segments = next.sort((a, b) => a.t0 - b.t0);
+  }
+  const e = maxError(segments, fit.degree, samples);
+  return {
+    fit: { ...fit, segments, misses, maxErrorKm: e.km, maxErrorEpoch: e.epoch },
+    refined,
+  };
+}
+
 function validateBody(b: BodySpec): void {
   if (b.origin) return;
   if (b.center === undefined || b.tolerance === undefined || b.step_hours === undefined) {
@@ -253,16 +380,17 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
       throw new RangeError(`body ${body.id}: from_year ${first} is not a chunk start in ${from}..${to}`);
     for (let year = first; year < to; year += span) {
       const c = await fetchChunk(o, body, year, year + span);
-      const fit = fitAdaptive(c.response.records, {
+      const coarse = fitAdaptive(c.response.records, {
         toleranceKm: tolerance,
         targetKm: tolerance * FIT_TARGET_FRACTION,
         ...(body.initial_intervals !== undefined ? { initialIntervals: body.initial_intervals } : {}),
       });
+      const { fit, refined } = await refineMisses(o, body, c.command, c.response.records, coarse, tolerance);
       o.log?.(
         `${body.name} ${year}: ${c.response.records.length} samples, degree ${fit.degree}, ` +
           `${fit.segments.length} segments, max ${fit.maxErrorKm.toFixed(3)} km, ${fit.misses.length} misses`,
       );
-      chunks.push({ ...c, fit });
+      chunks.push({ ...c, fit, refined });
     }
     const chunkEntries = chunks.map((c) => {
       const bytes = writeEphemeris({
@@ -295,7 +423,14 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
       id: body.id,
       name: body.name,
       ...(body.designation !== undefined
-        ? { kind: numbered(body.designation) ? "asteroid" : "comet", designation: body.designation }
+        ? {
+            kind: /^\d+I$/.test(body.command ?? "")
+              ? "interstellar"
+              : numbered(body.designation)
+                ? "asteroid"
+                : "comet",
+            designation: body.designation,
+          }
         : {}),
       center: body.center,
       query: { ...template, COMMAND: `'${horizonsCommand(body)}'` },
@@ -318,6 +453,7 @@ export async function generate(o: GenerateOptions): Promise<Map<string, Uint8Arr
         jd_tdb: (J2000_JD + worst.fit.maxErrorEpoch / SECONDS_PER_DAY).toFixed(6),
       },
       misses: chunks.flatMap((c) => c.fit.misses.map((m) => ({ t0: m.t0, t1: m.t1, error_km: round(m.errorKm, 4) }))),
+      ...(chunks.some((c) => c.refined.length > 0) ? { refined: chunks.flatMap((c) => c.refined) } : {}),
       fallbacks: chunkEntries.filter((c) => c.target !== body.id).map((c) => ({ file: c.file, target: c.target })),
     });
   }
@@ -450,7 +586,7 @@ interface CatalogFile {
  */
 export function heliocentricSpacecraft(catalog: CatalogFile): SpacecraftSpec[] {
   return catalog.objects
-    .filter((o) => o.type === "spacecraft" && o.parent === 10)
+    .filter((o) => (o.type === "spacecraft" || o.type === "hardware") && o.parent === 10) // T-244: hardware too
     .map((o) => {
       if (o.ephem_until === undefined) return { id: o.id, name: o.name };
       const [y, m, d, h = 0, min = 0] = o.ephem_until.split(/[-T:]/).map(Number) as number[];

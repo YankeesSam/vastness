@@ -35,7 +35,12 @@ const ORBITS: Record<number, { r: number; days: number; name: string; source: st
   4: { r: 1.524 * AU, days: 687, name: "Mars Barycenter", source: "DE441" },
   // T-107: a comet, asked for by designation; Horizons names it without an ID in the header.
   1000036: { r: 3 * AU, days: 1900, name: "1P/Halley", source: "JPL#75" },
+  // T-294: an asteroid with a close pass: a 2 h wide bump of 3,000 km on 2000-07-01 that 1 h samples cannot follow.
+  2000099: { r: 1.1 * AU, days: 400, name: "Flyby", source: "JPL#1" },
 };
+/** T-294: the pass's epoch and width (s) for the fake Flyby. */
+const PASS_T = yearStart(2000) + 182 * DAY + 3 * 3600;
+const PASS_W = 2 * 3600;
 /** Comet designations the fake knows, as the pipeline asks for them. */
 const DESIGNATIONS: Record<string, number> = { "DES=1P;CAP;NOFRAG": 1000036 };
 const NAMES: Record<number, string> = { 10: "Sun", 399: "Earth" };
@@ -44,6 +49,18 @@ function truth(id: number, t: number): [number, number, number, number, number, 
   const o = ORBITS[id]!;
   const w = (2 * Math.PI) / (o.days * DAY);
   const r = o.r;
+  if (id === 2000099) {
+    const g = 3000 * Math.exp(-(((t - PASS_T) / PASS_W) ** 2));
+    const dg = (-2 * (t - PASS_T)) / PASS_W ** 2;
+    return [
+      r * Math.cos(w * t) + g,
+      r * Math.sin(w * t),
+      0,
+      -r * w * Math.sin(w * t) + g * dg,
+      r * w * Math.cos(w * t),
+      0,
+    ];
+  }
   return [
     r * Math.cos(w * t),
     r * Math.sin(w * t),
@@ -55,6 +72,8 @@ function truth(id: number, t: number): [number, number, number, number, number, 
 }
 
 const unq = (v: string): string => v.replace(/^'|'$/g, "");
+/** "YYYY-MM-DD" or "YYYY-MM-DD HH:MM" (TDB) to seconds since J2000. */
+const tdbOf = (text: string): number => (Date.parse(`${text.replace(" ", "T")}Z`) - Date.UTC(2000, 0, 1, 12)) / 1000;
 
 function fakeBody(params: Record<string, string>, refuse: (id: number, start: string) => boolean): string {
   const command = unq(params.COMMAND!);
@@ -67,11 +86,11 @@ function fakeBody(params: Record<string, string>, refuse: (id: number, start: st
       error: `\nNo ephemeris for target "${ORBITS[id]!.name}" prior to A.D. ${start}\n`,
     });
   }
-  const t0 = yearStart(Number(start.slice(0, 4)));
-  const t1 = yearStart(Number(unq(params.STOP_TIME!).slice(0, 4)));
+  const t0 = tdbOf(start);
+  const t1 = tdbOf(unq(params.STOP_TIME!));
   const step = Number(unq(params.STEP_SIZE!).split(" ")[0]) * 60;
   const lines: string[] = [];
-  for (let t = t0; t <= t1; t += step) {
+  for (let k = 0, t = t0; t <= t1; t = t0 + ++k * step) {
     const v = truth(id, t).map((x) => x.toExponential(15));
     lines.push(`${(J2000_JD + t / DAY).toFixed(9)}, A.D. calendar, ${v.join(", ")},`);
   }
@@ -147,6 +166,9 @@ describe("npm run ephem (T-018)", () => {
     expect(BODIES_JSON.chunk_years).toBe(10);
     const by = new Map(BODIES_JSON.bodies.map((b) => [b.id, b]));
     const comets = [1000012, 1000025, 1000036, 1000068, 1000093, 1000107, 1000132, 1003667, 1003913]; // T-107
+    const interstellar = [50788063, 1003639, 1004083]; // T-241 (VN-CAT-011): 1I, 2I, 3I
+    const companions = [20469219, 54466137, 20003753, 20706765, 20614689]; // T-243 (VN-CAT-013)
+    const barycentre = [0]; // T-275 (VN-SCN-024): the barycentre about the Sun
     const dwarfs = [999, 20000001, 20136108, 20136199, 20136472]; // T-084
     const asteroids = [
       ...[20000004, 20000433, 20025143, 20101955, 20162173], // T-186: Vesta; T-190..T-192
@@ -154,7 +176,24 @@ describe("npm run ephem (T-018)", () => {
       ...[20099942, 20486958, 20065803, 20000016, 20152830, 20052246, 20003548, 20015094, 20011351, 20021900, 20000617],
     ];
     expect([...by.keys()].sort((a, b) => a - b)).toEqual(
-      [10, 199, 299, 301, 399, 499, 599, 699, 799, 899, ...dwarfs, ...asteroids, ...comets].sort((a, b) => a - b),
+      [
+        10,
+        199,
+        299,
+        301,
+        399,
+        499,
+        599,
+        699,
+        799,
+        899,
+        ...dwarfs,
+        ...asteroids,
+        ...comets,
+        ...interstellar,
+        ...companions,
+        ...barycentre,
+      ].sort((a, b) => a - b),
     );
     for (const id of [...dwarfs, ...asteroids])
       expect(by.get(id)).toMatchObject({ center: 10, tolerance: "planet", initial_intervals: 512 });
@@ -321,11 +360,48 @@ describe("npm run ephem (T-018)", () => {
     ).rejects.toThrow(/from_year/);
   });
 
+  it("T-294, VN-EPH-003: a body segment that misses at its sample step is fetched again finer and refitted", async () => {
+    const flyby = { id: 2000099, name: "Flyby", center: 10, step_hours: 1, tolerance: "planet" as const };
+    const client = new FakeClient();
+    const bodies = { ...SMALL, coverage: { from_year: 2000, to_year: 2001 }, bodies: [flyby] };
+    const files = await generate({ bodies, client });
+    const o = manifestOf(files).objects[0]! as Manifest["objects"][number] & {
+      refined?: { t0: number; t1: number; step_minutes: number }[];
+    };
+    expect(o.misses).toEqual([]);
+    expect(o.max_error_km!.km).toBeLessThan(10);
+    // The refetch covers the pass only, at 10 min or 1 min.
+    expect(o.refined!.length).toBeGreaterThan(0);
+    for (const r of o.refined!) {
+      expect([10, 1]).toContain(r.step_minutes);
+      expect(r.t0).toBeLessThanOrEqual(PASS_T);
+      expect(r.t1).toBeGreaterThanOrEqual(PASS_T);
+      expect(r.t1 - r.t0).toBeLessThan(10 * DAY);
+    }
+    expect(client.queries.some((q) => q.includes("STEP_SIZE='10%20m'") || q.includes("STEP_SIZE='1%20m'"))).toBe(true);
+    // The file evaluates to the truth across the pass, every 5 min.
+    const f = readEphemeris(files.get("2000099/2000.bin")!.buffer as ArrayBuffer);
+    const out = new Float64Array(6);
+    let worst = 0;
+    for (let t = PASS_T - 6 * 3600; t <= PASS_T + 6 * 3600; t += 300) {
+      const i = findSegment(f, t);
+      evaluateSegment(f.coeffs, i * 3 * (f.degree + 1), f.degree + 1, f.t0[i]!, f.t1[i]!, t, out, 0);
+      const [x, y, z] = truth(2000099, t);
+      worst = Math.max(worst, Math.hypot(out[0]! - x, out[1]! - y, out[2]! - z));
+    }
+    expect(worst).toBeLessThan(10); // VN-EPH-003
+    // A body that passes at its own step asks for nothing finer, and its manifest has no refined list.
+    const plain = await generate({ bodies: SMALL, client: new FakeClient(), only: [399] });
+    expect(manifestOf(plain).objects.find((x) => x.id === 399)).not.toHaveProperty("refined");
+  });
+
   it("T-084, VN-SCN-008: a dwarf planet with a minor-planet number is asked for as '<number>;'", () => {
     expect(horizonsCommand({ id: 20000001, designation: "1" })).toBe("1;");
     expect(horizonsCommand({ id: 20136199, designation: "136199" })).toBe("136199;");
     expect(horizonsCommand({ id: 1000036, designation: "1P" })).toBe("DES=1P;CAP;NOFRAG");
     expect(horizonsCommand({ id: 999 })).toBe("999");
+    // T-241: interstellar visitors by their "nI" number ('Oumuamua is no comet to a DES search)
+    expect(horizonsCommand({ id: 50788063, designation: "A/2017 U1", command: "1I" })).toBe("1I");
   });
 
   it("T-114, VN-PRF-004: index.json holds what the app reads of the manifest, without the provenance", async () => {

@@ -18,14 +18,15 @@ test.describe("spacecraft", () => {
     // Pioneer 10 and 11 still coasting (T-085). Galileo (into Jupiter 2003),
     // Cassini (into Saturn 2017) and Rosetta (onto 67P 2016) are not drawn. T-238: Solar Orbiter, BepiColombo,
     // Hayabusa2, Hera, Ulysses (coasting), MRO, MAVEN (to 2026-03-01) and Mars Express; not DART, Dawn, MESSENGER,
-    // Tianwen-1 (cruise only) or Artemis I Orion.
-    await expect(canvas).toHaveAttribute("data-spacecraft", "23");
+    // Tianwen-1 (cruise only) or Artemis I Orion. T-244: the Tesla Roadster (hardware, drawn as a craft, to 2090); the
+    // historic missions and the other hardware have spans that end long before 2026.
+    await expect(canvas).toHaveAttribute("data-spacecraft", "24");
     // VN-CAT-007: every satellite has been launched by 2026; their elements are from November 2026, more than 14 days
     // away, so all 13 are on illustrative orbits.
     await expect(canvas).toHaveAttribute("data-satellites", "13");
     const illustrative = /^International Space Station(,[^,]+){12}$/;
     await expect(canvas).toHaveAttribute("data-illustrative", illustrative, { timeout: 10_000 });
-    await expect(canvas).toHaveAttribute("data-trails", "23", { timeout: 15_000 }); // no trail on an illustrative orbit
+    await expect(canvas).toHaveAttribute("data-trails", "24", { timeout: 15_000 }); // no trail on an illustrative orbit
     expect(errors).toEqual([]);
   });
 

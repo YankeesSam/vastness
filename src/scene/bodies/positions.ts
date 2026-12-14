@@ -49,7 +49,8 @@ export interface SceneObject {
 export const SCENE_OBJECTS: readonly SceneObject[] = [
   ...DRAWN_BODIES.map((b) => ({ id: b.horizonsId, name: b.name, radiusKm: b.radiusKm, kind: "body" as const })),
   ...CATALOG.objects
-    .filter((o) => o.type === "spacecraft")
+    // T-244 (VN-CAT-014): spent hardware is drawn as a craft
+    .filter((o) => o.type === "spacecraft" || o.type === "hardware")
     .map((o) => ({
       id: o.id,
       name: o.name,

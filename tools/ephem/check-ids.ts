@@ -99,7 +99,15 @@ export function judge(claim: IdClaim, entries: readonly LookupEntry[], query: st
   const want = normalizeName(claim.horizonsName ?? claim.name);
   // T-084: Horizons names a numbered minor planet with its number ("1 Ceres", "136199 Eris").
   const numbered = claim.designation !== undefined && /^\d+$/.test(claim.designation);
-  const wants = numbered ? [want, normalizeName(`${claim.designation} ${claim.name}`)] : [want];
+  // T-243: an unnamed minor planet is named by its provisional designation in brackets, "(2024 PT5)", and with
+  // its number in front once numbered, "614689 (2020 XL5)".
+  const wants = [
+    want,
+    ...(numbered ? [normalizeName(`${claim.designation} ${claim.name}`)] : []),
+    ...(claim.designation !== undefined
+      ? [normalizeName(`(${claim.horizonsName ?? claim.name})`), normalizeName(`${claim.designation} (${claim.name})`)]
+      : []),
+  ];
   const named = hit.filter((x) => [x.name, ...x.alias].some((n) => wants.includes(normalizeName(n))));
   const isDesignated = (x: LookupEntry): boolean =>
     x.pdes === claim.designation || (numbered && x.name.startsWith(`${claim.designation} `));

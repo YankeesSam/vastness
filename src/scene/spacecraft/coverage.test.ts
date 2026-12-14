@@ -66,7 +66,7 @@ describe("spacecraft coverage", () => {
     const craft = SCENE_OBJECTS.filter((o) => o.kind === "spacecraft");
     expect(craft.map((o) => o.id).sort()).toEqual(
       CATALOG.objects
-        .filter((o) => o.type === "spacecraft")
+        .filter((o) => o.type === "spacecraft" || o.type === "hardware") // T-244: hardware is drawn as a craft
         .map((o) => o.id)
         .sort(),
     );

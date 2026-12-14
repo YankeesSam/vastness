@@ -7,7 +7,7 @@ import { centreGm } from "../../src/core/constants.ts";
 import { evaluateFile } from "../../src/core/ephem/ephemeris.ts";
 import { stateToElements } from "../../src/core/ephem/elements.ts";
 import { readEphemeris } from "../../src/core/ephem/format.ts";
-import type { IllustrativeEdge } from "../../src/core/ephem/illustrative.ts";
+import { stateToConic, type IllustrativeEdge } from "../../src/core/ephem/illustrative.ts";
 
 interface Orbiter {
   id: number;
@@ -39,10 +39,28 @@ function edgeAt(bytes: Uint8Array, t: number, mu: number): IllustrativeEdge | un
   return { t, mu, elements: e };
 }
 
+/** T-241 (VN-CAT-011): hyperbolic elements about the Sun at t, or undefined when the state there is not a hyperbola. */
+function hyperbolicEdgeAt(bytes: Uint8Array, t: number, mu: number): IllustrativeEdge | undefined {
+  const f = readEphemeris(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const s = new Float64Array(6);
+  if (!evaluateFile(f, t, s)) return undefined;
+  const el = stateToConic(s, mu);
+  if (!(el[1]! > 1)) return undefined;
+  return { t, mu, elements: [...el].map((x) => round(x, 15)) as unknown as IllustrativeEdge["elements"] };
+}
+
 /** Adds `illustrative` to each orbiter (an object with a centre other than the Sun and kind spacecraft) in place. */
 export function addIllustrativeEdges(objects: unknown[], files: ReadonlyMap<string, Uint8Array>): void {
   for (const raw of objects) {
     const o = raw as Orbiter & { kind?: string };
+    // T-241: an interstellar visitor runs in on its hyperbola before its span and out along it after.
+    if (o.kind === "interstellar" && o.coverage && o.chunks?.length) {
+      const mu = centreGm(o.center ?? 10)!;
+      const before = hyperbolicEdgeAt(files.get(o.chunks[0]!.file)!, o.coverage.start, mu);
+      const after = hyperbolicEdgeAt(files.get(o.chunks.at(-1)!.file)!, o.coverage.end, mu);
+      if (after || before) o.illustrative = { ...(after ? { after } : {}), ...(before ? { before } : {}) };
+      continue;
+    }
     if (o.kind !== "spacecraft" || o.center === undefined || o.center === 10 || !o.coverage || !o.chunks?.length) {
       continue;
     }

@@ -52,4 +52,22 @@ test.describe("Paths seen from a body", () => {
     await expect(canvas).toHaveAttribute("data-path-frame", "399");
     expect(errors).toEqual([]);
   });
+
+  test("VN-CAT-013: Kamo'oalewa's panel offers Earth's turning frame, which then draws its loop around Earth", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const canvas = page.locator("canvas");
+    const T = "2025-06-01T00:00:00Z";
+    await page.goto(`./?t=${T}&still=1&cam=399,8e7,0,89#v=1&t=${T}&p=1&s=20469219&l=bmlotv`);
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-path-frame", "none");
+    await page.getByRole("button", { name: "Show its path from Earth, turning with Earth" }).click();
+    await expect(canvas).toHaveAttribute("data-path-frame", "399r", { timeout: 10_000 });
+    await expect(canvas).toHaveAttribute("data-trails-pending", "0", { timeout: 30_000 });
+    await expect(page.getByRole("region", { name: "Seen from Earth" })).toContainText(/AU from Earth/);
+    await page.screenshot({ path: test.info().outputPath("pathframe-kamooalewa.png") });
+    expect(errors).toEqual([]);
+  });
 });

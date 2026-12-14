@@ -50,6 +50,10 @@ describe("object search", () => {
     expect(firstMatch(CATALOG.objects, "luna", ORDER)?.name).toBe("Moon");
     expect(firstMatch(CATALOG.objects, "lunar", ORDER)?.name).toBe("LRO");
     expect(firstMatch(CATALOG.objects, "zzz", ORDER)).toBeNull();
+    // T-244: a name that is the query wins over a better-placed group ("Apollo 11" the site, not its S-IVB)
+    expect(firstMatch(CATALOG.objects, "apollo 11", ORDER)?.type).toBe("landing");
+    expect(firstMatch(CATALOG.objects, "apollo 11 s", ORDER)?.name).toBe("Apollo 11 S-IVB");
+    expect(searchResults(CATALOG.objects, "apollo 11", ORDER)[0]!.object.type).toBe("landing");
   });
 
   it("VN-CAT-003: groups in order, bodies from the Sun outwards, spacecraft by name", () => {
@@ -61,6 +65,7 @@ describe("object search", () => {
       "Moons",
       "Comets",
       "Spacecraft",
+      "Spent hardware",
       "Earth satellites",
       "Neighbour stars",
       "Exoplanet hosts",

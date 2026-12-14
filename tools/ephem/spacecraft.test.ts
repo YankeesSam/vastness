@@ -333,10 +333,15 @@ describe("pipeline wiring", () => {
     const catalog = JSON.parse(readFileSync(new URL("../../data/catalog.json", import.meta.url), "utf8"));
     const ids = heliocentricSpacecraft(catalog).map((s) => s.id);
     // T-085: Rosetta, Pioneer 10 and 11; T-238 (VN-CAT-009): the W-048 cruisers (Mars and Mercury orbiters are orbiters).
-    expect(ids).toEqual([
-      -9901491, -1023, -255, -226, -203, -170, -159, -144, -135, -121, -98, -96, -91, -64, -55, -49, -37, -32, -31, -28,
-      -24, -23,
-    ]);
+    // T-242 (VN-CAT-012): Mariner 2, Pioneer 6 and 8, ICE; T-244 (VN-CAT-014): hardware in solar orbit.
+    expect(ids).toEqual(
+      [
+        ...[-9901491, -1023, -255, -226, -203, -170, -159, -144, -135, -121, -98, -96, -91, -64, -55, -49, -37, -32],
+        ...[-31, -28, -24, -23],
+        ...[-2, -6, -20, -111],
+        ...[-143205, -399080, -399090, -399100, -399101, -399110, -399120, -54054450],
+      ].sort((a, b) => a - b),
+    );
   });
 
   it("VN-CAT-009: a catalog ephem_until ends the stored span at that TDB date or time (DART at its impact)", async () => {

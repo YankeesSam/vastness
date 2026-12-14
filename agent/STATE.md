@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-294
-active_task: "fix D-036: body fits refine missed segments (Apophis 2029 pass)"
+active_task_id: T-239
+active_task: "missing missions, app (W-048): models where terms allow, list groups, e2e selects three"
 next_skill: vastness-execute
-session: 78
-updated: 2026-12-14T11:30:00-05:00
+session: 79
+updated: 2026-12-14T14:40:05-05:00
 branch: main
 last_commit: bb576ed
 push: ok

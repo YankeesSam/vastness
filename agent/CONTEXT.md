@@ -1,8 +1,8 @@
-# CONTEXT (next session, T-294)
+# CONTEXT (next session, T-239)
 
 - agent/STATE.md
 - agent/PLAN.md
-- tools/ephem/main.ts
-- tools/ephem/fit.ts
-- tools/ephem/spacecraft.ts
-- src/core/ephem/targets.test.ts
+- tools/models/sources.ts
+- src/app/catalog.ts
+- e2e/spacecraft-list.spec.ts
+- src/app/objects/search.ts

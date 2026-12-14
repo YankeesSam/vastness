@@ -12,6 +12,8 @@ export const OBJECT_TYPES = [
   "comet",
   "spacecraft",
   "satellite",
+  // T-244 (VN-CAT-014): spent stages and dead hardware in solar orbit (the Tesla Roadster, Apollo S-IVBs)
+  "hardware",
   "neighbour",
   "landing",
 ] as const;
@@ -202,7 +204,8 @@ export function validateCatalog(json: unknown): Catalog {
     } else if (!Number.isInteger(o.parent)) bad("parent missing");
     if ((o.type === "comet" || o.type === "dwarf") && o.parent !== 10) bad(`a ${o.type}'s parent is the Sun (10)`); // T-107, T-084
     if (o.type === "asteroid" && o.parent !== 10) bad("an asteroid's parent is the Sun (10)"); // T-185
-    const craft = o.type === "spacecraft" || o.type === "satellite";
+    if (o.type === "hardware" && o.parent !== 10) bad("a hardware's parent is the Sun (10)"); // T-244
+    const craft = o.type === "spacecraft" || o.type === "satellite" || o.type === "hardware";
     if (o.type === "satellite") {
       if (!Number.isInteger(o.norad) || (o.norad as number) <= 0 || (o.norad as number) > 99999) {
         bad("norad must be a NORAD catalogue number (1..99999)");
@@ -230,8 +233,8 @@ export function validateCatalog(json: unknown): Catalog {
         else if (isDate(o.launch) && m[1]! <= o.launch) bad("ephem_until is before launch");
       }
     } else {
-      if (o.launch !== undefined) bad("only spacecraft and satellites have a launch date");
-      if (o.status !== undefined) bad("only spacecraft and satellites have a mission status");
+      if (o.launch !== undefined) bad("only spacecraft, satellites and hardware have a launch date");
+      if (o.status !== undefined) bad("only spacecraft, satellites and hardware have a mission status");
     }
     if (o.ephem_until !== undefined && o.type !== "spacecraft") bad("only spacecraft have ephem_until");
     if (o.events !== undefined && o.type !== "spacecraft") {

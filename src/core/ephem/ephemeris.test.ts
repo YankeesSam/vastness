@@ -298,7 +298,8 @@ describe("runtime ephemeris over the committed files (F3) against Horizons (F2)"
     const e = createEphemeris(manifest, loader);
     // Spacecraft (negative IDs) stream separately (T-046); no planet's moons load before they are drawn (T-112).
     const moons = new Set(manifest.objects.filter((o) => (o as { kind?: string }).kind === "moon").map((o) => o.id));
-    const bodies = e.ids.filter((id) => id > 0 && !moons.has(id));
+    // T-241: small bodies (SPK IDs from 1,000,000) load after the first frame too (src/app/assets/loader.ts firstFrame)
+    const bodies = e.ids.filter((id) => id > 0 && id < 1_000_000 && !moons.has(id));
     const chunks = e.chunksAt(t2025, bodies);
     expect(chunks.length).toBe(bodies.length - 1); // every body but the origin
     const bytes = chunks.reduce((s, c) => s + (c.bytes ?? 0), 0);

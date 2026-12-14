@@ -73,4 +73,42 @@ describe("illustrative edges (T-090)", () => {
     addIllustrativeEdges([galileo], files);
     expect((galileo as { illustrative?: unknown }).illustrative).toBeUndefined();
   });
+
+  it("T-241, VN-CAT-011: an interstellar visitor gets hyperbolic edges about the Sun at both ends of its span", () => {
+    const GM = 132_712_440_041.279419;
+    const q = 2e8;
+    const v = Math.sqrt((GM * (1 + 3)) / q); // e = 3 at perihelion
+    // A straight-line stand-in is enough here: the edge is the conic of the stored state at each end.
+    const t0 = -86400;
+    const t1 = 86400;
+    const st = (t: number) => [q, v * t, 0, 0, v, 0];
+    const ts = Array.from({ length: 41 }, (_, i) => t0 + ((t1 - t0) * i) / 40);
+    const coeffs = fitSegment(
+      t0,
+      t1,
+      ts,
+      ts.map((t) => st(t).slice(0, 3)),
+      ts.map((t) => st(t).slice(3)),
+      13,
+    );
+    const files = new Map([
+      [
+        "1003639/a.bin",
+        writeEphemeris({ objectId: 1003639, centerId: 10, degree: 13, segments: [{ t0, t1, coeffs }] }),
+      ],
+    ]);
+    const o = {
+      id: 1003639,
+      kind: "interstellar",
+      center: 10,
+      coverage: { start: t0, end: t1 },
+      chunks: [{ file: "1003639/a.bin" }],
+    };
+    addIllustrativeEdges([o], files);
+    const ill = (o as { illustrative?: Record<string, { t: number; elements: number[] }> }).illustrative!;
+    expect(ill.before!.t).toBe(t0);
+    expect(ill.after!.t).toBe(t1);
+    expect(ill.after!.elements[0]).toBeLessThan(0); // a < 0
+    expect(ill.after!.elements[1]).toBeGreaterThan(1); // e > 1
+  });
 });

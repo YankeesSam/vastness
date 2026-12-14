@@ -75,6 +75,17 @@ export const LOOKUP_FIXTURES = [
   "20099942",
   "20152830",
   "20486958",
+  // T-241: the interstellar visitors 2I/Borisov, 3I/ATLAS, 1I/'Oumuamua
+  "1003639",
+  "1004083",
+  "50788063",
+  // T-243: Earth's companions Kamo'oalewa, 2024 PT5, Cruithne, Ushas (2010 TK7), 2020 XL5; T-275: the barycentre
+  "20469219",
+  "54466137",
+  "20003753",
+  "20706765",
+  "20614689",
+  "0",
   "-31",
   "-170",
   "9999999",

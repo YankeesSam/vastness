@@ -169,8 +169,9 @@ describe("spacecraft models (T-096)", () => {
     // none published with stated terms: JUICE, Lucy, Psyche, CAPSTONE keep the generic model; T-238's 13 missions
     // keep it until T-239 adds the models whose terms allow
     expect(craft.filter((id) => !ids.includes(id)).sort((a, b) => a - b)).toEqual([
-      -9901491, -1176, -1023, -255, -236, -203, -202, -144, -135, -121, -91, -74, -55, -49, -41, -37, -28,
-    ]);
+      -9901491, -1176, -1023, -255, -236, -203, -202, -144, -135, -121, -111, -91, -74, -55, -49, -41, -37, -28, -20,
+      -6, -2,
+    ]); // T-242: the historic missions keep the generic model
     for (const [, e] of models) {
       expect(Math.hypot(...e.primary.axis)).toBe(1);
       expect(Math.hypot(...e.secondary.axis)).toBe(1);

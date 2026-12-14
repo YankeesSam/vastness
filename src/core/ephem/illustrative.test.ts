@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { createEphemeris } from "./ephemeris";
 import { writeEphemeris } from "./format";
-import { edgeFor, illustrativePeriod, illustrativeState, type IllustrativeEdge } from "./illustrative";
+import {
+  asymptoteSpeed,
+  edgeFor,
+  illustrativePeriod,
+  illustrativeState,
+  stateToConic,
+  type IllustrativeEdge,
+} from "./illustrative";
 
 // The reference is the closed-form ellipse (own Kepler solver), independent of elements.ts.
 const MU = 4902.800118; // Moon, JPL DE440
@@ -104,5 +111,61 @@ describe("illustrative orbit in the ephemeris (T-090)", () => {
     // VN-EPH-007: before the span (launch) there is nothing to draw.
     expect(e.illustrative(-85, -10, out)).toBe("outside");
     expect(e.illustrative(301, 5000, out)).toBe("outside");
+  });
+});
+
+// T-241: a hyperbolic edge (interstellar visitor). The reference is a two-body integration (RK4, small steps) from the
+// edge's own state: independent of the closed form.
+describe("hyperbolic illustrative path (T-241)", () => {
+  const GM_SUN = 132_712_440_041.279; // km^3/s^2, DE440
+  const AU = 149_597_870.7;
+  // 'Oumuamua-like: perihelion 0.256 AU, e 1.20 (VN-CAT-011), at perihelion on the x axis.
+  const q = 0.256 * AU;
+  const e = 1.2;
+  const vp = Math.sqrt((GM_SUN * (1 + e)) / q);
+  const s0 = [q, 0, 0, 0, vp * Math.cos(0.4), vp * Math.sin(0.4)];
+
+  function integrate(dt: number, steps: number): number[] {
+    let y = [...s0];
+    const f = (u: number[]) => {
+      const r3 = Math.hypot(u[0]!, u[1]!, u[2]!) ** 3;
+      return [u[3]!, u[4]!, u[5]!, (-GM_SUN * u[0]!) / r3, (-GM_SUN * u[1]!) / r3, (-GM_SUN * u[2]!) / r3];
+    };
+    for (let k = 0; k < steps; k++) {
+      const k1 = f(y);
+      const k2 = f(y.map((v, j) => v + (dt / 2) * k1[j]!));
+      const k3 = f(y.map((v, j) => v + (dt / 2) * k2[j]!));
+      const k4 = f(y.map((v, j) => v + dt * k3[j]!));
+      y = y.map((v, j) => v + (dt / 6) * (k1[j]! + 2 * k2[j]! + 2 * k3[j]! + k4[j]!));
+    }
+    return y;
+  }
+
+  it("VN-CAT-011: a hyperbolic state gives e > 1, a < 0 and the path matches a two-body integration", () => {
+    const el = stateToConic(s0, GM_SUN);
+    expect(el[1]).toBeCloseTo(1.2, 12);
+    expect(el[0]).toBeLessThan(0);
+    expect(el[0]).toBeCloseTo(q / (1 - e), 0);
+    const edge: IllustrativeEdge = { t: 0, mu: GM_SUN, elements: [...el] as unknown as IllustrativeEdge["elements"] };
+    const out = new Float64Array(6);
+    illustrativeState(edge, 0, out);
+    expect(Math.hypot(out[0]! - s0[0]!, out[1]! - s0[1]!, out[2]! - s0[2]!)).toBeLessThan(1e-3);
+    // 40 days and -40 days from perihelion, against RK4 at 60 s.
+    for (const sign of [1, -1]) {
+      const ref = integrate(sign * 60, 40 * 1440);
+      illustrativeState(edge, sign * 40 * 86400, out);
+      expect(Math.hypot(out[0]! - ref[0]!, out[1]! - ref[1]!, out[2]! - ref[2]!)).toBeLessThan(1);
+      expect(Math.hypot(out[3]! - ref[3]!, out[4]! - ref[4]!, out[5]! - ref[5]!)).toBeLessThan(1e-6);
+    }
+    expect(illustrativePeriod(edge)).toBe(Infinity);
+    // Far out it runs along the asymptote at v_inf = sqrt(mu (e - 1) / q) (about 26 km/s for 'Oumuamua).
+    const vinf = Math.sqrt((GM_SUN * (e - 1)) / q);
+    expect(asymptoteSpeed(edge)).toBeCloseTo(vinf, 9);
+    illustrativeState(edge, 200 * 365.25 * 86400, out);
+    expect(Math.hypot(out[3]!, out[4]!, out[5]!)).toBeCloseTo(vinf, 1);
+    // An ellipse is as stateToElements gives it.
+    const ell = stateToConic([AU, 0, 0, 0, 29.78, 0], GM_SUN);
+    expect(ell[1]).toBeLessThan(0.01);
+    expect(asymptoteSpeed({ t: 0, mu: GM_SUN, elements: [...ell] as unknown as IllustrativeEdge["elements"] })).toBe(0);
   });
 });

@@ -2,9 +2,9 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { AU_KM } from "../../core/constants";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
-import { NO_FRAME } from "../../core/pathframe";
+import { EARTH_TURNING, NO_FRAME } from "../../core/pathframe";
 import { viewStore } from "../store/view";
-import { FramePlace, framePlace, placeLength } from "./FramePlace";
+import { CompanionFrameOffer, FramePlace, framePlace, placeLength } from "./FramePlace";
 
 // T-227 (VN-INF-017): a made-up system at t = 0: Earth 1 AU along +x moving +y (so the turning axes are the
 // ecliptic's), a craft 1.5 million km beyond Earth, 200,000 km behind it and 300,000 km south.
@@ -56,5 +56,18 @@ describe("place in the frame (VN-INF-017)", () => {
     expect(region.dataset.frameXyz).toBe("1500000,-200000,-300000");
     rerender(<FramePlace selection={399} eph={eph} />);
     expect(container.textContent).toBe("");
+  });
+
+  it("VN-CAT-013: a companion of Earth offers the frame turning with Earth; the offer goes once it is on", () => {
+    render(<CompanionFrameOffer selection={20469219} />);
+    const button = screen.getByRole("button", { name: "Show its path from Earth, turning with Earth" });
+    act(() => button.click());
+    expect(viewStore.getState().pathFrame).toEqual(EARTH_TURNING);
+    expect(screen.queryByRole("button", { name: /turning with Earth/ })).toBeNull();
+    cleanup();
+    // not offered for others (Mars)
+    act(() => viewStore.getState().setPathFrame(NO_FRAME));
+    render(<CompanionFrameOffer selection={499} />);
+    expect(screen.queryByRole("button", { name: /turning with Earth/ })).toBeNull();
   });
 });

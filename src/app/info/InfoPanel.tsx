@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import satellites from "../../../data/satellites.json";
 import { BODIES } from "../../core/constants";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
-import { illustrativePeriod, type IllustrativeEdge } from "../../core/ephem/illustrative";
+import { asymptoteSpeed, illustrativePeriod, type IllustrativeEdge } from "../../core/ephem/illustrative";
 import {
   createReadout,
   formatDistance,
@@ -35,7 +35,7 @@ import { Visits } from "./Visits";
 import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
 import { Gravity } from "./Gravity";
-import { FramePlace } from "./FramePlace";
+import { CompanionFrameOffer, FramePlace } from "./FramePlace";
 import { PROFILE_TYPES, ProfileChart } from "./ProfileChart";
 import { SeenFromEarth } from "./SeenFromEarth";
 import { StarFacts } from "./StarFacts";
@@ -58,6 +58,7 @@ export function bodyType(id: number): string {
   const type = CATALOG_BY_ID.get(id)?.type;
   if (type === "neighbour") return isBlackHole(neighbourById(id)!) ? "Black hole with a companion star" : "Star"; // VN-EXT-032
   if (type === "satellite") return "Earth satellite";
+  if (type === "hardware") return "Spent hardware"; // VN-CAT-014
   if (type === "landing") return `Landing site on ${bodyName(landingById(id)!.body)}`; // VN-EXT-029
   if (type === "dwarf") return "Dwarf planet";
   if (type === "asteroid") return "Asteroid";
@@ -99,6 +100,13 @@ function compute(eph: Ephemeris, id: number, t: number, body: Float64Array, eart
 
 /** VN-EPH-011: the panel's note for an orbiter drawn on its illustrative orbit. */
 function illustrativeText(edge: IllustrativeEdge): string {
+  // T-241 (VN-CAT-011): an interstellar visitor beyond its span runs out along its hyperbola's asymptote.
+  if (!(edge.elements[1] < 1)) {
+    return (
+      `It is drawn on an illustrative hyperbolic path (asymptote speed ${asymptoteSpeed(edge).toFixed(1)} km/s) ` +
+      "from its nearest stored orbital elements, not at its true position."
+    );
+  }
   const p = illustrativePeriod(edge);
   const h = Math.floor(p / 3600);
   const m = Math.round((p - h * 3600) / 60);
@@ -408,6 +416,7 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       {eph && shown.status === "ok" && apparent && <SeenFromEarth selection={selection} name={name} eph={eph} />}
       {/* T-227 (VN-INF-017): its place in the frame the paths are seen from */}
       {eph && shown.status === "ok" && !isSun && <FramePlace selection={selection} eph={eph} />}
+      <CompanionFrameOffer selection={selection} />
       {eph && shown.status === "ok" && !isEarth && !isSun && entry?.type !== "satellite" && (
         <EarthFromHere selection={selection} name={name} eph={eph} />
       )}
@@ -443,7 +452,9 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       )}
       {INSITU_CRAFT.has(selection) && <InsituPanel craft={selection} />}
       {entry?.type === "landing" && <LandingFacts site={landingById(selection)!} eph={eph} />}
-      {(entry?.type === "spacecraft" || entry?.type === "satellite") && <Mission o={entry} attitude={attitude} />}
+      {(entry?.type === "spacecraft" || entry?.type === "satellite" || entry?.type === "hardware") && (
+        <Mission o={entry} attitude={attitude} />
+      )}
       {entry && NATURAL.has(entry.type) && <About o={entry} />}
       {entry && NATURAL.has(entry.type) && <BodyFacts id={selection} name={name} />}
       {entry && NATURAL.has(entry.type) && <Visits o={entry} />}

@@ -39,7 +39,7 @@ export function timelineModel(
   coverage: { start: number; end: number } | null,
   t: number,
 ): TimelineModel {
-  const craft = object?.type === "spacecraft" || object?.type === "satellite";
+  const craft = object?.type === "spacecraft" || object?.type === "satellite" || object?.type === "hardware";
   const shown = craft && coverage ? coverage : null;
   let lo: number = PLANET_COVERAGE.start;
   let hi: number = PLANET_COVERAGE.end;
