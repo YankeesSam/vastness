@@ -1,7 +1,9 @@
 // T-087 (VN-EXT-002): fetches the CNEOS close approaches over the window in data/neo.json and each object's SBDB
 // orbit, and writes public/neo/close-approaches.json. T-121 (VN-EXT-019): then Sentry, Scout (one sampled orbit per
 // object) and the fireball reports, written to public/neo/hazard.json. Run by hand or by the refresh job:
-//   node --experimental-strip-types --no-warnings tools/neo/build.ts [--offline]
+//   node --experimental-strip-types --no-warnings tools/neo/build.ts [--offline] [--refresh]
+// --refresh (T-236, the weekly feed refresh) asks Sentry, Scout and the fireball list afresh, whose URLs never change;
+// the close approaches follow data/neo.json's build_date, and an object's SBDB orbit stays cached.
 // Serially, 1 s apart, cached in .cache/neo (tools/net/polite.ts), so a rebuild on the same cache is byte-identical.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -51,8 +53,11 @@ async function main(): Promise<void> {
   );
 
   const hz: string[] = [];
+  const hazardClient = process.argv.includes("--refresh")
+    ? new PoliteClient({ cacheDir: path(".cache/neo"), name: "SSD API", offline, refresh: true, budget: 200 })
+    : client;
   const got = async (url: string): Promise<unknown> => {
-    const r = await client.get(url);
+    const r = await hazardClient.get(url);
     hz.push(r.retrieved.slice(0, 10));
     return JSON.parse(r.body);
   };

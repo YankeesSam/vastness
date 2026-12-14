@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-232
-active_task: "fix D-024 first-render perf flake (W-060)"
+active_task_id: T-238
+active_task: "missing missions, pipeline (W-048)"
 next_skill: vastness-execute
-session: 76
-updated: 2026-12-10T19:30:00-05:00
+session: 77
+updated: 2026-12-14T09:30:00-05:00
 branch: main
 last_commit: 64b7bf8
 push: ok

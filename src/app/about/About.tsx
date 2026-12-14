@@ -111,7 +111,7 @@ export function About({ onClose }: { onClose: () => void }) {
           Force.
         </p>
         <p>
-          Daily true-colour Earth (VIIRS on Suomi NPP, MODIS on Terra) from{" "}
+          Daily true-colour Earth (VIIRS on Suomi NPP and NOAA-20, MODIS on Terra) from{" "}
           <a href="https://www.earthdata.nasa.gov/data/tools/gibs">NASA GIBS</a>, on a set of shipped days: We
           acknowledge the use of imagery provided by services from NASA&apos;s Global Imagery Browse Services (GIBS),
           part of NASA&apos;s Earth Science Data and Information System (ESDIS).

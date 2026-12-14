@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { writeEphemeris } from "../../src/core/ephem/format.ts";
 import { activeSpacecraft, compareObject, refreshReport, type RefreshObject } from "./refresh.ts";
+import { gateProblems, workflowSteps } from "../../tests/workflow-steps.ts";
 
 const DAY = 86400;
 const YEAR = 365.25 * DAY;
@@ -115,5 +117,58 @@ describe("ephemeris refresh (T-047)", () => {
     expect(r.indexOf("JWST")).toBeLessThan(r.indexOf("Parker"));
     expect(r).toContain("| -170 | JWST | 812.500 | 2000-01-01 12:00 | 50 | same | **moved** |");
     expect(refreshReport(rows, "2026-12-09")).toBe(r);
+  });
+});
+
+describe("refresh workflow checks itself (T-235)", () => {
+  const yml = readFileSync(new URL("../../.github/workflows/refresh.yml", import.meta.url), "utf8");
+  const PR = /gh pr create/;
+  const GATES = ["npm run ephem:check", "npm test"];
+
+  it("VN-DAT-010: ephem:check and the unit tests run on the refreshed result before the pull request step, and a failing one opens no pull request", () => {
+    const steps = workflowSteps(yml, "refresh");
+    const runs = steps.map((s) => s.run ?? s.uses ?? "");
+    const order = [
+      /^npm ci$/,
+      /^npm run ephem:refresh/,
+      /^npm run gp -- --refresh$/,
+      /^npm run ephem:check$/,
+      /^npm test$/,
+      PR,
+    ];
+    const at = order.map((re) => runs.findIndex((r) => re.test(r)));
+    for (const [i, re] of order.entries()) expect(at[i], String(re)).toBeGreaterThan(-1);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(gateProblems(steps, GATES, PR)).toEqual([]);
+    expect(steps.at(-1)!.run).toMatch(PR);
+    // the pull request says what was checked
+    expect(steps.at(-1)!.run).toContain("VN-DAT-010");
+  });
+
+  it("VN-DAT-010: the gate check itself catches a skipped, tolerated or late check (workflow lint)", () => {
+    const job = (extra: string, order = GATES): string =>
+      [
+        "jobs:",
+        "  refresh:",
+        "    steps:",
+        "      - run: npm ci",
+        ...order.map((g) => `      - run: ${g}`),
+        "      - name: Open",
+        extra,
+        "        run: |",
+        "          git push",
+        "          gh pr create --base main",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    expect(gateProblems(workflowSteps(job(""), "refresh"), GATES, PR)).toEqual([]);
+    expect(workflowSteps(job(""), "refresh").at(-1)!.run).toBe("git push\ngh pr create --base main");
+    expect(gateProblems(workflowSteps(job("        if: always()"), "refresh"), GATES, PR).join()).toMatch(/if: always/);
+    expect(gateProblems(workflowSteps(job("        continue-on-error: true"), "refresh"), GATES, PR).join()).toMatch(
+      /continue-on-error/,
+    );
+    expect(gateProblems(workflowSteps(job("", ["npm test"]), "refresh"), GATES, PR).join()).toMatch(
+      /ephem:check does not run/,
+    );
   });
 });

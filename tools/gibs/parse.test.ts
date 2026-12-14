@@ -2,14 +2,20 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { DonkiFile } from "../../src/core/spaceweather/types";
 import {
+  blackFraction,
+  brightestChannel,
+  chooseImage,
+  fallbackLayer,
   fileName,
   GIBS_CREDIT,
   HEIGHT,
   layerFor,
+  MAX_BLACK_FRACTION,
   MAX_IMAGE_BYTES,
   MAX_TOTAL_BYTES,
   MIN_IMAGE_BYTES,
   MODIS_LAYER,
+  NOAA20_LAYER,
   selectDates,
   verifyImage,
   VIIRS_FROM,
@@ -91,10 +97,43 @@ describe("GIBS daily Earth selection (T-118)", () => {
       const b = new Uint8Array(readFileSync(new URL(`public/earth/gibs/${e.file}`, root)));
       expect(verifyImage(e, b)).toEqual([]);
       expect(e.bytes).toBeLessThanOrEqual(MAX_IMAGE_BYTES);
-      expect(e.layer).toBe(layerFor(e.date));
+      // the usual layer, or NOAA-20 where the SNPP day was mostly black (T-233)
+      expect([layerFor(e.date), fallbackLayer(e.date, layerFor(e.date))]).toContain(e.layer);
       total += e.bytes;
     }
     expect(total).toBeLessThanOrEqual(MAX_TOTAL_BYTES);
     expect(m.credit).toBe(GIBS_CREDIT);
+  });
+
+  it("VN-EXT-016: a mostly black SNPP day falls back to NOAA-20, measured on the recorded 2025-11-12 tiles (F1, D-019)", () => {
+    const tile = (n: string): Uint8Array =>
+      new Uint8Array(readFileSync(new URL(`testdata/gibs/20251112-${n}-256x128.gray`, root)));
+    const snpp = blackFraction(tile("snpp"));
+    const noaa20 = blackFraction(tile("noaa20"));
+    // SNPP has data over only the western half that day; NOAA-20 the whole globe bar the polar night
+    expect(snpp).toBeGreaterThan(0.6);
+    expect(snpp).toBeGreaterThan(MAX_BLACK_FRACTION);
+    expect(noaa20).toBeLessThan(0.2);
+    // the eastern half (0..180 E, columns 128..255) is the black part in SNPP
+    const east = tile("snpp").filter((_, i) => i % 256 >= 128);
+    expect(blackFraction(east)).toBeGreaterThan(0.9);
+    expect(fallbackLayer("2025-11-12", VIIRS_LAYER)).toBe(NOAA20_LAYER);
+    const kept = chooseImage([
+      { layer: VIIRS_LAYER, black: snpp },
+      { layer: NOAA20_LAYER, black: noaa20 },
+    ]);
+    expect(kept.layer).toBe(NOAA20_LAYER);
+  });
+
+  it("VN-EXT-016: the fallback rules: NOAA-20 only after SNPP from 2018, the first good image wins, else the least black", () => {
+    expect(fallbackLayer("2017-12-31", VIIRS_LAYER)).toBeNull();
+    expect(fallbackLayer("2024-01-01", NOAA20_LAYER)).toBeNull();
+    expect(fallbackLayer("2012-01-01", MODIS_LAYER)).toBeNull();
+    expect(chooseImage([{ black: 0.1 }, { black: 0.05 }])).toEqual({ black: 0.1 });
+    expect(chooseImage([{ black: 0.7 }, { black: 0.5 }])).toEqual({ black: 0.5 });
+    const first = { black: 0.5 };
+    expect(chooseImage([first, { black: 0.5 }, { black: 0.9 }])).toBe(first);
+    expect(Array.from(brightestChannel(new Uint8Array([1, 200, 3, 255, 0, 0, 9, 0])))).toEqual([200, 9]);
+    expect(blackFraction(new Uint8Array([0, 10, 11, 255]))).toBe(0.5);
   });
 });

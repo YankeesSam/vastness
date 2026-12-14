@@ -4,6 +4,9 @@
 // equirectangular (EPSG:4326, 180 W at the left edge, north up), 2048x1024 JPEG, from the WMS "best" endpoint: VIIRS
 // (Suomi NPP) corrected-reflectance true colour from its first day, MODIS Terra before it (with gaps between swaths).
 // Where a day has no data (polar night, swath gaps) GIBS draws black; the app shows the base map there.
+// T-233 (D-019): a VIIRS SNPP day that is mostly black (an outage: 2025-11-12 has data over only the western half) is
+// fetched again from VIIRS NOAA-20, the same instrument on the next satellite, and the less black of the two is kept.
+// "Mostly black" is measured on the decoded image, not guessed from its size.
 
 import { createHash } from "node:crypto";
 import type { DonkiFile } from "../../src/core/spaceweather/types.ts";
@@ -13,6 +16,16 @@ export const WIDTH = 2048;
 export const HEIGHT = 1024;
 export const VIIRS_LAYER = "VIIRS_SNPP_CorrectedReflectance_TrueColor";
 export const MODIS_LAYER = "MODIS_Terra_CorrectedReflectance_TrueColor";
+export const NOAA20_LAYER = "VIIRS_NOAA20_CorrectedReflectance_TrueColor";
+/** NOAA-20 launched 2017-11-18; its VIIRS true colour is tried only from this day. */
+export const NOAA20_FROM = "2018-01-01";
+/** A pixel whose brightest channel is at most this is no data (GIBS draws no data as black). */
+export const BLACK_LEVEL = 10;
+/**
+ * Above this black share a day falls back. Measured on the 49 days shipped in session 76 (512x256, brightest channel
+ * at most 10): 0.06..0.20 from polar night and swath gaps, the most near the solstices; 2025-11-12 SNPP 0.66.
+ */
+export const MAX_BLACK_FRACTION = 0.3;
 /** VIIRS SNPP corrected reflectance in GIBS starts here. */
 export const VIIRS_FROM = "2015-11-24";
 export const SERIES_FROM_YEAR = 2010;
@@ -77,12 +90,41 @@ export function layerFor(date: string): string {
   return date >= VIIRS_FROM ? VIIRS_LAYER : MODIS_LAYER;
 }
 
-export function wmsUrl(date: string): string {
+/** The layer to try when `layer` is mostly black on `date`, or null when there is none. */
+export function fallbackLayer(date: string, layer: string): string | null {
+  return layer === VIIRS_LAYER && date >= NOAA20_FROM ? NOAA20_LAYER : null;
+}
+
+/** The share of pixels that are no data, from the brightest channel of each pixel. */
+export function blackFraction(brightest: Uint8Array): number {
+  let n = 0;
+  for (const v of brightest) if (v <= BLACK_LEVEL) n++;
+  return brightest.length ? n / brightest.length : 1;
+}
+
+/** The brightest of R, G, B for each pixel of RGBA data. */
+export function brightestChannel(rgba: Uint8Array | Uint8ClampedArray): Uint8Array {
+  const out = new Uint8Array(rgba.length >> 2);
+  for (let i = 0, j = 0; j < out.length; i += 4, j++) out[j] = Math.max(rgba[i]!, rgba[i + 1]!, rgba[i + 2]!);
+  return out;
+}
+
+/**
+ * The image to keep from those tried for one day, in order: the first whose black share is within the limit, else the
+ * least black (ties to the earlier).
+ */
+export function chooseImage<T extends { black: number }>(tried: T[]): T {
+  const ok = tried.find((t) => t.black <= MAX_BLACK_FRACTION);
+  if (ok) return ok;
+  return tried.reduce((a, b) => (b.black < a.black ? b : a));
+}
+
+export function wmsUrl(date: string, layer: string = layerFor(date)): string {
   const q = new URLSearchParams({
     SERVICE: "WMS",
     REQUEST: "GetMap",
     VERSION: "1.3.0",
-    LAYERS: layerFor(date),
+    LAYERS: layer,
     STYLES: "",
     CRS: "EPSG:4326",
     BBOX: "-90,-180,90,180",

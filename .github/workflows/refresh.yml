@@ -4,6 +4,8 @@
 # and polite, ADR-0002); the objects that moved by more than their fit tolerance are listed in the pull request it
 # opens. Nothing is merged here: the pull request is reviewed like any other change. A pull request opened with the
 # workflow token does not start other workflows, so CI runs when the branch is next pushed or the PR is reopened.
+# T-235 (VN-DAT-010): since that pull request gets no CI of its own, the run checks its own result first
+# (`npm run ephem:check`, then the unit tests); when either fails the job stops there, red, and no pull request opens.
 
 name: Ephemeris refresh
 
@@ -45,6 +47,13 @@ jobs:
       - name: Refresh Earth satellite elements (CelesTrak)
         run: npm run gp -- --refresh
 
+      # VN-DAT-010: no continue-on-error and no `if:` on these or the step after, so a failure ends the job here
+      - name: Check the refreshed ephemerides
+        run: npm run ephem:check
+
+      - name: Unit tests on the refreshed data
+        run: npm test
+
       - name: Open a pull request when anything changed
         run: |
           if git diff --quiet -- public/ephem data/satellites.json; then
@@ -63,7 +72,7 @@ jobs:
             echo
             echo "Earth satellite elements refreshed from CelesTrak (VN-DAT-009): see the data/satellites.json diff."
             echo
-            echo "Opened by .github/workflows/refresh.yml. Run \`npm run ephem:check\` and the e2e suite before merging."
+            echo "Opened by .github/workflows/refresh.yml after \`npm run ephem:check\` and \`npm test\` passed on this result (VN-DAT-010). Run the e2e suite before merging."
           } > "$RUNNER_TEMP/body.md"
           if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
             gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"

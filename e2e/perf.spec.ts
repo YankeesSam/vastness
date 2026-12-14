@@ -12,6 +12,20 @@ const FAST_4G = {
 const FIRST_RENDER_MS = 3000;
 
 test("VN-PRF-004: first render under 3 s on simulated fast 4G with an empty cache", async ({ page }) => {
+  // D-024 (T-232): timed in the page, from navigation start to the moment the canvas takes data-first-frame. Timed
+  // from the test instead, the result was bimodal, 1.6 s or 2.9..3.6 s: expect() polls at 100, 250, 500 and then
+  // 1000 ms intervals, so a first frame at about 1.9 s was seen only at the next poll, near 2.9 s.
+  await page.addInitScript(() => {
+    new MutationObserver((records, obs) => {
+      for (const r of records) {
+        const el = r.target as Element;
+        if (r.attributeName === "data-first-frame" && el.getAttribute("data-first-frame") === "1") {
+          (window as unknown as { __firstFrameMs: number }).__firstFrameMs = performance.now();
+          obs.disconnect();
+        }
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-first-frame"] });
+  });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
@@ -21,9 +35,13 @@ test("VN-PRF-004: first render under 3 s on simulated fast 4G with an empty cach
   await page.goto("./", { waitUntil: "commit" });
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-first-frame", "1", { timeout: 10_000 });
-  const elapsed = Date.now() - start;
+  const seen = Date.now() - start;
+  const elapsed = Math.round(
+    await page.evaluate(() => (window as unknown as { __firstFrameMs: number }).__firstFrameMs),
+  );
   test.info().annotations.push({ type: "first-render-ms", description: String(elapsed) });
-  console.log(`first render on fast 4G: ${elapsed} ms`);
+  console.log(`first render on fast 4G: ${elapsed} ms (seen by the test after ${seen} ms)`);
+  expect(elapsed).toBeGreaterThan(0);
   expect(elapsed).toBeLessThan(FIRST_RENDER_MS);
 
   // VN-UI-005: the spacecraft arrive afterwards and the loading note clears; nothing blocks the view meanwhile.

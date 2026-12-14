@@ -1,8 +1,8 @@
 // T-100 (VN-EXT-006): fetches the CDAW SOHO/LASCO CME catalog (univ_all.txt, NASA GSFC CDAW Data Center) and writes
 // the mass and kinetic energy of each DONKI CME it matches (rule in tools/cdaw/parse.ts) to
 // public/spaceweather/cdaw.json. Run after tools/donki/build.ts:
-//   node --experimental-strip-types --no-warnings tools/cdaw/build.ts [--offline]
-// One request (5 MB of text), cached in .cache/cdaw.
+//   node --experimental-strip-types --no-warnings tools/cdaw/build.ts [--offline] [--refresh]
+// One request (5 MB of text), cached in .cache/cdaw; --refresh fetches it again (T-236, the weekly feed refresh).
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -22,6 +22,7 @@ async function main(): Promise<void> {
     cacheDir: path(".cache/cdaw"),
     name: "CDAW",
     offline: process.argv.includes("--offline"),
+    refresh: process.argv.includes("--refresh"),
     budget: 1,
   });
   const res = await client.get(CDAW_URL);

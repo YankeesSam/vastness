@@ -1,0 +1,82 @@
+# T-237 (VN-DAT-011): refreshes the build-time feeds other than the ephemerides once a week, and on demand (Actions >
+# Feed refresh > Run workflow): DONKI and CDAW, SWPC solar wind, Kp and OVATION, the solar region summaries, the DSN
+# snapshot, Sentry, Scout and the fireballs, and Helioviewer Sun images for new storms of Kp 8 or more. Each feed's
+# own build runs through its polite client and cache (tools/refresh-feeds.ts); .cache is kept between runs, so a week
+# asks only for what is new. A feed that fails keeps its last committed file and is named in the summary. The unit
+# tests then run on the result (a pull request opened with the workflow token starts no CI, as VN-DAT-010) and, when
+# they pass and anything changed, one pull request opens with the summary as its body. Nothing is merged here.
+# DONKI needs the repository secret NASA_API_KEY (api.nasa.gov); without it DONKI is the failed feed and the rest go on.
+
+name: Feed refresh
+
+on:
+  schedule:
+    - cron: "41 7 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feeds-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Keep the feed caches between runs
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: feeds-${{ github.run_id }}
+          restore-keys: feeds-
+
+      - name: Refresh the feeds
+        run: npm run refresh-feeds -- --summary="$RUNNER_TEMP/summary.md"
+
+      # VN-DAT-011, as VN-DAT-010: no continue-on-error and no `if:` from here on, so failing tests open no pull request
+      - name: Unit tests on the refreshed feeds
+        run: npm test
+
+      - name: Open a pull request when anything changed
+        run: |
+          paths="data/spaceweather.json public/spaceweather data/srs.json public/dsn data/neo.json public/neo data/sun.json public/sun"
+          if [ -z "$(git status --porcelain -- $paths)" ]; then
+            echo "nothing changed"
+            exit 0
+          fi
+          branch="refresh/feeds-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A -- $paths
+          git commit -m "refresh-feeds $(date -u +%Y-%m-%d) (VN-DAT-011)"
+          git push --force origin "$branch"
+          {
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "Opened by .github/workflows/refresh-feeds.yml after \`npm test\` passed on this result (VN-DAT-011). Run the e2e suite before merging."
+          } > "$RUNNER_TEMP/body.md"
+          if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$branch" --title "Feed refresh $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"
+          fi

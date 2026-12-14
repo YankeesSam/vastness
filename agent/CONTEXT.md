@@ -1,7 +1,7 @@
-# CONTEXT (next session, T-232)
+# CONTEXT (next session, T-238)
 
 - agent/STATE.md
 - agent/PLAN.md
-- e2e/perf.spec.ts
-- playwright.config.ts
-- agent/DEFECTS.md
+- data/catalog.json
+- tools/ephem/check-ids.ts
+- src/core/catalog/schema.ts
