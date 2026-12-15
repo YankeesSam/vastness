@@ -7,7 +7,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { fold } from "../../src/app/objects/search.ts";
+import { fold } from "../../src/core/fold.ts";
 import { fromOmm, initialize, propagate, type Omm } from "../../src/core/sgp4/sgp4.ts";
 import { temeToJ2000 } from "../../src/core/sgp4/teme.ts";
 import { SECONDS_PER_DAY, parseUtc, ttFromTdb } from "../../src/core/time/scales.ts";

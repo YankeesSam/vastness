@@ -41,6 +41,8 @@ import { MilkyWay } from "./stars/MilkyWay";
 import { GaiaStars } from "./stars/Gaia";
 import { NeighbourStars } from "./stars/Neighbours";
 import { ExoHosts } from "./stars/ExoHosts";
+import { Constellations } from "./stars/Constellations";
+import { TransitZone } from "./stars/TransitZone";
 import { StarSpheres } from "./stars/Spheres";
 import { SunGlow } from "./sun/SunGlow";
 import { SunImage } from "./sun/SunImage";
@@ -225,6 +227,8 @@ export function SceneView() {
           <StarSpheres frame={frame} />
           <HeliosphereLayer frame={frame} board={deep} />
           <ExoHosts frame={frame} board={deep} />
+          <TransitZone frame={frame} board={deep} />
+          <Constellations frame={frame} board={deep} />
           <Bodies frame={frame} />
           <SmallBodies frame={frame} />
           <SaturnRings frame={frame} />

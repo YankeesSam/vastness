@@ -32,6 +32,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Distances to the Sun and Earth**: lines with distances from the selected object.
 - **Stars**: the bright stars, in their real directions.
 - **Milky Way** (off): a photograph of the Milky Way (ESO/S. Brunier) behind the stars, in its real place; dim it under Sky.
+- **Constellations** (off): the 88 IAU constellations: their usual line figures, their official boundaries (fainter) and their names, on the stars. The same figures show in the ground view.
 - **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown.
 - **Comets and their tails**, **Dwarf planets**, **Mission asteroids** (visited or targeted, from Vesta and Bennu to Apophis and Lucy's Trojans), **Major moons**: more objects.
 - **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
@@ -43,7 +44,12 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Lagrange points and Hill spheres** (off): Lagrange points of Sun-Earth, Earth-Moon and Sun-Jupiter; Hill sphere rings.
 - **Where Earth sees them (light-time)** (off): each object drawn where its light now reaching Earth left it.
 - **Light sphere and radio bubble** (off): how far light from a date you pick, and our broadcasts since 1936, have spread; its tab lists the stars reached.
+- **Earth's transit zone** (off): the thin band of sky, 0.27° either side of the ecliptic, from which Earth can be seen crossing the Sun (Kaltenegger and Faherty 2021); the neighbour stars and exoplanet hosts inside it now are ringed (Wolf 359 is one).
 - **Named neighbour stars** (with the stars): once you are out of the solar system, the best-known nearby stars (Proxima and Alpha Centauri, Barnard's Star, Sirius, Vega, ...) are ringed and labelled with their distances in light-years and parsecs; where labels would overlap, the brighter star's name wins.
+
+## Sky from the ground
+
+Menu, **Sky from the ground** opens the sky as seen standing at a place: on Earth (a few cities, or any latitude and east longitude you type) or on the Moon, Mercury, Venus, Mars, Titan or Pluto (their landing sites, or any place). It shows the horizon, the compass points, an altitude-azimuth grid, the Sun, Moon and planets where they appear (light-time and aberration; on Earth, refraction near the horizon when ticked) and the bright stars, which fade out in daylight on Earth, Mars and Titan. Drag or use the arrow keys to look round; the wheel or plus and minus zoom; N, E, S, W and Up face a direction. A list says what is above the horizon. The buttons step the time by an hour or a day. The place stays in your browser tab: it is never sent anywhere or saved. From Apollo 11's site Earth hangs almost still in the sky; from Pluto the Sun is a dot about 1 arcminute across.
 
 ## Time
 

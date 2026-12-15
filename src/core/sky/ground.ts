@@ -80,14 +80,14 @@ export function refraction(altDeg: number): number {
   return Math.max(0, r) / 60;
 }
 
-interface Frame {
+export interface Frame {
   /** J2000 equatorial to true equator of date, row-major. */
   m: number[];
   /** Greenwich apparent sidereal time, rad. */
   gast: number;
 }
 
-function frameAt(t: number): Frame {
+export function frameAt(t: number): Frame {
   const ttt = ttFromTdb(t) / (SECONDS_PER_DAY * 36525);
   const { P, N, eqe } = precessionNutation(ttt);
   const m = new Array<number>(9);

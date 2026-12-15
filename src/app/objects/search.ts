@@ -1,4 +1,5 @@
 import type { CatalogObject } from "../../core/catalog/schema";
+import { fold } from "../../core/fold";
 import { EXO_HOSTS, isExoHostId } from "../../core/exoplanets";
 
 // VN-CAT-003: the object list's groups and its type-ahead. Pure.
@@ -41,15 +42,7 @@ export function groupOf(o: Pick<CatalogObject, "type" | "id">): Group {
   return o.type === "spacecraft" ? "Spacecraft" : o.type === "moon" ? "Moons" : "Sun and planets";
 }
 
-/** Lower case, accents and punctuation dropped, spaces collapsed. */
-export function fold(s: string): string {
-  return s
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
+export { fold };
 
 /**
  * How well `query` matches any of the object's names: 0 a name starts with it, 1 a word in a name starts with it,

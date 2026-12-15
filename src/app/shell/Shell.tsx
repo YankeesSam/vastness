@@ -32,6 +32,8 @@ import styles from "./Shell.module.css";
 import { SelectionTimeline } from "../time/Timeline";
 import { TIME_BAR_ID, TimeBar } from "../time/TimeBar";
 import { HowVastTour } from "../tour/Tour";
+import { GroundView } from "../sky/GroundView";
+import type { Observer } from "../../core/sky/localsky";
 import { Welcome } from "../welcome/Welcome";
 
 // VN-DOC-004: the user guide loads only when opened
@@ -53,6 +55,9 @@ function chooseObject(id: number): void {
   viewStore.getState().select(id);
   viewStore.getState().setTarget(id);
 }
+
+/** T-249: where the ground view first stands. */
+const NEW_YORK: Observer = { body: 399, lat: 40.7128, lon: -74.006 };
 
 /** T-153 (VN-ACC-001): the 3D view, a skip link's target. */
 const VIEW_ID = "view";
@@ -235,6 +240,9 @@ export function Shell() {
   const [guideOpen, setGuideOpen] = useState(false);
   // VN-SCL-006: the "How vast is it?" tour
   const [tourOpen, setTourOpen] = useState(false);
+  // T-249 (VN-SCN-016): the ground view and where it stands; this tab only, never stored or shared
+  const [ground, setGround] = useState<Observer | null>(testParams.ground ?? null);
+  const [groundPlace, setGroundPlace] = useState<Observer>(testParams.ground ?? NEW_YORK);
   const selection = useView((s) => s.selection);
   const spaceWeather = useView((s) => s.layers.spaceweather);
   const dsn = useView((s) => s.layers.dsn);
@@ -456,6 +464,11 @@ export function Shell() {
                 </button>
               </li>
               <li role="none">
+                <button type="button" role="menuitem" onClick={api.choose(() => setGround(groundPlace))}>
+                  Sky from the ground
+                </button>
+              </li>
+              <li role="none">
                 <button type="button" role="menuitem" onClick={api.choose(() => setGuideOpen(true))}>
                   User guide
                 </button>
@@ -552,6 +565,16 @@ export function Shell() {
       {tourOpen && <HowVastTour store={viewStore} onClose={() => setTourOpen(false)} />}
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
+      {ground && (
+        <GroundView
+          observer={ground}
+          onObserver={(o) => {
+            setGround(o);
+            setGroundPlace(o);
+          }}
+          onClose={() => setGround(null)}
+        />
+      )}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
       {guideOpen && (
         <Suspense fallback={null}>

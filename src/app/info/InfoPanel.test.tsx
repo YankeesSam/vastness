@@ -34,6 +34,11 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+// D-037: the ISS element epoch of the shipped data, so these do not break when data/satellites.json is refreshed
+const issEntry = (satellites as SatellitesData).satellites.find((x) => x.id === -125544)!;
+const issEpoch = parseUtc(issEntry.epoch);
+const issEpochText = issEntry.epoch.slice(0, 16).replace("T", " ");
+
 describe("info panel", () => {
   it("VN-INF-006, D-034: a natural body shows its catalog summary and source links", async () => {
     render(<InfoPanel selection={499} units="au" onUnits={() => {}} ephemeris={Promise.resolve(fakeEphemeris())} />);
@@ -212,7 +217,7 @@ describe("info panel", () => {
       { ...fakeEphemeris(), ids: [10, 399], illustrativeEdge: () => undefined } as unknown as Ephemeris,
       satelliteTracks(satellites as SatellitesData),
     );
-    viewStore.getState().setTime(parseUtc("2026-11-28T22:39:00"));
+    viewStore.getState().setTime(issEpoch + 2 * 86_400);
     render(<InfoPanel selection={-125544} units="km" onUnits={() => {}} ephemeris={Promise.resolve(eph)} />);
     expect(await screen.findByRole("heading", { name: "International Space Station" })).toBeTruthy();
     expect(screen.getByText("Earth satellite")).toBeTruthy();
@@ -222,7 +227,7 @@ describe("info panel", () => {
     expect(km).toBeGreaterThan(6700);
     expect(km).toBeLessThan(6900);
     expect(screen.getByLabelText("Orbital elements").textContent).toContain(
-      "2026-11-26 22:39 UTC, 2.0 days before the time shown",
+      `${issEpochText} UTC, 2.0 days before the time shown`,
     );
     expect(screen.getByText(/1998-11-20/)).toBeTruthy();
   });
@@ -232,11 +237,11 @@ describe("info panel", () => {
       { ...fakeEphemeris(), ids: [10, 399], illustrativeEdge: () => undefined } as unknown as Ephemeris,
       satelliteTracks(satellites as SatellitesData, () => parseUtc("1998-11-20")),
     );
-    viewStore.getState().setTime(parseUtc("2027-01-15T00:00:00"));
+    viewStore.getState().setTime(issEpoch + 49.1 * 86_400);
     render(<InfoPanel selection={-125544} units="km" onUnits={() => {}} ephemeris={Promise.resolve(eph)} />);
     expect(
       await screen.findByText(
-        /more than 14 days from International Space Station's orbital elements \(epoch 2026-11-26\)/,
+        /more than 14 days from International Space Station's orbital elements \(epoch \d{4}-\d\d-\d\d\)/,
       ),
     ).toBeTruthy();
     expect(screen.getByText(/illustrative orbit \(period 1 h 3\d min\)/)).toBeTruthy();

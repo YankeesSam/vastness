@@ -36,6 +36,8 @@ export { advanceTime, MAX_FRAME_DT_S };
  * gravity: VN-SCN-011 Lagrange points and Hill spheres (off by default).
  * lighttime: VN-SCN-012 solar-system objects drawn where Earth sees them, light-time behind (off by default).
  * lightsphere: VN-SCN-013 the light sphere from a chosen date and the radio bubble (off by default).
+ * constellations: VN-SCN-017 the IAU constellation figures, boundaries and names on the star background (off by default).
+ * transitzone: VN-SCN-027 Earth's transit zone on the sky and the stars inside it (off by default).
  */
 export type Layer =
   | "bodies"
@@ -61,7 +63,9 @@ export type Layer =
   | "milkyway"
   | "gravity"
   | "lighttime"
-  | "lightsphere";
+  | "lightsphere"
+  | "constellations"
+  | "transitzone";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -191,6 +195,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       gravity: false,
       lighttime: false,
       lightsphere: false,
+      constellations: false,
+      transitzone: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",

@@ -56,8 +56,10 @@ export function About({ onClose }: { onClose: () => void }) {
           Institute of Technology). Vastness is not affiliated with or endorsed by NASA or JPL.
         </p>
         <p>
-          Stars from the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren), via NASA HEASARC. The
-          stellar neighbourhood uses data from the European Space Agency (ESA) mission{" "}
+          Constellation figures and names from d3-celestial, Copyright (c) 2015, Olaf Frohn (BSD 3-Clause,{" "}
+          <a href="stars/constellations-LICENSE.txt">licence</a>); boundaries from Davenhall and Leggett (1989, VizieR
+          VI/49). Stars from the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren), via NASA
+          HEASARC. The stellar neighbourhood uses data from the European Space Agency (ESA) mission{" "}
           <a href="https://www.cosmos.esa.int/gaia">Gaia</a> (DR3), processed by the Gaia Data Processing and Analysis
           Consortium (DPAC); funding for the DPAC has been provided by national institutions, in particular the
           institutions participating in the Gaia Multilateral Agreement. Named neighbour stars: this research has made

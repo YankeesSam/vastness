@@ -68,6 +68,8 @@ describe("url sync", () => {
           gravity: false,
           lighttime: false,
           lightsphere: false,
+          constellations: false,
+          transitzone: false,
         },
       }),
     );
@@ -106,6 +108,8 @@ describe("url sync", () => {
       gravity: false,
       lighttime: false,
       lightsphere: false,
+      constellations: false,
+      transitzone: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

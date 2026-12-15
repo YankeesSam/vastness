@@ -4,6 +4,8 @@ import { CATALOG_BY_ID } from "./catalog";
 import { isMoon } from "../core/moons";
 import { parseUtc } from "../core/time/scales";
 import type { Layer, ViewState } from "./store/view";
+import type { Observer } from "../core/sky/localsky";
+import { GROUND_BODIES } from "./sky/PlacePicker";
 
 // F5 (docs/TESTBED.md), VN-SCN-004, VN-CAM-004: URL parameters that fix a reference view for screenshots:
 //   t=2026-01-01T00:00:00Z     simulation time (UTC)
@@ -12,6 +14,8 @@ import type { Layer, ViewState } from "./store/view";
 //   layers=bodies,orbits       only these layers on
 //   scale=exaggerated          exaggerated scale, placed at once (VN-SCL-002)
 //   stats                      the frame-time and renderer overlay (VN-PRF-001); not a test-only switch
+//   ground=40.71,-74.01[,399]  the ground view open at that latitude and east longitude on that body (VN-SCN-016,
+//                              VN-SCN-025; default Earth); never written into a share link
 // Anything that does not parse is ignored; with no parameters the app starts as usual.
 
 export interface TestCamera {
@@ -30,6 +34,7 @@ export interface TestParams {
   layers?: Record<Layer, boolean>;
   scale?: "exaggerated";
   stats?: boolean;
+  ground?: Observer;
 }
 
 // every layer, checked against the Layer type so a new one cannot be left out (T-200)
@@ -58,6 +63,8 @@ const LAYER_SET: Record<Layer, true> = {
   gravity: true,
   lighttime: true,
   lightsphere: true,
+  constellations: true,
+  transitzone: true,
 };
 const LAYERS = Object.keys(LAYER_SET) as readonly Layer[];
 const DEG = Math.PI / 180;
@@ -112,11 +119,23 @@ export function parseTestParams(search: string): TestParams {
       gravity: false,
       lighttime: false,
       lightsphere: false,
+      constellations: false,
+      transitzone: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }
   if (q.get("scale") === "exaggerated") out.scale = "exaggerated";
   if (q.has("stats") && q.get("stats") !== "0") out.stats = true;
+  const g = q.get("ground")?.split(",").map(Number);
+  if (
+    g &&
+    (g.length === 2 || g.length === 3) &&
+    g.every(Number.isFinite) &&
+    Math.abs(g[0]!) <= 90 &&
+    Math.abs(g[1]!) <= 180 &&
+    GROUND_BODIES.includes(g[2] ?? 399)
+  )
+    out.ground = { body: g[2] ?? 399, lat: g[0]!, lon: g[1]! };
   return out;
 }
 

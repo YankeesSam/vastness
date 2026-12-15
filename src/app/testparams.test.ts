@@ -39,6 +39,8 @@ describe("test params (F5)", () => {
       gravity: false,
       lighttime: false,
       lightsphere: false,
+      constellations: false,
+      transitzone: false,
     });
   });
 
@@ -87,6 +89,8 @@ describe("test params (F5)", () => {
       gravity: false,
       lighttime: false,
       lightsphere: false,
+      constellations: false,
+      transitzone: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));
@@ -105,5 +109,13 @@ describe("test params (F5)", () => {
     expect(parseTestParams("?stats=1").stats).toBe(true);
     expect(parseTestParams("?stats=0").stats).toBeUndefined();
     expect(parseTestParams("").stats).toBeUndefined();
+  });
+
+  it("VN-SCN-016, VN-SCN-025: ground=lat,lon[,body] opens the ground view; bad values are ignored", () => {
+    expect(parseTestParams("?ground=40.7128,-74.006").ground).toEqual({ body: 399, lat: 40.7128, lon: -74.006 });
+    expect(parseTestParams("?ground=0.674,23.473,301").ground).toEqual({ body: 301, lat: 0.674, lon: 23.473 });
+    expect(parseTestParams("?ground=95,0").ground).toBeUndefined();
+    expect(parseTestParams("?ground=10,10,599").ground).toBeUndefined(); // no ground on Jupiter
+    expect(parseTestParams("?ground=abc").ground).toBeUndefined();
   });
 });

@@ -12,6 +12,7 @@ public/spaceweather/
 public/neo/
 public/dsn/
 public/insitu/
+public/stars/constellations.json
 public/sun/
 nightly/
 dist/

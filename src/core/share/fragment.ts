@@ -54,8 +54,11 @@ export type FragmentLayer =
   | "milkyway"
   | "gravity"
   | "lighttime"
-  | "lightsphere";
+  | "lightsphere"
+  | "constellations"
+  | "transitzone";
 
+// T-255, T-283: c and z took the last two letters; a further layer needs the l= pattern below widened (say A-Z).
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
   ["textures", "u"],
@@ -81,6 +84,8 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["gravity", "p"],
   ["lighttime", "j"],
   ["lightsphere", "q"],
+  ["constellations", "c"],
+  ["transitzone", "z"],
 ];
 
 export interface FragmentCamera {

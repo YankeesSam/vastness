@@ -16,7 +16,7 @@ import {
 } from "./satellites";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const data = JSON.parse(readFileSync(`${root}data/satellites.json`, "utf8")) as SatellitesData;
+const data = JSON.parse(readFileSync(`${root}testdata/gp/satellites-2026-11-26.json`, "utf8")) as SatellitesData;
 const ISS = -125544;
 const GOES19 = -160133;
 

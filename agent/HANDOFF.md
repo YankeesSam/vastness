@@ -1,7 +1,7 @@
 schema: 1
-from_session: 79
-to_session: 80
-completed: [T-294, T-241, T-242, T-243, T-244, T-275]
+from_session: 80
+to_session: 81
+completed: [T-254, T-255, T-283, T-249, T-250]
 failed: []
 next_task_id: T-239
 next_task: "missing missions, app (W-048): NASA 3D Resources models where terms allow, list groups, e2e selects Solar Orbiter, BepiColombo, Artemis I Orion"
@@ -18,20 +18,17 @@ do_not_read:
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1239/1239; e2e 190/192 in the full run, the 2 failures fixed and their specs rerun green (landings, search, spacecraft-list, pathframe); ephem:check 120/120; check-ids 198/198; typecheck, prettier clean)"
+tests: "pass (vitest 1273/1273; e2e full run, see notes; ephem:check 120/120; typecheck, prettier, check-deps clean)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Batch at the user's request ("at least 5"): T-294 (D-036 closed), T-241, T-242, T-243, T-244, T-275; all pipeline/catalog data.
-  - Body fits now refetch missed segments at 60/10/1 min (main.ts refineMisses, manifest `refined`); Apophis 0 misses.
-  - BodySpec.command overrides the Horizons COMMAND (1I/2I/3I; "DES=2024 PT5;"); kind "interstellar" gets hyperbolic illustrative edges (stateToConic in illustrative.ts).
-  - Horizons lacks Mariner 4/10, Viking 1/2, Venera and the Apollo 8/11 spacecraft (only S-IVBs): VN-CAT-012 lists them as not available in DATA_SOURCES. Added Mariner 2, Pioneer 6, 8, ICE.
-  - New catalog type "hardware" (search group "Spent hardware", drawn as a craft). Horizons spans are short: Apollo stages days after launch, Pioneer 6/8 1996-99, ICE 2014-15, Surveyor 2 Centaur 2020-21; Roadster 2018-2090.
-  - Search: a name equal to the query is listed first ("apollo 11" picks the landing site, not the S-IVB).
-  - Barycentre (id 0, centre 10) is stored for T-276's wobble scene; not a catalog object (schema test exempts it).
-  - VN-EPH-010's 1 MB test now counts what the app loads first (ids under 1,000,000, no moons), as loader.ts firstFrame does; with all positive ids it was 1.04 MB.
-  - Kamo'oalewa's farthest from Earth over 2000-2030 is 0.3000 AU on F3; companions.test holds 0.301 (the plan said 0.3).
-  - Fixed catalog horizons_name "16 16 Psyche" (check-ids had failed on it since T-240).
-  - Web app on the LAN: http://192.168.1.166:8770/ (200); nightly v1.0.0-146-gff95517-nightly ok.
+  - Sky batch at the user's request (3-6 related); T-239 stays NOW (not sky-related).
+  - Constellations: d3-celestial (BSD 3-Clause) to public/stars/constellations.json (JSON, prettier-ignored), `npm run constellations`; licence text public/stars/constellations-LICENSE.txt, linked from About.
+  - Layers constellations (c) and transitzone (z): the a-z share letters are now all used; the next layer needs fragment.ts's l= pattern widened.
+  - Ground view is a 2D canvas overlay (src/app/sky/GroundView.tsx), not a three.js scene; ?ground=lat,lon[,body]; never put in share links.
+  - D-037 (user): satellites had no models because their elements were 18 days old (illustrative orbits draw none); gp pipeline fixed (src/core/fold.ts), elements refreshed; satellite tests and the jitter view no longer depend on the element epoch (jitter baseline regenerated at 1985 for that reason).
+  - D-038 (user): vastness.page was stuck at 64a562b since 12/10 (CI job timeout); the user's e16a9c6, 2028c44, 4f068f0 shard e2e; Pages deployed 4f068f0. Handoff step 6b now checks the live site.
+  - refresh.yml's first scheduled run (49456349316) started on the old main and will fail at gp: rerun with `gh workflow run refresh.yml` after this push.
+  - User guide word cap raised 1800 -> 2200 (a test budget).
 open_defects_blocking: []
 optimizations_applied: []

@@ -5,11 +5,17 @@ import { expect, test, type Page } from "@playwright/test";
 // the Sun, where float32 world positions would be off by kilometres) leaves the frame unchanged.
 
 const T = "2026-01-01T00:00:00Z";
+/**
+ * D-037: the jitter view's time, before the first catalog Earth satellite's launch (Hubble, 1990), so no satellite
+ * marker is in it: their places come from elements refreshed weekly, which would move the dots and fail the baseline
+ * though nothing about precision changed. Earth is still 1 AU from the Sun.
+ */
+const JITTER_T = "1985-01-01T00:00:00Z";
 const LAYERS = "bodies,orbits,markers";
 
 /** The shell's panels, bars and scale indicator are masked: the screenshots are of the 3D view. */
-async function view(page: Page, cam: string): Promise<Buffer> {
-  await page.goto(`./?t=${T}&cam=${cam}&still=1&layers=${LAYERS}`);
+async function view(page: Page, cam: string, t = T): Promise<Buffer> {
+  await page.goto(`./?t=${t}&cam=${cam}&still=1&layers=${LAYERS}`);
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
   await expect(canvas).toHaveAttribute("data-orbits", "9", { timeout: 10_000 });
@@ -49,9 +55,10 @@ test.describe("reference views", () => {
     page,
   }) => {
     test.slow(); // three page loads in SwiftShader; nears 30 s when every worker is busy
-    const a = await view(page, "399,20000,30,25");
-    const b = await view(page, "399,20000,30,25");
-    const c = await view(page, "399,20000.001,30,25");
+    const a = await view(page, "399,20000,30,25", JITTER_T);
+    const b = await view(page, "399,20000,30,25", JITTER_T);
+    const c = await view(page, "399,20000.001,30,25", JITTER_T);
+    await expect(page.locator("canvas")).not.toHaveAttribute("data-satellites", /[1-9]/);
     expect(b.equals(a)).toBe(true); // a still view renders the same frame every time
     expect(a).toMatchSnapshot("jitter.png", { maxDiffPixelRatio: 0.002 });
     // A 1 m move shifts shading by a level in a pixel or two; float32 jitter would move the whole disc edge
