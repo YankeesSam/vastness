@@ -59,6 +59,12 @@ Run this last, after every commit and push of the session, so the nightly is the
 
 If it exits non-zero, do not retry blindly. Open a D-* (`type:env` for workflow, billing or packaging failures, `type:test` when tests failed in CI only) naming the run URL, make fixing it the next task unless it needs the user, put the failure in HANDOFF.failed, then commit and push those control files. Their push starts another run; do not wait for it. A push that failed in step 4 means no nightly: say so. Before T-008: "nightly: not yet (T-008)".
 
+## 6b. Live site (every session, D-038)
+
+After the nightly: `VASTNESS_PAGES_WAIT=3600 bash scripts/check-pages.sh --wait` (timeout 65 minutes). vastness.page deploys only after CI on main is green (pages.yml), so this proves both CI and the deploy reached HEAD. A CI run that ends "cancelled" without a newer push behind it is a timeout, not a supersede.
+
+If it exits non-zero: `gh run list --workflow ci.yml --branch main -L 1` and the Pages run say which failed. Open a D-* (`type:test` for an e2e failure in CI only, `type:env` for a timeout or deploy failure) with the run URL, make it the next task, put it in HANDOFF.failed and say "vastness.page: stale at <commit>" in the user reply. Never report a session done while the site is stale without saying so.
+
 ## 7. LAN deploy (every session once T-004 has landed)
 
 After the nightly, run `bash scripts/deploy-web.sh` (docs/TESTBED.md "Web app on the LAN"). It builds the app at HEAD, serves it on every interface at port 8770 and prints the `local:`, `windows:` and `lan:` URLs with the HTTP status each returns. Put the `lan:` URL that answered 200 (or, when none did, the `windows:` one and "LAN needs the one-time Windows step") in the user reply and in HANDOFF.notes. A failed build or server start is a D-* `type:env`; it never blocks the handoff.
@@ -70,6 +76,7 @@ After the nightly, run `bash scripts/deploy-web.sh` (docs/TESTBED.md "Web app on
 - push status
 - smoke line
 - nightly result (the version and files, or the failure and run URL)
+- vastness.page: ok at <commit>, or stale with the failing run
 - web app URL on the LAN (step 7), with its status
 - next_task_id and next_task
 - exact phrase: Next chat, say start.

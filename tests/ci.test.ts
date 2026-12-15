@@ -31,6 +31,20 @@ describe("CI workflow (T-006)", () => {
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
+  it("VN-WEB-001 (D-038): e2e runs sharded beside the checks, every shard listed, each job with a time limit", () => {
+    const shards = /shard: \[([\d, ]+)\]/.exec(ci)![1]!.split(",").map(Number);
+    const n = Number(/--shard=\$\{\{ matrix\.shard \}\}\/(\d+)/.exec(ci)![1]);
+    expect(shards).toEqual(Array.from({ length: n }, (_, i) => i + 1));
+    expect(n).toBeGreaterThanOrEqual(2);
+    expect(ci).toContain("fail-fast: false");
+    const jobs = ci
+      .slice(ci.indexOf("\njobs:"))
+      .split(/\n  (?=[a-z0-9-]+:\n)/)
+      .slice(1);
+    expect(jobs.length).toBeGreaterThanOrEqual(2);
+    for (const j of jobs) expect(j, j.split("\n")[0]).toMatch(/timeout-minutes: \d+/);
+  });
+
   it("VN-WEB-001: README shows the CI badge for main", () => {
     expect(read("README.md")).toContain(
       "https://github.com/YankeesSam/vastness/actions/workflows/ci.yml/badge.svg?branch=main",

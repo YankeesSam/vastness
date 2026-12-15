@@ -15,9 +15,12 @@ permissions:
   contents: read
 
 jobs:
+  # D-038: the e2e suite runs in SHARDS parallel jobs beside the checks, so no single job nears its limit as the suite
+  # grows (one job with e2e at its end hit 20 min on every push from 2026-12-10, and Pages, which deploys after a green
+  # CI, stopped). The workflow is green only when every job is, so Pages still waits for all of it.
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -37,18 +40,33 @@ jobs:
         run: npm run build
       - name: Load budget
         run: npm run check-size
+
+  e2e:
+    if: hashFiles('playwright.config.ts') != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - name: Playwright browsers (Chromium, Firefox, WebKit; T-076, VN-GEN-011)
-        if: hashFiles('playwright.config.ts') != ''
         run: npx playwright install --with-deps chromium firefox webkit
-      - name: e2e
-        if: hashFiles('playwright.config.ts') != ''
+      - name: e2e (shard ${{ matrix.shard }} of 3)
         # Headless Firefox has no GL surface without a display and offers no WebGL (the app falls back to VN-ACC-004);
-        # a virtual X display gives it Mesa's software GL (T-076). Chromium and WebKit are unaffected.
-        run: xvfb-run -a npm run e2e
+        # a virtual X display gives it Mesa's software GL (T-076). Chromium and WebKit are unaffected. The web server
+        # (playwright.config.ts) builds the app in each shard.
+        run: xvfb-run -a npm run e2e -- --shard=${{ matrix.shard }}/3
       - name: Playwright report
-        if: failure() && hashFiles('playwright.config.ts') != ''
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
