@@ -28,7 +28,7 @@ notes:
   - Ground view is a 2D canvas overlay (src/app/sky/GroundView.tsx), not a three.js scene; ?ground=lat,lon[,body]; never put in share links.
   - D-037 (user): satellites had no models because their elements were 18 days old (illustrative orbits draw none); gp pipeline fixed (src/core/fold.ts), elements refreshed; satellite tests and the jitter view no longer depend on the element epoch (jitter baseline regenerated at 1985 for that reason).
   - D-038 (user): vastness.page was stuck at 64a562b since 12/10 (CI job timeout); the user's e16a9c6, 2028c44, 4f068f0 shard e2e; Pages deployed 4f068f0. Handoff step 6b now checks the live site.
-  - refresh.yml's first scheduled run (49456349316) started on the old main and will fail at gp: rerun with `gh workflow run refresh.yml` after this push.
+  - refresh.yml: the scheduled run 49456349316 (old main) was cancelled and rerun by hand on 12de772 (49458519926); its pull request, if one opens, needs review.
   - User guide word cap raised 1800 -> 2200 (a test budget).
 open_defects_blocking: []
 optimizations_applied: []
