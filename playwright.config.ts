@@ -47,6 +47,10 @@ export default defineConfig({
   // saturate a 16-core machine and specs time out waiting, and at 4 animation and scene-ready polls still time out
   // in full runs (D-008), so 2 locally. CI keeps the default, half its cores.
   workers: process.env.CI ? "50%" : 2,
+  // The default 30s is the whole test, and several expects already budget 20-30s of it. On a GitHub runner the
+  // solar-cycle chart (e2e/charts.spec.ts, VN-INF-019) reached its screenshot at 31s and failed both attempts, which
+  // failed the shard and blocked Pages (D-038). 60s leaves that headroom; tests that set their own timeout keep it.
+  timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
