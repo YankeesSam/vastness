@@ -42,7 +42,6 @@ jobs:
         run: npm run check-size
 
   e2e:
-    if: hashFiles('playwright.config.ts') != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
