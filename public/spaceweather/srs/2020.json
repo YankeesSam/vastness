@@ -368,7 +368,7 @@
 {"date":"2020-12-30","regions":[[2794,-17,39,180,2,1],[2795,-19,10,130,10,5]],"ssn":26},
 {"date":"2020-12-31","regions":[[2794,-15,54,170,2,1],[2795,-18,25,40,10,5]],"ssn":25}
 ],
-"retrieved":"2026-12-05",
+"retrieved":"2026-12-16",
 "source":"ftp://ftp.swpc.noaa.gov/pub/warehouse/2020/2020_SRS.tar.gz, ftp://ftp.swpc.noaa.gov/pub/warehouse/2020/2020_DSD.txt",
 "year":2020
 }
