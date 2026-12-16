@@ -6,23 +6,23 @@
 ],
 "credit":"Deep Space Network activity from NASA/JPL DSN Now",
 "dishes":[
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":80,"complex":"cdscc","elevation":16,"id":"DSS34","links":[{"code":"KPLO","craft":-155,"name":"Korea Pathfinder Lunar Orbiter","rangeKm":384000,"rtltS":2.56}],"name":"DSS 34","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":0,"complex":"cdscc","elevation":90,"id":"DSS35","links":[{"code":"RST","craft":-211,"name":"Roman Space Telescope","rangeKm":1190000,"rtltS":7.93}],"name":"DSS 35","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":53,"complex":"cdscc","elevation":23,"id":"DSS36","links":[{"code":"M01O","craft":-53,"name":"Mars Odyssey","rangeKm":174000000,"rtltS":1160},{"code":"MRO","craft":-74,"down":{"band":"X","bps":3000000},"name":"Mars Reconnaissance Orbiter","rangeKm":174000000,"rtltS":1160}],"name":"DSS 36","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":48,"complex":"cdscc","elevation":27,"id":"DSS43","links":[{"code":"JNO","craft":-61,"down":{"band":"X","bps":152800},"name":"Juno","rangeKm":747000000,"rtltS":4990,"up":{"band":"X","bps":0}}],"name":"DSS 43","type":"70M"},
+{"activity":"Antenna Preventative Maintenance","azimuth":0,"complex":"cdscc","elevation":90,"id":"DSS34","links":[],"name":"DSS 34","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":295,"complex":"cdscc","elevation":61,"id":"DSS35","links":[{"code":"WIND","craft":-8,"down":{"band":"S","bps":73510},"name":"WIND","up":{"band":"X","bps":0}}],"name":"DSS 35","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":267,"complex":"cdscc","elevation":17,"id":"DSS36","links":[{"code":"STA","craft":-234,"down":{"band":"X","bps":480000},"name":"STEREO A","up":{"band":"X","bps":0}}],"name":"DSS 36","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":161,"complex":"cdscc","elevation":64,"id":"DSS43","links":[{"code":"VGR2","craft":-32,"down":{"band":"X","bps":160},"name":"Voyager 2"}],"name":"DSS 43","type":"70M"},
 {"activity":"Engineering Upgrades","azimuth":0,"complex":"gdscc","elevation":90,"id":"DSS14","links":[],"name":"DSS 14","type":"70M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":142,"complex":"gdscc","elevation":20,"id":"DSS23","links":[{"code":"IMAP","craft":-43,"down":{"band":"X","bps":714300},"name":"IMAP","up":{"band":"S","bps":0}}],"name":"DSS 23","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":145,"complex":"gdscc","elevation":29,"id":"DSS24","links":[{"code":"BEPI","craft":-121,"down":{"band":"X","bps":131100},"name":"BepiColombo","rangeKm":187000000,"rtltS":1240,"up":{"band":"X","bps":0}}],"name":"DSS 24","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":253,"complex":"gdscc","elevation":44,"id":"DSS25","links":[{"code":"TGO","craft":-143,"name":"Trace Gas Orbiter","rangeKm":174000000,"rtltS":1160}],"name":"DSS 25","type":"34M"},
-{"activity":"Antenna Corrective Maintenance","azimuth":0,"complex":"gdscc","elevation":90,"id":"DSS26","links":[],"name":"DSS 26","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":228,"complex":"mdscc","elevation":14,"id":"DSS53","links":[{"code":"SOHO","craft":-21,"down":{"band":"S","bps":245800},"name":"SOHO","rangeKm":1280000,"rtltS":8.55,"up":{"band":"X","bps":0}}],"name":"DSS 53","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":232,"complex":"mdscc","elevation":12,"id":"DSS54","links":[{"code":"ACE","craft":-92,"down":{"band":"S","bps":87650},"name":"Advanced Composition Explorer","rangeKm":1520000,"rtltS":10.2,"up":{"band":"S","bps":0}}],"name":"DSS 54","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":225,"complex":"gdscc","elevation":32,"id":"DSS23","links":[{"code":"MMS1","craft":-108,"down":{"band":"S","bps":1250000},"name":"MMS 1","up":{"band":"S","bps":0}}],"name":"DSS 23","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":98,"complex":"gdscc","elevation":30,"id":"DSS24","links":[{"code":"JWST","craft":-170,"down":{"band":"S","bps":40000},"name":"James Webb Space Telescope","up":{"band":"S","bps":0}}],"name":"DSS 24","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":237,"complex":"gdscc","elevation":18,"id":"DSS25","links":[{"code":"ORX","craft":-64,"down":{"band":"X","bps":200},"name":"OSIRIS-REx","up":{"band":"X","bps":0}}],"name":"DSS 25","type":"34M"},
+{"activity":"Spacecraft Test or Training","azimuth":180,"complex":"gdscc","elevation":90,"id":"DSS26","links":[{"code":"SRED","craft":-191,"down":{"band":"X","bps":2000000},"name":"SRED"},{"code":"SREI","craft":-190,"down":{"band":"X","bps":2000000},"name":"SREI","up":{"band":"X","bps":0}},{"code":"SRFY","craft":-180,"down":{"band":"X","bps":2000000},"name":"SRFY"}],"name":"DSS 26","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":148,"complex":"mdscc","elevation":60,"id":"DSS53","links":[{"code":"JNO","craft":-61,"down":{"band":"X","bps":100000},"name":"Juno"}],"name":"DSS 53","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":39,"complex":"mdscc","elevation":15,"id":"DSS54","links":[{"code":"CHDR","craft":-151,"down":{"band":"S","bps":1188000},"name":"Chandra","up":{"band":"S","bps":0}}],"name":"DSS 54","type":"34M"},
 {"activity":"Engineering Upgrades","azimuth":0,"complex":"mdscc","elevation":90,"id":"DSS55","links":[],"name":"DSS 55","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":90,"complex":"mdscc","elevation":90,"id":"DSS56","links":[{"code":"EURC","craft":-159,"name":"Europa Clipper","rangeKm":1170000,"rtltS":7.81}],"name":"DSS 56","type":"34M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":255,"complex":"mdscc","elevation":35,"id":"DSS63","links":[{"code":"VGR1","craft":-31,"down":{"band":"X","bps":40},"name":"Voyager 1","rangeKm":25900000000,"rtltS":173000}],"name":"DSS 63","type":"70M"},
-{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":80,"complex":"mdscc","elevation":90,"id":"DSS65","links":[{"code":"RST","craft":-211,"name":"Roman Space Telescope","rangeKm":1190000,"rtltS":7.93}],"name":"DSS 65","type":"34MHEF"}
+{"activity":"Antenna Corrective Maintenance","azimuth":0,"complex":"mdscc","elevation":90,"id":"DSS56","links":[],"name":"DSS 56","type":"34M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":148,"complex":"mdscc","elevation":59,"id":"DSS63","links":[{"code":"JNO","craft":-61,"down":{"band":"X","bps":100000},"name":"Juno","up":{"band":"X","bps":0}}],"name":"DSS 63","type":"70M"},
+{"activity":"Spacecraft Telemetry, Tracking, and Command","azimuth":134,"complex":"mdscc","elevation":53,"id":"DSS65","links":[{"code":"MRO","craft":-74,"down":{"band":"X","bps":3000000},"name":"Mars Reconnaissance Orbiter","up":{"band":"X","bps":0}}],"name":"DSS 65","type":"34MHEF"}
 ],
-"retrieved":"2026-12-02",
+"retrieved":"2026-12-16",
 "source":"https://eyes.nasa.gov/dsn/data/dsn.xml, https://eyes.nasa.gov/dsn/config.xml",
-"time":"2026-12-02T16:23:21Z"
+"time":"2026-12-16T03:31:45Z"
 }
