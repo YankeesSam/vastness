@@ -2,9 +2,11 @@
 # or on demand. Pages source is "GitHub Actions" with the custom domain vastness.page and HTTPS enforced (repository
 # settings, T-080, VN-WEB-004); GitHub redirects yankeessam.github.io/vastness/ and www.vastness.page to it. The app
 # is built with the root base; scripts/check-pages.sh probes the site, its build.json commit and the redirects.
-# Inkstem (private repo YankeesSam/inkstem) is served at /inkstem/: its nightly workflow uploads inkstem-web.zip to
-# its web-latest release and sends repository_dispatch inkstem-updated; every deploy unpacks the newest zip into
-# dist/inkstem. Needs the INKSTEM_DEPLOY_TOKEN secret (fine-grained PAT that can read inkstem contents).
+# Apps from other private repos are served under their own path: Inkstem at /inkstem/ and DotCanvas at /dotcanvas/.
+# Each app's nightly workflow uploads <app>-web.zip to its repo's web-latest release and sends repository_dispatch
+# (inkstem-updated, or app-updated); every deploy unpacks the newest zip of each into dist/<app>, and skips an app
+# with a warning when its zip cannot be downloaded. Needs the INKSTEM_DEPLOY_TOKEN secret (fine-grained PAT that can
+# read inkstem and dotcanvas contents).
 name: Pages
 
 on:
@@ -13,7 +15,7 @@ on:
     types: [completed]
     branches: [main]
   repository_dispatch:
-    types: [inkstem-updated]
+    types: [inkstem-updated, app-updated]
   workflow_dispatch:
 
 permissions:
@@ -44,18 +46,24 @@ jobs:
         env:
           VASTNESS_BASE: /
         run: npm run build
-      - name: Add Inkstem at /inkstem/
+      - name: Add the apps (/inkstem/, /dotcanvas/)
         env:
           GH_TOKEN: ${{ secrets.INKSTEM_DEPLOY_TOKEN }}
+          APPS: inkstem dotcanvas
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::INKSTEM_DEPLOY_TOKEN is not set; deploying without /inkstem/."
+            echo "::warning::INKSTEM_DEPLOY_TOKEN is not set; deploying without $APPS."
             exit 0
           fi
-          gh release download web-latest -R YankeesSam/inkstem -p inkstem-web.zip -D "$RUNNER_TEMP"
-          mkdir -p dist/inkstem
-          unzip -q "$RUNNER_TEMP/inkstem-web.zip" -d dist/inkstem
-          cat dist/inkstem/build.json
+          for app in $APPS; do
+            if ! gh release download web-latest -R "YankeesSam/$app" -p "$app-web.zip" -D "$RUNNER_TEMP"; then
+              echo "::warning::no $app-web.zip on YankeesSam/$app web-latest; deploying without /$app/."
+              continue
+            fi
+            mkdir -p "dist/$app"
+            unzip -q "$RUNNER_TEMP/$app-web.zip" -d "dist/$app"
+            cat "dist/$app/build.json"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
