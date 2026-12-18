@@ -21,3 +21,15 @@
   width: min(32rem, 80vw);
   z-index: 5;
 }
+
+.exportRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exportNote {
+  color: var(--muted);
+  font-size: 0.9em;
+}

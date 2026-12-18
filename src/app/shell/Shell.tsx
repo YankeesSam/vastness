@@ -19,6 +19,7 @@ import { TopoLegend } from "../scale/TopoLegend";
 import { ScaleNote, ScaleSelect } from "../scale/ScaleControls";
 import { LayersButton } from "./LayersButton";
 import { Share, ShareResult, useShare } from "../share/Share";
+import { Export } from "../share/Export";
 import { chooseTier } from "../../core/quality";
 import { getDevice } from "../device";
 import { Fallback } from "../fallback/Fallback";
@@ -237,6 +238,7 @@ export function Shell() {
   const [query, setQuery] = useState("");
   const [aboutOpen, setAboutOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   // VN-SCL-006: the "How vast is it?" tour
   const [tourOpen, setTourOpen] = useState(false);
@@ -431,6 +433,14 @@ export function Shell() {
                   </button>
                 </li>
               )}
+              {webgl2 && (
+                <li role="none">
+                  {/* T-260 (VN-WEB-006): picture and time-lapse */}
+                  <button type="button" role="menuitem" onClick={api.choose(() => setExportOpen(true))}>
+                    Export picture or video
+                  </button>
+                </li>
+              )}
               {/* T-155 (VN-ACC-003): the theme as a radio group */}
               <li role="none">
                 <ul role="group" aria-label="Theme" className={styles.menuGroup}>
@@ -576,6 +586,7 @@ export function Shell() {
         />
       )}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
+      {exportOpen && <Export onClose={() => setExportOpen(false)} />}
       {guideOpen && (
         <Suspense fallback={null}>
           <UserGuide onClose={() => setGuideOpen(false)} />

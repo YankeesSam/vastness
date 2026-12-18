@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-260
-active_task: "export (W-059): high-resolution PNG screenshot and a MediaRecorder time-lapse with credits"
+active_task_id: T-234
+active_task: "fix D-001 (W-060): npm audit tinypool via vitest 3; try vitest 4/5, keep only if every test stays green and ADR-0001 is updated"
 next_skill: vastness-execute
-session: 83
-updated: 2026-12-18T07:42:06-05:00
+session: 84
+updated: 2026-12-18T08:20:35-05:00
 branch: main
 last_commit: 9875513
 push: ok

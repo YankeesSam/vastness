@@ -1,5 +1,8 @@
-# Context (T-260)
+# Context (T-234)
 
-- src/app/share/Share.tsx
-- src/app/share/Share.test.tsx
-- src/app/share/Export.tsx (new)
+- agent/STATE.md
+- agent/PLAN.md
+- agent/DEFECTS.md (D-001 only)
+- package.json
+- vitest.config.ts
+- docs/adr/0001-stack.md

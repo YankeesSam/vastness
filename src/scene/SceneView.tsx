@@ -1,5 +1,6 @@
 import { reducedMotion } from "./motion";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { CaptureProbe } from "./capture";
 import { useEffect, useMemo, useState } from "react";
 import { preloadEphemeris, streamSpacecraft } from "../app/assets/loader";
 import { useView, viewStore } from "../app/store/view";
@@ -216,6 +217,7 @@ export function SceneView() {
         <RigContext.Provider value={rig}>
           <FrameClock />
           <QualityMarker />
+          <CaptureProbe />
           <RenderStatsProbe />
           <BodyStates eph={eph} frame={frame} />
           <Controls frame={frame} />
