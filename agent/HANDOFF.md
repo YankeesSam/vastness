@@ -1,32 +1,30 @@
 schema: 1
-from_session: 82
-to_session: 83
-completed: [T-251]
+from_session: 83
+to_session: 84
+completed: [T-252]
 failed: []
-next_task_id: T-252
-next_task: "satellite passes (W-063): next passes for a place from the GP elements, sunlit and dark-sky test, magnitude"
+next_task_id: T-260
+next_task: "export (W-059): high-resolution PNG screenshot and a MediaRecorder time-lapse with credits"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - src/app/sky/GroundView.tsx
-  - src/app/sky/PlacePicker.tsx
-  - src/core/sky/ground.ts
-  - src/core/sky/localsky.ts
+  - src/app/share/Share.tsx
+  - src/app/share/Share.test.tsx
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN- IDs only)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1286/1286; e2e ground.spec Chromium 3/3; typecheck, prettier). Full e2e matrix not re-run this session (usage limit)."
+tests: "pass (vitest 1299/1299; e2e Chromium 188/188; typecheck, prettier). Firefox and WebKit left to CI."
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - PLAN still needs T-252 promoted to Now (session 82 hit the usage limit before running the plan skill).
-  - T-251 phone guide: WMM2025 in src/core/sky/wmm.ts (coefficients wmm2025.ts, checked vs testdata/wmm NOAA 100 test values); orientation and arrow math src/core/sky/orient.ts; PhoneGuide.tsx in the ground view behind a Phone guide button (Earth only). Declination uses today's date, not the sky's time. Screen roll is ignored (view stays horizon-up). Chromium now has DeviceOrientationEvent.requestPermission: e2e grants accelerometer, gyroscope, magnetometer.
+  - D-040 (s83, first): main CI was red after T-251. ground.spec VN-UI-007 dispatched one orientation event before PhoneGuide's effect attached the listener; it now re-dispatches inside the poll. spaceweather.spec VN-EXT-009 four-view test ran past 240 s on a slow runner; all four shots now decode in one blank page, timeout 360 s.
+  - T-252 passes: src/core/sgp4/passes.ts. TEME to Earth-fixed by IAU-82 GMST (UT1 = UTC, no polar motion), WGS84 site, geometric altitudes (no refraction, as Skyfield's altaz). Sun from the AA low-precision formula (within 0.1 deg of DE421 at every pass). Sunlit: line to the Sun misses a 6378.137 km sphere. Dark: Sun below -6 deg. Magnitude: standard mag at 1000 km half lit (ISS -1.8, Tiangong -0.8, Hubble 2.2; rough, observers' convention) + 5 log r + Lambert phase.
+  - Reference: testdata/passes/make_reference.py (Skyfield 1.55 in a scratch venv, DE421 downloaded from NAIF, not committed). elements.json is a fixed copy so data/satellites.json refreshes do not move the test. The PassesPanel e2e takes its time from the shipped ISS epoch (D-037 rule).
+  - PassesPanel lives in src/app/info but is shown in the ground view (Earth only, "Satellite passes" button) because the place is there and stays in the tab. The search reruns every 6 simulated hours (about 0.1 to 0.3 s each).
   - T-194 skipped: needs-user (Yutu traverse table) still unmet.
-  - Models (T-239): MRO uses source (C), MAVEN (B); axes chosen from rendered views of the built GLBs (+-x, +-y, +-z): MRO cells -y to the Sun, MAVEN dish and cells +y to the Sun, Dawn cells -z to the Sun, MESSENGER sunshade +x to the Sun, Ulysses dish +y to Earth (72.5 m wire antenna sets its scale).
-  - Spacecraft list: byState (src/app/objects/search.ts) puts craft under Operating, Ended, Unclear headings, the same h4 style as moons under planets.
-  - Local e2e: another project's vite preview (inkstem) held 4173 and the first full run tested it (197 fails); run with E2E_PORT=4190. Firefox's storage-state navigation fails locally even at HEAD (D-039); CI is green for Firefox.
+  - Local e2e: run with E2E_PORT=4190 (inkstem may hold 4173). Firefox's storage-state navigation fails locally even at HEAD (D-039); CI is green for Firefox.
 open_defects_blocking: []
 optimizations_applied: []

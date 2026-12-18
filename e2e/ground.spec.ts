@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 // T-249 (VN-SCN-016): the ground view: at noon in New York in June the Sun stands high above the south horizon
@@ -88,5 +89,30 @@ test.describe("Ground view", () => {
     await expect(page.locator("[data-guide-arrow='10']")).toContainText(/Sun: turn \d+°/);
     expect((await sky.boundingBox())!.height).toBeCloseTo(before!.height, 0);
     await page.screenshot({ path: test.info().outputPath("ground-phone-guide.png") });
+  });
+
+  test("VN-INF-022: satellite passes over the place, and Show points the sky at one", async ({ page }) => {
+    test.slow();
+    // a day after the shipped ISS elements (D-037: not a fixed date, so refreshing the elements keeps this green)
+    const sats = JSON.parse(readFileSync("data/satellites.json", "utf8")) as {
+      satellites: Array<{ norad: number; epoch: string }>;
+    };
+    const epoch = Date.parse(sats.satellites.find((s) => s.norad === 25544)!.epoch);
+    const t = new Date(epoch + 86400e3).toISOString().slice(0, 19) + "Z";
+    await page.goto(`./?t=${t}&still=1&ground=40.7128,-74.006`);
+    const dialog = page.getByRole("dialog", { name: "Sky from New York" });
+    const sky = dialog.getByRole("img", { name: /^The sky from New York/ });
+    await expect(sky).toHaveAttribute("data-ground-ready", "1", { timeout: 20_000 });
+    await dialog.getByRole("button", { name: "Satellite passes" }).click();
+    await dialog.getByRole("checkbox", { name: /Only passes you can see/ }).uncheck();
+    const table = dialog.getByRole("table", { name: "Passes" });
+    // the ISS alone passes over New York four to six times a day
+    await expect(table.locator("tr[data-pass='25544']").nth(8)).toBeVisible({ timeout: 20_000 });
+    const first = table.locator("tbody tr").first();
+    const highest = (await first.locator("td").nth(1).textContent())!;
+    const alt = Number(/ (\d+)° /.exec(highest)![1]);
+    await first.getByRole("button", { name: /^Show / }).click();
+    await expect.poll(async () => Number((await sky.getAttribute("data-look"))!.split(",")[1])).toBeCloseTo(alt, -0.5);
+    await page.screenshot({ path: test.info().outputPath("ground-passes.png") });
   });
 });

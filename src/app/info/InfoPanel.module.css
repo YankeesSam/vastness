@@ -213,3 +213,23 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* T-252: satellite passes */
+.passes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.passes th,
+.passes td {
+  padding: 0.2rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.passes tr[data-visible="1"] th[scope="row"] {
+  color: var(--accent);
+}

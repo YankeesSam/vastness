@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-252
-active_task: "satellite passes (W-063): next passes for a place from the GP elements, sunlit and dark-sky test, magnitude"
+active_task_id: T-260
+active_task: "export (W-059): high-resolution PNG screenshot and a MediaRecorder time-lapse with credits"
 next_skill: vastness-execute
-session: 82
-updated: 2026-12-17T23:15:14-05:00
+session: 83
+updated: 2026-12-18T07:24:25-05:00
 branch: main
 last_commit: 2950b6d
 push: ok

@@ -130,3 +130,22 @@
   display: inline-block;
   font-size: 1.3rem;
 }
+
+/* T-252 (VN-INF-022): satellite passes, over the sky's top right */
+.passes {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  max-width: min(36rem, calc(100% - 1.5rem));
+  max-height: 45%;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: rgb(16 20 31 / 0.88);
+  font-size: 0.8rem;
+}
+
+.passes h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+}

@@ -8,7 +8,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [x] T-251 P1 @phase9 slice: phone sky guide (W-061): DeviceOrientation with permission, magnetic declination (WMM), calibrate step, off-screen arrows; HTTPS note on the LAN  req: VN-UI-007  files: src/app/sky/PhoneGuide.tsx, src/core/sky/wmm.ts  test: wmm.test against NOAA WMM test values; PhoneGuide.test with a mocked orientation
+- [ ] T-260 P1 @phase9 slice: export (W-059): high-resolution PNG screenshot and a MediaRecorder time-lapse with credits  req: VN-WEB-006  files: src/app/share/Export.tsx  test: Export.test (canvas size multiple); e2e screenshot download
 
 ## Next
 
@@ -16,8 +16,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### Session 69 ideas, planned session 76 (P1 first, then in this order)
 
-- [ ] T-252 P1 @phase9 slice: satellite passes (W-063): next passes for a place from the GP elements, sunlit and dark-sky test, magnitude  req: VN-INF-022  files: src/core/sgp4/passes.ts, src/app/info/PassesPanel.tsx  test: passes.test vs an independent SGP4 run (within 1 min); PassesPanel.test
-- [ ] T-260 P1 @phase9 slice: export (W-059): high-resolution PNG screenshot and a MediaRecorder time-lapse with credits  req: VN-WEB-006  files: src/app/share/Export.tsx  test: Export.test (canvas size multiple); e2e screenshot download
 - [ ] T-234 P2 @phase9 slice: fix D-001 (W-060): npm audit tinypool via vitest 3; try vitest 4/5 on a branch, keep only if every test stays green and ADR-0001 is updated  req: VN-GEN-005  files: package.json, vitest.config.ts, docs/adr/  test: npm test, npm audit shows no critical advisory
 - [ ] T-253 P2 @phase9 slice: solar-system walk (W-089): scale picker and GPS distance walked, planet announcements  req: VN-UI-009  files: src/app/walk/Walk.tsx, src/core/walk.ts  test: walk.test scaled distances; Walk.test with mocked geolocation
 - [ ] T-256 P2 @phase9 slice: deep-time sky (W-076): proper motions and radial velocities over +-100,000 years, constellation figures following  req: VN-SCN-023  files: src/core/sky/propermotion.ts, src/scene/stars/  test: propermotion.test Barnard's Star 10.4 arcsec/yr
@@ -100,6 +98,8 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-252 P1 @phase9 slice: satellite passes (W-063): next passes for a place from the GP elements, sunlit and dark-sky test, magnitude  req: VN-INF-022  files: src/core/sgp4/passes.ts, src/app/info/PassesPanel.tsx  test: passes.test vs an independent SGP4 run (within 1 min); PassesPanel.test  result: s83 src/core/sgp4/passes.ts (GMST TEME to Earth-fixed, AA Sun, sphere shadow, Sun below -6 deg, Lambert phase magnitude); all 111 passes over New York and Houston agree with Skyfield (testdata/passes) to seconds, sunlit flags equal; PassesPanel in the ground view (Satellite passes button, Show); vitest 1299, e2e ground 4/4
+- [x] T-251 P1 @phase9 slice: phone sky guide (W-061): DeviceOrientation with permission, magnetic declination (WMM), calibrate step, off-screen arrows; HTTPS note on the LAN  req: VN-UI-007  files: src/app/sky/PhoneGuide.tsx, src/core/sky/wmm.ts  test: wmm.test against NOAA WMM test values; PhoneGuide.test with a mocked orientation
 - [x] T-254 constellations data (VN-SCN-017), session 80: d3-celestial (BSD 3-Clause, Olaf Frohn; boundaries VizieR VI/49 J2000) via `npm run constellations` (tools/sky/constellations.ts) to public/stars/constellations.json (JSON, not .bin: 48 kB); 88 constellations, 89 boundary polygons (Serpens two), every figure vertex within 0.0084 deg of a BSC star; constellations.test (13 named stars in the right constellation, 400 directions each in exactly one), tools test
 - [x] T-255 constellations layer (VN-SCN-017), session 80: layer `constellations` (share letter c, off by default), Constellations.tsx figures, fainter boundaries and deep-board names; e2e constellations (off by default, checkbox on, Orion named)
 - [x] T-283 transit zone (VN-SCN-027), session 80: src/core/sky/transitzone.ts half-width asin(R_sun/AU) = 0.2665 deg; layer `transitzone` (letter z: the a-z alphabet is now full, see fragment.ts); edges and ringed stars inside (Wolf 359; Teegarden's Star and Ross 128 outside, as the paper says); transitzone.test, e2e

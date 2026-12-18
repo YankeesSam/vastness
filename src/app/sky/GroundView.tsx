@@ -21,6 +21,7 @@ import { loadAsset, loadEphemeris } from "../assets/loader";
 import { useView, viewStore } from "../store/view";
 import styles from "./GroundView.module.css";
 import { PhoneGuide } from "./PhoneGuide";
+import { PassesPanel } from "../info/PassesPanel";
 import { bodyName, PlacePicker, placeName } from "./PlacePicker";
 
 // T-249 (VN-SCN-016), T-250 (VN-SCN-025): the ground view. The user stands at a place on Earth or another body and
@@ -266,6 +267,7 @@ export function GroundView({
   const [refract, setRefract] = useState(false);
   const [items, setItems] = useState<SkyItem[] | null>(null);
   const [guide, setGuide] = useState(false);
+  const [passes, setPasses] = useState(false);
   const [size, setSize] = useState({ w: 800, h: 600 });
   const constellations = useView((s) => s.layers.constellations);
   const t = useView((s) => s.t);
@@ -427,6 +429,11 @@ export function GroundView({
             Phone guide
           </button>
         )}
+        {observer.body === EARTH && (
+          <button type="button" aria-pressed={passes} onClick={() => setPasses((v) => !v)}>
+            Satellite passes
+          </button>
+        )}
         <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
           Close
         </button>
@@ -484,6 +491,19 @@ export function GroundView({
             size={size}
             onLook={(v) => setLook((l) => clampLook({ ...l, ...v }))}
           />
+        )}
+        {passes && observer.body === EARTH && (
+          <div className={styles.passes}>
+            <PassesPanel
+              place={observer}
+              t={t}
+              onShow={(p) => {
+                viewStore.getState().setPaused(true);
+                viewStore.getState().setTime(p.max.t);
+                setLook((l) => clampLook({ ...l, az: p.max.az, alt: p.max.alt }));
+              }}
+            />
+          </div>
         )}
       </div>
       <section className={styles.list} aria-label="Above the horizon">
