@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-251
-active_task: "phone sky guide (W-061): DeviceOrientation with permission, WMM declination, calibrate step, off-screen arrows"
+active_task_id: T-252
+active_task: "satellite passes (W-063): next passes for a place from the GP elements, sunlit and dark-sky test, magnitude"
 next_skill: vastness-execute
-session: 81
-updated: 2026-12-17T22:19:13-05:00
+session: 82
+updated: 2026-12-17T23:15:14-05:00
 branch: main
 last_commit: 2950b6d
 push: ok

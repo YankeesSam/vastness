@@ -51,4 +51,37 @@ test.describe("Ground view", () => {
     await dialog.getByRole("button", { name: "Look straight up" }).click();
     await page.screenshot({ path: test.info().outputPath("ground-apollo11.png") });
   });
+
+  test("VN-UI-007: the phone guide follows the phone's orientation, true north from the WMM", async ({ page }) => {
+    test.slow();
+    // localhost is a secure context, so the sensors are offered here as on the https site; the user allows them
+    await page.context().grantPermissions(["accelerometer", "gyroscope", "magnetometer"]);
+    await page.goto("./?t=2026-06-21T16:57:00Z&still=1&ground=40.7128,-74.006");
+    const dialog = page.getByRole("dialog", { name: "Sky from New York" });
+    const sky = dialog.getByRole("img", { name: /^The sky from New York/ });
+    await expect(sky).toHaveAttribute("data-ground-ready", "1", { timeout: 20_000 });
+    const before = await sky.boundingBox();
+    expect(before!.height).toBeGreaterThan(300);
+    await dialog.getByRole("button", { name: "Phone guide" }).click();
+    const guide = dialog.getByRole("region", { name: "Phone sky guide" });
+    await guide.getByRole("button", { name: "Follow my phone" }).click();
+    // the phone upright, its back to magnetic north; New York's declination is about 13 deg W
+    await page.evaluate(() => {
+      for (const type of ["deviceorientationabsolute", "deviceorientation"]) {
+        const e = new Event(type);
+        Object.assign(e, { alpha: 0, beta: 90, gamma: 0, absolute: true });
+        window.dispatchEvent(e);
+      }
+    });
+    await expect(guide).toContainText(/Declination 1\d\.\d° W/);
+    await expect.poll(async () => Number((await sky.getAttribute("data-look"))!.split(",")[0])).toBeGreaterThan(340);
+    const [az, alt] = (await sky.getAttribute("data-look"))!.split(",").map(Number);
+    expect(az).toBeLessThan(350);
+    expect(Math.abs(alt!)).toBeLessThan(0.5);
+    // the Sun is behind: guide to it
+    await guide.getByLabel(/Guide me to/).selectOption({ label: "Sun" });
+    await expect(page.locator("[data-guide-arrow='10']")).toContainText(/Sun: turn \d+°/);
+    expect((await sky.boundingBox())!.height).toBeCloseTo(before!.height, 0);
+    await page.screenshot({ path: test.info().outputPath("ground-phone-guide.png") });
+  });
 });

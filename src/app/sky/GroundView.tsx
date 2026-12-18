@@ -20,6 +20,7 @@ import { loadConstellations } from "../../scene/stars/Constellations";
 import { loadAsset, loadEphemeris } from "../assets/loader";
 import { useView, viewStore } from "../store/view";
 import styles from "./GroundView.module.css";
+import { PhoneGuide } from "./PhoneGuide";
 import { bodyName, PlacePicker, placeName } from "./PlacePicker";
 
 // T-249 (VN-SCN-016), T-250 (VN-SCN-025): the ground view. The user stands at a place on Earth or another body and
@@ -264,6 +265,8 @@ export function GroundView({
   const [look, setLook] = useState<Look>(DEFAULT_LOOK);
   const [refract, setRefract] = useState(false);
   const [items, setItems] = useState<SkyItem[] | null>(null);
+  const [guide, setGuide] = useState(false);
+  const [size, setSize] = useState({ w: 800, h: 600 });
   const constellations = useView((s) => s.layers.constellations);
   const t = useView((s) => s.t);
   const paused = useView((s) => s.paused);
@@ -337,6 +340,7 @@ export function GroundView({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const got = draw(ctx, w, h, look, observer, t, data, refract, constellations);
     setItems(got);
+    setSize((s) => (s.w === w && s.h === h ? s : { w, h }));
   }, [data, look, observer, t, refract, constellations]);
 
   // redraw on resize
@@ -418,54 +422,70 @@ export function GroundView({
             Up
           </button>
         </span>
+        {observer.body === EARTH && (
+          <button type="button" aria-pressed={guide} onClick={() => setGuide((g) => !g)}>
+            Phone guide
+          </button>
+        )}
         <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
           Close
         </button>
       </header>
-      <canvas
-        ref={canvasRef}
-        className={styles.canvas}
-        tabIndex={0}
-        role="img"
-        aria-label={`The sky from ${placeName(observer)}, looking ${compass(look.az)} ${look.alt.toFixed(0)}° up`}
-        data-ground-ready={items ? "1" : undefined}
-        data-sun-alt={sun ? sun.alt.toFixed(2) : undefined}
-        data-sun-az={sun ? sun.az.toFixed(2) : undefined}
-        data-look={`${look.az.toFixed(1)},${look.alt.toFixed(1)},${look.fov.toFixed(1)}`}
-        onPointerDown={(e) => {
-          drag.current = { x: e.clientX, y: e.clientY, look };
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d) return;
-          const k = pxPerDeg();
-          setLook(
-            clampLook({ ...d.look, az: d.look.az - (e.clientX - d.x) / k, alt: d.look.alt + (e.clientY - d.y) / k }),
-          );
-        }}
-        onPointerUp={() => {
-          drag.current = null;
-        }}
-        onWheel={(e) => zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15)}
-        onKeyDown={(e) => {
-          const s = look.fov / 20;
-          const k: Record<string, () => void> = {
-            ArrowLeft: () => turn(-s, 0),
-            ArrowRight: () => turn(s, 0),
-            ArrowUp: () => turn(0, s),
-            ArrowDown: () => turn(0, -s),
-            "+": () => zoom(1 / 1.2),
-            "=": () => zoom(1 / 1.2),
-            "-": () => zoom(1.2),
-          };
-          const f = k[e.key];
-          if (!f) return;
-          e.preventDefault();
-          e.stopPropagation();
-          f();
-        }}
-      />
+      <div className={styles.stage}>
+        <canvas
+          ref={canvasRef}
+          className={styles.canvas}
+          tabIndex={0}
+          role="img"
+          aria-label={`The sky from ${placeName(observer)}, looking ${compass(look.az)} ${look.alt.toFixed(0)}° up`}
+          data-ground-ready={items ? "1" : undefined}
+          data-sun-alt={sun ? sun.alt.toFixed(2) : undefined}
+          data-sun-az={sun ? sun.az.toFixed(2) : undefined}
+          data-look={`${look.az.toFixed(1)},${look.alt.toFixed(1)},${look.fov.toFixed(1)}`}
+          onPointerDown={(e) => {
+            drag.current = { x: e.clientX, y: e.clientY, look };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d) return;
+            const k = pxPerDeg();
+            setLook(
+              clampLook({ ...d.look, az: d.look.az - (e.clientX - d.x) / k, alt: d.look.alt + (e.clientY - d.y) / k }),
+            );
+          }}
+          onPointerUp={() => {
+            drag.current = null;
+          }}
+          onWheel={(e) => zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15)}
+          onKeyDown={(e) => {
+            const s = look.fov / 20;
+            const k: Record<string, () => void> = {
+              ArrowLeft: () => turn(-s, 0),
+              ArrowRight: () => turn(s, 0),
+              ArrowUp: () => turn(0, s),
+              ArrowDown: () => turn(0, -s),
+              "+": () => zoom(1 / 1.2),
+              "=": () => zoom(1 / 1.2),
+              "-": () => zoom(1.2),
+            };
+            const f = k[e.key];
+            if (!f) return;
+            e.preventDefault();
+            e.stopPropagation();
+            f();
+          }}
+        />
+        {guide && observer.body === EARTH && (
+          <PhoneGuide
+            observer={observer}
+            look={look}
+            targets={items ?? []}
+            size={size}
+            onLook={(v) => setLook((l) => clampLook({ ...l, ...v }))}
+          />
+        )}
+      </div>
       <section className={styles.list} aria-label="Above the horizon">
         <h3>Above the horizon</h3>
         {items === null ? (

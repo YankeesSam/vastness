@@ -8,7 +8,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-251 NOW P1 @phase9 slice: phone sky guide (W-061): DeviceOrientation with permission, magnetic declination (WMM), calibrate step, off-screen arrows; HTTPS note on the LAN  req: VN-UI-007  files: src/app/sky/PhoneGuide.tsx, src/core/sky/wmm.ts  test: wmm.test against NOAA WMM test values; PhoneGuide.test with a mocked orientation
+- [x] T-251 P1 @phase9 slice: phone sky guide (W-061): DeviceOrientation with permission, magnetic declination (WMM), calibrate step, off-screen arrows; HTTPS note on the LAN  req: VN-UI-007  files: src/app/sky/PhoneGuide.tsx, src/core/sky/wmm.ts  test: wmm.test against NOAA WMM test values; PhoneGuide.test with a mocked orientation
 
 ## Next
 

@@ -87,3 +87,46 @@
   margin: 0.4rem 0 0;
   color: var(--muted, #9aa3b5);
 }
+
+/* T-251 (VN-UI-007): the canvas's cell, so the phone guide and its arrow sit over the sky */
+.stage {
+  position: relative;
+  min-height: 0;
+}
+
+.guide {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  max-width: 22rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: rgb(16 20 31 / 0.85);
+  font-size: 0.8rem;
+}
+
+.guide h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+}
+
+.guide p {
+  margin: 0.3rem 0;
+}
+
+.arrow {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  background: rgb(16 20 31 / 0.8);
+  color: #ffd27f;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.arrow span {
+  display: inline-block;
+  font-size: 1.3rem;
+}
