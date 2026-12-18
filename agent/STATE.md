@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-253
-active_task: "solar-system walk (W-089): scale picker and GPS distance walked, planet announcements"
+active_task_id: T-256
+active_task: "deep-time sky (W-076): proper motions and radial velocities over +-100,000 years, constellation figures following"
 next_skill: vastness-execute
-session: 85
-updated: 2026-12-18T08:40:00-05:00
+session: 86
+updated: 2026-12-18T11:30:00-05:00
 branch: main
 last_commit: 6e4cf96
 push: ok

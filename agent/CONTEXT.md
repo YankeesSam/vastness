@@ -1,7 +1,9 @@
-# Context (T-253)
+# Context (T-256)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/sky/GroundView.tsx
-- src/app/info/PassesPanel.tsx
-- src/app/info/PassesPanel.test.tsx
+- src/core/sky/stars.ts
+- src/core/sky/stars.test.ts
+- src/core/sky/constellations.ts
+- src/core/sky/gaia.ts
+- src/scene/stars/Constellations.tsx

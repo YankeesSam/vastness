@@ -34,6 +34,7 @@ import { SelectionTimeline } from "../time/Timeline";
 import { TIME_BAR_ID, TimeBar } from "../time/TimeBar";
 import { HowVastTour } from "../tour/Tour";
 import { GroundView } from "../sky/GroundView";
+import { Walk } from "../walk/Walk";
 import type { Observer } from "../../core/sky/localsky";
 import { Welcome } from "../welcome/Welcome";
 
@@ -240,6 +241,7 @@ export function Shell() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [walkOpen, setWalkOpen] = useState(false);
   // VN-SCL-006: the "How vast is it?" tour
   const [tourOpen, setTourOpen] = useState(false);
   // T-249 (VN-SCN-016): the ground view and where it stands; this tab only, never stored or shared
@@ -479,6 +481,12 @@ export function Shell() {
                 </button>
               </li>
               <li role="none">
+                {/* T-253 (VN-UI-009): walk the solar system to scale with the phone's GPS */}
+                <button type="button" role="menuitem" onClick={api.choose(() => setWalkOpen(true))}>
+                  Solar-system walk
+                </button>
+              </li>
+              <li role="none">
                 <button type="button" role="menuitem" onClick={api.choose(() => setGuideOpen(true))}>
                   User guide
                 </button>
@@ -587,6 +595,7 @@ export function Shell() {
       )}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
       {exportOpen && <Export onClose={() => setExportOpen(false)} />}
+      {walkOpen && <Walk onClose={() => setWalkOpen(false)} />}
       {guideOpen && (
         <Suspense fallback={null}>
           <UserGuide onClose={() => setGuideOpen(false)} />

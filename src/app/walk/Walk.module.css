@@ -1,0 +1,36 @@
+/* T-253 (VN-UI-009): the solar-system walk dialog */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.stops {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.stops th,
+.stops td {
+  padding: 0.15rem 0.75rem 0.15rem 0;
+  text-align: left;
+}
+
+.stops td {
+  text-align: right;
+}
+
+.passed {
+  color: var(--accent, #8fd3ff);
+}
+
+.walked {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.note {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
