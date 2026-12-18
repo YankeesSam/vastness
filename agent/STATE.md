@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-256
-active_task: "deep-time sky (W-076): proper motions and radial velocities over +-100,000 years, constellation figures following"
+status: ready
+active_task_id: T-257
+active_task: "night lights and limbs (W-056): Black Marble city lights across the terminator and atmospheric limb glow for Earth, Venus, Mars, Titan"
 next_skill: vastness-execute
 session: 87
-updated: 2026-12-18T12:00:00-05:00
+updated: 2026-12-18T13:30:00-05:00
 branch: main
-last_commit: 263a49b
+last_commit: 9392f9c
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

@@ -1,9 +1,7 @@
-# Context (T-256)
+# Context (T-257)
 
 - agent/STATE.md
 - agent/PLAN.md
-- src/core/sky/stars.ts
-- src/core/sky/stars.test.ts
-- src/core/sky/constellations.ts
-- src/core/sky/gaia.ts
-- src/scene/stars/Constellations.tsx
+- docs/DATA_SOURCES.md (grep Black Marble, textures)
+- tools/textures/
+- src/scene/bodies/
