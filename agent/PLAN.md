@@ -8,7 +8,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-234 P2 @phase9 slice: fix D-001 (W-060): npm audit tinypool via vitest 3; try vitest 4/5 on a branch, keep only if every test stays green and ADR-0001 is updated  req: VN-GEN-005  files: package.json, vitest.config.ts, docs/adr/  test: npm test, npm audit shows no critical advisory
+- [ ] T-253 P2 @phase9 slice: solar-system walk (W-089): scale picker and GPS distance walked, planet announcements  req: VN-UI-009  files: src/app/walk/Walk.tsx, src/core/walk.ts  test: walk.test scaled distances; Walk.test with mocked geolocation
 
 ## Next
 
@@ -16,7 +16,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ### Session 69 ideas, planned session 76 (P1 first, then in this order)
 
-- [ ] T-253 P2 @phase9 slice: solar-system walk (W-089): scale picker and GPS distance walked, planet announcements  req: VN-UI-009  files: src/app/walk/Walk.tsx, src/core/walk.ts  test: walk.test scaled distances; Walk.test with mocked geolocation
 - [ ] T-256 P2 @phase9 slice: deep-time sky (W-076): proper motions and radial velocities over +-100,000 years, constellation figures following  req: VN-SCN-023  files: src/core/sky/propermotion.ts, src/scene/stars/  test: propermotion.test Barnard's Star 10.4 arcsec/yr
 - [ ] T-257 P2 @phase9 slice: night lights and limbs (W-056): Black Marble city lights across the terminator and atmospheric limb glow for Earth, Venus, Mars, Titan  req: VN-SCN-018  files: tools/textures/, public/textures/, src/scene/bodies/  test: e2e textures (night-side lights present); visual check
 - [ ] T-258 P2 @phase9 slice: ride along (W-053): camera on a spacecraft along an instrument boresight with IK fields of view  req: VN-CAM-007  files: tools/spice/, src/core/camera/, src/scene/spacecraft/  test: boresight.test from an attitude sample; e2e ride-along on a craft with attitude
@@ -97,6 +96,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-234 P2 @phase9 slice: fix D-001 (W-060): npm audit tinypool via vitest 3; try vitest 4/5 on a branch, keep only if every test stays green and ADR-0001 is updated  req: VN-GEN-005  files: package.json, vitest.config.ts, docs/adr/  test: npm test, npm audit shows no critical advisory  result: s85 vitest 3.2.7 -> 5.1.2 (npm audit: 0 vulnerabilities, was 2 critical tinypool + 1 moderate @vitest/mocker); ephemeris.bench.ts uses bench.compare inside a test (vitest 5 dropped the top-level bench), npm run bench prints the table with --reporter=verbose; engines and check-env floor Node 22.12 (vitest 5 engine), ADR-0001 updated; vitest 1300/1300, typecheck, prettier, check-deps
 - [x] T-260 P1 @phase9 slice: export (W-059): high-resolution PNG screenshot and a MediaRecorder time-lapse with credits  req: VN-WEB-006  files: src/app/share/Export.tsx  test: Export.test (canvas size multiple); e2e screenshot download  result: s84 src/app/share/Export.tsx (dialog from the ⋮ menu: 1-4x picture, Record time-lapse at the current speed, credit lines per layer drawn in), src/scene/capture.ts (render once at the multiple and copy in the same task; afterEffect compositor plus captureStream for MediaRecorder); vitest 1300, e2e export 2/2 (2560 x 1600 PNG, WebM), Chromium 190/190
 - [x] T-252 P1 @phase9 slice: satellite passes (W-063): next passes for a place from the GP elements, sunlit and dark-sky test, magnitude  req: VN-INF-022  files: src/core/sgp4/passes.ts, src/app/info/PassesPanel.tsx  test: passes.test vs an independent SGP4 run (within 1 min); PassesPanel.test  result: s83 src/core/sgp4/passes.ts (GMST TEME to Earth-fixed, AA Sun, sphere shadow, Sun below -6 deg, Lambert phase magnitude); all 111 passes over New York and Houston agree with Skyfield (testdata/passes) to seconds, sunlit flags equal; PassesPanel in the ground view (Satellite passes button, Show); vitest 1299, e2e ground 4/4
 - [x] T-251 P1 @phase9 slice: phone sky guide (W-061): DeviceOrientation with permission, magnetic declination (WMM), calibrate step, off-screen arrows; HTTPS note on the LAN  req: VN-UI-007  files: src/app/sky/PhoneGuide.tsx, src/core/sky/wmm.ts  test: wmm.test against NOAA WMM test values; PhoneGuide.test with a mocked orientation

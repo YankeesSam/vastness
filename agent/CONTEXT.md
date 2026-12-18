@@ -1,8 +1,7 @@
-# Context (T-234)
+# Context (T-253)
 
 - agent/STATE.md
 - agent/PLAN.md
-- agent/DEFECTS.md (D-001 only)
-- package.json
-- vitest.config.ts
-- docs/adr/0001-stack.md
+- src/app/sky/GroundView.tsx
+- src/app/info/PassesPanel.tsx
+- src/app/info/PassesPanel.test.tsx
