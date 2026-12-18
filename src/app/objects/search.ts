@@ -177,3 +177,15 @@ export function byParent(
     (a, b) => (pos.get(a.parent) ?? 1e9) - (pos.get(b.parent) ?? 1e9) || a.name.localeCompare(b.name),
   );
 }
+
+const STATE_HEADINGS = { operating: "Operating", ended: "Ended", unclear: "Unclear" } as const;
+
+/**
+ * T-239 (VN-CAT-009): spacecraft under their mission state, operating, ended, then unclear; entries keep their order.
+ * A craft without a status is listed as unclear.
+ */
+export function byState(objects: readonly CatalogObject[]): { name: string; objects: CatalogObject[] }[] {
+  return (Object.keys(STATE_HEADINGS) as (keyof typeof STATE_HEADINGS)[])
+    .map((k) => ({ name: STATE_HEADINGS[k], objects: objects.filter((o) => (o.status?.state ?? "unclear") === k) }))
+    .filter((s) => s.objects.length > 0);
+}

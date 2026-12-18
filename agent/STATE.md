@@ -3,14 +3,14 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-239
-active_task: "missing missions, app (W-048): models where terms allow, list groups, e2e selects three"
+active_task_id: T-251
+active_task: "phone sky guide (W-061): DeviceOrientation with permission, WMM declination, calibrate step, off-screen arrows"
 next_skill: vastness-execute
-session: 80
-updated: 2026-12-14T23:10:00-05:00
+session: 81
+updated: 2026-12-17T22:19:13-05:00
 branch: main
 last_commit: 12de772
-push: ok
+push: pending
 git_owner: YankeesSam
 git_repo: vastness
 toolchain: "node 22 + npm 10 (floor node 20); Playwright Chromium (SwiftShader WebGL) for e2e, Firefox and WebKit matrix (T-076)"

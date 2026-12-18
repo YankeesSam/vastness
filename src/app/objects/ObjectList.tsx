@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { CatalogObject } from "../../core/catalog/schema";
 import { Disclosure } from "../ui/Disclosure";
-import { BY_PARENT, byParent, searchObjects, searchResults, type Group } from "./search";
+import { BY_PARENT, byParent, byState, searchObjects, searchResults, type Group } from "./search";
 import styles from "./ObjectList.module.css";
 
 // VN-CAT-003: the searchable object list, grouped by type (Sun and planets, moons, spacecraft). T-153: each group is a
@@ -184,6 +184,13 @@ export function ObjectList({
             {BY_PARENT.has(g.group) ? (
               byParent(g.objects, all, order).map((s) => (
                 <div key={s.parent}>
+                  <h4 className={styles.parent}>{s.name}</h4>
+                  <Entries objects={s.objects} selection={selection} onChoose={onChoose} />
+                </div>
+              ))
+            ) : g.group === "Spacecraft" ? (
+              byState(g.objects).map((s) => (
+                <div key={s.name}>
                   <h4 className={styles.parent}>{s.name}</h4>
                   <Entries objects={s.objects} selection={selection} onChoose={onChoose} />
                 </div>

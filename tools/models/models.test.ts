@@ -166,11 +166,10 @@ describe("spacecraft models (T-096)", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(all).toContain(id);
     expect([...CRAFT_MODELS.keys()].sort()).toEqual([...ids].sort());
-    // none published with stated terms: JUICE, Lucy, Psyche, CAPSTONE keep the generic model; T-238's 13 missions
-    // keep it until T-239 adds the models whose terms allow
+    // none published with stated terms: JUICE, Lucy, Psyche, CAPSTONE keep the generic model; of T-238's 13 missions,
+    // T-239 (VN-CAT-009) found models for MRO, MAVEN, Dawn, MESSENGER and Ulysses only
     expect(craft.filter((id) => !ids.includes(id)).sort((a, b) => a - b)).toEqual([
-      -9901491, -1176, -1023, -255, -236, -203, -202, -144, -135, -121, -111, -91, -74, -55, -49, -41, -37, -28, -20,
-      -6, -2,
+      -9901491, -1176, -1023, -255, -144, -135, -121, -111, -91, -49, -41, -37, -28, -20, -6, -2,
     ]); // T-242: the historic missions keep the generic model
     for (const [, e] of models) {
       expect(Math.hypot(...e.primary.axis)).toBe(1);

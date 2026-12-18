@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CATALOG, CATALOG_BY_ID } from "../catalog";
 import { EXO_HOSTS } from "../../core/exoplanets";
 import { ObjectList, ObjectSearch } from "./ObjectList";
-import { byParent, firstMatch, fold, matchRank, searchObjects, searchResults, type Group } from "./search";
+import { byParent, byState, firstMatch, fold, matchRank, searchObjects, searchResults, type Group } from "./search";
 
 const ORDER = [10, 199, 299, 399, 301, 499, 599, 699, 799, 899];
 
@@ -164,6 +164,27 @@ describe("ObjectList", () => {
     const plx = new Map(EXO_HOSTS.map((h) => [h.id, h.plxMas]));
     const d = hosts.map((o) => 1000 / plx.get(o.id)!);
     expect(d).toEqual([...d].sort((a, b) => a - b));
+  });
+
+  it("T-239 VN-CAT-009: spacecraft are listed under their mission state, operating first", () => {
+    const craft = searchObjects(CATALOG.objects, "", ORDER).find((g) => g.group === "Spacecraft")!.objects;
+    const subs = byState(craft);
+    expect(subs.map((s) => s.name)).toEqual(["Operating", "Ended", "Unclear"]);
+    const of = (name: string) => subs.find((s) => s.name === name)!.objects.map((o) => o.name);
+    expect(of("Operating")).toEqual(expect.arrayContaining(["Solar Orbiter", "BepiColombo", "Mars Express"]));
+    expect(of("Ended")).toEqual(expect.arrayContaining(["Artemis I Orion", "DART", "Dawn", "MESSENGER", "Ulysses"]));
+    expect(of("Unclear")).toContain("MAVEN");
+    for (const s of subs)
+      expect(s.objects.map((o) => o.name)).toEqual(s.objects.map((o) => o.name).sort((a, b) => a.localeCompare(b)));
+    expect(subs.flatMap((s) => s.objects).length).toBe(craft.length);
+    render(<Harness onChoose={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Spacecraft \d+$/ }));
+    const region = screen.getByRole("region", { name: "Spacecraft" });
+    expect(
+      within(region)
+        .getAllByRole("heading", { level: 4 })
+        .map((h) => h.textContent),
+    ).toEqual(["Operating", "Ended", "Unclear"]);
   });
 
   it("T-153 VN-ACC-001, VN-ACC-002: the search is a combobox: Arrow keys move through the listbox, Enter picks", () => {

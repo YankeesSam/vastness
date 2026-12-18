@@ -1,34 +1,30 @@
 schema: 1
-from_session: 80
-to_session: 81
-completed: [T-254, T-255, T-283, T-249, T-250]
+from_session: 81
+to_session: 82
+completed: [T-239]
 failed: []
-next_task_id: T-239
-next_task: "missing missions, app (W-048): NASA 3D Resources models where terms allow, list groups, e2e selects Solar Orbiter, BepiColombo, Artemis I Orion"
+next_task_id: T-251
+next_task: "phone sky guide (W-061): DeviceOrientation with permission, WMM declination, calibrate step, off-screen arrows; HTTPS note on the LAN"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - tools/models/sources.ts
-  - src/app/catalog.ts
-  - e2e/spacecraft-list.spec.ts
-  - src/app/objects/search.ts
+  - src/app/sky/GroundView.tsx
+  - src/app/sky/PlacePicker.tsx
+  - src/core/sky/ground.ts
+  - src/core/sky/localsky.ts
 do_not_read:
   - docs/REQUIREMENTS.md (grep VN- IDs only)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather, public/sun, public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1273/1273; e2e full run, see notes; ephem:check 120/120; typecheck, prettier, check-deps clean)"
+tests: "pass (vitest 1274/1274; e2e Chromium 186/186, Firefox 11 fail locally only (D-039), 7 did not run (WebKit libs); typecheck, prettier, check-deps, models --check 23 ok)"
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - Sky batch at the user's request (3-6 related); T-239 stays NOW (not sky-related).
-  - Constellations: d3-celestial (BSD 3-Clause) to public/stars/constellations.json (JSON, prettier-ignored), `npm run constellations`; licence text public/stars/constellations-LICENSE.txt, linked from About.
-  - Layers constellations (c) and transitzone (z): the a-z share letters are now all used; the next layer needs fragment.ts's l= pattern widened.
-  - Ground view is a 2D canvas overlay (src/app/sky/GroundView.tsx), not a three.js scene; ?ground=lat,lon[,body]; never put in share links.
-  - D-037 (user): satellites had no models because their elements were 18 days old (illustrative orbits draw none); gp pipeline fixed (src/core/fold.ts), elements refreshed; satellite tests and the jitter view no longer depend on the element epoch (jitter baseline regenerated at 1985 for that reason).
-  - D-038 (user): vastness.page was stuck at 64a562b since 12/10 (CI job timeout); the user's e16a9c6, 2028c44, 4f068f0 shard e2e; Pages deployed 4f068f0. Handoff step 6b now checks the live site.
-  - refresh.yml: the scheduled run 49456349316 (old main) was cancelled and rerun by hand on 12de772 (49458519926); its pull request, if one opens, needs review.
-  - User guide word cap raised 1800 -> 2200 (a test budget).
+  - T-194 skipped: needs-user (Yutu traverse table) still unmet.
+  - Models (T-239): MRO uses source (C), MAVEN (B); axes chosen from rendered views of the built GLBs (+-x, +-y, +-z): MRO cells -y to the Sun, MAVEN dish and cells +y to the Sun, Dawn cells -z to the Sun, MESSENGER sunshade +x to the Sun, Ulysses dish +y to Earth (72.5 m wire antenna sets its scale).
+  - Spacecraft list: byState (src/app/objects/search.ts) puts craft under Operating, Ended, Unclear headings, the same h4 style as moons under planets.
+  - Local e2e: another project's vite preview (inkstem) held 4173 and the first full run tested it (197 fails); run with E2E_PORT=4190. Firefox's storage-state navigation fails locally even at HEAD (D-039); CI is green for Firefox.
 open_defects_blocking: []
 optimizations_applied: []

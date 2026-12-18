@@ -172,6 +172,57 @@ export const SOURCES: ModelSource[] = [
     primary: on(Z, "sun"),
     secondary: on(Y, "north"),
   },
+  // T-239 (VN-CAT-009): the W-048 missions NASA 3D Resources has. None with stated terms for DART, Artemis I Orion,
+  // Solar Orbiter, BepiColombo, Hayabusa2, Hera, Mars Express or Tianwen-1: those keep the generic model.
+  {
+    file: "mro",
+    ids: [-74],
+    ...github("Mars Reconnaissance Orbiter (MRO) (C)/Mars Reconnaissance Orbiter (MRO) (C).glb"),
+    metres: 13.6 / 13.18,
+    size: "13.6 m across the solar arrays (x); cells on -y, high-gain antenna below the bus opening +y",
+    primary: on(minus(Y), "sun"),
+    secondary: on(Z, "north"),
+  },
+  {
+    file: "maven",
+    ids: [-202],
+    ...github(
+      "Mars Atmosphere and Volatile EvolutioN (MAVEN) (B)/Mars Atmosphere and Volatile EvolutioN (MAVEN) (B).glb",
+    ),
+    metres: 1,
+    size: "high-gain antenna 2 m across; it and the cells face +y",
+    primary: on(Y, "sun"),
+    secondary: on(Z, "north"),
+  },
+  {
+    file: "dawn",
+    ids: [-203],
+    ...github("Dawn/Dawn.glb"),
+    metres: 1,
+    size: "19.7 m across the solar arrays (x), cells on -z",
+    primary: on(minus(Z), "sun"),
+    secondary: on(Y, "north"),
+  },
+  {
+    file: "messenger",
+    ids: [-236],
+    ...github(
+      "MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)/MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER).glb",
+    ),
+    metres: 1,
+    size: "sunshade 2.6 x 2.4 m (+x; published about 2.5 x 2 m), solar arrays along z",
+    primary: on(X, "sun"),
+    secondary: on(Z, "north"),
+  },
+  {
+    file: "ulysses",
+    ids: [-55],
+    ...github("Ulysses/Ulysses.glb"),
+    metres: 72.5 / 68.03,
+    size: "radio wire antenna 72.5 m tip to tip (x); high-gain antenna on +y",
+    primary: on(Y, "earth"),
+    secondary: on(Z, "north"),
+  },
   // T-142 (VN-CAT-008): Earth satellites. Nadir-pointing ones hold their Earth-facing side on Earth.
   {
     file: "iss",

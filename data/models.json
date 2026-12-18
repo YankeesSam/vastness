@@ -37,6 +37,42 @@
       "triangles": 25724,
       "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Cassini-Huygens%20(A)/Cassini-Huygens%20(A).glb"
     },
+    "dawn": {
+      "bytes": 805064,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "dawn.glb",
+      "ids": [
+        -203
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Dawn",
+      "primary": {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "target": "sun"
+      },
+      "radius_m": 9.91,
+      "retrieved": "2026-12-18",
+      "secondary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "north"
+      },
+      "sha256": "563c16a22a51ecfc23cdfa65af2a02ceb1c72f3c15d0c586974292e33c83e073",
+      "size_m": [
+        19.698,
+        2.2,
+        2.215
+      ],
+      "source_sha256": "411249aed791994b6a2014894ad6bd7ca0445dbcf6d5342af9edc5df988f04b7",
+      "triangles": 29922,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Dawn/Dawn.glb"
+    },
     "europa-clipper": {
       "bytes": 870884,
       "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
@@ -364,6 +400,114 @@
       "triangles": 8130,
       "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(B)/Lunar%20Reconnaissance%20Orbiter%20(B).glb"
     },
+    "maven": {
+      "bytes": 961796,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "maven.glb",
+      "ids": [
+        -202
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(B)",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "sun"
+      },
+      "radius_m": 9.194,
+      "retrieved": "2026-12-18",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "abc887f7cf56ef1ba1587ad016cf7ca8c60c72e43a5a584dfa1c85a44410666f",
+      "size_m": [
+        13.126,
+        5.42,
+        8.216
+      ],
+      "source_sha256": "cbb0d721a09bb8bee391d7a9eaa3edf12c7db4cb089465e9061113b9fa49d91c",
+      "triangles": 18376,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(B)/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(B).glb"
+    },
+    "messenger": {
+      "bytes": 467824,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "messenger.glb",
+      "ids": [
+        -236
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER)",
+      "primary": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "target": "sun"
+      },
+      "radius_m": 4.533,
+      "retrieved": "2026-12-18",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "7a349e64dcbb34808f8c476787cf5d37a4f753009fa92eff33f40c402ea1f8de",
+      "size_m": [
+        5.276,
+        2.64,
+        6.957
+      ],
+      "source_sha256": "c0268bfed0910e68a54c45925aea8edfc6e479d8131a849de7949252e01b9875",
+      "triangles": 11534,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER)/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER).glb"
+    },
+    "mro": {
+      "bytes": 558084,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "mro.glb",
+      "ids": [
+        -74
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C)",
+      "primary": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "target": "sun"
+      },
+      "radius_m": 6.824,
+      "retrieved": "2026-12-18",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "bd407d881028430e766061dce3aca8b06a14a07cff846946f54ad0b38bfb0d63",
+      "size_m": [
+        13.6,
+        5.031,
+        6.92
+      ],
+      "source_sha256": "0f92872363ebe1984738caa4a5739863b125a1bc890b3c77bff23d8daa406747",
+      "triangles": 14669,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C)/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C).glb"
+    },
     "new-horizons": {
       "bytes": 287956,
       "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
@@ -618,6 +762,42 @@
       "source_sha256": "ece0a822767ff7f4cde2a2c5cc5042fa4740528bdbb59095a32b049377f70f30",
       "triangles": 20010,
       "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B).glb"
+    },
+    "ulysses": {
+      "bytes": 301612,
+      "credit": "Spacecraft models from NASA 3D Resources (NASA and its contributors), reduced for this app",
+      "file": "ulysses.glb",
+      "ids": [
+        -55
+      ],
+      "page": "https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Ulysses",
+      "primary": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "target": "earth"
+      },
+      "radius_m": 36.254,
+      "retrieved": "2026-12-18",
+      "secondary": {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "target": "north"
+      },
+      "sha256": "0d9350ec453012aaad6747ed2b8dc7820252a0bd7f9182924efbc64d7a76b976",
+      "size_m": [
+        72.493,
+        10.873,
+        8.238
+      ],
+      "source_sha256": "b1f9d9df7f5fd0da60f6a5a243dc0013b40f96b4178c6daf8281fbbb1c1061e4",
+      "triangles": 6829,
+      "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Ulysses/Ulysses.glb"
     },
     "voyager": {
       "bytes": 877280,

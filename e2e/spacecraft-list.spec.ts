@@ -58,4 +58,38 @@ test.describe("spacecraft", () => {
       "James Webb Space Telescope has not launched yet at this time (launch 2021-12-25).",
     );
   });
+
+  test("VN-CAT-009: the W-048 missions are listed by state, and selecting one draws it", async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("./?t=2026-01-01T00:00:00Z");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await page.getByRole("button", { name: /^Spacecraft \d+$/ }).click();
+    const list = page.getByRole("region", { name: "Spacecraft" });
+    await expect(list.getByRole("heading", { level: 4 })).toHaveText(["Operating", "Ended", "Unclear"]);
+    // T-239: no model with stated terms for Solar Orbiter or BepiColombo: drawn with the generic one
+    for (const name of ["Solar Orbiter", "BepiColombo"]) {
+      await list.getByRole("button", { name, exact: true }).click();
+      await expect(page.getByRole("heading", { name })).toBeVisible();
+      await expect(page.getByText("Distance from Earth")).toBeVisible();
+      await expect(canvas).toHaveAttribute("data-models", name, { timeout: 20_000 });
+    }
+    await expect(canvas).toHaveAttribute("data-real-models", "");
+    // MRO has a NASA 3D Resources model (MAVEN's, near it at Mars, loads too)
+    await list.getByRole("button", { name: "Mars Reconnaissance Orbiter", exact: true }).click();
+    await expect(canvas).toHaveAttribute("data-real-models", /(^|,)Mars Reconnaissance Orbiter(,|$)/, {
+      timeout: 20_000,
+    });
+    // Artemis I Orion flew 2022-11-16 to 2022-12-11, listed as ended
+    await page.goto("./?t=2022-11-25T00:00:00Z");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(page.getByRole("button", { name: /^Spacecraft \d+$/ })).toHaveAttribute("aria-expanded", "true"); // kept open
+    await list.getByRole("button", { name: "Artemis I Orion", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Artemis I Orion" })).toBeVisible();
+    await expect(page.getByText("Distance from Earth")).toBeVisible();
+    await expect(canvas).toHaveAttribute("data-models", "Artemis I Orion", { timeout: 20_000 });
+    expect(errors).toEqual([]);
+  });
 });
