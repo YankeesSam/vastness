@@ -9,6 +9,7 @@ import type { BodyFrame } from "../bodies/Bodies";
 import { useRig } from "../rig";
 import { cameraFade } from "./Gaia";
 import { colourFromBv, decodeStars, STAR_STRIDE, starAlpha, starSizePx, type StarSet } from "../../core/sky/stars";
+import { starsAtEpoch, yearsFromTdb } from "../../core/sky/propermotion";
 
 // VN-SCN-007: the background stars (public/stars.bin, the Bright Star Catalogue to V 6.5 in the ecliptic J2000
 // frame). They are at infinity, so they are drawn at a fixed distance around the camera (which sits at the render
@@ -16,6 +17,16 @@ import { colourFromBv, decodeStars, STAR_STRIDE, starAlpha, starSizePx, type Sta
 // everything else covers them. Point size and opacity per star come from src/core/sky/stars.ts; the dim setting scales the opacity.
 // Loaded after the first frame (VN-PRF-004); the canvas carries data-stars with the count once they are in.
 // Outside the solar system they fade out as the Gaia neighbourhood fades in (VN-EXT-020, Gaia.tsx).
+// VN-SCN-023: each star sits where its own motion has carried it at the simulation time plus the deep-time offset
+// (src/core/sky/propermotion.ts), brightening or dimming with its distance; recomputed when that epoch moves by a
+// year or more. The canvas carries data-star-epoch with the epoch drawn (whole years since J2000).
+
+/** The catalogue, loaded once and shared with the constellation figures (Constellations.tsx). */
+let loading: Promise<StarSet> | null = null;
+export function loadStars(): Promise<StarSet> {
+  loading ??= loadAsset("stars.bin").then(decodeStars);
+  return loading;
+}
 
 /** Distance the star sphere is drawn at, km: inside the far plane (1e12 km). */
 const SKY_RADIUS_KM = 1e11;
@@ -44,32 +55,28 @@ void main() {
 }
 `;
 
-/** VN-PRF-003: the stars to magLimit (the quality tier's). */
-function starPoints(set: StarSet, pixelRatio: number, magLimit: number): Points<BufferGeometry, ShaderMaterial> {
-  let n = 0;
-  for (let k = 0; k < set.count; k++) if (set.data[STAR_STRIDE * k + 3]! <= magLimit) n++;
+interface StarPoints {
+  points: Points<BufferGeometry, ShaderMaterial>;
+  /** VN-SCN-023: moves the stars to `years` since J2000. */
+  place(years: number): void;
+  /** The epoch last placed, whole years since J2000 (NaN before the first). */
+  years: number;
+}
+
+/** VN-PRF-003: the stars to magLimit (the quality tier's, by catalogue magnitude). */
+function starPoints(set: StarSet, pixelRatio: number, magLimit: number): StarPoints {
+  const kept: number[] = [];
+  for (let k = 0; k < set.count; k++) if (set.data[STAR_STRIDE * k + 3]! <= magLimit) kept.push(k);
+  const n = kept.length;
   const pos = new Float32Array(3 * n);
   const tint = new Float32Array(3 * n);
   const size = new Float32Array(n);
   const alpha = new Float32Array(n);
+  for (let i = 0; i < n; i++) colourFromBv(set.data[STAR_STRIDE * kept[i]! + 4]!, tint, 3 * i);
+  const dir = new Float64Array(3 * set.count);
+  const mags = new Float32Array(set.count);
   const ecl = new Float64Array(3);
   const sc = new Float64Array(3);
-  for (let k = 0, i = 0; k < set.count; k++) {
-    const o = STAR_STRIDE * k;
-    if (set.data[o + 3]! > magLimit) continue;
-    ecl[0] = set.data[o]!;
-    ecl[1] = set.data[o + 1]!;
-    ecl[2] = set.data[o + 2]!;
-    sceneFromEcliptic(ecl, sc);
-    pos[3 * i] = sc[0]! * SKY_RADIUS_KM;
-    pos[3 * i + 1] = sc[1]! * SKY_RADIUS_KM;
-    pos[3 * i + 2] = sc[2]! * SKY_RADIUS_KM;
-    const mag = set.data[o + 3]!;
-    colourFromBv(set.data[o + 4]!, tint, 3 * i);
-    size[i] = starSizePx(mag);
-    alpha[i] = starAlpha(mag);
-    i++;
-  }
   const g = new BufferGeometry();
   g.setAttribute("position", new BufferAttribute(pos, 3));
   g.setAttribute("tint", new BufferAttribute(tint, 3));
@@ -94,7 +101,23 @@ function starPoints(set: StarSet, pixelRatio: number, magLimit: number): Points<
   p.name = "stars";
   p.frustumCulled = false;
   p.renderOrder = -10;
-  return p;
+  const place = (years: number) => {
+    starsAtEpoch(set, years, dir, mags);
+    for (let i = 0; i < n; i++) {
+      const k = kept[i]!;
+      ecl[0] = dir[3 * k]!;
+      ecl[1] = dir[3 * k + 1]!;
+      ecl[2] = dir[3 * k + 2]!;
+      sceneFromEcliptic(ecl, sc);
+      pos[3 * i] = sc[0]! * SKY_RADIUS_KM;
+      pos[3 * i + 1] = sc[1]! * SKY_RADIUS_KM;
+      pos[3 * i + 2] = sc[2]! * SKY_RADIUS_KM;
+      size[i] = starSizePx(mags[k]!);
+      alpha[i] = starAlpha(mags[k]!);
+    }
+    for (const a of ["position", "size", "alpha"]) g.getAttribute(a).needsUpdate = true;
+  };
+  return { points: p, place, years: NaN };
 }
 
 export function Stars({ frame }: { frame: BodyFrame }) {
@@ -108,9 +131,9 @@ export function Stars({ frame }: { frame: BodyFrame }) {
   useEffect(() => {
     if (!firstFrame || set) return;
     let live = true;
-    loadAsset("stars.bin")
-      .then((buf) => {
-        if (live) setSet(decodeStars(buf));
+    loadStars()
+      .then((stars) => {
+        if (live) setSet(stars);
       })
       .catch((err: unknown) => console.error("stars:", err));
     return () => {
@@ -119,7 +142,8 @@ export function Stars({ frame }: { frame: BodyFrame }) {
   }, [firstFrame, set]);
 
   const magLimit = useView((s) => QUALITY[s.quality].starMagLimit);
-  const points = useMemo(() => (set ? starPoints(set, dpr, magLimit) : null), [set, dpr, magLimit]);
+  const drawn = useMemo(() => (set ? starPoints(set, dpr, magLimit) : null), [set, dpr, magLimit]);
+  const points = drawn?.points ?? null;
   useEffect(() => {
     if (!points) return;
     canvas.dataset.stars = String(points.geometry.getAttribute("size").count);
@@ -130,8 +154,14 @@ export function Stars({ frame }: { frame: BodyFrame }) {
   }, [points, canvas]);
 
   useFrame(() => {
-    if (!points) return;
+    if (!drawn || !points) return;
     const st = viewStore.getState();
+    const years = Math.round(yearsFromTdb(st.t, st.deepYears));
+    if (years !== drawn.years) {
+      drawn.years = years;
+      drawn.place(years);
+      canvas.dataset.starEpoch = String(years);
+    }
     // VN-EXT-020: outside the solar system the Gaia neighbourhood (Gaia.tsx) takes over from the sky at infinity.
     const dim = st.sky.stars * (1 - cameraFade(frame, rig.cam, rel));
     points.visible = st.layers.stars && dim > 0;

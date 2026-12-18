@@ -5,10 +5,13 @@
 
 /** "VSTR" little-endian. */
 export const STARS_MAGIC = 0x52545356;
-export const STARS_VERSION = 1;
+export const STARS_VERSION = 2;
 export const STARS_HEADER_BYTES = 12;
-/** Floats per star: x, y, z (ecliptic unit vector), V magnitude, B-V colour index (NaN when unknown). */
-export const STAR_STRIDE = 5;
+/**
+ * Floats per star: x, y, z (ecliptic unit vector at J2000), V magnitude, B-V colour index (NaN when unknown), then
+ * the space velocity wx, wy, wz (ecliptic, catalogue distances per Julian year; T-256, VN-SCN-023, propermotion.ts).
+ */
+export const STAR_STRIDE = 8;
 /** VN-SCN-007: the faintest magnitude kept. */
 export const STAR_MAG_LIMIT = 6.5;
 

@@ -2,15 +2,15 @@
 // Warren 1991), as NASA HEASARC serves it (table heasarc_bsc5p, a .tdat dump). Keeps stars with a V magnitude of 6.5
 // or brighter, turns J2000 right ascension and declination into unit vectors in the ecliptic J2000 frame the scene
 // uses (the obliquity Horizons uses, src/core/frames.ts) and writes them brightest first (ties by HR number), so the
-// output is deterministic. Proper motion is not applied: over 1900-2100 the largest in the catalogue (61 Cyg, 5.2"/yr)
-// moves a star under 0.3 degrees, and nearly all move under an arcminute.
+// output is deterministic. T-256 (VN-SCN-023): each star also carries its space velocity from the catalogue's proper
+// motions, parallax and radial velocity (src/core/sky/propermotion.ts), so the deep-time sky can move it.
 // Run: `npm run stars` (reads .cache/stars/heasarc_bsc5p.tdat.gz; `--fetch` downloads it once, politely).
 
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { eclipticFromEquatorial } from "../../src/core/frames.ts";
-import { STAR_MAG_LIMIT, STAR_STRIDE, encodeStars, unitFromRaDec } from "../../src/core/sky/stars.ts";
+import { spaceMotion } from "../../src/core/sky/propermotion.ts";
+import { STAR_MAG_LIMIT, STAR_STRIDE, encodeStars } from "../../src/core/sky/stars.ts";
 
 export const BSC5P_URL = "https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/dump/heasarc_bsc5p.tdat.gz";
 export const USER_AGENT = "vastness-stars-pipeline (+https://github.com/YankeesSam/vastness)";
@@ -23,6 +23,13 @@ export interface CatalogStar {
   vmag: number;
   /** NaN when the catalogue has none. */
   bv: number;
+  /** Proper motions, arcsec/yr: in right ascension (times cos dec) and in declination; NaN when none. */
+  pmRa: number;
+  pmDec: number;
+  /** Parallax, arcsec; NaN when none. */
+  parallax: number;
+  /** Radial velocity, km/s; NaN when none. */
+  rv: number;
 }
 
 /** Parses a HEASARC .tdat dump: the field order from `line[1] = ...`, then `|`-separated rows between <DATA> and <END>. */
@@ -42,6 +49,10 @@ export function parseTdat(text: string): CatalogStar[] {
   const iDec = col("dec");
   const iV = col("vmag");
   const iBv = col("bv_color");
+  const iPmRa = col("pmra");
+  const iPmDec = col("pmdec");
+  const iPlx = col("parallax");
+  const iRv = col("radvel");
   const start = lines.indexOf("<DATA>");
   if (start < 0) throw new Error("tdat: no <DATA>");
   const num = (s: string | undefined) => (s === undefined || s.trim() === "" ? NaN : Number(s));
@@ -58,6 +69,10 @@ export function parseTdat(text: string): CatalogStar[] {
       decDeg: num(v[iDec]),
       vmag: num(v[iV]),
       bv: num(v[iBv]),
+      pmRa: num(v[iPmRa]),
+      pmDec: num(v[iPmDec]),
+      parallax: num(v[iPlx]),
+      rv: num(v[iRv]),
     });
   }
   return out;
@@ -70,14 +85,14 @@ export function selectStars(stars: readonly CatalogStar[]): CatalogStar[] {
     .sort((a, b) => a.vmag - b.vmag || a.hr - b.hr);
 }
 
-/** STAR_STRIDE floats per star: ecliptic J2000 unit vector, V, B-V. */
+/** STAR_STRIDE floats per star: ecliptic J2000 unit vector, V, B-V, space velocity (VN-SCN-023). */
 export function starData(stars: readonly CatalogStar[]): Float32Array {
   const out = new Float32Array(STAR_STRIDE * stars.length);
-  const eq = new Float64Array(3);
-  const ecl = new Float64Array(3);
+  const u = new Float64Array(3);
+  const w = new Float64Array(3);
   stars.forEach((s, i) => {
-    eclipticFromEquatorial(unitFromRaDec(s.raDeg, s.decDeg, eq), ecl);
-    out.set([ecl[0]!, ecl[1]!, ecl[2]!, s.vmag, s.bv], STAR_STRIDE * i);
+    spaceMotion(s.raDeg, s.decDeg, s.pmRa, s.pmDec, s.parallax, s.rv, u, w);
+    out.set([u[0]!, u[1]!, u[2]!, s.vmag, s.bv, w[0]!, w[1]!, w[2]!], STAR_STRIDE * i);
   });
   return out;
 }

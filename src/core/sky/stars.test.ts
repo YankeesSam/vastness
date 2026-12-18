@@ -15,16 +15,17 @@ const DEG = Math.PI / 180;
 
 describe("stars (VN-SCN-007)", () => {
   it("VN-SCN-007: encode and decode round-trip; a wrong magic, version or size is refused", () => {
-    const data = Float32Array.from([1, 0, 0, -1.46, 0, 0, 1, 0, 6.5, NaN]);
+    const data = Float32Array.from([1, 0, 0, -1.46, 0, 1e-6, 2e-6, 0, 0, 1, 0, 6.5, NaN, 0, 0, 0]);
     const set = decodeStars(encodeStars(data));
     expect(set.count).toBe(2);
-    expect(Array.from(set.data.subarray(0, 9))).toEqual(Array.from(data.subarray(0, 9)));
-    expect(set.data[9]).toBeNaN();
+    expect(Array.from(set.data.subarray(0, 12))).toEqual(Array.from(data.subarray(0, 12)));
+    expect(set.data[12]).toBeNaN();
+    expect(Array.from(set.data.subarray(13))).toEqual([0, 0, 0]);
     const bad = encodeStars(data);
     new DataView(bad).setUint32(0, 0, true);
     expect(() => decodeStars(bad)).toThrow(/not a star file/);
     const v2 = encodeStars(data);
-    new DataView(v2).setUint32(4, 2, true);
+    new DataView(v2).setUint32(4, 1, true);
     expect(() => decodeStars(v2)).toThrow(/version/);
     expect(() => decodeStars(encodeStars(data).slice(0, 20))).toThrow(/size/);
     expect(() => encodeStars(new Float32Array(STAR_STRIDE + 1))).toThrow();

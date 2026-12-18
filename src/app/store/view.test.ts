@@ -188,4 +188,15 @@ describe("Sun view (T-145)", () => {
     s.getState().setSunView("visible");
     expect(s.getState().sunView).toBe("visible");
   });
+
+  it("VN-SCN-023: the deep-time offset is clamped to 100,000 years either way and starts at 0", () => {
+    const store = createViewStore();
+    expect(store.getState().deepYears).toBe(0);
+    store.getState().setDeepYears(2500);
+    expect(store.getState().deepYears).toBe(2500);
+    store.getState().setDeepYears(-1e7);
+    expect(store.getState().deepYears).toBe(-100_000);
+    store.getState().setDeepYears(NaN);
+    expect(store.getState().deepYears).toBe(0);
+  });
 });

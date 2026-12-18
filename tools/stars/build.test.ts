@@ -40,12 +40,40 @@ describe("tools/stars (T-064, VN-SCN-007)", () => {
     expect(Math.abs(lonLat(set.data, 3)[1] - 66.1)).toBeLessThan(0.02);
   });
 
+  it("VN-SCN-023: Sirius carries its proper motion, 1.34 arcsec/yr (SIMBAD: -546.01, -1223.07 mas/yr)", () => {
+    const set = decodeStars(buildStars(sample).buffer);
+    const w = set.data.subarray(5, 8);
+    const u = set.data.subarray(0, 3);
+    // tangential part in arcsec/yr (the radial part is along u)
+    const r = w[0]! * u[0]! + w[1]! * u[1]! + w[2]! * u[2]!;
+    const t = Math.hypot(w[0]! - r * u[0]!, w[1]! - r * u[1]!, w[2]! - r * u[2]!) / (DEG / 3600);
+    expect(Math.abs(t - 1.339)).toBeLessThan(0.02);
+    // radial: -8 km/s (BSC) at 0.375" parallax (BSC) approaching
+    expect(r).toBeLessThan(0);
+  });
+
   it("VN-SCN-007: the committed public/stars.bin holds the catalogue to 6.5, brightest first", () => {
     const buf = readFileSync(new URL("../../public/stars.bin", import.meta.url));
     const set = decodeStars(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
     expect(set.count).toBeGreaterThan(8000);
     expect(set.count).toBeLessThan(9110);
     expect(set.data[3]).toBe(Math.fround(-1.46)); // Sirius first
+    // VN-SCN-023: the fastest proper motion is Groombridge 1830 (HR 4550), 7.06 arcsec/yr (SIMBAD: 4003.98, -5813.00 mas/yr)
+    let fastest = 0;
+    for (let i = 0; i < set.count; i++) {
+      const o = STAR_STRIDE * i;
+      const [ux, uy, uz, wx, wy, wz] = [0, 1, 2, 5, 6, 7].map((j) => set.data[o + j]!) as [
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+      ];
+      const r = wx * ux + wy * uy + wz * uz;
+      fastest = Math.max(fastest, Math.hypot(wx - r * ux, wy - r * uy, wz - r * uz) / (DEG / 3600));
+    }
+    expect(Math.abs(fastest - 7.058)).toBeLessThan(0.03);
     for (let i = 1; i < set.count; i++) {
       expect(set.data[STAR_STRIDE * i + 3]!).toBeGreaterThanOrEqual(set.data[STAR_STRIDE * (i - 1) + 3]!);
       expect(set.data[STAR_STRIDE * i + 3]!).toBeLessThanOrEqual(STAR_MAG_LIMIT);

@@ -10,6 +10,7 @@ import type { ScaleMode } from "../../core/scale/mapping";
 import type { Pulse, PulseOrigin } from "../../scene/pulse/pulse";
 import type { Command } from "../../scene/signal/signal";
 import { TRAIL_DEFAULT_DAYS } from "../../core/trails/sample";
+import { DEEP_YEARS_MAX } from "../../core/sky/propermotion";
 
 // VN-TIM-004: the view store. Simulation time is one float64 TDB seconds value since J2000 (ADR-0003), advanced by
 // the frame clock (rate x real seconds, with one frame clamped so a hidden tab never jumps; src/core/time/clock.ts)
@@ -109,6 +110,8 @@ export interface ViewState {
   command: Command | null;
   /** VN-CAT-004: spacecraft trail range, days back and ahead (Infinity: the whole coverage). */
   trailDays: number;
+  /** VN-SCN-023: the deep-time sky's offset from the simulation time, Julian years (-100,000 .. 100,000). */
+  deepYears: number;
   sky: SkySettings;
   /** VN-PRF-003: the quality tier the scene draws at. */
   quality: QualityTier;
@@ -139,6 +142,7 @@ export interface ViewState {
   /** Places the camera at once (no fly-to) and makes its target the camera target. */
   setCamera(cam: FragmentCamera): void;
   setTrailDays(days: number): void;
+  setDeepYears(years: number): void;
   setScale(scale: ScaleMode): void;
   /** VN-SCL-007: sends a pulse from the origin now (simulation time); null turns it off. */
   setPulse(origin: PulseOrigin | null): void;
@@ -207,6 +211,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     pathFrame: NO_FRAME,
     setPathFrame: (f) => set({ pathFrame: f.centre === null ? NO_FRAME : { centre: f.centre, rotating: f.rotating } }),
     trailDays: TRAIL_DEFAULT_DAYS,
+    deepYears: 0,
     scale: "true",
     pulse: null,
     command: null,
@@ -244,6 +249,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       })),
     setQuality: (quality) => set({ quality }),
     setTrailDays: (trailDays) => set({ trailDays: trailDays > 0 ? trailDays : TRAIL_DEFAULT_DAYS }),
+    setDeepYears: (years) =>
+      set({ deepYears: Number.isFinite(years) ? clamp(Math.round(years), -DEEP_YEARS_MAX, DEEP_YEARS_MAX) : 0 }),
   }));
 }
 
