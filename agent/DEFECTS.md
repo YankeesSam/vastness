@@ -4,6 +4,7 @@ Open then closed. Do not delete rows.
 
 ## Open
 
+- [x] D-040 sev:med type:test task:- src:CI(dab0c17)  CI e2e red on main: ground.spec VN-UI-007 dispatched one orientation event before PhoneGuide's effect attached its listener (look stayed at 180); spaceweather.spec VN-EXT-009 four-view test ran past 240 s on a slow runner while opening a blank page per shot  fixed s83: the test re-dispatches inside the poll; one blank page decodes all four shots, timeout 360 s
 - [x] D-036 sev:med type:acc task:T-294 src:T-240  Apophis's fit (public/ephem, 1 h samples, data/bodies.json step_hours 1) misses the 10 km planet tolerance by 114 km around its 2029-04-13 Earth pass (manifest misses, 1); bodies have no finer refetch like the spacecraft ladder, and a whole decade at 15 min would pass Horizons' 90,000-line limit; ephem:check passes (no F2 epoch at the pass) and the pass distance holds 38,000 +- 1,000 km, but the position there is off by up to 114 km  fixed s79 by T-294: missed body segments refetched at 10 min and 1 min and refitted; Apophis 0 misses, max 2.98 km
 
 - [x] D-035 sev:med type:test task:T-207 src:CI(828b3d5)  CI e2e: spaceweather.spec VN-EXT-022 (two navigations in the 30 s default) and VN-EXT-009 four-view test (90 s) time out under SwiftShader on GitHub runners; main red since session 69  fixed s70 by T-207: the two-navigation test split, longer timeouts for the slow ones

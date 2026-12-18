@@ -90,25 +90,33 @@ test("VN-EXT-009: up close, the Sun wears the nearest SDO image and the panel na
  * Standard deviation of luminance (0..255) over the middle of the screen, where the Sun's disc sits. Decoded in a
  * blank page: the app's CSP (img-src, connect-src 'self') refuses data: URLs.
  */
-async function discSpread(browser: import("@playwright/test").Browser, png: Buffer): Promise<number> {
+async function discSpread(browser: import("@playwright/test").Browser, pngs: Buffer[]): Promise<number[]> {
+  // one blank page for all the shots: a new page per shot cost a slow runner its last minute (s83)
   const blank = await browser.newPage();
-  const v = await blank.evaluate(async (b64) => {
-    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-    const c = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
-    c.drawImage(img, 0, 0);
-    const r = Math.min(img.width, img.height) * 0.06;
-    const d = c.getImageData(img.width / 2 - r, img.height / 2 - r, 2 * r, 2 * r).data;
-    let n = 0;
-    let s = 0;
-    let s2 = 0;
-    for (let k = 0; k < d.length; k += 4) {
-      const l = 0.2126 * d[k]! + 0.7152 * d[k + 1]! + 0.0722 * d[k + 2]!;
-      s += l;
-      s2 += l * l;
-      n++;
-    }
-    return Math.sqrt(Math.max(0, s2 / n - (s / n) ** 2));
-  }, png.toString("base64"));
+  const v = await blank.evaluate(
+    async (all) => {
+      const out: number[] = [];
+      for (const b64 of all) {
+        const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+        const c = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+        c.drawImage(img, 0, 0);
+        const r = Math.min(img.width, img.height) * 0.06;
+        const d = c.getImageData(img.width / 2 - r, img.height / 2 - r, 2 * r, 2 * r).data;
+        let n = 0;
+        let s = 0;
+        let s2 = 0;
+        for (let k = 0; k < d.length; k += 4) {
+          const l = 0.2126 * d[k]! + 0.7152 * d[k + 1]! + 0.0722 * d[k + 2]!;
+          s += l;
+          s2 += l * l;
+          n++;
+        }
+        out.push(Math.sqrt(Math.max(0, s2 / n - (s / n) ** 2)));
+      }
+      return out;
+    },
+    pngs.map((p) => p.toString("base64")),
+  );
   await blank.close();
   return v;
 }
@@ -118,7 +126,7 @@ test("VN-EXT-009: the image stays on the hemisphere it shows; the far side wears
   browser,
 }) => {
   // four views, each waiting for its scene and the image pair (CI runners took over 90 s, s69)
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   const canvas = page.locator("canvas");
   const face: number[] = [];
   const spread: number[] = [];
@@ -133,7 +141,7 @@ test("VN-EXT-009: the image stays on the hemisphere it shows; the far side wears
     shots.push(await page.screenshot({ path: `test-results/sun-az${az}.png` }));
   }
   // decoded after the loop: a second page in the context would send the app's page to the background
-  for (const shot of shots) spread.push(await discSpread(browser, shot));
+  spread.push(...(await discSpread(browser, shots)));
   // D-033: from every side the disc shows structure, not one flat colour (luminance spread inside the disc)
   for (const s of spread) expect(s).toBeGreaterThan(6);
   // a disc that faces the camera would read 1 from every side

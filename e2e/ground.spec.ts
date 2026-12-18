@@ -65,16 +65,21 @@ test.describe("Ground view", () => {
     await dialog.getByRole("button", { name: "Phone guide" }).click();
     const guide = dialog.getByRole("region", { name: "Phone sky guide" });
     await guide.getByRole("button", { name: "Follow my phone" }).click();
-    // the phone upright, its back to magnetic north; New York's declination is about 13 deg W
-    await page.evaluate(() => {
-      for (const type of ["deviceorientationabsolute", "deviceorientation"]) {
-        const e = new Event(type);
-        Object.assign(e, { alpha: 0, beta: 90, gamma: 0, absolute: true });
-        window.dispatchEvent(e);
-      }
-    });
+    // the phone upright, its back to magnetic north; New York's declination is about 13 deg W. The listener attaches
+    // in an effect after "following" renders, which on a slow runner is after a single dispatch: send it until seen.
     await expect(guide).toContainText(/Declination 1\d\.\d° W/);
-    await expect.poll(async () => Number((await sky.getAttribute("data-look"))!.split(",")[0])).toBeGreaterThan(340);
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => {
+          for (const type of ["deviceorientationabsolute", "deviceorientation"]) {
+            const e = new Event(type);
+            Object.assign(e, { alpha: 0, beta: 90, gamma: 0, absolute: true });
+            window.dispatchEvent(e);
+          }
+        });
+        return Number((await sky.getAttribute("data-look"))!.split(",")[0]);
+      })
+      .toBeGreaterThan(340);
     const [az, alt] = (await sky.getAttribute("data-look"))!.split(",").map(Number);
     expect(az).toBeLessThan(350);
     expect(Math.abs(alt!)).toBeLessThan(0.5);
