@@ -2,6 +2,9 @@
 # or on demand. Pages source is "GitHub Actions" with the custom domain vastness.page and HTTPS enforced (repository
 # settings, T-080, VN-WEB-004); GitHub redirects yankeessam.github.io/vastness/ and www.vastness.page to it. The app
 # is built with the root base; scripts/check-pages.sh probes the site, its build.json commit and the redirects.
+# Inkstem (private repo YankeesSam/inkstem) is served at /inkstem/: its nightly workflow uploads inkstem-web.zip to
+# its web-latest release and sends repository_dispatch inkstem-updated; every deploy unpacks the newest zip into
+# dist/inkstem. Needs the INKSTEM_DEPLOY_TOKEN secret (fine-grained PAT that can read inkstem contents).
 name: Pages
 
 on:
@@ -9,6 +12,8 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [main]
+  repository_dispatch:
+    types: [inkstem-updated]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -39,6 +44,18 @@ jobs:
         env:
           VASTNESS_BASE: /
         run: npm run build
+      - name: Add Inkstem at /inkstem/
+        env:
+          GH_TOKEN: ${{ secrets.INKSTEM_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::INKSTEM_DEPLOY_TOKEN is not set; deploying without /inkstem/."
+            exit 0
+          fi
+          gh release download web-latest -R YankeesSam/inkstem -p inkstem-web.zip -D "$RUNNER_TEMP"
+          mkdir -p dist/inkstem
+          unzip -q "$RUNNER_TEMP/inkstem-web.zip" -d dist/inkstem
+          cat dist/inkstem/build.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
