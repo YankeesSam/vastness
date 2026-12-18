@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Report what the Vastness development environment has. Read-only.
-# Exit 0 when the required tools (node 20+, npm, git, node_modules once package.json exists) are present, 1 otherwise.
+# Exit 0 when the required tools (node 22.12+, npm, git, node_modules once package.json exists) are present, 1 otherwise.
 set -u
 root="$(cd "$(dirname "$0")/.." && pwd)"
 missing=0
@@ -10,10 +10,10 @@ warn() { printf 'warn  %-10s %s\n' "$1" "$2"; }
 fail() { printf 'FAIL  %-10s %s\n' "$1" "$2"; missing=1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-if have node && node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 20 ? 0 : 1)'; then
+if have node && node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)'; then
   ok node "node $(node --version)"
 else
-  fail node "Node 20 or newer not found (O-001): nvm install 22"
+  fail node "Node 22.12 or newer not found (O-001): nvm install 22"
 fi
 if have npm; then ok npm "npm $(npm --version)"; else fail npm "npm not found"; fi
 if have git; then ok git "$(git --version)"; else fail git "not found"; fi

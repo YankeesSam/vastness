@@ -34,8 +34,8 @@ describe("project skeleton (T-001)", () => {
     }
   });
 
-  it("toolchain: Node 20 floor, strict TypeScript, Apache-2.0 (VN-GEN-007)", () => {
-    expect(pkg.engines?.node).toBe(">=20");
+  it("toolchain: Node 22.12 floor (vitest 5, ADR-0001), strict TypeScript, Apache-2.0 (VN-GEN-007)", () => {
+    expect(pkg.engines?.node).toBe(">=22.12");
     expect(pkg.license).toBe("Apache-2.0");
     const tsconfig = JSON.parse(read("tsconfig.json")) as { compilerOptions: Record<string, unknown> };
     expect(tsconfig.compilerOptions.strict).toBe(true);

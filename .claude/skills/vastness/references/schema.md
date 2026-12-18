@@ -20,7 +20,7 @@ last_commit: none | <sha7>
 push: pending | ok | skipped | failed
 git_owner: YankeesSam
 git_repo: vastness
-toolchain: "node 22 + npm 10 (floor node 20); Playwright Chromium for e2e"
+toolchain: "node 22 + npm 10 (floor node 22.12); Playwright Chromium for e2e"
 fixture: "F1 testdata/horizons; F2 testdata/reference; F3 public/ephem; F4 headless Chromium WebGL; F5 reference views"
 blockers: []
 context_files_max: 8

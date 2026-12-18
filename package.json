@@ -10,7 +10,7 @@
     "url": "git+https://github.com/YankeesSam/vastness.git"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "dev": "vite",
@@ -28,7 +28,7 @@
     "ephem:refresh": "node --experimental-strip-types --no-warnings tools/ephem/refresh.ts",
     "refresh-feeds": "node --experimental-strip-types --no-warnings tools/refresh-feeds.ts",
     "ephem:check": "node --experimental-strip-types --no-warnings tools/ephem/check.ts",
-    "bench": "vitest bench --run",
+    "bench": "vitest bench --run --reporter=verbose",
     "ephem:check-ids": "node --experimental-strip-types --no-warnings tools/ephem/check-ids.ts",
     "gp": "node --experimental-strip-types --no-warnings tools/gp/gp.ts",
     "stars": "node --experimental-strip-types --no-warnings tools/stars/build.ts",
@@ -78,6 +78,6 @@
     "prettier": "^3.10.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.6",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
