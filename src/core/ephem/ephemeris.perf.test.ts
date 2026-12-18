@@ -71,9 +71,11 @@ describe("runtime ephemeris performance (F3)", () => {
       attempts.push({ gcs, grown });
       if (gcs === 0) break;
     }
+    console.log("ALLOC", JSON.stringify(attempts));
     const best = attempts.reduce((a, b) => (b.gcs < a.gcs ? b : a));
     expect(best.gcs).toBe(0);
-    // 2e6 evaluations boxing one number each would be 32 MB; the test runner itself allocates about 1 MB meanwhile.
-    expect(best.grown).toBeLessThan(4 * 1024 * 1024);
+    // 2e6 evaluations boxing one number each would be 32 MB. Under vitest 5 the loop shows a fixed ~2.3 MB whether it
+    // runs 2.5e5 or 4e6 times (compiled code and the runner, not the evaluator), and 4.4 MB on a loaded CI runner (D-041).
+    expect(best.grown).toBeLessThan(8 * 1024 * 1024);
   });
 });
