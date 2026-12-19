@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-265
-active_task: "faint rings: Jupiter, Uranus, Neptune rings at PDS radii (VN-SCN-019)"
+active_task_id: T-266
+active_task: "OPAL maps: Hubble OPAL yearly global maps of the outer planets as textures for the year shown (VN-EXT-037)"
 next_skill: vastness-execute
-session: 94
-updated: 2026-12-19T14:30:00-05:00
+session: 95
+updated: 2026-12-19T17:30:00-05:00
 branch: main
-last_commit: b180a61
+last_commit: 797387f
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

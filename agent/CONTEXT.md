@@ -1,4 +1,5 @@
 - agent/STATE.md
 - agent/PLAN.md
-- src/core/rings.ts
-- src/scene/bodies/
+- tools/textures/ (list only; open the entry and its test)
+- data/textures.json (head only)
+- src/scene/bodies/materials.ts
