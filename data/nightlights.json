@@ -1,0 +1,14 @@
+{
+  "built": "tools/textures/night.ts: reduced from 3600 x 1800, the moonlit blue land, ice and ocean masked out (nightMask)",
+  "bytes": 69917,
+  "credit": "Night lights: NASA Earth Observatory Black Marble 2016 (Suomi NPP VIIRS)",
+  "file": "earth-night.jpg",
+  "height": 1024,
+  "licence": "public domain (NASA imagery, https://www.nasa.gov/nasa-brand-center/images-and-media/)",
+  "projection": "equirectangular, longitude -180 at the left edge to +180 east at the right, north up",
+  "retrieved": "2026-12-19",
+  "sha256": "36b797a79c52fed186bb7a78144756372efc2bc1e3d77bc4599ae2b9a5d64c5b",
+  "source": "NASA Earth Observatory, Earth at Night: Black Marble 2016 colour composite, 0.1 degree (image 144898), from Suomi NPP VIIRS day-night band data (Miguel Román, NASA GSFC)",
+  "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg",
+  "width": 2048
+}

@@ -21,7 +21,7 @@ export const MULTIPLES = [1, 2, 3, 4] as const;
 const LAYER_CREDITS: [Layer, string][] = [
   [
     "textures",
-    "Textures: Solar System Scope (CC BY 4.0), based on NASA data; Earth days: NASA GIBS; moon maps: NASA, USGS",
+    "Textures: Solar System Scope (CC BY 4.0), based on NASA data; Earth days: NASA GIBS; night lights: NASA Black Marble; moon maps: NASA, USGS",
   ],
   ["stars", "Stars: Yale Bright Star Catalogue (NASA HEASARC); ESA Gaia DR3"],
   ["milkyway", "Milky Way: ESO/S. Brunier (CC BY 4.0)"],

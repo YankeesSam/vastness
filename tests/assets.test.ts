@@ -1,14 +1,17 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { TopoManifest } from "../tools/topo/build";
-import { jpegSize, verify, type TextureManifest } from "../tools/textures/fetch";
+import { jpegSize, verify, type TextureEntry, type TextureManifest } from "../tools/textures/fetch";
 
 // T-062 (VN-SCN-006, VN-DOC-002): the body textures in public/textures match data/textures.json byte for byte,
 // stay within their size budget, and are credited in docs/DATA_SOURCES.md and the app's credits.
 
 const root = new URL("../", import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL("data/textures.json", root), "utf8")) as TextureManifest;
+/** T-257: Earth's night lights (data/nightlights.json) sit beside the body maps in public/textures. */
+const night = JSON.parse(readFileSync(new URL("data/nightlights.json", root), "utf8")) as TextureEntry;
 const entries = Object.entries(manifest.bodies);
+const withNight: [string, TextureEntry][] = [...entries, ["night", night]];
 /** Download budget: per texture and for all of them (they load only when a body is near, after the first frame). */
 const MAX_BYTES = 1_100_000;
 // 13 MB (T-167; 12 MB before): a guard of this suite, not a requirement (VN-PRF-004 asks that textures load after
@@ -48,14 +51,14 @@ describe("body textures", () => {
 
   it("VN-DOC-002: every file in public/textures is in the manifest and matches it", () => {
     const files = readdirSync(new URL("public/textures/", root)).sort();
-    expect(files).toEqual(entries.map(([, e]) => e.file).sort());
-    for (const [, e] of entries)
+    expect(files).toEqual(withNight.map(([, e]) => e.file).sort());
+    for (const [, e] of withNight)
       expect(verify(e, readFileSync(new URL(`public/textures/${e.file}`, root)))).toEqual([]);
   });
 
   it("VN-PRF-004: each texture is under 1.1 MB and all under 13 MB (each loads only when its body is near)", () => {
     let total = 0;
-    for (const [, e] of entries) {
+    for (const [, e] of withNight) {
       expect(e.bytes).toBeLessThanOrEqual(MAX_BYTES);
       total += e.bytes;
     }

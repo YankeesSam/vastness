@@ -112,3 +112,75 @@ for (const [name, id, km, layers, t = "2015-07-14T12:00:00Z", lat = 10] of [
     expect(errors).toEqual([]);
   });
 }
+
+// T-257 (VN-SCN-018): Earth's city lights on its night side, and the limb glow of Earth, Venus, Mars and Titan.
+
+/** Pixels in the box [x0, x1) x [y0, y1) of a screenshot that pass `test` (decoded in the page; no fetch). */
+async function countPixels(
+  page: import("@playwright/test").Page,
+  png: Buffer,
+  box: [number, number, number, number],
+  kind: "warm" | "orange",
+): Promise<number> {
+  return page.evaluate(
+    async ([b64, [x0, y0, x1, y1], k]) => {
+      const raw = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+      const img = await createImageBitmap(new Blob([raw], { type: "image/png" }));
+      const c = new OffscreenCanvas(img.width, img.height);
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const [r, g, b] = [d[i]!, d[i + 1]!, d[i + 2]!];
+        if (k === "warm" ? r > 120 && g > 90 && r >= b : r > 90 && r > b + 50 && g > b) n++;
+      }
+      return n;
+    },
+    [png.toString("base64"), box, kind] as const,
+  );
+}
+
+test("VN-SCN-018: Earth's night side shows city lights with the surface maps on, none with them off", async ({
+  page,
+}) => {
+  // midnight UTC: Europe, Africa and South America in the night facing the camera, the Sun behind Earth
+  const view = "./?t=2026-06-21T00:00:00Z&cam=399,2.5e4,0,20&still=1";
+  await page.goto(`${view}&layers=bodies,textures`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-night-lights", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-limbs", /(^|,)Earth(,|$)/);
+  await page.waitForTimeout(500);
+  const disc: [number, number, number, number] = [560, 180, 1000, 620];
+  const lit = await countPixels(
+    page,
+    await page.screenshot({ path: test.info().outputPath("earth-night.png") }),
+    disc,
+    "warm",
+  );
+  expect(lit).toBeGreaterThan(150);
+
+  await page.goto(`${view}&layers=bodies`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await page.waitForTimeout(500);
+  await expect(canvas).toHaveAttribute("data-night-lights", "");
+  expect(await countPixels(page, await page.screenshot(), disc, "warm")).toBeLessThan(10);
+});
+
+test("VN-SCN-018: Titan seen from its night side is ringed by its sunlit orange haze; far off no limb is drawn", async ({
+  page,
+}) => {
+  await page.goto("./?t=2026-06-21T00:00:00Z&cam=606,1e4,90,10&still=1&layers=bodies,moons");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-limbs", "Titan", { timeout: 15_000 });
+  await page.waitForTimeout(500);
+  const shot = await page.screenshot({ path: test.info().outputPath("titan-limb.png") });
+  expect(await countPixels(page, shot, [480, 100, 1080, 700], "orange")).toBeGreaterThan(2000);
+
+  await page.goto("./?t=2026-01-01T00:00:00Z&cam=10,1.2e9,30,25&still=1&layers=bodies,textures");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await page.waitForTimeout(500);
+  await expect(canvas).toHaveAttribute("data-limbs", "");
+});

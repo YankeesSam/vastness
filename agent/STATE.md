@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: ready
+status: running
 active_task_id: T-257
 active_task: "night lights and limbs (W-056): Black Marble city lights across the terminator and atmospheric limb glow for Earth, Venus, Mars, Titan"
 next_skill: vastness-execute
-session: 87
-updated: 2026-12-18T13:30:00-05:00
+session: 88
+updated: 2026-12-18T19:50:00-05:00
 branch: main
 last_commit: 9392f9c
 push: ok

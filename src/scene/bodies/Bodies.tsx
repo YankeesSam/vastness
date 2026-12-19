@@ -21,6 +21,7 @@ import { colourOf } from "../colours";
 import { BodyTextures, radiusPx, TOPOGRAPHY, wantTexture } from "./materials";
 import { bodyMeshMatrix } from "./orient";
 import { dailyUniforms, EARTH_DAY_FILES, EARTH_DAYS, earthDayAt, withDailyBlend } from "./daily";
+import { NIGHT_FILES, nightUniforms, withNightLights } from "./atmosphere";
 import { ringLookup, shadowedLambert, shadowUniforms } from "./shadow";
 import { DRAWN_BODIES, SCENE_OBJECTS } from "./positions";
 
@@ -97,6 +98,10 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
   const days = useMemo(() => new BodyTextures(edge, () => invalidate(), EARTH_DAY_FILES), [edge, invalidate]);
   useEffect(() => () => days.dispose(), [days]);
   const day = useRef(-1);
+  // T-257 (VN-SCN-018): Earth's city lights, held while its surface map is
+  const nights = useMemo(() => new BodyTextures(edge, () => invalidate(), NIGHT_FILES), [edge, invalidate]);
+  useEffect(() => () => nights.dispose(), [nights]);
+  const night = useMemo(() => nightUniforms(), []);
   const daily = useMemo(() => dailyUniforms(), []);
   const white = useMemo(() => new Color("#ffffff"), []);
   // VN-SCN-010: per body the shadow uniforms its material reads (the Sun's disc is not shadowed)
@@ -108,8 +113,9 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
         : shadowedLambert(shadows[i]!, colourOf(b.horizonsId)),
     );
     withDailyBlend(ms[EARTH] as MeshLambertMaterial, daily);
+    withNightLights(ms[EARTH] as MeshLambertMaterial, night);
     return ms;
-  }, [shadows, daily]);
+  }, [shadows, daily, night]);
   const ringLook = useMemo(() => ringLookup(), []);
   useEffect(
     () => () => {
@@ -151,6 +157,13 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
         dayMap = maps.get(id) ? days.get(d) : null;
         daily.dailyOn.value = dayMap ? 1 : 0;
         daily.dailyBase.value = dayMap ? maps.get(id) : null;
+        // T-257: the lights only over a surface map (not over relief), from the same distance as the map
+        const lit = !relief && maps.get(id) !== null;
+        nights.want(id, lit && wantTexture(px, nights.get(id) !== null));
+        const lights = lit ? nights.get(id) : null;
+        night.nightOn.value = lights ? 1 : 0;
+        night.nightMap.value = lights;
+        night.nightCentre.value.copy(m.position);
       }
       const mat = m.material;
       if (mat instanceof MeshLambertMaterial) {
@@ -206,6 +219,8 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
     if (canvas.dataset.surfaces !== held) canvas.dataset.surfaces = held;
     const reliefs = topo.held().join(",");
     if (canvas.dataset.topography !== reliefs) canvas.dataset.topography = reliefs;
+    const lightsOn = night.nightOn.value ? "1" : "";
+    if (canvas.dataset.nightLights !== lightsOn) canvas.dataset.nightLights = lightsOn;
     const shown = daily.dailyOn.value ? EARTH_DAYS[day.current]!.date : "";
     if (canvas.dataset.earthDay !== shown) canvas.dataset.earthDay = shown;
   }, PRIORITY.objects);

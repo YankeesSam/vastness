@@ -1,3 +1,4 @@
+import { LIMB_EXAGGERATION } from "../../core/atmosphere";
 import { useEffect, useRef } from "react";
 import { LEAP_SECONDS_SOURCE, LEAP_SECONDS_VALID_UNTIL } from "../../core/time/leap-seconds";
 import { buildInfo } from "../build-info";
@@ -117,6 +118,12 @@ export function About({ onClose }: { onClose: () => void }) {
           <a href="https://www.earthdata.nasa.gov/data/tools/gibs">NASA GIBS</a>, on a set of shipped days: We
           acknowledge the use of imagery provided by services from NASA&apos;s Global Imagery Browse Services (GIBS),
           part of NASA&apos;s Earth Science Data and Information System (ESDIS).
+        </p>
+        <p>
+          Earth&apos;s city lights from NASA Earth Observatory&apos;s{" "}
+          <a href="https://earthobservatory.nasa.gov/features/NightLights">Black Marble 2016</a> (Suomi NPP VIIRS
+          day-night band). The atmospheric glow on the limbs of Earth, Venus, Mars and Titan follows each
+          atmosphere&apos;s scale height, drawn {LIMB_EXAGGERATION} times thicker than it is so that it can be seen.
         </p>
         <p>
           Full-disc Earth images in Earth&apos;s panel from NASA&apos;s <a href="https://epic.gsfc.nasa.gov/">EPIC</a>{" "}

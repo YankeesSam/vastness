@@ -8,6 +8,7 @@ import { QUALITY } from "../core/quality";
 import { testParams } from "../app/testparams";
 import { VERTICAL_FOV_DEG } from "../core/camera/presets";
 import type { Ephemeris } from "../core/ephem/ephemeris";
+import { Atmospheres } from "./bodies/Atmospheres";
 import { Bodies, createBodyFrame, type BodyFrame } from "./bodies/Bodies";
 import { amountFor, stepAmount } from "../core/scale/mapping";
 import { viewWidthKm } from "../core/scale/indicator";
@@ -233,6 +234,7 @@ export function SceneView() {
           <Constellations frame={frame} board={deep} />
           <Bodies frame={frame} />
           <SmallBodies frame={frame} />
+          <Atmospheres frame={frame} />
           <SaturnRings frame={frame} />
           <SunImage frame={frame} />
           <SunGlow frame={frame} />
