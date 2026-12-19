@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-257
-active_task: "night lights and limbs (W-056): Black Marble city lights across the terminator and atmospheric limb glow for Earth, Venus, Mars, Titan"
+status: ready
+active_task_id: T-295
+active_task: "deep-time Gaia neighbourhood (VN-SCN-023): pmra, pmdec, radial_velocity in the Gaia query, gaia.bin v2, Gaia.tsx moves the neighbours with the star epoch"
 next_skill: vastness-execute
 session: 88
-updated: 2026-12-18T19:50:00-05:00
+updated: 2026-12-18T21:00:00-05:00
 branch: main
-last_commit: 9392f9c
+last_commit: 928aaf6
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
