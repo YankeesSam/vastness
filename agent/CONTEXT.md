@@ -1,7 +1,5 @@
 - agent/STATE.md
 - agent/PLAN.md
-- src/scene/spacecraft/attitude.ts
-- src/scene/spacecraft/coverage.ts
-- tools/spice/kernel.ts
-- tools/spice/ck.ts
-- src/core/camera/orbit.ts
+- src/app/share/
+- src/core/walk.ts
+- src/app/walk/Walk.tsx

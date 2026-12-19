@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-258
-active_task: "ride along (VN-CAM-007): camera on a spacecraft along an instrument boresight with IK fields of view"
+active_task_id: T-261
+active_task: "printable scale strip (VN-WEB-009): SVG of the planets' distances on the date shown for a paper length"
 next_skill: vastness-execute
-session: 89
-updated: 2026-12-19T00:05:00-05:00
+session: 90
+updated: 2026-12-19T08:10:00-05:00
 branch: main
 last_commit: d556bc6
 push: ok

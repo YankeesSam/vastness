@@ -29,7 +29,8 @@ export function readDaf(bytes: Uint8Array): Daf {
   const text = (from: number, n: number): string =>
     String.fromCharCode(...bytes.subarray(from, from + n)).replace(/[\0 ]+$/, "");
   const idword = text(0, 8);
-  if (!idword.startsWith("DAF/")) throw new Error(`DAF: ID word ${JSON.stringify(idword)}`);
+  // "NAIF/DAF" is the ID word of DAFs written before the file type was part of it (the Voyager camera C-kernels)
+  if (!idword.startsWith("DAF/") && idword !== "NAIF/DAF") throw new Error(`DAF: ID word ${JSON.stringify(idword)}`);
   const format = text(88, 8);
   if (format !== "LTL-IEEE" && format !== "BIG-IEEE") throw new Error(`DAF: binary format ${JSON.stringify(format)}`);
   const little = format === "LTL-IEEE";

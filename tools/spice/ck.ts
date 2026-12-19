@@ -1,5 +1,5 @@
-// T-106 (VN-EXT-011): C-kernel pointing from a DAF, types 2 and 3, following NAIF's "CK Required Reading" and the
-// SPICELIB routines CKR02/CKE02 and CKR03/CKE03 (no CSPICE). Times are encoded SCLK ticks; the result is the
+// T-106 (VN-EXT-011): C-kernel pointing from a DAF, types 1 (T-258), 2 and 3, following NAIF's "CK Required Reading" and the
+// SPICELIB routines CKR01/CKE01, CKR02/CKE02 and CKR03/CKE03 (no CSPICE). Times are encoded SCLK ticks; the result is the
 // quaternion of the C-matrix, the rotation taking vectors from the segment's reference frame to the instrument frame,
 // in SPICE's order (w, x, y, z). With a tolerance of zero: a time in a gap of a segment has no pointing from it.
 
@@ -174,6 +174,23 @@ function type3(daf: Daf, base: Omit<CkSegment, "times" | "evaluate">, av: boolea
   return { ...base, times, evaluate };
 }
 
+/** Type 1: discrete pointing instances (quaternions, angular velocity optional), each valid only at its own time. */
+function type1(daf: Daf, base: Omit<CkSegment, "times" | "evaluate">, av: boolean, begin: number, end: number) {
+  const n = daf.word(end);
+  const psiz = av ? 7 : 4;
+  if (!(n >= 1) || n * psiz + n + Math.floor((n - 1) / 100) + 1 !== end - begin + 1)
+    throw new Error(`CK type 1: size ${end - begin + 1}`);
+  const recs = read(daf, begin, n * psiz);
+  const times = read(daf, begin + n * psiz, n);
+  const evaluate = (t: number, q: Float64Array): number => {
+    const i = floorIndex(times, t);
+    if (i < 0 || times[i] !== t) return -1;
+    for (let k = 0; k < 4; k++) q[k] = recs[i * psiz + k]!;
+    return i;
+  };
+  return { ...base, times, evaluate };
+}
+
 function type2(daf: Daf, base: Omit<CkSegment, "times" | "evaluate">, begin: number, end: number) {
   const size = end - begin + 1;
   let n = Math.floor(size / 10);
@@ -213,10 +230,12 @@ function type2(daf: Daf, base: Omit<CkSegment, "times" | "evaluate">, begin: num
 
 /** The C-kernel segments of a DAF, in file order. */
 export function ckSegments(daf: Daf): CkSegment[] {
-  if (daf.idword !== "DAF/CK" || daf.nd !== 2 || daf.ni !== 6) throw new Error(`not a C-kernel: ${daf.idword}`);
+  const id = daf.idword === "DAF/CK" || daf.idword === "NAIF/DAF";
+  if (!id || daf.nd !== 2 || daf.ni !== 6) throw new Error(`not a C-kernel: ${daf.idword}`);
   return daf.arrays.map(({ dc, ic }) => {
     const [inst, ref, type, av, begin, end] = ic as [number, number, number, number, number, number];
     const base = { inst, ref, type, start: dc[0]!, stop: dc[1]! };
+    if (type === 1) return type1(daf, base, av === 1, begin, end);
     if (type === 3) return type3(daf, base, av === 1, begin, end);
     if (type === 2) return type2(daf, base, begin, end);
     throw new Error(`CK type ${type} is not supported (instrument ${inst})`);
@@ -239,6 +258,38 @@ export function pointing(segments: CkSegment[], inst: number, ticks: number, q: 
     if (seg.inst !== inst) continue;
     const piece = seg.evaluate(ticks, q);
     if (piece >= 0) return { segment: seg, piece };
+  }
+  return null;
+}
+
+/**
+ * T-258: CKGP with a tolerance, for discrete (type 1) pointing: of the records of `inst` within `tol` ticks of
+ * `ticks`, the one nearest (the earlier on a tie), searched from the last segment back as SPICE does; its pointing
+ * into q and its time. Null when there is none.
+ */
+export function pointingNear(
+  segments: CkSegment[],
+  inst: number,
+  ticks: number,
+  tol: number,
+  q: Float64Array,
+): { segment: CkSegment; ticks: number } | null {
+  for (let s = segments.length - 1; s >= 0; s--) {
+    const seg = segments[s]!;
+    if (seg.inst !== inst || ticks < seg.start - tol || ticks > seg.stop + tol) continue;
+    if (seg.type !== 1) {
+      if (tol !== 0) throw new Error(`a tolerance is read only for type 1 (segment of type ${seg.type})`);
+      if (seg.evaluate(ticks, q) >= 0) return { segment: seg, ticks };
+      continue;
+    }
+    const i = floorIndex(seg.times, ticks);
+    let best = -1;
+    if (i >= 0 && ticks - seg.times[i]! <= tol) best = i;
+    if (i + 1 < seg.times.length && seg.times[i + 1]! - ticks <= tol)
+      if (best < 0 || seg.times[i + 1]! - ticks < ticks - seg.times[best]!) best = i + 1;
+    if (best < 0) continue;
+    seg.evaluate(seg.times[best]!, q);
+    return { segment: seg, ticks: seg.times[best]! };
   }
   return null;
 }

@@ -59,6 +59,7 @@ import { Trails } from "./trails/Trails";
 import { Picker } from "./Picker";
 import { RenderStatsProbe } from "./stats/RenderStatsProbe";
 import { createRig, RigContext, useRig } from "./rig";
+import { RideFrames } from "./spacecraft/RideFrames";
 import { OriginCamera, PRIORITY } from "./Scene";
 
 /** VN-TIM-004: the frame clock advances simulation time by the frame's real seconds. */
@@ -253,6 +254,7 @@ export function SceneView() {
           <Picker screen={screen} />
           <ScaleProbe frame={frame} />
           <Callouts frame={frame} screen={screen} callouts={callouts} />
+          <RideFrames />
           <LightPulse frame={frame} />
           <CommandSignal eph={eph} />
           <DsnLayer frame={frame} />

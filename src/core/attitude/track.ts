@@ -119,6 +119,29 @@ export function attitudeAt(track: AttitudeTrack, t: number, q: Float64Array): bo
   return true;
 }
 
+/**
+ * T-258 (VN-CAM-007): discrete pointing (a camera's pointing at each image): the key nearest t within `tol` seconds
+ * (the earlier on a tie), its quaternion into q; -1 (q untouched) when none is that near. Runs play no part.
+ */
+export function nearestKeyAt(track: AttitudeTrack, t: number, tol: number, q: Float64Array): number {
+  const { times, quats } = track;
+  const n = times.length;
+  if (n === 0 || !(t >= times[0]! - tol && t <= times[n - 1]! + tol)) return -1;
+  let lo = 0;
+  let hi = n - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (times[mid]! <= t) lo = mid;
+    else hi = mid;
+  }
+  const dl = Math.abs(t - times[lo]!);
+  const dh = Math.abs(times[hi]! - t);
+  const k = dh < dl ? hi : lo;
+  if (!(Math.min(dl, dh) <= tol)) return -1;
+  for (let c = 0; c < 4; c++) q[c] = quats[4 * k + c]!;
+  return k;
+}
+
 /** Encodes runs of keys (times ascending; quaternions w, x, y, z) as a version 1 track. */
 export function writeAttitude(
   frame: number,
@@ -168,8 +191,36 @@ export interface AttitudeIndexFile {
       /** Covered spans, TDB s past J2000. */
       runs: [number, number][];
       note: string;
+      /** T-258 (VN-CAM-007): a camera's pointing at each of its images, where the C-kernels have it. */
+      pointing?: PointingEntry;
     }
   >;
+}
+
+/** One instrument to ride along with: its field of view in its own frame, from its SPICE IK kernel. */
+export interface RideInstrument {
+  /** Short key, e.g. "issna". */
+  id: string;
+  name: string;
+  /** The SPICE frame of the field of view (boresight +Z). */
+  frame: string;
+  /** Row-major rotation from the pointing track's frame to this instrument's frame. */
+  turn: number[][];
+  boresight: number[];
+  /** The corners of the field of view in the instrument frame (any length). */
+  corners: number[][];
+}
+
+export interface PointingEntry {
+  file: string;
+  /** The frame the track's quaternions turn to (from ecliptic J2000). */
+  frame: string;
+  /** An image's pointing holds this many seconds either side of it (CKGP's tolerance). */
+  tolerance_s: number;
+  /** First and last image of each C-kernel (an encounter), TDB s past J2000. */
+  spans: [number, number][];
+  instruments: RideInstrument[];
+  note: string;
 }
 
 export type AttitudeEntry = AttitudeIndexFile["craft"][string];

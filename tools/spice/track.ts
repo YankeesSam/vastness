@@ -54,6 +54,30 @@ export function sampleRuns(segments: CkSegment[], inst: number, sclk: Sclk): Run
   return runs;
 }
 
+/**
+ * T-258: every record of `inst` in discrete (type 1) segments, one run per segment, in ecliptic J2000. Each record
+ * holds only at its own time (the caller applies a tolerance); there is nothing to interpolate or thin.
+ */
+export function sampleRecords(segments: CkSegment[], inst: number, sclk: Sclk): Run[] {
+  const q = new Float64Array(4);
+  const out = new Float64Array(4);
+  return segments
+    .filter((s) => s.inst === inst)
+    .map((seg) => {
+      if (seg.type !== 1) throw new Error(`instrument ${inst}: segment type ${seg.type}, not discrete`);
+      const m = m2q(fromEclipJ2000(seg.ref));
+      const times = new Float64Array(seg.times.length);
+      const quats = new Float64Array(4 * seg.times.length);
+      seg.times.forEach((t, i) => {
+        seg.evaluate(t, q);
+        qmul(q, m, out);
+        quats.set(out, 4 * i);
+        times[i] = sclk.toEt(t);
+      });
+      return { times, quats };
+    });
+}
+
 /** The largest angle, radians, between the records strictly between i and j and the interpolation from i to j. */
 function spanError(run: Run, i: number, j: number, a: Float64Array, b: Float64Array, s: Float64Array): number {
   const { times, quats } = run;
@@ -114,9 +138,9 @@ export interface Track {
 }
 
 /** The encoded track of the runs at `tolDeg`, with its error against every record measured after decoding. */
-export function buildTrack(frame: number, runs: Run[], tolDeg: number, quantDeg = 0.01): Track {
+export function buildTrack(frame: number, runs: Run[], tolDeg: number, quantDeg = 0.01, thinning = true): Track {
   const tol = ((tolDeg - quantDeg) * Math.PI) / 180;
-  const thinned = runs.map((r) => thin(r, tol));
+  const thinned = thinning ? runs.map((r) => thin(r, tol)) : runs;
   const bytes = writeAttitude(frame, thinned);
   const back = readAttitude(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
   const q = new Float64Array(4);

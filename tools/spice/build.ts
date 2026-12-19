@@ -11,9 +11,11 @@ import { fileURLToPath } from "node:url";
 import { stableStringify } from "../ephem/main.ts";
 import { ckSegments } from "./ck.ts";
 import { readDaf } from "./daf.ts";
+import { readFov, tkRotation } from "./instruments.ts";
 import { numbers, readTextKernel } from "./kernel.ts";
 import { readSclk } from "./sclk.ts";
-import { buildTrack, sampleRuns } from "./track.ts";
+import { buildTrack, sampleRecords, sampleRuns } from "./track.ts";
+import type { RideInstrument } from "../../src/core/attitude/track.ts";
 
 const USER_AGENT = "vastness-attitude-fetch (+https://github.com/YankeesSam/vastness)";
 export const CREDIT = "Spacecraft attitude from NASA/JPL NAIF SPICE C-kernels (https://naif.jpl.nasa.gov/)";
@@ -32,6 +34,19 @@ export interface CraftConfig {
   sclk_id: number;
   kernels: { ck: string; fk: string; sclk: string };
   turn: { primary: AxisPair; secondary: AxisPair };
+  note: string;
+  pointing?: PointingConfig;
+}
+
+/** T-258 (VN-CAM-007): a camera's discrete pointing (C-kernel type 1) and the instruments that ride on its frame. */
+export interface PointingConfig {
+  /** The C-kernels' instrument ID. */
+  ck_id: number;
+  /** The SPICE frame that pointing turns to (the frame kernel's name and ID). */
+  frame: { name: string; id: number };
+  kernels: { ck: string[]; ik: string[] };
+  instruments: { id: string; name: string; code: number }[];
+  tolerance_s: number;
   note: string;
 }
 
@@ -65,6 +80,22 @@ export interface AttitudeEntry {
   runs: [number, number][];
   kernels: KernelEntry[];
   note: string;
+  pointing?: PointingIndexEntry;
+}
+
+export interface PointingIndexEntry {
+  file: string;
+  frame: string;
+  tolerance_s: number;
+  /** First and last image of each C-kernel, TDB s past J2000. */
+  spans: [number, number][];
+  instruments: RideInstrument[];
+  bytes: number;
+  sha256: string;
+  keys: number;
+  max_error_deg: number;
+  kernels: KernelEntry[];
+  note: string;
 }
 
 export interface AttitudeIndex {
@@ -77,7 +108,7 @@ export interface AttitudeIndex {
 const sha = (b: Uint8Array): string => createHash("sha256").update(b).digest("hex");
 
 /** Problems with one track file against its entry; empty when it matches. */
-export function verifyTrack(e: AttitudeEntry, b: Uint8Array): string[] {
+export function verifyTrack(e: Pick<AttitudeEntry, "file" | "bytes" | "sha256">, b: Uint8Array): string[] {
   const out: string[] = [];
   if (sha(b) !== e.sha256) out.push(`${e.file}: sha256 ${sha(b)}, expected ${e.sha256}`);
   if (b.length !== e.bytes) out.push(`${e.file}: ${b.length} bytes, expected ${e.bytes}`);
@@ -129,9 +160,9 @@ async function main(): Promise<void> {
   const indexPath = path("public/attitude/index.json");
   const old = existsSync(indexPath) ? (JSON.parse(readFileSync(indexPath, "utf8")) as AttitudeIndex) : null;
   if (process.argv.includes("--check")) {
-    const problems = Object.values(old!.craft).flatMap((e) =>
-      verifyTrack(e, readFileSync(path(`public/attitude/${e.file}`))),
-    );
+    const problems = Object.values(old!.craft)
+      .flatMap((e) => (e.pointing ? [e, e.pointing] : [e]))
+      .flatMap((e) => verifyTrack(e, readFileSync(path(`public/attitude/${e.file}`))));
     for (const p of problems) console.error(p);
     if (problems.length) process.exit(1);
     console.log(`attitude: ${Object.keys(old!.craft).length} ok`);
@@ -173,6 +204,46 @@ async function main(): Promise<void> {
       kernels: [ck, fk, sclk].map(({ url, bytes, sha256, retrieved }) => ({ url, bytes, sha256, retrieved })),
       note: c.note,
     };
+    if (c.pointing) {
+      const p = c.pointing;
+      const known = new Map(old?.craft[name]?.pointing?.kernels.map((k) => [k.url, k]));
+      const getP = (url: string) => download(url, path(".cache/spice"), offline, known.get(url));
+      const cks: (KernelEntry & { data: Buffer })[] = [];
+      for (const url of p.kernels.ck) cks.push(await getP(url));
+      const iks: (KernelEntry & { data: Buffer })[] = [];
+      for (const url of p.kernels.ik) iks.push(await getP(url));
+      const fkPool = readTextKernel(fk.data.toString("latin1"));
+      if (numbers(fkPool, `FRAME_${p.frame.name}`)[0] !== p.frame.id)
+        throw new Error(`${name}: frame kernel does not define ${p.frame.name} as ${p.frame.id}`);
+      const clock = readSclk(sclk.data.toString("latin1"), c.sclk_id);
+      // one run per C-kernel (an encounter): every image, in ecliptic J2000
+      const runs = cks.flatMap((k) => sampleRecords(ckSegments(readDaf(new Uint8Array(k.data))), p.ck_id, clock));
+      const t = buildTrack(p.frame.id, runs, 0, 0, false);
+      if (!(t.maxErrorDeg <= 0.01)) throw new Error(`${name} pointing: quantization ${t.maxErrorDeg} deg`);
+      const instruments: RideInstrument[] = p.instruments.map((ins) => {
+        const pool = new Map(iks.flatMap((k) => [...readTextKernel(k.data.toString("latin1"))]));
+        const fov = readFov(pool, ins.code);
+        const m = tkRotation(fkPool, p.frame.name, fov.frame);
+        const turn = [0, 1, 2].map((r) => [0, 1, 2].map((c) => m[3 * r + c]!));
+        return { id: ins.id, name: ins.name, frame: fov.frame, turn, boresight: fov.boresight, corners: fov.corners };
+      });
+      const file = `${name}-${p.instruments[0]!.id}.bin`;
+      writeFileSync(path(`public/attitude/${file}`), t.bytes);
+      craft[name].pointing = {
+        file,
+        frame: p.frame.name,
+        tolerance_s: p.tolerance_s,
+        spans: runs.map((r) => [r.times[0]!, r.times.at(-1)!]),
+        instruments,
+        bytes: t.bytes.length,
+        sha256: sha(t.bytes),
+        keys: t.keys,
+        max_error_deg: Math.round(t.maxErrorDeg * 1e4) / 1e4,
+        kernels: [...cks, ...iks].map(({ url, bytes, sha256, retrieved }) => ({ url, bytes, sha256, retrieved })),
+        note: p.note,
+      };
+      console.log(`${name} pointing: ${t.keys} images in ${runs.length} runs, ${t.bytes.length} bytes`);
+    }
     console.log(
       `${name}: ${t.records} records in ${t.runs} runs -> ${t.keys} keys, ${t.bytes.length} bytes, max ${t.maxErrorDeg.toFixed(4)} deg`,
     );

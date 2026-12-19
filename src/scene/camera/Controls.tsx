@@ -24,6 +24,47 @@ import { LANDING_BODY, objectIndex } from "../bodies/positions";
 import { useRig, type Rig } from "../rig";
 import { PRIORITY } from "../Scene";
 import { reducedMotion } from "../motion";
+import { nearestKeyAt, attitudeEntry, type AttitudeTrack, type RideInstrument } from "../../core/attitude/track";
+import { boresightView, createRideView, fovSpan, type RideView } from "../../core/camera/boresight";
+import { loadAttitudeIndex, loadPointing } from "../spacecraft/tracks";
+
+/** VN-CAM-007: while riding, the camera looks at a point this far along the boresight (km). */
+export const RIDE_LOOK_KM = 1e5;
+
+/** VN-CAM-007: what a ride needs once loaded: the pointing track, its tolerance and the instruments. */
+export interface Riding {
+  key: string;
+  track: AttitudeTrack;
+  tolerance: number;
+  /** The instruments on the pointing frame, the one looked along at `main`. */
+  instruments: RideInstrument[];
+  main: number;
+  /** The vertical field of view that frames every instrument's field, degrees. */
+  fovDeg: number;
+  /** Per instrument, its view at the last image. */
+  views: RideView[];
+  /** Whether `view` holds a pointing yet (the last image's, between images). */
+  viewed: boolean;
+}
+
+/** Loads the ride's pointing; null (nothing to ride) where the craft or instrument has none. */
+export async function loadRiding(craft: number, instrument: string): Promise<Riding | null> {
+  const p = attitudeEntry(await loadAttitudeIndex(), craft)?.pointing;
+  const main = p ? p.instruments.findIndex((i) => i.id === instrument) : -1;
+  if (!p || main < 0) return null;
+  const track = await loadPointing(p);
+  const span = Math.max(...p.instruments.map(fovSpan));
+  return {
+    key: `${craft}:${instrument}`,
+    track,
+    tolerance: p.tolerance_s,
+    instruments: p.instruments,
+    main,
+    fovDeg: (1.4 * span * 180) / Math.PI,
+    views: p.instruments.map((i) => createRideView(i.corners.length)),
+    viewed: false,
+  };
+}
 
 // VN-CAM-001: orbit (drag), pan (right or shift drag, two-finger drag), exponential zoom (wheel, pinch, + and -),
 // arrow keys. VN-CAM-002: a new camera target starts a fly-to; VN-CAM-003: once there the camera follows it, and
@@ -76,6 +117,11 @@ export function Controls({ frame }: { frame: BodyFrame }) {
     [],
   );
   const flying = useMemo<{ current: Flying | null }>(() => ({ current: null }), []);
+  /** VN-CAM-007: the ride in progress, once its pointing is loaded. */
+  const riding = useMemo<{ current: Riding | null; q: Float64Array; up: Float64Array }>(
+    () => ({ current: null, q: new Float64Array(4), up: new Float64Array(3) }),
+    [],
+  );
   /** The followed object's drawn radius last frame (VN-SCL-003). */
   const lastRadius = useMemo(() => ({ id: null as number | null, r: 0 }), []);
 
@@ -96,10 +142,16 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       return { x: x / pointers.size, y: y / pointers.size };
     };
     // Any manual zoom or orbit ends a flight where it is (the focus stops; follow is not resumed half way).
+    // VN-CAM-007: looking around by hand ends a ride; the camera then orbits the spacecraft
+    const unride = () => {
+      if (viewStore.getState().ride) viewStore.getState().setRide(null);
+    };
     const interrupt = () => {
+      unride();
       if (flying.current) release(rig, flying);
     };
     const pan = (dx: number, dy: number) => {
+      unride();
       release(rig, flying);
       panDelta(rig.orbit, dx, dy, el.clientHeight || 1, fov(), scratch.pan);
       rig.focus[0] = rig.focus[0]! + scratch.pan[0]!;
@@ -147,7 +199,9 @@ export function Controls({ frame }: { frame: BodyFrame }) {
     const key = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
       if (e.key === "Escape") {
-        if (!e.defaultPrevented) release(rig, flying);
+        if (e.defaultPrevented) return;
+        if (viewStore.getState().ride) unride();
+        else release(rig, flying);
         return;
       }
       const a = keyAction(e.key);
@@ -168,9 +222,26 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       elevation: rig.orbit.elevation,
     }));
     // A camera target request starts a fly-to from the current focus (VN-CAM-002).
+    const ride = (r: { craft: number; instrument: string } | null) => {
+      riding.current = null;
+      if (!r) return;
+      const key = `${r.craft}:${r.instrument}`;
+      flying.current = null;
+      rig.follow = r.craft; // leaving the ride, the camera orbits the spacecraft
+      void loadRiding(r.craft, r.instrument)
+        .then((x) => {
+          const now = viewStore.getState().ride;
+          if (x && now && `${now.craft}:${now.instrument}` === key) riding.current = x;
+          else if (!x && now) viewStore.getState().setRide(null);
+        })
+        .catch(() => viewStore.getState().setRide(null));
+    };
+    ride(viewStore.getState().ride);
     const unsubscribe = viewStore.subscribe((s, prev) => {
       if (s.cameraSeq !== prev.cameraSeq && s.cameraRequest) placeCamera(rig, flying, s.cameraRequest);
+      if (s.ride !== prev.ride) ride(s.ride);
       if (s.targetSeq === prev.targetSeq) return;
+      unride();
       const i = objectIndex(s.target);
       if (i < 0) return;
       rig.follow = null;
@@ -205,7 +276,7 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       el.removeEventListener("contextmenu", menu);
       window.removeEventListener("keydown", key);
     };
-  }, [el, camera, rig, scratch, flying]);
+  }, [el, camera, rig, scratch, flying, riding]);
 
   // Each frame: a flight moves focus and distance along its curve; otherwise the focus follows its body and the
   // distance respects its radius. Then the eye sits on the orbit.
@@ -264,6 +335,32 @@ export function Controls({ frame }: { frame: BodyFrame }) {
     rig.cam[0] = rig.focus[0]! + scratch.eye[0]!;
     rig.cam[1] = rig.focus[1]! + scratch.eye[1]!;
     rig.cam[2] = rig.focus[2]! + scratch.eye[2]!;
+    // VN-CAM-007: riding, the camera sits on the spacecraft and looks along the instrument's boresight; between
+    // images (beyond the tolerance) it holds the last image's pointing
+    const r = viewStore.getState().ride ? riding.current : null;
+    const c = r ? objectIndex(viewStore.getState().ride!.craft) : -1;
+    let image = "";
+    if (r && c >= 0 && frame.ok[c]) {
+      const k = nearestKeyAt(r.track, viewStore.getState().t, r.tolerance, riding.q);
+      if (k >= 0) {
+        r.instruments.forEach((ins, n) => boresightView(riding.q, ins, r.views[n]!));
+        r.viewed = true;
+      }
+      image = k >= 0 ? "yes" : "no";
+    }
+    if (r && image && r.viewed) {
+      for (let a = 0; a < 3; a++) {
+        rig.cam[a] = frame.world[3 * c + a]!;
+        rig.focus[a] = rig.cam[a]! + r.views[r.main]!.forward[a]! * RIDE_LOOK_KM;
+      }
+      riding.up.set(r.views[r.main]!.up);
+      if (rig.ride?.views !== r.views) rig.ride = { up: riding.up, fovDeg: r.fovDeg, views: r.views, main: r.main };
+    } else rig.ride = null;
+    // For e2e specs: the ride (craft:instrument) and whether an image is within the tolerance now
+    const rk = rig.ride && r ? r.key : "";
+    if (el.dataset.ride !== rk) el.dataset.ride = rk;
+    const ri = rig.ride ? image : "";
+    if (el.dataset.rideImage !== ri) el.dataset.rideImage = ri;
     // For e2e specs: the camera distance (4 significant digits) and the followed ID.
     const d = rig.orbit.distance.toPrecision(4);
     if (el.dataset.cameraDistance !== d) el.dataset.cameraDistance = d;

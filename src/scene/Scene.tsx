@@ -8,6 +8,9 @@ import { useRig } from "./rig";
 
 // VN-SCN-004, VN-CAM-004: frame order. Negative priorities run in order before R3F renders (a positive one would
 // take over rendering): the clock, then the body states, then the camera rig, then the camera at the origin, then the objects.
+/** VN-CAM-007: riding along, the clip planes are set as for a focus this far (near 0.1 km: the craft's own model is cut). */
+export const RIDE_DEPTH_KM = 1e5;
+
 export const PRIORITY = { clock: -5, states: -4, rig: -3, camera: -2, objects: -1 } as const;
 
 /**
@@ -20,19 +23,31 @@ export function OriginCamera() {
   const size = useThree((s) => s.size);
   const canvas = useThree((s) => s.gl.domElement);
   const scratch = useMemo(
-    () => ({ look: new Vector3(), rel: new Float64Array(3), planes: { near: 0, far: 0 }, shift: { x: 0, y: 0 } }),
-    [],
+    () => ({
+      look: new Vector3(),
+      rel: new Float64Array(3),
+      planes: { near: 0, far: 0 },
+      shift: { x: 0, y: 0 },
+      fov: camera instanceof PerspectiveCamera ? camera.fov : 50,
+    }),
+    [camera],
   );
   useFrame(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
     camera.position.set(0, 0, 0);
     toCamera(rig.focus, rig.cam, scratch.rel);
     scratch.look.set(scratch.rel[0]!, scratch.rel[1]!, scratch.rel[2]!);
+    // VN-CAM-007: riding along, the instrument's +Y is up and the field narrows to its fields of view
+    const ride = rig.ride;
+    if (ride) camera.up.set(ride.up[0]!, ride.up[1]!, ride.up[2]!);
+    else camera.up.set(0, 1, 0);
     camera.lookAt(scratch.look);
-    const p = clipPlanes(rig.orbit.distance, scratch.planes);
-    if (camera.near !== p.near || camera.far !== p.far) {
+    const p = clipPlanes(ride ? RIDE_DEPTH_KM : rig.orbit.distance, scratch.planes);
+    const fov = ride ? ride.fovDeg : scratch.fov;
+    if (camera.near !== p.near || camera.far !== p.far || camera.fov !== fov) {
       camera.near = p.near;
       camera.far = p.far;
+      camera.fov = fov;
       camera.updateProjectionMatrix();
     }
     // VN-UI-001 (T-151, D-025): the target sits in the centre of the area the panels leave free

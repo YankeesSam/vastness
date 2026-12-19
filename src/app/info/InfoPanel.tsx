@@ -18,6 +18,7 @@ import { isBlackHole, neighbourById } from "../../core/neighbours";
 import { elementsAge } from "../../scene/satellites/satellites";
 import { coverageState, reasonText } from "../../scene/spacecraft/coverage";
 import { loadAttitudeIndex } from "../../scene/spacecraft/tracks";
+import { RideAlong } from "./RideAlong";
 import { attitudeCovers, attitudeEntry, type AttitudeIndexFile } from "../../core/attitude/track";
 import { parseUtc } from "../../core/time/scales";
 import { loadEphemeris } from "../assets/loader";
@@ -446,6 +447,8 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
         <SignalControl craft={selection} name={name} eph={eph} />
       )}
+      {/* T-258 (VN-CAM-007) */}
+      {entry?.type === "spacecraft" && <RideAlong craft={selection} name={name} attitudeIndex={attitudeIndex} />}
       {/* T-211 (VN-EXT-021 rev T): natural bodies have their probe photos too */}
       {(entry?.type === "spacecraft" || entry?.type === "landing" || (entry && NATURAL.has(entry.type))) && (
         <MissionImages key={selection} craft={selection} />

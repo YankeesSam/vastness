@@ -108,6 +108,9 @@ export interface ViewState {
   pulse: Pulse | null;
   /** VN-EXT-004: the command sent to a spacecraft (its reply follows), or null when none. */
   command: Command | null;
+  /** VN-CAM-007: the camera rides on this spacecraft along this instrument's boresight, or null. */
+  ride: Ride | null;
+  setRide(ride: Ride | null): void;
   /** VN-CAT-004: spacecraft trail range, days back and ahead (Infinity: the whole coverage). */
   trailDays: number;
   /** VN-SCN-023: the deep-time sky's offset from the simulation time, Julian years (-100,000 .. 100,000). */
@@ -151,6 +154,12 @@ export interface ViewState {
   /** Values are clamped to their ranges. */
   setSky(patch: Partial<SkySettings>): void;
   setQuality(quality: QualityTier): void;
+}
+
+/** VN-CAM-007: ride along: a spacecraft's Horizons ID and an instrument key of its pointing (public/attitude). */
+export interface Ride {
+  craft: number;
+  instrument: string;
 }
 
 /** TDB seconds for the current wall-clock instant (UTC to TDB at the edge, ADR-0003). */
@@ -215,6 +224,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     scale: "true",
     pulse: null,
     command: null,
+    ride: null,
+    setRide: (ride) => set({ ride }),
     tick: (dt) =>
       set((s) => {
         const c = clampToRange(advanceTime(s.t, s.rate, dt, s.paused), PLANET_COVERAGE.start, PLANET_COVERAGE.end);

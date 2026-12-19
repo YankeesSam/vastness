@@ -32,6 +32,152 @@
       "max_error_deg": 0.0921,
       "model": "voyager",
       "note": "C-kernel made at JPL (J. Bytof) from the Voyager SEDRs: reconstructed to 1990-04-16, predicted after (vgr1_super_v2.cmt).",
+      "pointing": {
+        "bytes": 404008,
+        "file": "voyager-1-issna.bin",
+        "frame": "VG1_ISSNA",
+        "instruments": [
+          {
+            "boresight": [
+              0,
+              0,
+              1
+            ],
+            "corners": [
+              [
+                0.003700098,
+                0.003700098,
+                1
+              ],
+              [
+                -0.003700098,
+                0.003700098,
+                1
+              ],
+              [
+                -0.003700098,
+                -0.003700098,
+                1
+              ],
+              [
+                0.003700098,
+                -0.003700098,
+                1
+              ]
+            ],
+            "frame": "VG1_ISSNA",
+            "id": "issna",
+            "name": "Narrow-angle camera (ISS)",
+            "turn": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "boresight": [
+              0,
+              0,
+              1
+            ],
+            "corners": [
+              [
+                0.02765,
+                0.02765,
+                1
+              ],
+              [
+                -0.02765,
+                0.02765,
+                1
+              ],
+              [
+                -0.02765,
+                -0.02765,
+                1
+              ],
+              [
+                0.02765,
+                -0.02765,
+                1
+              ]
+            ],
+            "frame": "VG1_ISSWA",
+            "id": "isswa",
+            "name": "Wide-angle camera (ISS)",
+            "turn": [
+              [
+                0.9999883294118033,
+                -0.004799873294447852,
+                0.0005497786355959577
+              ],
+              [
+                0.004799636568982681,
+                0.9999883887549772,
+                0.00043109631188981894
+              ],
+              [
+                -0.0005518414596562865,
+                -0.00042845254309803796,
+                0.999999755949681
+              ]
+            ]
+          }
+        ],
+        "kernels": [
+          {
+            "bytes": 560128,
+            "retrieved": "2026-12-19",
+            "sha256": "8b1d181a61ea304c4a9c3566d41d8fdaeea719a5a626bb9da89ad5f75a4c09c0",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ck/vg1_jup_qmw_na.bc"
+          },
+          {
+            "bytes": 462848,
+            "retrieved": "2026-12-19",
+            "sha256": "ddabce1ea59a6601ec300f124405b772613a718a7993f2a32bcc671560a57528",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ck/vg1_sat_qmw_na.bc"
+          },
+          {
+            "bytes": 1245,
+            "retrieved": "2026-12-19",
+            "sha256": "b21f948cedbab7a7d2f3ed35d77466f114c7067c40a7e80b26b528c9e43ced3f",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ik/vg1_issna_v02.ti"
+          },
+          {
+            "bytes": 1107,
+            "retrieved": "2026-12-19",
+            "sha256": "799bec6e23c274ca32dce068bce1bb1b5015223eafe0b5e02969eca1ec893002",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ik/vg1_isswa_v01.ti"
+          }
+        ],
+        "keys": 25248,
+        "max_error_deg": 0.0033,
+        "note": "Narrow-angle camera pointing at each image's shutter close at Jupiter and Saturn, from the Voyager SEDRs without image navigation (C-kernels by M. Gordon, Queen Mary and Westfield College, 1996: vg1_jup_qmw_na.bc, vg1_sat_qmw_na.bc); fields of view from NAIF's ISS instrument kernels.",
+        "sha256": "6d67b78b14cb817093a13584e8b824da1ac54cd747630efec6e0d96950d72383",
+        "spans": [
+          [
+            -662385804.8643726,
+            -653832147.1989543
+          ],
+          [
+            -610845324.3293146,
+            -600955835.65863
+          ]
+        ],
+        "tolerance_s": 600
+      },
       "records": 281530,
       "runs": [
         [
@@ -761,6 +907,152 @@
       "max_error_deg": 0.0921,
       "model": "voyager",
       "note": "C-kernel made at JPL (J. Bytof) from the Voyager SEDRs: reconstructed to 1989-10-02, predicted after (vgr2_super_v2.cmt).",
+      "pointing": {
+        "bytes": 342856,
+        "file": "voyager-2-issna.bin",
+        "frame": "VG2_ISSNA",
+        "instruments": [
+          {
+            "boresight": [
+              0,
+              0,
+              1
+            ],
+            "corners": [
+              [
+                0.003700098,
+                0.003700098,
+                1
+              ],
+              [
+                -0.003700098,
+                0.003700098,
+                1
+              ],
+              [
+                -0.003700098,
+                -0.003700098,
+                1
+              ],
+              [
+                0.003700098,
+                -0.003700098,
+                1
+              ]
+            ],
+            "frame": "VG2_ISSNA",
+            "id": "issna",
+            "name": "Narrow-angle camera (ISS)",
+            "turn": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "boresight": [
+              0,
+              0,
+              1
+            ],
+            "corners": [
+              [
+                0.02765,
+                0.02765,
+                1
+              ],
+              [
+                -0.02765,
+                0.02765,
+                1
+              ],
+              [
+                -0.02765,
+                -0.02765,
+                1
+              ],
+              [
+                0.02765,
+                -0.02765,
+                1
+              ]
+            ],
+            "frame": "VG2_ISSWA",
+            "id": "isswa",
+            "name": "Wide-angle camera (ISS)",
+            "turn": [
+              [
+                0.9999953963535968,
+                -0.002986352185455661,
+                -0.0005375613799382842
+              ],
+              [
+                0.002986288797116579,
+                0.9999955339868828,
+                -0.00011868238885699741
+              ],
+              [
+                0.0005379134065934481,
+                0.00011707652895857261,
+                0.9999998484711152
+              ]
+            ]
+          }
+        ],
+        "kernels": [
+          {
+            "bytes": 471040,
+            "retrieved": "2026-12-19",
+            "sha256": "fa987c5f4f6b103ecf77824b93d2666e5e381ee143273bbb6d9d8200cecb168a",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ck/vg2_jup_qmw_na.bc"
+          },
+          {
+            "bytes": 399360,
+            "retrieved": "2026-12-19",
+            "sha256": "024b32d489d84e6d25b3c6b5fb9e51d09f2c6b8f188f4914e28ae832f9d9ebac",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ck/vg2_sat_qmw_na.bc"
+          },
+          {
+            "bytes": 1246,
+            "retrieved": "2026-12-19",
+            "sha256": "0528b1ea7e0f825515f05f07d735611cf49b24de3566d95a88ba91086ee0a8e9",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ik/vg2_issna_v02.ti"
+          },
+          {
+            "bytes": 1107,
+            "retrieved": "2026-12-19",
+            "sha256": "a5f60c6342ac8cc9186eb9eec02d7689404e308d3955b6a2566f7d8d328f0ef2",
+            "url": "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ik/vg2_isswa_v01.ti"
+          }
+        ],
+        "keys": 21426,
+        "max_error_deg": 0.0034,
+        "note": "Narrow-angle camera pointing at each image's shutter close at Jupiter and Saturn, from the Voyager SEDRs without image navigation (C-kernels by M. Gordon, Queen Mary and Westfield College, 1996: vg2_jup_qmw_na.bc, vg2_sat_qmw_na.bc); fields of view from NAIF's ISS instrument kernels.",
+        "sha256": "ee14bdb6e98fffbd9a8ce1e15d253ae891b687f05e2839fdf2aaed60b4854465",
+        "spans": [
+          [
+            -652879962.8516835,
+            -645735169.2407533
+          ],
+          [
+            -586121031.4578778,
+            -576436081.4247496
+          ]
+        ],
+        "tolerance_s": 600
+      },
       "records": 507572,
       "runs": [
         [

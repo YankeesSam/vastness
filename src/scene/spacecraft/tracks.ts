@@ -5,6 +5,7 @@ import {
   type AttitudeEntry,
   type AttitudeIndexFile,
   type AttitudeTrack,
+  type PointingEntry,
 } from "../../core/attitude/track";
 import { attitude } from "./attitude";
 
@@ -17,6 +18,19 @@ let index: Promise<AttitudeIndexFile> | null = null;
 export function loadAttitudeIndex(): Promise<AttitudeIndexFile> {
   index ??= loadAsset("attitude/index.json").then((b) => JSON.parse(new TextDecoder().decode(b)) as AttitudeIndexFile);
   return index;
+}
+
+const pointingTracks = new Map<string, Promise<AttitudeTrack>>();
+
+/** T-258 (VN-CAM-007): a camera pointing track (public/attitude), fetched once per file. */
+export function loadPointing(entry: PointingEntry): Promise<AttitudeTrack> {
+  let p = pointingTracks.get(entry.file);
+  if (!p) {
+    p = loadAsset(`attitude/${entry.file}`).then((b) => readAttitude(b));
+    pointingTracks.set(entry.file, p);
+    p.catch(() => pointingTracks.delete(entry.file));
+  }
+  return p;
 }
 
 export interface MeasuredTrack {
