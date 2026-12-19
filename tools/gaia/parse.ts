@@ -8,9 +8,14 @@
 // scale the neighbourhood is shown. Temperatures are GSP-Phot's (teff_gspphot); where it is missing, the median
 // GSP-Phot temperature of the set's stars of the same BP-RP (0.1 mag bins, linear between bins), so the colour
 // comes from Gaia's own data; no BP-RP leaves the temperature unknown (drawn white).
+// T-295 (VN-SCN-023): the query also takes pmra, pmdec and radial_velocity, and each star carries its space velocity
+// (pc per Julian year, ecliptic J2000; spaceMotion in src/core/sky/propermotion.ts), so the scene can move the
+// neighbourhood through deep time. Positions stay at the Gaia epoch, J2016.0. A star with no Gaia radial velocity
+// (the faint end: DR3 measured them to about G 15 only for the cooler stars) moves across the sky only.
 
 import { eclipticFromEquatorial } from "../../src/core/frames.ts";
 import { encodeGaia, GAIA_STRIDE } from "../../src/core/sky/gaia.ts";
+import { spaceMotion } from "../../src/core/sky/propermotion.ts";
 import { unitFromRaDec } from "../../src/core/sky/stars.ts";
 
 export const GAIA_TAP_SYNC = "https://gea.esac.esa.int/tap-server/tap/sync";
@@ -29,12 +34,19 @@ export interface GaiaRow {
   bpRp: number;
   /** teff_gspphot, K; NaN when missing. */
   teff: number;
+  /** pmra (proper motion in RA times cos dec), mas/yr; NaN when missing. */
+  pmRa: number;
+  /** pmdec, mas/yr; NaN when missing. */
+  pmDec: number;
+  /** radial_velocity, km/s; NaN when missing. */
+  rv: number;
 }
 
 export function gaiaQuery(): string {
   const l = GAIA_LIMITS;
   return (
-    "SELECT source_id, ra, dec, parallax, phot_g_mean_mag, bp_rp, teff_gspphot FROM gaiadr3.gaia_source " +
+    "SELECT source_id, ra, dec, parallax, phot_g_mean_mag, bp_rp, teff_gspphot, pmra, pmdec, radial_velocity " +
+    "FROM gaiadr3.gaia_source " +
     `WHERE parallax > ${l.parallaxMinMas} AND parallax_over_error > ${l.parallaxOverErrorMin} ` +
     `AND phot_g_mean_mag < ${l.gMax} ORDER BY source_id`
   );
@@ -45,7 +57,18 @@ export function gaiaUrl(): string {
   return `${GAIA_TAP_SYNC}?${p.toString()}`;
 }
 
-const COLUMNS = ["source_id", "ra", "dec", "parallax", "phot_g_mean_mag", "bp_rp", "teff_gspphot"] as const;
+const COLUMNS = [
+  "source_id",
+  "ra",
+  "dec",
+  "parallax",
+  "phot_g_mean_mag",
+  "bp_rp",
+  "teff_gspphot",
+  "pmra",
+  "pmdec",
+  "radial_velocity",
+] as const;
 
 /** The archive's CSV: a header line, then one row per star; an empty field is a null. */
 export function parseGaiaCsv(text: string): GaiaRow[] {
@@ -67,6 +90,9 @@ export function parseGaiaCsv(text: string): GaiaRow[] {
       g: num(v[idx[4]!]),
       bpRp: num(v[idx[5]!]),
       teff: num(v[idx[6]!]),
+      pmRa: num(v[idx[7]!]),
+      pmDec: num(v[idx[8]!]),
+      rv: num(v[idx[9]!]),
     };
   });
 }
@@ -117,16 +143,25 @@ export function selectGaia(rows: readonly GaiaRow[]): GaiaRow[] {
     .sort((a, b) => a.g - b.g || bySourceId(a.sourceId, b.sourceId));
 }
 
-/** GAIA_STRIDE floats per star: ecliptic J2000 position in pc, absolute G, temperature. */
+/**
+ * GAIA_STRIDE floats per star: ecliptic J2000 position in pc (J2016.0), absolute G, temperature, velocity in pc per
+ * Julian year (missing proper motions or radial velocity count as zero).
+ */
 export function gaiaData(rows: readonly GaiaRow[], teff: (r: GaiaRow) => number): Float32Array {
   const out = new Float32Array(GAIA_STRIDE * rows.length);
   const eq = new Float64Array(3);
   const ecl = new Float64Array(3);
+  const u = new Float64Array(3);
+  const w = new Float64Array(3);
   rows.forEach((r, i) => {
     eclipticFromEquatorial(unitFromRaDec(r.raDeg, r.decDeg, eq), ecl);
     const pc = 1000 / r.parallaxMas;
     const abs = r.g + 5 * Math.log10(r.parallaxMas) - 10;
-    out.set([ecl[0]! * pc, ecl[1]! * pc, ecl[2]! * pc, abs, teff(r)], GAIA_STRIDE * i);
+    spaceMotion(r.raDeg, r.decDeg, r.pmRa / 1000, r.pmDec / 1000, r.parallaxMas / 1000, r.rv, u, w);
+    out.set(
+      [ecl[0]! * pc, ecl[1]! * pc, ecl[2]! * pc, abs, teff(r), w[0]! * pc, w[1]! * pc, w[2]! * pc],
+      GAIA_STRIDE * i,
+    );
   });
   return out;
 }

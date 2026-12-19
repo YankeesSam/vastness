@@ -8,10 +8,16 @@ import { starAlpha } from "./stars.ts";
 
 /** "VGAI" little-endian. */
 export const GAIA_MAGIC = 0x49414756;
-export const GAIA_VERSION = 1;
+export const GAIA_VERSION = 2;
 export const GAIA_HEADER_BYTES = 12;
-/** Floats per star: x, y, z (ecliptic J2000, pc from the Sun), absolute G magnitude, effective temperature K (NaN unknown). */
-export const GAIA_STRIDE = 5;
+/**
+ * Floats per star: x, y, z (ecliptic J2000, pc from the Sun, at the Gaia epoch), absolute G magnitude, effective
+ * temperature K (NaN unknown), then vx, vy, vz (ecliptic J2000, pc per Julian year; v2, T-295).
+ */
+export const GAIA_STRIDE = 8;
+
+/** The Gaia DR3 reference epoch, J2016.0, in Julian years since J2000. */
+export const GAIA_EPOCH_YEARS = 16;
 
 /** One parsec, km: 648000/pi AU (IAU 2015 Resolution B2). */
 export const PC_KM = (648_000 / Math.PI) * AU_KM;
@@ -50,6 +56,19 @@ export function decodeGaia(buf: ArrayBuffer): GaiaSet {
   const data = new Float32Array(GAIA_STRIDE * count);
   for (let i = 0; i < data.length; i++) data[i] = dv.getFloat32(GAIA_HEADER_BYTES + 4 * i, true);
   return { count, data };
+}
+
+/**
+ * VN-SCN-023: star `k` of `set` `years` (Julian years since J2000) on, into `out` (ecliptic J2000, pc from the Sun):
+ * a straight line at its space velocity from its place at the Gaia epoch (the model of propermotion.ts).
+ */
+export function gaiaPositionAt(set: GaiaSet, k: number, years: number, out: Float64Array): void {
+  const o = GAIA_STRIDE * k;
+  const d = set.data;
+  const dt = years - GAIA_EPOCH_YEARS;
+  out[0] = d[o]! + d[o + 5]! * dt;
+  out[1] = d[o + 1]! + d[o + 6]! * dt;
+  out[2] = d[o + 2]! + d[o + 7]! * dt;
 }
 
 /** Apparent magnitude of a star of absolute magnitude `abs` seen from `distPc` parsecs (distance modulus). */

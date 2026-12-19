@@ -4,7 +4,16 @@ import { BufferAttribute, BufferGeometry, CustomBlending, OneFactor, Points, Sha
 import { loadAsset } from "../../app/assets/loader";
 import { viewStore } from "../../app/store/view";
 import { sceneFromEcliptic } from "../../core/frames";
-import { decodeGaia, GAIA_MIN_ALPHA, GAIA_STRIDE, neighbourhoodFade, PC_KM, type GaiaSet } from "../../core/sky/gaia";
+import {
+  decodeGaia,
+  GAIA_MIN_ALPHA,
+  GAIA_STRIDE,
+  gaiaPositionAt,
+  neighbourhoodFade,
+  PC_KM,
+  type GaiaSet,
+} from "../../core/sky/gaia";
+import { yearsFromTdb } from "../../core/sky/propermotion";
 import { colourFromTemperature, STAR_MAG_LIMIT } from "../../core/sky/stars";
 import type { BodyFrame } from "../bodies/Bodies";
 import { toCamera } from "../origin";
@@ -19,6 +28,9 @@ import { PRIORITY } from "../Scene";
 // star's apparent magnitude from the camera is worked out in the vertex shader (distance modulus), with the sky's
 // size and opacity ramps (stars.ts) and the floor opacity of gaia.ts. The canvas carries data-gaia with the count
 // drawn while shown.
+// T-295 (VN-SCN-023): the neighbours move with the star epoch (simulation time plus the deep-time offset, as the sky
+// does in Stars.tsx), each on a straight line at its Gaia space velocity (gaiaPositionAt); the positions are rebuilt
+// when the epoch, rounded to the year, changes, and the canvas carries it as data-gaia-epoch.
 
 const SUN = 0;
 
@@ -54,7 +66,14 @@ void main() {
 }
 `;
 
-function gaiaPoints(set: GaiaSet, pixelRatio: number): Points<BufferGeometry, ShaderMaterial> {
+interface Drawn {
+  points: Points<BufferGeometry, ShaderMaterial>;
+  /** Moves every star to `years` (Julian years since J2000). */
+  place: (years: number) => void;
+  years: number;
+}
+
+function gaiaPoints(set: GaiaSet, pixelRatio: number): Drawn {
   const pos = new Float32Array(3 * set.count);
   const tint = new Float32Array(3 * set.count);
   const absMag = new Float32Array(set.count);
@@ -62,13 +81,6 @@ function gaiaPoints(set: GaiaSet, pixelRatio: number): Points<BufferGeometry, Sh
   const sc = new Float64Array(3);
   for (let k = 0; k < set.count; k++) {
     const o = GAIA_STRIDE * k;
-    ecl[0] = set.data[o]! * PC_KM;
-    ecl[1] = set.data[o + 1]! * PC_KM;
-    ecl[2] = set.data[o + 2]! * PC_KM;
-    sceneFromEcliptic(ecl, sc);
-    pos[3 * k] = sc[0]!;
-    pos[3 * k + 1] = sc[1]!;
-    pos[3 * k + 2] = sc[2]!;
     absMag[k] = set.data[o + 3]!;
     colourFromTemperature(set.data[o + 4]!, tint, 3 * k);
   }
@@ -92,7 +104,20 @@ function gaiaPoints(set: GaiaSet, pixelRatio: number): Points<BufferGeometry, Sh
   const p = new Points(g, m);
   p.name = "gaia";
   p.frustumCulled = false;
-  return p;
+  const place = (years: number) => {
+    for (let k = 0; k < set.count; k++) {
+      gaiaPositionAt(set, k, years, ecl);
+      ecl[0] = ecl[0]! * PC_KM;
+      ecl[1] = ecl[1]! * PC_KM;
+      ecl[2] = ecl[2]! * PC_KM;
+      sceneFromEcliptic(ecl, sc);
+      pos[3 * k] = sc[0]!;
+      pos[3 * k + 1] = sc[1]!;
+      pos[3 * k + 2] = sc[2]!;
+    }
+    g.getAttribute("position").needsUpdate = true;
+  };
+  return { points: p, place, years: NaN };
 }
 
 /** VN-EXT-020: how far the neighbourhood shows for this frame (0 inside the solar system), from the camera's distance to the Sun. */
@@ -109,7 +134,7 @@ export function GaiaStars({ frame }: { frame: BodyFrame }) {
   const [want, setWant] = useState(false);
   const [set, setSet] = useState<GaiaSet | null>(null);
   const rel = useMemo(() => new Float64Array(3), []);
-  const group = useRef<Points<BufferGeometry, ShaderMaterial> | null>(null);
+  const group = useRef<Drawn | null>(null);
 
   useEffect(() => {
     if (!want || set) return;
@@ -124,25 +149,33 @@ export function GaiaStars({ frame }: { frame: BodyFrame }) {
     };
   }, [want, set]);
 
-  const points = useMemo(() => (set ? gaiaPoints(set, dpr) : null), [set, dpr]);
+  const drawn = useMemo(() => (set ? gaiaPoints(set, dpr) : null), [set, dpr]);
+  const points = drawn?.points ?? null;
   useEffect(() => {
-    group.current = points;
+    group.current = drawn;
     return () => {
-      if (!points) return;
-      points.geometry.dispose();
-      points.material.dispose();
+      if (!drawn) return;
+      drawn.points.geometry.dispose();
+      drawn.points.material.dispose();
     };
-  }, [points]);
+  }, [drawn]);
 
   useFrame(() => {
     const st = viewStore.getState();
     const fade = st.layers.stars ? cameraFade(frame, rig.cam, rel) : 0;
     if (fade > 0 && !want) setWant(true);
-    const p = group.current;
+    const d = group.current;
     let tag = "";
-    if (p) {
+    if (d) {
+      const p = d.points;
       p.visible = fade > 0 && st.sky.stars > 0;
       if (p.visible) {
+        const years = Math.round(yearsFromTdb(st.t, st.deepYears));
+        if (years !== d.years) {
+          d.years = years;
+          d.place(years);
+          canvas.dataset.gaiaEpoch = String(years);
+        }
         p.position.set(rel[0]!, rel[1]!, rel[2]!);
         p.material.uniforms.dim!.value = fade * st.sky.stars;
         tag = String(p.geometry.getAttribute("absMag").count);
