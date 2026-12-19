@@ -180,11 +180,16 @@ export interface TopoManifest {
 }
 
 /** Downloads `s.url` once into `file` (with a .meta.json of its retrieval date); returns that date. */
-export async function download(s: { name: string; url: string }, file: string, offline: boolean): Promise<string> {
+export async function download(
+  s: { name: string; url: string },
+  file: string,
+  offline: boolean,
+  userAgent = USER_AGENT,
+): Promise<string> {
   const meta = `${file}.meta.json`;
   if (!existsSync(file)) {
     if (offline) throw new Error(`${s.name}: offline and not cached`);
-    const res = await fetch(s.url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(1_200_000) });
+    const res = await fetch(s.url, { headers: { "User-Agent": userAgent }, signal: AbortSignal.timeout(1_200_000) });
     if (res.status !== 200 || !res.body) throw new Error(`${s.name}: HTTP ${res.status}`);
     await pipeline(Readable.fromWeb(res.body as never), createWriteStream(`${file}.tmp`));
     const date = new Date(res.headers.get("date") ?? Date.now()).toISOString().slice(0, 10);

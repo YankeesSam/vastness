@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import type { OpalManifest } from "../tools/textures/opal";
 import type { TopoManifest } from "../tools/topo/build";
 import { jpegSize, verify, type TextureEntry, type TextureManifest } from "../tools/textures/fetch";
 
@@ -50,7 +51,10 @@ describe("body textures", () => {
   });
 
   it("VN-DOC-002: every file in public/textures is in the manifest and matches it", () => {
-    const files = readdirSync(new URL("public/textures/", root)).sort();
+    const files = readdirSync(new URL("public/textures/", root), { withFileTypes: true })
+      .filter((d) => d.isFile())
+      .map((d) => d.name)
+      .sort();
     expect(files).toEqual(withNight.map(([, e]) => e.file).sort());
     for (const [, e] of withNight)
       expect(verify(e, readFileSync(new URL(`public/textures/${e.file}`, root)))).toEqual([]);
@@ -80,6 +84,30 @@ describe("body textures", () => {
     expect(sources).toContain("Solar System Scope");
     expect(sources).toContain("public/textures");
     expect(sources).toContain(manifest.credit);
+  });
+});
+
+describe("OPAL maps of the year (T-266)", () => {
+  const opal = JSON.parse(readFileSync(new URL("data/opal.json", root), "utf8")) as OpalManifest;
+
+  it("VN-EXT-037, VN-DOC-002: every map in public/textures/opal matches data/opal.json, fits the budget and is credited", () => {
+    const files = readdirSync(new URL("public/textures/opal/", root)).sort();
+    expect(files).toEqual(opal.maps.map((e) => e.file.replace(/^opal\//, "")).sort());
+    for (const e of opal.maps) {
+      expect(verify(e, readFileSync(new URL(`public/textures/${e.file}`, root)))).toEqual([]);
+      expect(e.width).toBe(2 * e.height);
+      expect(e.bytes).toBeLessThanOrEqual(MAX_BYTES);
+    }
+    // at least eight years of each of the four planets
+    for (const id of [599, 699, 799, 899])
+      expect(opal.maps.filter((e) => e.id === id).length).toBeGreaterThanOrEqual(8);
+    expect(opal.licence).toMatch(/^CC BY 4\.0/);
+    const sources = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
+    expect(sources).toContain(opal.credit);
+    expect(sources).toContain(opal.acknowledgement);
+    const about = readFileSync(new URL("src/app/about/About.tsx", root), "utf8").replace(/\s+/g, " ");
+    expect(about).toContain("Outer Planet Atmospheres Legacy");
+    expect(about).toContain("doi:10.17909/T9G593");
   });
 });
 

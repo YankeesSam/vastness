@@ -1,30 +1,30 @@
 schema: 1
-from_session: 95
-to_session: 96
-completed: [T-265]
+from_session: 96
+to_session: 97
+completed: [T-266]
 failed: []
-next_task_id: T-266
-next_task: "OPAL maps (W-068): terms check, Hubble OPAL yearly global maps of Jupiter, Saturn, Uranus, Neptune as textures for the year shown (VN-EXT-037)"
+next_task_id: T-267
+next_task: "Magnetospheres core (W-069): Shue 1998 magnetopause and bow shock from the measured solar wind; standoff about 11 RE quiet, under 7 RE on 2024-05-10 (VN-SCN-020)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - tools/textures/ (list only; open the entry and its test)
-  - data/textures.json (head only, if present)
-  - src/scene/bodies/materials.ts
+  - src/core/spaceweather/l1.ts (the measured solar wind at L1)
+  - src/core/spaceweather/types.ts
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-EXT-037 is the one)
+  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCN-020 is the one)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather (list only), public/sun (list only), public/earth, public/stars.bin, public/stars, public/textures (list only), public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1380/1380; typecheck, prettier). e2e chromium rings + budget + visual + scale + perf + moons 26/26 (full suite not rerun)."
+tests: "pass (vitest 1391/1391; typecheck, prettier). e2e chromium textures 14/14 (full suite not rerun)."
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - T-265: src/core/rings.ts FAINT_RINGS (Jupiter halo, main; Uranus 6,5,4,alpha,beta,eta,gamma,delta,epsilon; Neptune Galle, Le Verrier, Lassell, Adams), ringPlane(id,t,pole,node) from WGCCRE poles; FaintRings in src/scene/bodies/Rings.tsx, one annulus and one draw call per planet, gated by the bodies layer; canvas data-faint-rings="599,799,899".
-  - Opacity is our log scale of the optical depth a pixel sees (tau x coverage via fwidth): faintAlpha 0.015..0.415, so broad dusty sheets (Jupiter halo, Galle, Lassell) stay fainter than narrow dense rings. No planet shadow on these rings (Saturn's only).
-  - Adams arcs: Porco 1991 longitudes at 1989-08-18 carried at 820.1194 deg/day (Dumas 1999), measured from Neptune's equator node on the ICRF equator; after 1989 the layout is indicative only (Liberte and Courage drifted and faded), said in rings.ts and DATA_SOURCES.
-  - Still needs-user: T-296 (ESA/ISRO image terms), T-194 (Yutu table), T-259 (story review). D-043, D-044 still open.
+  - T-266: tools/textures/opal.ts (npm run opal; -- --offline from .cache/opal) builds 43 maps in public/textures/opal, listed in data/opal.json. Terms: MAST says the OPAL HLSP is CC BY 4.0; OPAL acknowledgement in About and DATA_SOURCES.
+  - MAST's firewall drops requests whose User-Agent holds a URL (socket closed); the tool sends "vastness-opal-fetch". tools/topo/build.ts download() takes an optional userAgent. MAST also returns 503 under load; list/download retry after 10 and 60 s.
+  - Layout per map from its readme (left/right edge wording); planetographic latitude converted with the readme radii. Checked by eye: Jupiter 2016 Great Red Spot at 247 W, -20 (centric); Uranus north cap on top.
+  - App: src/scene/bodies/opal.ts opalMapAt (year shown, else nearest year, later on ties) drawn over the base map with withDailyBlend (black = base map); canvas data-opal "599:2016".
+  - New D-045 (low): colour jump where OPAL meets the base map (Neptune most). Still needs-user: T-296, T-194, T-259. D-043, D-044 open.
   - Local e2e: E2E_PORT=4190 (inkstem may hold 4173). Firefox storage-state navigation fails locally (D-039).
 open_defects_blocking: []
 optimizations_applied: []

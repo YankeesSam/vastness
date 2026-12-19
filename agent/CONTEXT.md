@@ -1,5 +1,4 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/textures/ (list only; open the entry and its test)
-- data/textures.json (head only)
-- src/scene/bodies/materials.ts
+- src/core/spaceweather/l1.ts
+- src/core/spaceweather/types.ts

@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-266
-active_task: "OPAL maps: Hubble OPAL yearly global maps of the outer planets as textures for the year shown (VN-EXT-037)"
+active_task_id: T-267
+active_task: "Magnetospheres core (W-069): Shue et al. 1998 magnetopause and bow shock standoff from the measured solar wind (VN-SCN-020)"
 next_skill: vastness-execute
-session: 95
-updated: 2026-12-19T17:30:00-05:00
+session: 96
+updated: 2026-12-19T19:05:00-05:00
 branch: main
 last_commit: 797387f
 push: ok

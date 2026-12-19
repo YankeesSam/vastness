@@ -72,6 +72,33 @@ test("VN-EXT-016, T-118: Earth shows the GIBS true-colour day nearest the time, 
   await expect(canvas).toHaveAttribute("data-earth-day", "");
 });
 
+// T-266 (VN-EXT-037): the outer planets wear Hubble OPAL's map of the year shown, the nearest year's otherwise.
+test("VN-EXT-037: Jupiter shows OPAL's map of the year, the nearest year's in one OPAL missed; Neptune too", async ({
+  page,
+}) => {
+  await page.goto("./?t=2016-07-04T12:00:00Z&cam=599,3e5,180,10&still=1&layers=bodies,textures");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-opal", "599:2016", { timeout: 20_000 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: test.info().outputPath("jupiter-opal-2016.png") });
+
+  await page.goto("./?t=2023-03-01T12:00:00Z&cam=599,3e5,180,10&still=1&layers=bodies,textures");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-opal", "599:2022", { timeout: 20_000 });
+
+  await page.goto("./?t=1989-08-25T12:00:00Z&cam=899,1e5,180,10&still=1&layers=bodies,textures");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-opal", "899:2015", { timeout: 20_000 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: test.info().outputPath("neptune-opal-1989.png") });
+
+  await page.goto("./?t=2026-01-01T00:00:00Z&cam=10,1.2e9,30,25&still=1&layers=bodies,textures");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await page.waitForTimeout(1000);
+  await expect(canvas).toHaveAttribute("data-opal", "");
+});
+
 // T-126 (VN-EXT-023): a large moon wears its map once drawn large, turned by its IAU model; far away it holds none.
 test("VN-EXT-023: close to Io its map loads; from Jupiter's distance none does", async ({ page }) => {
   const errors: string[] = [];
