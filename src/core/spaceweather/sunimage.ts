@@ -75,17 +75,50 @@ const ob = new Float64Array(3);
 const bx = new Float64Array(3);
 const by = new Float64Array(3);
 const tmp = new Float64Array(9);
+const ex = new Float64Array(3);
+
+/** A spacecraft's place in Stonyhurst heliographic coordinates (degrees): Earth's direction at longitude 0, west
+ * (the way the Sun turns) positive, latitude from the solar equator (T-264: the STEREO images' HGLN_OBS, HGLT_OBS). */
+export interface Observer {
+  lon: number;
+  lat: number;
+}
 
 /**
  * The row-major 3x3 matrix taking a direction from the Sun's centre in scene axes at TDB t (the time shown) to the
- * image coordinates of that same solar surface point at TDB ti (the image time): x to the observer's right (solar
- * west), y solar north as seen, z toward the observer; a point lies on the imaged hemisphere when z > 0, and its
+ * image coordinates of that same solar surface point at TDB ti (the image time), as seen from Earth or (T-264) from
+ * `observer`, a spacecraft elsewhere: x to the observer's right (solar west), y solar north as seen, z toward the
+ * observer; a point lies on the imaged hemisphere when z > 0, and its
  * place in the image (in solar radii from the disc centre) is (x, y). Scene axes are ecliptic (x, z, -y).
  */
-export function imageMatrix(ti: number, t: number, out: Float64Array): Float64Array {
+export function imageMatrix(ti: number, t: number, out: Float64Array, observer?: Observer): Float64Array {
   bodyToEcliptic(10, ti, Ri);
   bodyToEcliptic(10, t, Rt);
   earthDirection(ti, ob);
+  if (observer) {
+    // T-264 (VN-EXT-035): Stonyhurst axes at ti: z the pole (Ri column 2), x toward Earth in the equator, y = z cross x
+    const p0 = Ri[2]!;
+    const p1 = Ri[5]!;
+    const p2 = Ri[8]!;
+    const pe = p0 * ob[0]! + p1 * ob[1]! + p2 * ob[2]!;
+    ex[0] = ob[0]! - pe * p0;
+    ex[1] = ob[1]! - pe * p1;
+    ex[2] = ob[2]! - pe * p2;
+    const nx = Math.hypot(ex[0]!, ex[1]!, ex[2]!);
+    for (let k = 0; k < 3; k++) ex[k] = ex[k]! / nx;
+    const lon = observer.lon * DEG;
+    const lat = observer.lat * DEG;
+    const cx = Math.cos(lat) * Math.cos(lon);
+    const cy = Math.cos(lat) * Math.sin(lon);
+    const cz = Math.sin(lat);
+    // y axis = p cross ex
+    const y0 = p1 * ex[2]! - p2 * ex[1]!;
+    const y1 = p2 * ex[0]! - p0 * ex[2]!;
+    const y2 = p0 * ex[1]! - p1 * ex[0]!;
+    ob[0] = cx * ex[0]! + cy * y0 + cz * p0;
+    ob[1] = cx * ex[1]! + cy * y1 + cz * p1;
+    ob[2] = cx * ex[2]! + cy * y2 + cz * p2;
+  }
   // y: the pole (Ri column 2) without its part along the line of sight
   const pz = Ri[2]! * ob[0]! + Ri[5]! * ob[1]! + Ri[8]! * ob[2]!;
   by[0] = Ri[2]! - pz * ob[0]!;
@@ -132,11 +165,16 @@ const smooth = (e0: number, e1: number, x: number): number => {
 };
 
 export function blendWeights(zFront: number, zBack: number): { front: number; back: number; base: number } {
-  const f = smooth(WEIGHT_START_Z, WEIGHT_FULL_Z, zFront);
-  const b = smooth(WEIGHT_START_Z, WEIGHT_FULL_Z, zBack);
-  const sum = f + b;
-  if (sum >= 1) return { front: f / sum, back: b / sum, base: 0 };
-  return { front: f, back: b, base: 1 - sum };
+  const { w, base } = blendWeightsN([zFront, zBack]);
+  return { front: w[0]!, back: w[1]!, base };
+}
+
+/** T-264 (VN-EXT-035): the same for any number of images (SDO, STEREO-A and STEREO-B), each by its own z. */
+export function blendWeightsN(z: readonly number[]): { w: number[]; base: number } {
+  const w = z.map((v) => smooth(WEIGHT_START_Z, WEIGHT_FULL_Z, v));
+  const sum = w.reduce((a, b) => a + b, 0);
+  if (sum >= 1) return { w: w.map((v) => v / sum), base: 0 };
+  return { w, base: 1 - sum };
 }
 
 /** Linear limb-darkening coefficient of the visible photosphere (I(mu) / I(1) = 1 - u (1 - mu)). */
@@ -176,3 +214,52 @@ export function discColour(rgba: ArrayLike<number>, size: number, diskFraction: 
   }
   return n === 0 ? [0, 0, 0] : [sr / n, sg / n, sb / n];
 }
+
+// T-264 (VN-EXT-035): Helioviewer draws STEREO EUVI 171 in its blue colour table and SDO AIA 171 in gold. So the far
+// side matches the image it sits beside, a STEREO pixel's intensity (the mean of its channels, which rises steadily
+// along the blue table) is scaled so the middle of its disc averages what the SDO image's does, then drawn with the
+// AIA 171 table. The shader in src/scene/sun/SunImage.tsx does the same per fragment. The files stay as served.
+
+/** Intensity 0..1 of an sRGB pixel (channels 0..1): the mean of its channels. */
+export function pixelIntensity(r: number, g: number, b: number): number {
+  return (r + g + b) / 3;
+}
+
+/** Where Helioviewer's AIA 171 table turns from orange to white (intensity), and red's slope below it. */
+const AIA_KNEE = 0.57;
+const AIA_RED_SLOPE = 1.77;
+const AIA_GREEN_RATIO = 0.69;
+
+/**
+ * Helioviewer's AIA 171 colour (sRGB, 0..1) for an intensity 0..1, fitted to its rendered images (green about 0.69
+ * of red and no blue up to the knee, red saturating there; then green and blue rising to white).
+ */
+export function aia171Colour(s: number, out: Float64Array | number[] = new Float64Array(3)): Float64Array | number[] {
+  const x = Math.min(1, Math.max(0, s));
+  const up = Math.max(0, (x - AIA_KNEE) / (1 - AIA_KNEE));
+  out[0] = Math.min(1, AIA_RED_SLOPE * x);
+  out[1] =
+    x < AIA_KNEE
+      ? AIA_GREEN_RATIO * AIA_RED_SLOPE * x
+      : AIA_GREEN_RATIO * AIA_RED_SLOPE * AIA_KNEE + up * (1 - AIA_GREEN_RATIO * AIA_RED_SLOPE * AIA_KNEE);
+  out[2] = up;
+  return out;
+}
+
+/** The gain on a STEREO image's intensity that makes its disc middle (mean sRGB bytes) average the SDO image's. */
+export function intensityGain(front: readonly number[], stereo: readonly number[]): number {
+  const f = pixelIntensity(front[0]!, front[1]!, front[2]!);
+  const s = pixelIntensity(stereo[0]!, stereo[1]!, stereo[2]!);
+  return s > 0 ? f / s : 1;
+}
+
+/** GLSL of aia171Colour (vec3 aia171(float s)), for the shader. */
+export const AIA171_GLSL = `
+vec3 aia171(float s) {
+  float x = clamp(s, 0.0, 1.0);
+  float up = max(0.0, (x - ${AIA_KNEE.toFixed(3)}) / ${(1 - AIA_KNEE).toFixed(3)});
+  float g0 = ${(AIA_GREEN_RATIO * AIA_RED_SLOPE).toFixed(4)};
+  float g = x < ${AIA_KNEE.toFixed(3)} ? g0 * x : g0 * ${AIA_KNEE.toFixed(3)} + up * (1.0 - g0 * ${AIA_KNEE.toFixed(3)});
+  return vec3(min(1.0, ${AIA_RED_SLOPE.toFixed(3)} * x), g, up);
+}
+`;

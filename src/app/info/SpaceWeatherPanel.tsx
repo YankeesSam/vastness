@@ -312,9 +312,11 @@ function SunImageNote({ t }: { t: number }) {
         <p className={styles.note} data-testid="sun-image">
           The Sun up close: {SUN_VIEW_TEXT[view]} image of {img.imageDate.replace("T", " ").replace("Z", " UTC")} (the
           nearest of {SUN_IMAGE_COUNT} in the build), on the hemisphere that faced SDO then
-          {img.back
-            ? `; the far side from the image of ${img.back.imageDate.replace("T", " ").replace("Z", " UTC")}, half a rotation away`
-            : ""}
+          {img.stereo
+            ? `; the far side from STEREO-A and STEREO-B (EUVI 171, drawn in the SDO image's colours), ${Math.round(Math.abs(img.stereo[0]!.observerLon))}° ahead of and ${Math.round(Math.abs(img.stereo[1]!.observerLon))}° behind Earth, at the same moment`
+            : img.back
+              ? `; the far side from the image of ${img.back.imageDate.replace("T", " ").replace("Z", " UTC")}, half a rotation away`
+              : ""}
           , shown once the Sun is drawn larger than {MIN_PX} px.
         </p>
       )}

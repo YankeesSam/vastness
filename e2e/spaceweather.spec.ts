@@ -233,3 +233,41 @@ test("VN-EXT-033: with no HMI image near the date, the day's NOAA region summary
   await expect(canvas).toHaveAttribute("data-sun-source", "image", { timeout: 15_000 });
   await expect(canvas).toHaveAttribute("data-sun-image", /^2024-05-09T09:2\d:\d\dZ$/);
 });
+
+test("VN-EXT-035: in 2012 the far side is STEREO-A and B of the same moment, in the SDO image's colours", async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(240_000);
+  const canvas = page.locator("canvas");
+  const shots: { face: number; png: Buffer }[] = [];
+  for (const az of [0, 180]) {
+    await page.goto(`./?t=2012-01-01T00:00:12Z&cam=10,1.2e7,${az},0&still=1&layers=bodies,spaceweather`);
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).toHaveAttribute("data-sun-image", /^2012-01-01T00:00:12Z$/, { timeout: 15_000 });
+    await expect(canvas).toHaveAttribute("data-sun-far", "stereo", { timeout: 15_000 });
+    await expect(canvas).toHaveAttribute("data-sun-back", /^2012-01-01T00:14:00Z$/);
+    await expect(page.getByTestId("sun-image")).toContainText("STEREO-A and STEREO-B");
+    const png = await page.screenshot({ path: test.info().outputPath(`sun-stereo-az${az}.png`) });
+    shots.push({ face: Number(await canvas.getAttribute("data-sun-face")), png });
+  }
+  // the view whose camera looks at the hemisphere SDO did not see
+  const far = shots.reduce((a, b) => (b.face < a.face ? b : a));
+  expect(far.face).toBeLessThan(-0.6);
+  const [spread] = await discSpread(browser, [far.png]);
+  expect(spread).toBeGreaterThan(6);
+  const blank = await browser.newPage();
+  const [r, , b] = await blank.evaluate(async (b64) => {
+    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const c = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+    c.drawImage(img, 0, 0);
+    const h = Math.min(img.width, img.height) * 0.06;
+    const d = c.getImageData(img.width / 2 - h, img.height / 2 - h, 2 * h, 2 * h).data;
+    const m = [0, 0, 0];
+    for (let k = 0; k < d.length; k += 4) for (let i = 0; i < 3; i++) m[i]! += d[k + i]!;
+    return m.map((v) => v / (d.length / 4));
+  }, far.png.toString("base64"));
+  await blank.close();
+  // AIA 171 gold, not EUVI blue
+  expect(r).toBeGreaterThan(b! + 20);
+});

@@ -1,33 +1,30 @@
 schema: 1
-from_session: 93
-to_session: 94
-completed: [T-263]
+from_session: 94
+to_session: 95
+completed: [T-264]
 failed: []
-next_task_id: T-264
-next_task: "STEREO far side 2011-2014 (Helioviewer EUVI-A/B of the same moment) and the 2010 HMI images dated 2010-07-01/10-01 that are really 2010-12-06 (VN-EXT-035)"
+next_task_id: T-265
+next_task: "faint rings (W-067): Jupiter, Uranus, Neptune rings at PDS radii (VN-SCN-019)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - tools/helioviewer/build.ts
-  - tools/helioviewer/select.ts
-  - data/sun.json (grep the 2010 entries only)
-  - docs/DATA_SOURCES.md (grep the Helioviewer row only)
+  - src/core/rings.ts
+  - src/scene/bodies/ (list only; open the ring component)
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-EXT-035 is the one)
+  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCN-019 is the one)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather (list only), public/sun (list only), public/earth, public/stars.bin, public/stars, public/textures, public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1364/1364; typecheck, prettier). e2e chromium spaceweather + charts 15/15 (full suite not rerun; only the flare line of the space weather panel changed)."
+tests: "pass (vitest 1374/1374; typecheck, prettier; sun --check 0 problems). e2e chromium spaceweather + about 13/13 (full suite not rerun; only the Sun image and the about credit changed)."
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - T-263: 1209 of 1336 DONKI flares now have a GOES class (114 X, 606 M, 449 C, 40 B) from NCEI's yearly XRS reports (2010..2017-06) and GOES-16/18 XRS flare summaries; rule and counts in donki.json flareNote. D-006 closed.
-  - tools/ncei/hdf5.ts is a dependency-free HDF5 reader for those netCDF-4 files only; it throws on anything it does not read, so an NCEI format change stops `npm run donki` loudly (classes then fall back to none, note says so).
-  - GOES-R summaries are science flux without the 0.7 factor: flares from mid-2017 to the GOES-16 switch read about 1.5x the class announced then (2017-09-06 X14.6 vs X9.3 announced); 2024 ones agree. Kept as NCEI gives it, said in the note and DATA_SOURCES.
-  - Place matching uses the DONKI flare's CME source, which can differ from the flare's own; an event with the same start minute is taken regardless (14 cases at s93).
+  - T-264: EUV images of 2011-01-01..2014-09-27 have `stereo` (STEREO-A, STEREO-B EUVI 171 within 2 h, observerLon/Lat from getJP2Header HGLN_OBS/HGLT_OBS) in place of `back`; 13 of 15 (Helioviewer has no STEREO frames in the first days of 2013 and 2014; those keep the companion). Canvas data-sun-far is stereo or companion.
+  - Helioviewer draws EUVI in a blue table; the shader recolours it to a fitted AIA 171 table at the SDO disc's mean brightness (sRGB maths; files unchanged). Early 2011 (A and B 184 deg apart) and 2014 (both about 165 deg from Earth) leave oblique bands where the plain Sun shows through.
+  - Images whose nearest frame is more than 2 days from their date are left out of that view: HMI 2010-07-01, 2010-10-01, 2011-01-01 (the region summary is drawn there). visible now has 77 entries against 80 EUV.
+  - STEREO terms: STEREO Copyright Notice (rev. 2008), public education and non-commercial use needs no authorization; credit "Courtesy of STEREO/SECCHI consortium" in sun.json, About and DATA_SOURCES.
   - Still needs-user: T-296 (ESA/ISRO image terms), T-194 (Yutu table), T-259 (story review). D-043, D-044 still open.
-  - Nightly v1.0.0-181-g212fb79 ok; web app on the LAN: http://192.168.1.166:8770/ (200).
   - Local e2e: E2E_PORT=4190 (inkstem may hold 4173). Firefox storage-state navigation fails locally (D-039).
 open_defects_blocking: []
 optimizations_applied: []

@@ -17,6 +17,13 @@ import {
   selectDates,
   SIZE_PX,
   verifyImage,
+  frontUsable,
+  jp2HeaderUrl,
+  MAX_FRONT_OFFSET_DAYS,
+  readObserver,
+  stereoUsable,
+  STEREO_TO,
+  wantsStereo,
   type SunManifest,
 } from "./select";
 
@@ -75,7 +82,7 @@ describe("Helioviewer selection (T-104)", () => {
     if (!existsSync(new URL("data/sun.json", root))) return;
     const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
     const fronts = [...m.images, ...(m.visible ?? [])];
-    const all = [...fronts, ...fronts.flatMap((i) => (i.back ? [i.back] : []))];
+    const all = [...fronts, ...fronts.flatMap((i) => [...(i.back ? [i.back] : []), ...(i.stereo ?? [])])];
     // two fronts in one archive gap can share a companion (T-203): files listed once
     expect(readdirSync(new URL("public/sun/", root)).sort()).toEqual([...new Set(all.map((i) => i.file))].sort());
     let total = 0;
@@ -104,11 +111,25 @@ describe("Helioviewer selection (T-104)", () => {
     expect(c.diskFraction).toBeCloseTo(0.781, 3);
   });
 
-  it("VN-EXT-033: data/sun.json has a visible-light image for every EUV date", () => {
+  it("VN-EXT-033: data/sun.json has a visible-light image for every EUV date the HMI archive covers", () => {
     if (!existsSync(new URL("data/sun.json", root))) return;
     const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
-    expect(m.visible?.map((i) => i.requested)).toEqual(m.images.map((i) => i.requested));
+    const euv = new Set(m.images.map((i) => i.requested));
+    for (const v of m.visible!) expect(euv.has(v.requested), v.file).toBe(true);
+    expect(m.visible!.length).toBeGreaterThanOrEqual(m.images.length - 4);
     expect(m.visibleLayer).toContain("HMI");
+  });
+
+  it("VN-EXT-035: an image is kept only when its frame is near the date asked for (no 2010-07-01 that is really 2010-12-06)", () => {
+    expect(MAX_FRONT_OFFSET_DAYS).toBe(2);
+    // recorded: HMI's nearest frame to 2010-07-01 and to 2010-10-01 is of 2010-12-06 (Helioviewer's archive gap)
+    expect(frontUsable("2010-07-01T00:00Z", "2010-12-06T06:53:41Z")).toBe(false);
+    expect(frontUsable("2010-10-01T00:00Z", "2010-12-06T06:53:41Z")).toBe(false);
+    expect(frontUsable("2012-04-01T00:00Z", "2012-03-30T17:13:18Z")).toBe(true);
+    if (!existsSync(new URL("data/sun.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
+    for (const i of [...m.images, ...m.visible!]) expect(frontUsable(i.requested, i.imageDate), i.file).toBe(true);
+    expect(m.visible!.some((i) => i.file === "hmi-20100701-0000.png")).toBe(false);
   });
 });
 
@@ -150,5 +171,72 @@ describe("far-side companions (T-203, D-033)", () => {
       expect(backs.get(i.back!.file) ?? json).toBe(json);
       backs.set(i.back!.file, json);
     }
+  });
+});
+
+describe("STEREO far side (T-264, VN-EXT-035)", () => {
+  it("VN-EXT-035: picks STEREO-A and STEREO-B EUVI 171 for 2012, not for 2010 or after STEREO-B's last frame", () => {
+    expect(wantsStereo("euv", "2012-01-01T00:00:12Z")).toBe(true);
+    expect(wantsStereo("euv", "2011-01-01T00:00:00Z")).toBe(true);
+    expect(wantsStereo("euv", "2010-12-31T23:59:48Z")).toBe(false);
+    expect(wantsStereo("euv", `${STEREO_TO}T00:00:00Z`)).toBe(true);
+    expect(wantsStereo("euv", "2014-10-01T00:00:00Z")).toBe(false);
+    // EUVI sees no visible light: HMI keeps its half-rotation companion
+    expect(wantsStereo("visible", "2012-01-01T00:00:12Z")).toBe(false);
+    const a = new URL(screenshotUrl("2012-01-01T00:00:12Z", "stereoA"));
+    expect(a.searchParams.get("layers")).toBe("[STEREO_A,SECCHI,EUVI,171,1,100]");
+    expect(new URL(screenshotUrl("2012-01-01T00:00:12Z", "stereoB")).searchParams.get("layers")).toBe(
+      "[STEREO_B,SECCHI,EUVI,171,1,100]",
+    );
+    expect(closestUrl("2012-01-01T00:00:12Z", "stereoA")).toContain("sourceId=20");
+    expect(closestUrl("2012-01-01T00:00:12Z", "stereoB")).toContain("sourceId=24");
+    expect(fileName("2012-01-01T00:00:12Z", "stereoA")).toBe("euvia-20120101-0000.png");
+    expect(fileName("2012-01-01T00:00:12Z", "stereoB")).toBe("euvib-20120101-0000.png");
+    expect(jp2HeaderUrl("120387113")).toBe("https://api.helioviewer.org/v2/getJP2Header/?id=120387113");
+  });
+
+  it("VN-EXT-035: reads the frame id, its normalised disc and the spacecraft's place from Helioviewer", () => {
+    // recorded 2026-12-19: getClosestImage for EUVI-A 171 at 2012-01-01T00:00:12Z (Helioviewer scales STEREO to 1 au)
+    const c = readClosest(
+      '{"id":"120387113","date":"2012-01-01 00:14:00","name":"EUVI-A 171","scale":1.5287620884960897,"scaleCorrection":1.0386011086669233,"rsun":627.7261891966748,"dsun":144037850000}',
+    );
+    expect(c.id).toBe("120387113");
+    expect(c.imageDate).toBe("2012-01-01T00:14:00Z");
+    expect(c.diskFraction).toBeCloseTo(0.781, 3);
+    // recorded 2026-12-19: getJP2Header for that frame (FITS keywords as XML elements)
+    const o = readObserver(
+      "<meta><fits><DATE_OBS>2012-01-01T00:14:00.005</DATE_OBS><CRLN_OBS>225.08648</CRLN_OBS><DSUN_OBS>1.4403785e+11</DSUN_OBS><HGLN_OBS>107.50273</HGLN_OBS><HGLT_OBS>-5.4708906</HGLT_OBS></fits></meta>",
+    );
+    expect(o).toEqual({ lon: 107.50273, lat: -5.4708906 });
+    expect(() => readObserver("<meta></meta>")).toThrow(/HGLN_OBS/);
+    // the same moment: within two hours of the SDO frame
+    expect(stereoUsable("2012-01-01T00:00:12Z", "2012-01-01T00:14:00Z")).toBe(true);
+    expect(stereoUsable("2012-01-01T00:00:12Z", "2012-01-01T03:00:00Z")).toBe(false);
+  });
+
+  it("VN-EXT-035: data/sun.json shows the far side of 2011-2014 from STEREO-A and STEREO-B", () => {
+    if (!existsSync(new URL("data/sun.json", root))) return;
+    const m = JSON.parse(readFileSync(new URL("data/sun.json", root), "utf8")) as SunManifest;
+    const want = m.images.filter((i) => wantsStereo("euv", i.imageDate));
+    expect(want.length).toBeGreaterThanOrEqual(15);
+    const withStereo = want.filter((i) => i.stereo);
+    // Helioviewer has no STEREO frames for the first days of 2013 and 2014 (nearest 2013-01-05, at 2026-12-19): those
+    // two keep their half-rotation companion
+    expect(withStereo.length).toBeGreaterThanOrEqual(want.length - 2);
+    for (const i of want.filter((x) => !x.stereo)) expect(i.back, i.file).toBeDefined();
+    for (const i of withStereo) {
+      expect(i.back, i.file).toBeUndefined();
+      expect(i.stereo!.map((s) => s.craft)).toEqual(["A", "B"]);
+      for (const s of i.stereo!) {
+        expect(stereoUsable(i.imageDate, s.imageDate), s.file).toBe(true);
+        // STEREO-A ahead of Earth, STEREO-B behind, 2011-2014 both 85..180 degrees away
+        const lon = s.craft === "A" ? s.observerLon : -s.observerLon;
+        expect(lon, s.file).toBeGreaterThan(85);
+        expect(lon, s.file).toBeLessThanOrEqual(180);
+        expect(Math.abs(s.observerLat)).toBeLessThan(8);
+      }
+    }
+    expect(m.images.filter((i) => i.stereo).every((i) => wantsStereo("euv", i.imageDate))).toBe(true);
+    expect(m.visible!.some((i) => i.stereo)).toBe(false);
   });
 });

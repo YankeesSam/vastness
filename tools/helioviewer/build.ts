@@ -16,6 +16,11 @@ import {
   backUsable,
   closestUrl,
   fileName,
+  frontUsable,
+  jp2HeaderUrl,
+  readObserver,
+  stereoUsable,
+  wantsStereo,
   IMAGE_SCALE,
   LAYER,
   MAX_IMAGE_BYTES,
@@ -26,22 +31,23 @@ import {
   SIZE_PX,
   verifyImage,
   VIEWS,
+  type StereoImage,
   type SunImage,
+  type SunSource,
   type SunView,
   type SunManifest,
 } from "./select.ts";
 
 export const SUN_CREDIT =
-  "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; Sun images rendered by Helioviewer.org (The Helioviewer Project)";
+  "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; far side of 2011-2014 courtesy of STEREO/SECCHI consortium; Sun images rendered by Helioviewer.org (The Helioviewer Project)";
 
 async function main(): Promise<void> {
   const path = (p: string): string => fileURLToPath(new URL(`../../${p}`, import.meta.url));
   if (process.argv.includes("--check")) {
     const m = JSON.parse(readFileSync(path("data/sun.json"), "utf8")) as SunManifest;
     const fronts = [...m.images, ...(m.visible ?? [])];
-    const problems = [...fronts, ...fronts.flatMap((i) => (i.back ? [i.back] : []))].flatMap((e) =>
-      verifyImage(e, readFileSync(path(`public/sun/${e.file}`))),
-    );
+    const extras = fronts.flatMap((i) => [...(i.back ? [i.back] : []), ...(i.stereo ?? [])]);
+    const problems = [...fronts, ...extras].flatMap((e) => verifyImage(e, readFileSync(path(`public/sun/${e.file}`))));
     for (const p of problems) console.error(p);
     console.log(`sun: ${m.images.length} images, ${problems.length} problems`);
     if (problems.length) process.exit(1);
@@ -54,20 +60,21 @@ async function main(): Promise<void> {
     cacheDir: path(".cache/helioviewer"),
     name: "Helioviewer",
     offline: process.argv.includes("--offline"),
-    budget: 8 * wanted.length + 2,
+    budget: 14 * wanted.length + 2,
     timeoutMs: 180_000,
   });
   mkdirSync(path("public/sun"), { recursive: true });
   const retrieved: string[] = [];
   const end = donki.span.end;
   /** One image (its closest frame and its rendering), written to public/sun. */
+  type Fetched = Omit<SunImage, "why" | "back" | "stereo"> & { id: string };
   const fetchOne = async (
     date: string,
-    view: SunView,
+    view: SunSource,
     usable: (imageDate: string) => boolean = () => true,
-  ): Promise<Omit<SunImage, "why" | "back"> | null> => {
+  ): Promise<Fetched | null> => {
     const closest = await client.get(closestUrl(date, view));
-    const { imageDate, diskFraction } = readClosest(closest.body);
+    const { id, imageDate, diskFraction } = readClosest(closest.body);
     if (!usable(imageDate)) return null;
     const res = await client.get(screenshotUrl(date, view), {}, true);
     const bytes = new Uint8Array(Buffer.from(res.body, "base64"));
@@ -76,6 +83,7 @@ async function main(): Promise<void> {
     const file = fileName(date, view);
     writeFileSync(path(`public/sun/${file}`), bytes);
     return {
+      id,
       file,
       requested: date,
       imageDate,
@@ -84,25 +92,48 @@ async function main(): Promise<void> {
       bytes: bytes.length,
     };
   };
+  const strip = ({ id: _id, ...rest }: Fetched): Omit<SunImage, "why" | "back" | "stereo"> => rest;
+  /** T-264: STEREO-A and B of the same moment as the front, with each spacecraft's place; null if either is missing. */
+  const fetchStereo = async (front: Fetched): Promise<StereoImage[] | null> => {
+    const out: StereoImage[] = [];
+    for (const [src, craft] of [
+      ["stereoA", "A"],
+      ["stereoB", "B"],
+    ] as const) {
+      const f = await fetchOne(front.imageDate, src, (imageDate) => stereoUsable(front.imageDate, imageDate));
+      if (!f) return null;
+      const { lon, lat } = readObserver((await client.get(jp2HeaderUrl(f.id))).body);
+      out.push({ ...strip(f), craft, observerLon: lon, observerLat: lat });
+    }
+    return out;
+  };
+  const skipped: string[] = [];
   const fetchView = async (view: SunView): Promise<SunImage[]> => {
     const out: SunImage[] = [];
     for (const w of wanted) {
-      const front = (await fetchOne(w.date, view))!;
-      // T-203 (D-033): the far side, from the frame half a rotation from the front's own frame (later, else earlier),
-      // when the archive has one
-      let back: Omit<SunImage, "why" | "back"> | null = null;
-      for (const d of backDates(front.imageDate, end)) {
-        back = await fetchOne(d, view, (imageDate) => backUsable(d, imageDate));
-        if (back) break;
+      // T-264 (VN-EXT-035): a date whose nearest frame is far from it (an archive gap) has no image in this view
+      const front = await fetchOne(w.date, view, (imageDate) => frontUsable(w.date, imageDate));
+      if (!front) {
+        skipped.push(`${view} ${w.date}`);
+        continue;
       }
-      out.push({ ...front, why: w.why, ...(back ? { back } : {}) });
+      const stereo = wantsStereo(view, front.imageDate) ? await fetchStereo(front) : null;
+      // T-203 (D-033): otherwise the far side from the frame half a rotation from the front's own frame (later, else
+      // earlier), when the archive has one
+      let back: Fetched | null = null;
+      if (!stereo)
+        for (const d of backDates(front.imageDate, end)) {
+          back = await fetchOne(d, view, (imageDate) => backUsable(d, imageDate));
+          if (back) break;
+        }
+      out.push({ ...strip(front), why: w.why, ...(back ? { back: strip(back) } : {}), ...(stereo ? { stereo } : {}) });
       process.stdout.write(`\r${view} ${out.length}/${wanted.length} ${w.date}`);
     }
     return out;
   };
   const images = await fetchView("euv");
   const visible = await fetchView("visible");
-  const all = [...images, ...visible].flatMap((i) => (i.back ? [i, i.back] : [i]));
+  const all = [...images, ...visible].flatMap((i) => [i, ...(i.back ? [i.back] : []), ...(i.stereo ?? [])]);
   const keep = new Set(all.map((i) => i.file));
   for (const f of readdirSync(path("public/sun"))) if (!keep.has(f)) rmSync(path(`public/sun/${f}`));
   const total = [...new Map(all.map((i) => [i.file, i.bytes])).values()].reduce((s, b) => s + b, 0);
@@ -123,6 +154,9 @@ async function main(): Promise<void> {
   console.log(
     `\nsun: ${images.length} images, ${total} bytes; ${client.requests} requests, ${client.cacheHits} cached`,
   );
+  console.log(`no frame near the date (left out): ${skipped.join(", ") || "none"}`);
+  const want = images.filter((i) => wantsStereo("euv", i.imageDate));
+  console.log(`STEREO far side: ${want.filter((i) => i.stereo).length} of ${want.length}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

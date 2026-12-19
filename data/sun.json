@@ -1,6 +1,6 @@
 {
   "archiveEnd": "2026-11-27",
-  "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; Sun images rendered by Helioviewer.org (The Helioviewer Project)",
+  "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; far side of 2011-2014 courtesy of STEREO/SECCHI consortium; Sun images rendered by Helioviewer.org (The Helioviewer Project)",
   "imageScale": 9.6,
   "images": [
     {
@@ -55,139 +55,267 @@
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 80280,
-        "diskFraction": 0.7822,
-        "file": "20110414-1517.png",
-        "imageDate": "2011-04-14T15:16:48Z",
-        "requested": "2011-04-14T15:17Z",
-        "sha256": "1c298ce98280e835e2f529a108f74f90de886603e97bd619ce1a972c317917b4"
-      },
       "bytes": 75563,
       "diskFraction": 0.7822,
       "file": "20110401-0000.png",
       "imageDate": "2011-03-31T23:59:48Z",
       "requested": "2011-04-01T00:00Z",
       "sha256": "cccbf21ff4209dd8d6c882744d8fb703ddfde64c4e1acb27a8661cfc70622f64",
+      "stereo": [
+        {
+          "bytes": 86617,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20110331-2359.png",
+          "imageDate": "2011-04-01T00:07:15Z",
+          "observerLat": 3.0713383,
+          "observerLon": 88.759168,
+          "requested": "2011-03-31T23:59:48Z",
+          "sha256": "f077dd56488f784214c80a5f692c249025f25844cd992199051417caef6d592d"
+        },
+        {
+          "bytes": 87281,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20110331-2359.png",
+          "imageDate": "2011-04-01T00:14:24Z",
+          "observerLat": -2.2086845,
+          "observerLon": -95.396129,
+          "requested": "2011-03-31T23:59:48Z",
+          "sha256": "211fbfdf711a2b02a30eb5fd057669b35806b22a9bc0a4b3fbdbd302ec359dd4"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 78360,
-        "diskFraction": 0.7822,
-        "file": "20110714-1518.png",
-        "imageDate": "2011-07-14T15:18:00Z",
-        "requested": "2011-07-14T15:18Z",
-        "sha256": "686d1d1f76406ec8f1f8e2fd6bb032b69e49ce93aaee228ddfd5ed9198c5dbff"
-      },
       "bytes": 76804,
       "diskFraction": 0.7822,
       "file": "20110701-0000.png",
       "imageDate": "2011-07-01T00:00:00Z",
       "requested": "2011-07-01T00:00Z",
       "sha256": "de1a02662701c3ca3bbc5e64edbdac11c48c499e624a4bbd908d396a9294bebb",
+      "stereo": [
+        {
+          "bytes": 89116,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20110701-0000.png",
+          "imageDate": "2011-07-01T00:14:00Z",
+          "observerLat": 6.3068249,
+          "observerLon": 97.557557,
+          "requested": "2011-07-01T00:00:00Z",
+          "sha256": "c71859023645c2350d28e4fff921ab2b8464d8be0dd2b32b15576de78f2ded45"
+        },
+        {
+          "bytes": 85541,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20110701-0000.png",
+          "imageDate": "2011-07-01T00:07:46Z",
+          "observerLat": -6.9396619,
+          "observerLon": -92.192112,
+          "requested": "2011-07-01T00:00:00Z",
+          "sha256": "98d24c9afac8ba441783b5b20a2611c043b24736d41b225c9a3680e1c46028cb"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 77841,
-        "diskFraction": 0.7822,
-        "file": "20110817-1928.png",
-        "imageDate": "2011-08-17T19:28:00Z",
-        "requested": "2011-08-17T19:28Z",
-        "sha256": "cffa628791d8764211a3d0ede7f0ae03ecc45c0fee2c8e4cde86c54c0ea3a426"
-      },
       "bytes": 80445,
       "diskFraction": 0.7822,
       "file": "20110804-0410.png",
       "imageDate": "2011-08-04T04:10:15Z",
       "requested": "2011-08-04T04:10Z",
       "sha256": "4b3ed56c3c91bf09df3c84e5ff3cc514fce7e70b1892d17fea69293f21bcfd4a",
+      "stereo": [
+        {
+          "bytes": 92237,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20110804-0410.png",
+          "imageDate": "2011-08-04T04:09:45Z",
+          "observerLat": 2.921636,
+          "observerLon": 100.69289,
+          "requested": "2011-08-04T04:10:15Z",
+          "sha256": "6ebbaf9c2b236ecda3ba25da190720ba592bf97a09c989ae5961020ff67154ad"
+        },
+        {
+          "bytes": 87438,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20110804-0410.png",
+          "imageDate": "2011-08-04T04:14:41Z",
+          "observerLat": -4.6533728,
+          "observerLon": -92.467846,
+          "requested": "2011-08-04T04:10:15Z",
+          "sha256": "800291f289b5c85b2a3993be8334a09b2c5342ba6c55cb3b5a00921d2373e0c7"
+        }
+      ],
       "why": "eruption before the Kp 8 storm of 2011-08-05"
     },
     {
-      "back": {
-        "bytes": 79934,
-        "diskFraction": 0.7822,
-        "file": "20111014-1518.png",
-        "imageDate": "2011-10-14T15:18:00Z",
-        "requested": "2011-10-14T15:18Z",
-        "sha256": "501ec365667078e43da57d045c26a2891031c3677d1e9b48338758cdd1c02368"
-      },
       "bytes": 84619,
       "diskFraction": 0.7822,
       "file": "20111001-0000.png",
       "imageDate": "2011-10-01T00:00:00Z",
       "requested": "2011-10-01T00:00Z",
       "sha256": "3fd71045f5d5fd16a89bef67b9c8b623e63cf31560dd6838f13003d950a34159",
+      "stereo": [
+        {
+          "bytes": 90479,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20111001-0000.png",
+          "imageDate": "2011-10-01T00:14:00Z",
+          "observerLat": -4.3606045,
+          "observerLon": 103.89181,
+          "requested": "2011-10-01T00:00:00Z",
+          "sha256": "c92697055d2c5761efde058dd50892f21d2fa9d8f5caa9492e2480867e7a14b4"
+        },
+        {
+          "bytes": 89858,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20111001-0000.png",
+          "imageDate": "2011-10-01T00:14:56Z",
+          "observerLat": 1.4929028,
+          "observerLon": -97.704986,
+          "requested": "2011-10-01T00:00:00Z",
+          "sha256": "43334127a46558f37790353bf61685e5fe69344081717b0c7c11c316db222dc5"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 77794,
-        "diskFraction": 0.781,
-        "file": "20120114-1518.png",
-        "imageDate": "2012-01-14T15:18:00Z",
-        "requested": "2012-01-14T15:18Z",
-        "sha256": "69ff19fe7fa694771573c83205b58268a651740f919b8c3ce2dfbe94c4246b9f"
-      },
       "bytes": 78291,
       "diskFraction": 0.781,
       "file": "20120101-0000.png",
       "imageDate": "2012-01-01T00:00:12Z",
       "requested": "2012-01-01T00:00Z",
       "sha256": "42b65ac9c5d0069a7886a93d82d30eca7ef7405e1bb9000bc79b80aa81b2a8de",
+      "stereo": [
+        {
+          "bytes": 91147,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20120101-0000.png",
+          "imageDate": "2012-01-01T00:14:00Z",
+          "observerLat": -5.4708906,
+          "observerLon": 107.50273,
+          "requested": "2012-01-01T00:00:12Z",
+          "sha256": "be6d7bdc24ba2db9129ad50f38989d99fc3f388d9068a52d4b441a70571a904a"
+        },
+        {
+          "bytes": 91477,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20120101-0000.png",
+          "imageDate": "2012-01-01T00:14:55Z",
+          "observerLat": 7.304488,
+          "observerLon": -110.77287,
+          "requested": "2012-01-01T00:00:12Z",
+          "sha256": "ce2a7b94c1452a3c1a8447cf6d8ce61b692c2489a74efbb18532ebae0e15ae70"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 79556,
-        "diskFraction": 0.781,
-        "file": "20120414-1518.png",
-        "imageDate": "2012-04-14T15:18:00Z",
-        "requested": "2012-04-14T15:18Z",
-        "sha256": "f84e6ddcd305058e96764737ac1413eced5e6d38549753e758c2161d04b3e6ab"
-      },
       "bytes": 76841,
       "diskFraction": 0.781,
       "file": "20120401-0000.png",
       "imageDate": "2012-04-01T00:00:00Z",
       "requested": "2012-04-01T00:00Z",
       "sha256": "6bd620fcbb6db3e79e1d83478dce0169ce624fad5aa5bb2d800d7e9136b7bebf",
+      "stereo": [
+        {
+          "bytes": 91512,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20120401-0000.png",
+          "imageDate": "2012-04-01T00:14:00Z",
+          "observerLat": 5.4052839,
+          "observerLon": 110.63905,
+          "requested": "2012-04-01T00:00:00Z",
+          "sha256": "5d11ff729fc4d9768b2a24a4993fe3422d0cb279f8798a3ed402fcd9dab18279"
+        },
+        {
+          "bytes": 92710,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20120401-0000.png",
+          "imageDate": "2012-03-31T23:47:56Z",
+          "observerLat": 0.65171003,
+          "observerLon": -118.71513,
+          "requested": "2012-04-01T00:00:00Z",
+          "sha256": "67fe79ad44da2f9c6e8d63b461584804e9da21d6022210d01e7a2fed80b4404e"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 78605,
-        "diskFraction": 0.7822,
-        "file": "20120714-1518.png",
-        "imageDate": "2012-07-14T15:18:00Z",
-        "requested": "2012-07-14T15:18Z",
-        "sha256": "5ac8fc6f297665f6909353a5c8bb2d5d0c66d14380b5fe173cf9021459f4b3e9"
-      },
       "bytes": 79271,
       "diskFraction": 0.7822,
       "file": "20120701-0000.png",
       "imageDate": "2012-07-01T00:00:00Z",
       "requested": "2012-07-01T00:00Z",
       "sha256": "fa5fcc44cd71ec49eb52d8838dfc2246e9be11419098d714343da2f6453e76c9",
+      "stereo": [
+        {
+          "bytes": 88320,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20120701-0000.png",
+          "imageDate": "2012-07-01T00:14:00Z",
+          "observerLat": 4.3870733,
+          "observerLon": 119.35061,
+          "requested": "2012-07-01T00:00:00Z",
+          "sha256": "0a66ac2dfe15609cc8113bd80c3f5c5165c8ea236b5a9d5e1a573de03b62f624"
+        },
+        {
+          "bytes": 90438,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20120701-0000.png",
+          "imageDate": "2012-07-01T00:14:24Z",
+          "observerLat": -7.2844394,
+          "observerLon": -115.54339,
+          "requested": "2012-07-01T00:00:00Z",
+          "sha256": "8ab9a400ac0db5cab2f594bbd04e0662c148b5bcc87b171fad8186222c487c6b"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 76127,
-        "diskFraction": 0.7816,
-        "file": "20121014-1517.png",
-        "imageDate": "2012-10-14T15:16:59Z",
-        "requested": "2012-10-14T15:17Z",
-        "sha256": "3a4b23422183fc9dc300b8c758f710d0c50c74944b0941d2419cc01b57bf9a08"
-      },
       "bytes": 83400,
       "diskFraction": 0.7816,
       "file": "20121001-0000.png",
       "imageDate": "2012-09-30T23:59:49Z",
       "requested": "2012-10-01T00:00Z",
       "sha256": "63c0329da3906fe506496a69b0058825b8cd2e4563edd1c1042c898d4028c02b",
+      "stereo": [
+        {
+          "bytes": 97212,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20120930-2359.png",
+          "imageDate": "2012-09-30T23:58:30Z",
+          "observerLat": -6.268802,
+          "observerLon": 125.34429,
+          "requested": "2012-09-30T23:59:49Z",
+          "sha256": "311564a86a53c9715de85b5a9f1004f0f800d09d452b72c06c37f9e41422c80b"
+        },
+        {
+          "bytes": 87305,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20120930-2359.png",
+          "imageDate": "2012-10-01T00:14:50Z",
+          "observerLat": -1.0504008,
+          "observerLon": -118.39299,
+          "requested": "2012-09-30T23:59:49Z",
+          "sha256": "ad07bd9ef888f7641fe201d5644cec912af2269750cd4e526696f301add391b3"
+        }
+      ],
       "why": "quarterly series"
     },
     {
@@ -208,54 +336,102 @@
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 79108,
-        "diskFraction": 0.7816,
-        "file": "20130414-1518.png",
-        "imageDate": "2013-04-14T15:17:47Z",
-        "requested": "2013-04-14T15:18Z",
-        "sha256": "9946e306c81b34ac26e9efb838d8a1d12ef66df2361b789570c1ed3f57e0eda5"
-      },
       "bytes": 72339,
       "diskFraction": 0.7816,
       "file": "20130401-0000.png",
       "imageDate": "2013-04-01T00:00:11Z",
       "requested": "2013-04-01T00:00Z",
       "sha256": "ff48802f4ecc72346458b627943ab98b5cca496b24a42cbc87a0ed8b94d0c678",
+      "stereo": [
+        {
+          "bytes": 89160,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20130401-0000.png",
+          "imageDate": "2013-04-01T00:14:00Z",
+          "observerLat": 6.859133,
+          "observerLon": 132.59469,
+          "requested": "2013-04-01T00:00:11Z",
+          "sha256": "6a805044eee0c2358ce59db066bbf619bef5679d67c9fafb54e53f600f9287e5"
+        },
+        {
+          "bytes": 90934,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20130401-0000.png",
+          "imageDate": "2013-04-01T00:14:36Z",
+          "observerLat": 3.4530068,
+          "observerLon": -141.46343,
+          "requested": "2013-04-01T00:00:11Z",
+          "sha256": "4cf2d5199f9f9227f0f5f4b12734af7a6d58994a8e9daeb6142cafd1c264558b"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 78731,
-        "diskFraction": 0.7816,
-        "file": "20130714-1518.png",
-        "imageDate": "2013-07-14T15:17:59Z",
-        "requested": "2013-07-14T15:18Z",
-        "sha256": "fdcb72feb1134ea3a49884df96dc24e55daffd207e5dbb77fba7fff2e422a9b8"
-      },
       "bytes": 76767,
       "diskFraction": 0.7816,
       "file": "20130701-0000.png",
       "imageDate": "2013-07-01T00:00:11Z",
       "requested": "2013-07-01T00:00Z",
       "sha256": "165a3e90a33c572a4c645891bf967f55a53c37486bdfc044896039172c92fcd8",
+      "stereo": [
+        {
+          "bytes": 95794,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20130701-0000.png",
+          "imageDate": "2013-06-30T23:58:30Z",
+          "observerLat": 1.9486195,
+          "observerLon": 140.82644,
+          "requested": "2013-07-01T00:00:11Z",
+          "sha256": "88283f836f8871b3d5fcb29ce86aab09cabe9edb42e865369e831b56969cdfff"
+        },
+        {
+          "bytes": 90166,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20130701-0000.png",
+          "imageDate": "2013-07-01T00:14:19Z",
+          "observerLat": -6.4316124,
+          "observerLon": -139.38179,
+          "requested": "2013-07-01T00:00:11Z",
+          "sha256": "7360e93b386378a7ec75027e8623a669f00de04c84349dbdae12677b35bafee0"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 74954,
-        "diskFraction": 0.7816,
-        "file": "20131014-1517.png",
-        "imageDate": "2013-10-14T15:16:47Z",
-        "requested": "2013-10-14T15:17Z",
-        "sha256": "8a69732dfee2b54d8dfb8b3329aff33bec6c5ba745afb7b0447f84863e68312e"
-      },
       "bytes": 78673,
       "diskFraction": 0.7816,
       "file": "20131001-0000.png",
       "imageDate": "2013-09-30T23:59:59Z",
       "requested": "2013-10-01T00:00Z",
       "sha256": "112e5b0e03b4c0c46107658cf8a76bfe63826d34e0ec261a9c50f12d94d02f1f",
+      "stereo": [
+        {
+          "bytes": 92781,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20130930-2359.png",
+          "imageDate": "2013-10-01T00:14:00Z",
+          "observerLat": -7.229417,
+          "observerLon": 146.86071,
+          "requested": "2013-09-30T23:59:59Z",
+          "sha256": "5c935c304ad3599955050f2bcbf21f40aef702268f983aca9c5bc8c3a4928a70"
+        },
+        {
+          "bytes": 91061,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20130930-2359.png",
+          "imageDate": "2013-10-01T00:14:43Z",
+          "observerLat": -3.6210279,
+          "observerLon": -139.49658,
+          "requested": "2013-09-30T23:59:59Z",
+          "sha256": "bb2ef3838163e5a037e513fc6e473532f7152d3e803cbbf1f35c8eeda1c03e81"
+        }
+      ],
       "why": "quarterly series"
     },
     {
@@ -276,37 +452,69 @@
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 81403,
-        "diskFraction": 0.7816,
-        "file": "20140414-1518.png",
-        "imageDate": "2014-04-14T15:18:11Z",
-        "requested": "2014-04-14T15:18Z",
-        "sha256": "83334fac04ba7952ee0d1747ff9f0826db7412182234a5f5aa319340dc7c51de"
-      },
       "bytes": 77421,
       "diskFraction": 0.7816,
       "file": "20140401-0000.png",
       "imageDate": "2014-04-01T00:00:11Z",
       "requested": "2014-04-01T00:00Z",
       "sha256": "4156bcebeea99c9aa04a3cd5a30d5a6a094c9eb22a053d3f1aaaad78ecbffaef",
+      "stereo": [
+        {
+          "bytes": 93689,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20140401-0000.png",
+          "imageDate": "2014-04-01T00:14:00Z",
+          "observerLat": 7.345427,
+          "observerLon": 154.58965,
+          "requested": "2014-04-01T00:00:11Z",
+          "sha256": "a155951a87b36800266cd93b265da4138091bca4d0a217a7e5f3fcb6a05e6714"
+        },
+        {
+          "bytes": 92036,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20140401-0000.png",
+          "imageDate": "2014-03-31T23:56:44Z",
+          "observerLat": 5.6492701,
+          "observerLon": -163.61822,
+          "requested": "2014-04-01T00:00:11Z",
+          "sha256": "3b4d184350effffcd7e939a22584158956b7dc75e892174f307ed9295ed366c5"
+        }
+      ],
       "why": "quarterly series"
     },
     {
-      "back": {
-        "bytes": 79521,
-        "diskFraction": 0.7816,
-        "file": "20140714-1517.png",
-        "imageDate": "2014-07-14T15:16:47Z",
-        "requested": "2014-07-14T15:17Z",
-        "sha256": "8ad4d7c958bacdc48d544c6364f9246e282996db5b4b1340c8ed5ee82bdc1f47"
-      },
       "bytes": 81948,
       "diskFraction": 0.7816,
       "file": "20140701-0000.png",
       "imageDate": "2014-06-30T23:59:59Z",
       "requested": "2014-07-01T00:00Z",
       "sha256": "f6f787f44be64b8a8e786695527ecdc1cf997ba61b9bcbb4ddafa01a421a418e",
+      "stereo": [
+        {
+          "bytes": 91364,
+          "craft": "A",
+          "diskFraction": 0.781,
+          "file": "euvia-20140630-2359.png",
+          "imageDate": "2014-07-01T00:14:00Z",
+          "observerLat": -0.74250189,
+          "observerLon": 162.1247,
+          "requested": "2014-06-30T23:59:59Z",
+          "sha256": "67be60f8e8c53854b40220ae9adc82e9a590ecd44c39c141647e47a381cd6b56"
+        },
+        {
+          "bytes": 91687,
+          "craft": "B",
+          "diskFraction": 0.781,
+          "file": "euvib-20140630-2359.png",
+          "imageDate": "2014-07-01T00:14:17Z",
+          "observerLat": -4.4513194,
+          "observerLon": -163.31777,
+          "requested": "2014-06-30T23:59:59Z",
+          "sha256": "0763fe898d10c187e2c82b259fad7cafbb1980ade7774dce6888101a84becf3f"
+        }
+      ],
       "why": "quarterly series"
     },
     {
@@ -1365,61 +1573,10 @@
     }
   ],
   "layer": "[SDO,AIA,AIA,171,1,100] (SDO AIA 171 Angstrom)",
-  "retrieved": "2026-12-09",
+  "retrieved": "2026-12-19",
   "sizePx": 256,
   "source": "https://api.helioviewer.org/v2 (takeScreenshot, getClosestImage)",
   "visible": [
-    {
-      "back": {
-        "bytes": 32903,
-        "diskFraction": 0.781,
-        "file": "hmi-20101219-2211.png",
-        "imageDate": "2010-12-19T02:54:26Z",
-        "requested": "2010-12-19T22:11Z",
-        "sha256": "9f91ec5b7c12b2cd5b3e7266011148ac80e918d10bebca2a5c1cecdad2ea86fe"
-      },
-      "bytes": 34595,
-      "diskFraction": 0.781,
-      "file": "hmi-20100701-0000.png",
-      "imageDate": "2010-12-06T06:53:41Z",
-      "requested": "2010-07-01T00:00Z",
-      "sha256": "509c912bcfd9313b1db811e7f811214b8f62f6f715f00011404cb90ab2c32cb7",
-      "why": "quarterly series"
-    },
-    {
-      "back": {
-        "bytes": 32903,
-        "diskFraction": 0.781,
-        "file": "hmi-20101219-2211.png",
-        "imageDate": "2010-12-19T02:54:26Z",
-        "requested": "2010-12-19T22:11Z",
-        "sha256": "9f91ec5b7c12b2cd5b3e7266011148ac80e918d10bebca2a5c1cecdad2ea86fe"
-      },
-      "bytes": 34595,
-      "diskFraction": 0.781,
-      "file": "hmi-20101001-0000.png",
-      "imageDate": "2010-12-06T06:53:41Z",
-      "requested": "2010-10-01T00:00Z",
-      "sha256": "509c912bcfd9313b1db811e7f811214b8f62f6f715f00011404cb90ab2c32cb7",
-      "why": "quarterly series"
-    },
-    {
-      "back": {
-        "bytes": 34595,
-        "diskFraction": 0.781,
-        "file": "hmi-20101205-1136.png",
-        "imageDate": "2010-12-06T06:53:41Z",
-        "requested": "2010-12-05T11:36Z",
-        "sha256": "509c912bcfd9313b1db811e7f811214b8f62f6f715f00011404cb90ab2c32cb7"
-      },
-      "bytes": 32903,
-      "diskFraction": 0.781,
-      "file": "hmi-20110101-0000.png",
-      "imageDate": "2010-12-19T02:54:26Z",
-      "requested": "2011-01-01T00:00Z",
-      "sha256": "9f91ec5b7c12b2cd5b3e7266011148ac80e918d10bebca2a5c1cecdad2ea86fe",
-      "why": "quarterly series"
-    },
     {
       "back": {
         "bytes": 33061,

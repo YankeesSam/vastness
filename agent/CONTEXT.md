@@ -1,6 +1,4 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/helioviewer/build.ts
-- tools/helioviewer/select.ts
-- data/sun.json
-- docs/DATA_SOURCES.md
+- src/core/rings.ts
+- src/scene/bodies/

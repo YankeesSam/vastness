@@ -16,9 +16,14 @@ export const SOURCE_ID = 10;
 // T-145 (VN-EXT-033): the same dates in visible light, SDO/HMI continuum (intensitygram): the photosphere with its
 // sunspots. The dates start in 2010-07, after HMI's first science data (2010-05), so SOHO/MDI is never needed.
 export type SunView = "euv" | "visible";
-export const VIEWS: Record<SunView, { layer: string; sourceId: number; prefix: string }> = {
+/** T-264 (VN-EXT-035): the two STEREO EUVI 171 imagers, for the far side of 2011-2014. */
+export type StereoSource = "stereoA" | "stereoB";
+export type SunSource = SunView | StereoSource;
+export const VIEWS: Record<SunSource, { layer: string; sourceId: number; prefix: string }> = {
   euv: { layer: LAYER, sourceId: SOURCE_ID, prefix: "" },
   visible: { layer: "[SDO,HMI,HMI,continuum,1,100]", sourceId: 18, prefix: "hmi-" },
+  stereoA: { layer: "[STEREO_A,SECCHI,EUVI,171,1,100]", sourceId: 20, prefix: "euvia-" },
+  stereoB: { layer: "[STEREO_B,SECCHI,EUVI,171,1,100]", sourceId: 24, prefix: "euvib-" },
 };
 export const SERIES_FROM = "2010-07-01";
 export const STORM_KP = 8;
@@ -58,6 +63,63 @@ export function backUsable(requested: string, imageDate: string): boolean {
   return d <= MAX_BACK_OFFSET_DAYS * 86_400_000;
 }
 
+/**
+ * T-264 (VN-EXT-035): an image is kept only when Helioviewer's nearest frame is within this many days of the date
+ * asked for. In an archive gap the nearest frame can be months away (HMI's for 2010-07-01 and 2010-10-01 are both of
+ * 2010-12-06): filed under its date it would show another time's Sun, and twice. Such a date has no image in that
+ * view; in visible light the region summary is drawn instead (T-162).
+ */
+export const MAX_FRONT_OFFSET_DAYS = 2;
+
+export function frontUsable(requested: string, imageDate: string): boolean {
+  const d = Math.abs(Date.parse(imageDate) - Date.parse(`${requested.slice(0, 16)}:00Z`));
+  return d <= MAX_FRONT_OFFSET_DAYS * 86_400_000;
+}
+
+/**
+ * T-264 (VN-EXT-035): from 2011 (STEREO-A and B more than 85 degrees either side of Earth) to STEREO-B's last frame
+ * in Helioviewer (contact was lost on 2014-10-01), the far side of an EUV image is STEREO-A's and STEREO-B's EUVI
+ * 171 Angstrom views of the same moment instead of a companion half a rotation away.
+ */
+export const STEREO_FROM = "2011-01-01";
+export const STEREO_TO = "2014-09-27";
+/** A STEREO frame further than this from the SDO frame is not of the same moment and is not used. */
+export const MAX_STEREO_OFFSET_HOURS = 2;
+
+/** Whether an image of `view` taken at `imageDate` (ISO) has its far side from STEREO. */
+export function wantsStereo(view: SunView, imageDate: string): boolean {
+  const day = imageDate.slice(0, 10);
+  return view === "euv" && day >= STEREO_FROM && day <= STEREO_TO;
+}
+
+export function stereoUsable(frontDate: string, imageDate: string): boolean {
+  return Math.abs(Date.parse(imageDate) - Date.parse(frontDate)) <= MAX_STEREO_OFFSET_HOURS * 3_600_000;
+}
+
+export function jp2HeaderUrl(id: string): string {
+  return `https://api.helioviewer.org/v2/getJP2Header/?id=${id}`;
+}
+
+/**
+ * The observer's Stonyhurst heliographic longitude and latitude (degrees; Earth at longitude 0, west positive, so
+ * STEREO-A, ahead of Earth, is positive) from a getJP2Header answer (the image's FITS keywords as XML elements).
+ */
+export function readObserver(xml: string): { lon: number; lat: number } {
+  const num = (k: string): number => {
+    const m = new RegExp(`<${k}>\\s*([-+0-9.eE]+)\\s*</${k}>`).exec(xml);
+    if (!m) throw new Error(`no ${k} in Helioviewer JP2 header: ${xml.slice(0, 200)}`);
+    return Number(m[1]);
+  };
+  return { lon: num("HGLN_OBS"), lat: num("HGLT_OBS") };
+}
+
+export interface StereoImage extends Omit<SunImage, "why" | "back" | "stereo"> {
+  craft: "A" | "B";
+  /** Stonyhurst longitude and latitude of the spacecraft at the frame (degrees), from the image's own header. */
+  observerLon: number;
+  observerLat: number;
+}
+
 export interface SunImage {
   file: string;
   /** The date asked for, "2024-05-08T05:36Z". */
@@ -73,7 +135,9 @@ export interface SunImage {
    * T-203: the far-side companion, taken about half a synodic rotation from this one (no `why` of its own); absent
    * when Helioviewer has no frame within MAX_BACK_OFFSET_DAYS of either candidate date.
    */
-  back?: Omit<SunImage, "why" | "back">;
+  back?: Omit<SunImage, "why" | "back" | "stereo">;
+  /** T-264: STEREO-A and STEREO-B (in that order) of the same moment, in place of `back` for EUV 2011-2014. */
+  stereo?: StereoImage[];
 }
 
 export interface SunManifest {
@@ -132,11 +196,11 @@ export function selectDates(donki: Pick<DonkiFile, "storms" | "cmes">, end: stri
   return [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function fileName(date: string, view: SunView = "euv"): string {
+export function fileName(date: string, view: SunSource = "euv"): string {
   return `${VIEWS[view].prefix}${date.slice(0, 16).replace(/[-:]/g, "").replace("T", "-")}.png`;
 }
 
-export function screenshotUrl(date: string, view: SunView = "euv"): string {
+export function screenshotUrl(date: string, view: SunSource = "euv"): string {
   const q = new URLSearchParams({
     date: `${date.slice(0, 16)}:00Z`,
     imageScale: String(IMAGE_SCALE),
@@ -151,16 +215,18 @@ export function screenshotUrl(date: string, view: SunView = "euv"): string {
   return `https://api.helioviewer.org/v2/takeScreenshot/?${q}`;
 }
 
-export function closestUrl(date: string, view: SunView = "euv"): string {
+export function closestUrl(date: string, view: SunSource = "euv"): string {
   return `https://api.helioviewer.org/v2/getClosestImage/?date=${date.slice(0, 16)}:00Z&sourceId=${VIEWS[view].sourceId}`;
 }
 
 /** The image date and disk fraction from a getClosestImage answer. */
-export function readClosest(body: string): { imageDate: string; diskFraction: number } {
-  const j = JSON.parse(body) as { date?: string; rsun?: number; scale?: number };
+export function readClosest(body: string): { id: string; imageDate: string; diskFraction: number } {
+  const j = JSON.parse(body) as { id?: string; date?: string; rsun?: number; scale?: number };
   if (!j.date || !j.rsun || !j.scale) throw new Error(`no image in Helioviewer answer: ${body.slice(0, 200)}`);
+  // scale is Helioviewer's, after it rescales STEREO frames to their size at 1 au (scaleCorrection), as it renders them
   const rsunArcsec = j.rsun * j.scale;
   return {
+    id: String(j.id ?? ""),
     imageDate: `${j.date.replace(" ", "T")}Z`,
     diskFraction: Number((rsunArcsec / IMAGE_SCALE / (SIZE_PX / 2)).toFixed(4)),
   };

@@ -3,14 +3,14 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-264
-active_task: "STEREO far side 2011-2014 and the 2010 HMI date fix (VN-EXT-035)"
+active_task_id: T-265
+active_task: "faint rings: Jupiter, Uranus, Neptune rings at PDS radii (VN-SCN-019)"
 next_skill: vastness-execute
-session: 93
-updated: 2026-12-19T13:00:00-05:00
+session: 94
+updated: 2026-12-19T14:30:00-05:00
 branch: main
 last_commit: 212fb79
-push: ok
+push: pending
 git_owner: YankeesSam
 git_repo: vastness
 toolchain: "node 22 + npm 10 (floor node 22.12); Playwright Chromium (SwiftShader WebGL) for e2e, Firefox and WebKit matrix (T-076)"

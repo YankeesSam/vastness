@@ -19,8 +19,10 @@ import { viewStore } from "../../app/store/view";
 import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { tdbFromIso } from "../../core/spaceweather/cme";
 import {
+  AIA171_GLSL,
   discColour,
   imageMatrix,
+  intensityGain,
   LIMB_U_VISIBLE,
   nearestIndex,
   WEIGHT_FULL_Z,
@@ -39,7 +41,8 @@ import { PRIORITY } from "../Scene";
 // hemisphere that faced the observer at the image time, turned with the Sun's rotation to the time shown (T-160,
 // D-031). T-204 (D-033): its far-side companion, taken half a synodic rotation away, covers the other hemisphere; the
 // two blend where both see a point, and what neither sees well is the plain Sun in the image's own colour, so there
-// is no blank side and no seam. The corona beyond the limb is not drawn. One pair is held at a time and only fetched
+// is no blank side and no seam. T-264 (VN-EXT-035): for 2011-2014 the far side is instead STEREO-A's and STEREO-B's
+// EUVI 171 views of the same moment, each placed from its spacecraft's own direction; the three blend the same way. The corona beyond the limb is not drawn. One pair is held at a time and only fetched
 // when needed; the dates are on the canvas (data-sun-image, data-sun-back) and in the space weather panel.
 
 /** One image entry of data/sun.json (tools/helioviewer/select.ts SunImage), with its far-side companion (T-203). */
@@ -48,6 +51,19 @@ interface SunEntry {
   imageDate: string;
   diskFraction: number;
   back?: { file: string; imageDate: string; diskFraction: number };
+  /** T-264: STEREO-A then STEREO-B, each with its spacecraft's Stonyhurst place (degrees). */
+  stereo?: Array<{ file: string; imageDate: string; diskFraction: number; observerLon: number; observerLat: number }>;
+}
+
+/** The far-side images of an entry: its two STEREO views, else its companion, each with its observer (T-264). */
+function farSide(e: SunEntry) {
+  if (e.stereo)
+    return e.stereo.map((s) => ({
+      ...s,
+      t: tdbFromIso(s.imageDate),
+      observer: { lon: s.observerLon, lat: s.observerLat },
+    }));
+  return e.back ? [{ ...e.back, t: tdbFromIso(e.back.imageDate), observer: undefined }] : [];
 }
 
 export const SUN_IMAGES = (sun.images as SunEntry[]).map((i) => ({
@@ -63,6 +79,8 @@ export const SUN_VISIBLE = ((sun.visible ?? []) as SunEntry[]).map((i) => ({
 }));
 /** Both views in one list (an image's key is its index here); per view the times and where its images start. */
 const ALL = [...SUN_IMAGES, ...SUN_VISIBLE];
+/** Each image's far-side images with their times and observers (T-264), by key. */
+const FAR = ALL.map(farSide);
 const VIEW_LIST: Record<SunView, { times: Float64Array; offset: number }> = {
   euv: { times: Float64Array.from(SUN_IMAGES, (i) => i.t), offset: 0 },
   visible: { times: Float64Array.from(SUN_VISIBLE, (i) => i.t), offset: SUN_IMAGES.length },
@@ -126,16 +144,36 @@ const fragment = /* glsl */ `
 #include <logdepthbuf_pars_fragment>
 uniform sampler2D map;
 uniform sampler2D mapBack;
+uniform sampler2D mapBack2;
 uniform float disk;
 uniform float diskBack;
+uniform float diskBack2;
 uniform float hasBack;
+uniform float hasBack2;
+uniform float gainBack;
+uniform float gainBack2;
 uniform float ldU;
 uniform vec3 base;
 uniform mat3 toImage;
 uniform mat3 toBack;
+uniform mat3 toBack2;
 varying vec3 vDir;
 varying float vMu;
 float ld(float mu) { return 1.0 - ldU * (1.0 - clamp(mu, 0.0, 1.0)); }
+${AIA171_GLSL}
+// a far-side image as drawn: as served (gain 0), or a STEREO EUVI one in the AIA 171 colours at a matched brightness
+// (textures are sampled in linear light; the table and the gain are in sRGB, as the files and discColour are)
+vec3 toSrgb(vec3 c) {
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+}
+vec3 toLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c));
+}
+vec3 farColour(vec3 c, float gain) {
+  if (gain <= 0.0) return c;
+  vec3 s = toSrgb(c);
+  return toLinear(aia171(gain * (s.r + s.g + s.b) / 3.0));
+}
 float hash(vec3 p) {
   p = fract(p * 0.3183099 + 0.1);
   p *= 17.0;
@@ -155,16 +193,19 @@ void main() {
   vec3 d = normalize(vDir);
   vec3 qf = toImage * d;
   vec3 qb = toBack * d;
+  vec3 qb2 = toBack2 * d;
   float wf = smoothstep(${WEIGHT_START_Z.toFixed(3)}, ${WEIGHT_FULL_Z.toFixed(3)}, qf.z);
   float wb = hasBack * smoothstep(${WEIGHT_START_Z.toFixed(3)}, ${WEIGHT_FULL_Z.toFixed(3)}, qb.z);
-  float sum = wf + wb;
+  float wb2 = hasBack2 * smoothstep(${WEIGHT_START_Z.toFixed(3)}, ${WEIGHT_FULL_Z.toFixed(3)}, qb2.z);
+  float sum = wf + wb + wb2;
   float wBase = 0.0;
-  if (sum >= 1.0) { wf /= sum; wb /= sum; } else { wBase = 1.0 - sum; }
+  if (sum >= 1.0) { wf /= sum; wb /= sum; wb2 /= sum; } else { wBase = 1.0 - sum; }
   // the plain Sun: the image's own colour, faintly mottled (illustrative, not data) so it does not read as a flat band
   float mottle = 0.55 * noise(d * 18.0) + 0.3 * noise(d * 41.0) + 0.15 * noise(d * 90.0);
   vec3 c = wBase * base * (0.75 + 0.5 * mottle);
   if (wf > 0.0) c += wf * texture2D(map, 0.5 + 0.5 * disk * qf.xy).rgb / ld(qf.z);
-  if (wb > 0.0) c += wb * texture2D(mapBack, 0.5 + 0.5 * diskBack * qb.xy).rgb / ld(qb.z);
+  if (wb > 0.0) c += wb * farColour(texture2D(mapBack, 0.5 + 0.5 * diskBack * qb.xy).rgb, gainBack) / ld(qb.z);
+  if (wb2 > 0.0) c += wb2 * farColour(texture2D(mapBack2, 0.5 + 0.5 * diskBack2 * qb2.xy).rgb, gainBack2) / ld(qb2.z);
   gl_FragColor = vec4(c * ld(vMu), 1.0);
   #include <colorspace_fragment>
 }
@@ -173,12 +214,17 @@ void main() {
 /** Bitmap pixels for the plain Sun's colour: the image drawn small. */
 const COLOUR_PX = 32;
 
-function bitmapColour(bitmap: ImageBitmap, diskFraction: number, out: Color): Color {
+/** The mean sRGB bytes of the middle of an image's disc, or null where no 2D canvas is available. */
+function bitmapMean(bitmap: ImageBitmap, diskFraction: number): [number, number, number] | null {
   const c = new OffscreenCanvas(COLOUR_PX, COLOUR_PX).getContext("2d", { willReadFrequently: true });
-  if (!c) return out.setRGB(1, 0.9, 0.7, SRGBColorSpace);
+  if (!c) return null;
   c.drawImage(bitmap, 0, 0, COLOUR_PX, COLOUR_PX);
-  const [r, g, b] = discColour(c.getImageData(0, 0, COLOUR_PX, COLOUR_PX).data, COLOUR_PX, diskFraction);
-  return out.setRGB(r / 255, g / 255, b / 255, SRGBColorSpace);
+  return discColour(c.getImageData(0, 0, COLOUR_PX, COLOUR_PX).data, COLOUR_PX, diskFraction);
+}
+
+function bitmapColour(mean: [number, number, number] | null, out: Color): Color {
+  if (!mean) return out.setRGB(1, 0.9, 0.7, SRGBColorSpace);
+  return out.setRGB(mean[0] / 255, mean[1] / 255, mean[2] / 255, SRGBColorSpace);
 }
 
 async function decode(file: string): Promise<ImageBitmap> {
@@ -208,9 +254,11 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       srsT: 0,
       texture: null as Texture | null,
       backTexture: null as Texture | null,
+      back2Texture: null as Texture | null,
       rel: new Float64Array(3),
       m: new Float64Array(9),
       mb: new Float64Array(9),
+      mb2: new Float64Array(9),
     }),
     [],
   );
@@ -223,13 +271,19 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
         uniforms: {
           map: { value: null },
           mapBack: { value: null },
+          mapBack2: { value: null },
           disk: { value: 0.78 },
           diskBack: { value: 0.78 },
+          diskBack2: { value: 0.78 },
           hasBack: { value: 0 },
+          hasBack2: { value: 0 },
+          gainBack: { value: 0 },
+          gainBack2: { value: 0 },
           ldU: { value: 0 },
           base: { value: new Color(1, 0.9, 0.7) },
           toImage: { value: new Matrix3() },
           toBack: { value: new Matrix3() },
+          toBack2: { value: new Matrix3() },
         },
       }),
     );
@@ -245,39 +299,52 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       mesh.material.dispose();
       st.texture?.dispose();
       st.backTexture?.dispose();
+      st.back2Texture?.dispose();
     },
     [mesh, st],
   );
 
-  const setBack = (t: Texture | null) => {
+  const setBack = (t: Texture | null, t2: Texture | null = null) => {
     st.backTexture?.dispose();
+    st.back2Texture?.dispose();
     st.backTexture = t;
+    st.back2Texture = t2;
     const u = mesh.material.uniforms;
     u.mapBack!.value = t;
     u.hasBack!.value = t ? 1 : 0;
+    u.mapBack2!.value = t2;
+    u.hasBack2!.value = t2 ? 1 : 0;
   };
 
   const load = (i: number) => {
     st.loading = i;
     const img = ALL[i]!;
-    Promise.all([decode(img.file), img.back ? decode(img.back.file) : Promise.resolve(null)])
-      .then(([front, back]) => {
+    const far = farSide(img);
+    Promise.all([decode(img.file), ...far.map((f) => decode(f.file))])
+      .then(([front, ...backs]) => {
         if (st.loading !== i) {
-          front.close();
-          back?.close();
+          front!.close();
+          for (const b of backs) b.close();
           return;
         }
         const u = mesh.material.uniforms;
-        bitmapColour(front, img.diskFraction, u.base!.value as Color);
+        const mean = bitmapMean(front!, img.diskFraction);
+        bitmapColour(mean, u.base!.value as Color);
+        // T-264: STEREO views recoloured to the front's AIA 171 table at its brightness
+        far.forEach((f, k) => {
+          const m = f.observer && mean ? bitmapMean(backs[k]!, f.diskFraction) : null;
+          u[k === 0 ? "gainBack" : "gainBack2"]!.value = m && mean ? intensityGain(mean, m) : 0;
+        });
         st.texture?.dispose();
-        st.texture = bitmapTexture(front);
+        st.texture = bitmapTexture(front!);
         st.shown = i;
         st.loading = -1;
         u.map!.value = st.texture;
         u.disk!.value = img.diskFraction;
         u.ldU!.value = img.view === "visible" ? LIMB_U_VISIBLE : 0;
-        setBack(back ? bitmapTexture(back) : null);
-        if (img.back) u.diskBack!.value = img.back.diskFraction;
+        setBack(backs[0] ? bitmapTexture(backs[0]) : null, backs[1] ? bitmapTexture(backs[1]) : null);
+        if (far[0]) u.diskBack!.value = far[0].diskFraction;
+        if (far[1]) u.diskBack2!.value = far[1].diskFraction;
       })
       .catch((e: unknown) => {
         console.error("sun image:", e);
@@ -353,9 +420,12 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
     if (canvas.dataset.sunView !== viewTag) canvas.dataset.sunView = viewTag;
     if (canvas.dataset.sunImage !== tag) canvas.dataset.sunImage = tag;
     if (canvas.dataset.sunSource !== sourceTag) canvas.dataset.sunSource = sourceTag;
-    const backImg = on && !fromSrs && st.backTexture ? ALL[st.shown]!.back : undefined;
-    const backTag = backImg?.imageDate ?? "";
+    const far = on && !fromSrs && st.backTexture ? FAR[st.shown]! : [];
+    const backTag = far[0]?.imageDate ?? "";
     if (canvas.dataset.sunBack !== backTag) canvas.dataset.sunBack = backTag;
+    // T-264: "stereo" when the far side is STEREO-A and B of the same moment, "companion" when half a rotation away
+    const farTag = far.length === 0 ? "" : far[0]!.observer ? "stereo" : "companion";
+    if (canvas.dataset.sunFar !== farTag) canvas.dataset.sunFar = farTag;
     if (!on) {
       if (canvas.dataset.sunFace) canvas.dataset.sunFace = "";
       return;
@@ -372,19 +442,11 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       m[7]!,
       m[8]!,
     );
-    if (backImg) {
-      const mb = imageMatrix(tdbFromIso(backImg.imageDate), v.t, st.mb);
-      (mesh.material.uniforms.toBack!.value as Matrix3).set(
-        mb[0]!,
-        mb[1]!,
-        mb[2]!,
-        mb[3]!,
-        mb[4]!,
-        mb[5]!,
-        mb[6]!,
-        mb[7]!,
-        mb[8]!,
-      );
+    for (let k = 0; k < far.length; k++) {
+      const f = far[k]!;
+      const mb = imageMatrix(f.t, v.t, k === 0 ? st.mb : st.mb2, f.observer);
+      const u = mesh.material.uniforms[k === 0 ? "toBack" : "toBack2"]!;
+      (u.value as Matrix3).set(mb[0]!, mb[1]!, mb[2]!, mb[3]!, mb[4]!, mb[5]!, mb[6]!, mb[7]!, mb[8]!);
     }
     // how squarely the camera looks at the imaged hemisphere: the cosine between the camera's direction from the
     // Sun and the image centre now (for tests and the panel)

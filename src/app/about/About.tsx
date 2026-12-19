@@ -109,9 +109,9 @@ export function About({ onClose }: { onClose: () => void }) {
           Space weather: CMEs, storms and shocks from NASA DONKI (Community Coordinated Modeling Center, NASA GSFC); CME
           mass and energy from the SOHO/LASCO CME catalog (CDAW Data Center, NASA and The Catholic University of
           America, with the Naval Research Laboratory; SOHO is an ESA and NASA project); solar wind and Kp from NOAA
-          SWPC. Sun images courtesy of NASA/SDO and the AIA, EVE, and HMI science teams, rendered by Helioviewer.org.
-          Solar region summaries and the SESC daily sunspot number from NOAA SWPC, prepared jointly with the U.S. Air
-          Force.
+          SWPC. Sun images courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; the far side of 2011-2014
+          courtesy of STEREO/SECCHI consortium; rendered by Helioviewer.org. Solar region summaries and the SESC daily
+          sunspot number from NOAA SWPC, prepared jointly with the U.S. Air Force.
         </p>
         <p>
           Daily true-colour Earth (VIIRS on Suomi NPP and NOAA-20, MODIS on Terra) from{" "}
