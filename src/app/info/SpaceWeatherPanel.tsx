@@ -182,7 +182,8 @@ export function SpaceWeatherPanel() {
             {now.flares.map((f) => (
               <li key={f.id}>
                 Began {minute(f.begin)}
-                {f.source ? ` at ${f.source}` : ""}, class {f.class ?? "not available"}
+                {f.source ? ` at ${f.source}` : ""},{" "}
+                {f.class ? `class ${f.class}` : "no GOES class matched (default brightness)"}
               </li>
             ))}
           </ul>

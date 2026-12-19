@@ -3,7 +3,8 @@
 //
 // DONKI's CME records carry their analyses and, on each analysis, the WSA-Enlil runs made from it, so the CME list,
 // the storm list (GST) and the measured shock list (IPS) are all we need. The flare list (FLR) answers 404 on
-// api.nasa.gov as of 2026-11-27; flares are taken from the CME records' linked flare IDs (time and source, no class).
+// api.nasa.gov as of 2026-11-27; flares are taken from the CME records' linked flare IDs (time and source), and their
+// classes from NOAA NCEI's GOES XRS lists (tools/donki/match.ts).
 
 import type { Cme, DonkiFile, EnlilPrediction, Flare, GeoStorm, Shock } from "../../src/core/spaceweather/types.ts";
 

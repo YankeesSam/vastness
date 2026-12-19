@@ -139,7 +139,7 @@ export function cmesInFlight(sw: SpaceWeather, t: number, out: InFlight[] = []):
   return inFlight(sw.starts, sw.t21, sw.speed, t, out);
 }
 
-/** How long a flare mark stays lit after its begin time (DONKI's flare list, with peak and end, is not available). */
+/** How long a flare mark stays lit after its begin time. */
 export const FLARE_SHOWN_S = 2 * 3600;
 /** Arrival marks show this long either side of the arrival time. */
 export const ARRIVAL_WINDOW_S = 12 * 3600;

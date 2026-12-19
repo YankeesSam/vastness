@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-263
-active_task: "flare classes (VN-EXT-034): NCEI GOES XRS event lists matched to DONKI flares"
+active_task_id: T-264
+active_task: "STEREO far side 2011-2014 and the 2010 HMI date fix (VN-EXT-035)"
 next_skill: vastness-execute
-session: 92
-updated: 2026-12-19T12:30:00-05:00
+session: 93
+updated: 2026-12-19T13:00:00-05:00
 branch: main
 last_commit: c241149
 push: ok

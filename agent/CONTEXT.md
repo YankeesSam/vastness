@@ -1,5 +1,6 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/donki/build.ts
-- tools/donki/parse.ts
+- tools/helioviewer/build.ts
+- tools/helioviewer/select.ts
+- data/sun.json
 - docs/DATA_SOURCES.md

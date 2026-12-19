@@ -49,7 +49,7 @@ export interface Flare {
   id: string;
   /** Begin time (from the DONKI activity ID). */
   begin: string;
-  /** GOES class ("X1.0"), or null where DONKI's flare list was not available (DonkiFile.flareNote). */
+  /** GOES class ("X1.0") from NOAA NCEI's GOES XRS event lists (T-263), or null where none matched (DonkiFile.flareNote). */
   class: string | null;
   source: string | null;
 }
