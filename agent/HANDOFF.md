@@ -27,6 +27,7 @@ notes:
   - GOES-R summaries are science flux without the 0.7 factor: flares from mid-2017 to the GOES-16 switch read about 1.5x the class announced then (2017-09-06 X14.6 vs X9.3 announced); 2024 ones agree. Kept as NCEI gives it, said in the note and DATA_SOURCES.
   - Place matching uses the DONKI flare's CME source, which can differ from the flare's own; an event with the same start minute is taken regardless (14 cases at s93).
   - Still needs-user: T-296 (ESA/ISRO image terms), T-194 (Yutu table), T-259 (story review). D-043, D-044 still open.
+  - Nightly v1.0.0-181-g212fb79 ok; web app on the LAN: http://192.168.1.166:8770/ (200).
   - Local e2e: E2E_PORT=4190 (inkstem may hold 4173). Firefox storage-state navigation fails locally (D-039).
 open_defects_blocking: []
 optimizations_applied: []
