@@ -33,6 +33,8 @@ export function getCapture(): Capture | null {
 }
 
 const FPS = 30;
+/** D-042: how long Stop waits for the encoder's first chunk. */
+const FIRST_DATA_MS = 10_000;
 
 export function CaptureProbe() {
   const gl = useThree((s) => s.gl);
@@ -81,29 +83,50 @@ export function CaptureProbe() {
           }
           ctx2d.drawImage(canvas, 0, 0);
           stampCredits(ctx2d, credits(), canvas.width / Math.max(1, canvas.clientWidth));
+          frame();
         };
+        // D-042: frames are pushed by hand (captureStream(0) + requestFrame), after each render and on a timer that
+        // repeats the last one, so a paused or slow scene (SwiftShader on CI) still yields a video, never an empty file
+        const stream = out.captureStream(0);
+        const track = stream.getVideoTracks()[0] as CanvasCaptureMediaStreamTrack | undefined;
+        const frame = () => track?.requestFrame?.();
         draw();
         const unsubscribe = addAfterEffect(draw); // right after each render, while the buffer still holds the frame
-        const stream = out.captureStream(FPS);
+        const tick = setInterval(frame, 1000 / FPS);
         const recorder = new MediaRecorder(stream, { mimeType: type });
         const chunks: Blob[] = [];
+        let firstData: (() => void) | null = null;
         recorder.ondataavailable = (e) => {
           if (e.data.size > 0) chunks.push(e.data);
+          if (chunks.length > 0) firstData?.();
         };
-        recorder.start(1000);
+        recorder.start(250);
         const end = () => {
+          clearInterval(tick);
           unsubscribe();
           for (const track of stream.getTracks()) track.stop();
         };
         return {
-          stop: () =>
-            new Promise<Blob>((resolve) => {
+          stop: async () => {
+            // D-042: the encoder starts asynchronously; on a loaded machine a stop before its first chunk gives an
+            // empty file, so wait for that chunk (at most FIRST_DATA_MS) before stopping
+            if (chunks.length === 0)
+              await new Promise<void>((resolve) => {
+                const timer = setTimeout(resolve, FIRST_DATA_MS);
+                firstData = () => {
+                  clearTimeout(timer);
+                  resolve();
+                };
+              });
+            firstData = null;
+            return new Promise<Blob>((resolve) => {
               recorder.onstop = () => {
                 end();
                 resolve(new Blob(chunks, { type: type.split(";")[0] ?? type }));
               };
               recorder.stop();
-            }),
+            });
+          },
           cancel: () => {
             if (recorder.state !== "inactive") recorder.stop();
             end();

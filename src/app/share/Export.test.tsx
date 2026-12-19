@@ -62,4 +62,24 @@ describe("export", () => {
     expect(screen.queryByRole("button", { name: "Record time-lapse" })).toBeNull();
     expect(screen.getByText(/cannot record video/)).toBeTruthy();
   });
+
+  it("VN-WEB-006: a recording that caught no frames says so instead of saving an empty file (D-042)", async () => {
+    vi.stubGlobal("MediaRecorder", { isTypeSupported: () => true });
+    try {
+      const store = createViewStore({ t: parseUtc("2026-01-01T00:00:00Z") });
+      const recording = { stop: vi.fn(() => Promise.resolve(new Blob([], { type: "video/webm" }))), cancel: vi.fn() };
+      const capture = { picture: vi.fn(), record: vi.fn(() => recording) };
+      const save = vi.fn();
+      render(<Export store={store} capture={capture} save={save} onClose={() => {}} recordable />);
+      fireEvent.click(screen.getByRole("button", { name: "Record time-lapse" }));
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: /^Stop and save/ }));
+      });
+      expect(recording.stop).toHaveBeenCalled();
+      expect(save).not.toHaveBeenCalled();
+      expect(screen.getByRole("status").textContent).toBe("Nothing was recorded: the view drew no frames");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

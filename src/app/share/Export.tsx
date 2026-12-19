@@ -149,6 +149,10 @@ export function Export({ onClose, store = viewStore, capture, save = download, r
     setRec(null);
     const view = store.getState();
     const blob = await rec.recording.stop();
+    if (blob.size === 0) {
+      setStatus("Nothing was recorded: the view drew no frames");
+      return;
+    }
     save(blob, exportName(view.t, blob.type.includes("mp4") ? "mp4" : "webm"));
     setStatus(`Saved ${Math.round(blob.size / 1024)} kB video`);
   };
