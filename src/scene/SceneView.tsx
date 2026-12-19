@@ -37,7 +37,7 @@ import { createScreenFrame } from "./labels/screen";
 import { Orbits } from "./orbits/Orbits";
 import { SpacecraftModels } from "./spacecraft/Model";
 import { SmallBodies, wantMoons } from "./bodies/Small";
-import { SaturnRings } from "./bodies/Rings";
+import { FaintRings, SaturnRings } from "./bodies/Rings";
 import { Stars } from "./stars/Stars";
 import { MilkyWay } from "./stars/MilkyWay";
 import { GaiaStars } from "./stars/Gaia";
@@ -237,6 +237,7 @@ export function SceneView() {
           <SmallBodies frame={frame} />
           <Atmospheres frame={frame} />
           <SaturnRings frame={frame} />
+          <FaintRings frame={frame} />
           <SunImage frame={frame} />
           <SunGlow frame={frame} />
           <Storms frame={frame} />

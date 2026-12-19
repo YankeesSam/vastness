@@ -1,9 +1,19 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { DataTexture, DoubleSide, Mesh, RingGeometry, ShaderMaterial, Vector3, Vector4 } from "three";
+import { DataTexture, DoubleSide, Matrix4, Mesh, RingGeometry, ShaderMaterial, Vector2, Vector3, Vector4 } from "three";
 import { viewStore } from "../../app/store/view";
 import { sceneFromEcliptic } from "../../core/frames";
-import { RINGS_INNER_KM, RINGS_OUTER_KM, saturnPole } from "../../core/rings";
+import {
+  ADAMS_ARC_TAU,
+  ADAMS_ARCS,
+  adamsArcShift,
+  FAINT_RINGS,
+  type FaintRingSystem,
+  RINGS_INNER_KM,
+  RINGS_OUTER_KM,
+  ringPlane,
+  saturnPole,
+} from "../../core/rings";
 import { toCamera } from "../origin";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
@@ -143,4 +153,180 @@ export function SaturnRings({ frame }: { frame: BodyFrame }) {
   }, PRIORITY.objects);
 
   return <primitive object={mesh} />;
+}
+
+// VN-SCN-019: the faint rings of Jupiter, Uranus and Neptune (src/core/rings.ts: PDS Rings Node radii and optical
+// depths, the pole and node from IAU WGCCRE 2015). One annulus per planet spans its rings; the shader finds the band
+// under each pixel and takes the optical depth it presents there, its own times the fraction of the pixel it fills
+// (fwidth of the radius), so a 2 km Uranian ring reads as a faint steady hairline rather than flickering. Drawn opacity
+// is faint by default (faintAlpha). Neptune's Adams arcs are carried along the ring at their mean motion. Lit by the Sun as Saturn's rings.
+
+const MAX_BANDS = 9;
+const MAX_ARCS = ADAMS_ARCS.length;
+
+const faintFragment = /* glsl */ `
+#include <logdepthbuf_pars_fragment>
+uniform vec4 bands[${MAX_BANDS}];
+uniform int bandCount;
+uniform vec2 arcs[${MAX_ARCS}];
+uniform float arcTau;
+uniform float sunLight;
+uniform vec3 color;
+varying vec3 vLocal;
+// faintAlpha in src/core/rings.ts
+float faintAlpha(float tau) {
+  float x = clamp((log(max(tau, 1e-12)) / log(10.0) + 7.0) / 7.0, 0.0, 1.0);
+  return 0.4 * pow(x, 1.5) + 0.015;
+}
+void main() {
+  #include <logdepthbuf_fragment>
+  float r = length(vLocal.xy);
+  float fw = max(fwidth(r), 1e-3);
+  float lon = degrees(atan(vLocal.y, vLocal.x));
+  float a = 0.0;
+  for (int i = 0; i < ${MAX_BANDS}; i++) {
+    if (i >= bandCount) break;
+    vec4 b = bands[i];
+    float over = min(r + 0.5 * fw, b.y) - max(r - 0.5 * fw, b.x);
+    if (over <= 0.0) continue;
+    float tau = b.z;
+    if (b.w > 0.5) {
+      for (int k = 0; k < ${MAX_ARCS}; k++) {
+        float d = mod(lon - arcs[k].x, 360.0);
+        if (d <= arcs[k].y) tau = arcTau;
+      }
+    }
+    a = max(a, faintAlpha(tau * min(over / fw, 1.0)));
+  }
+  if (a <= 0.0) discard;
+  gl_FragColor = vec4(color * sunLight, a);
+  #include <colorspace_fragment>
+}
+`;
+
+const faintVertex = /* glsl */ `
+#include <common>
+#include <logdepthbuf_pars_vertex>
+varying vec3 vLocal;
+void main() {
+  vLocal = position;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  #include <logdepthbuf_vertex>
+}
+`;
+
+function faintRingMesh(sys: FaintRingSystem): Mesh<RingGeometry, ShaderMaterial> {
+  const inner = sys.rings[0]!.innerKm;
+  const outer = sys.rings[sys.rings.length - 1]!.outerKm;
+  const pad = 0.02 * outer; // room for the hairline of a band narrower than a pixel at its edge
+  const bands = Array.from({ length: MAX_BANDS }, (_, i) => {
+    const r = sys.rings[i];
+    return r ? new Vector4(r.innerKm, r.outerKm, r.tau, r.arcs ? 1 : 0) : new Vector4();
+  });
+  const m = new Mesh(
+    new RingGeometry(Math.max(0, inner - pad), outer + pad, 512, 1),
+    new ShaderMaterial({
+      vertexShader: faintVertex,
+      fragmentShader: faintFragment,
+      uniforms: {
+        bands: { value: bands },
+        bandCount: { value: sys.rings.length },
+        arcs: { value: ADAMS_ARCS.map((a) => new Vector2(a.fromDeg, a.toDeg - a.fromDeg)) },
+        arcTau: { value: ADAMS_ARC_TAU },
+        sunLight: { value: 1 },
+        color: { value: sys.color },
+      },
+      transparent: true,
+      depthWrite: false,
+      side: DoubleSide,
+    }),
+  );
+  m.name = `faint-rings-${sys.planet}`;
+  m.frustumCulled = false;
+  m.visible = false;
+  return m;
+}
+
+export function FaintRings({ frame }: { frame: BodyFrame }) {
+  const rig = useRig();
+  const systems = useMemo(
+    () =>
+      FAINT_RINGS.map((sys) => {
+        const i = DRAWN_BODIES.findIndex((b) => b.horizonsId === sys.planet);
+        return { sys, i, radiusKm: i >= 0 ? DRAWN_BODIES[i]!.radiusKm : 1, mesh: faintRingMesh(sys) };
+      }),
+    [],
+  );
+  useEffect(
+    () => () => {
+      for (const { mesh } of systems) {
+        mesh.geometry.dispose();
+        mesh.material.dispose();
+      }
+    },
+    [systems],
+  );
+  const s = useMemo(
+    () => ({
+      rel: new Float64Array(3),
+      pole: new Float64Array(3),
+      node: new Float64Array(3),
+      sc: new Float64Array(3),
+      p: new Vector3(),
+      n: new Vector3(),
+      m: new Vector3(),
+      basis: new Matrix4(),
+      sun: new Vector3(),
+      tag: "",
+    }),
+    [],
+  );
+
+  useFrame(({ gl }) => {
+    const st = viewStore.getState();
+    const drawn: number[] = [];
+    for (const { sys, i, radiusKm, mesh } of systems) {
+      const on = i >= 0 && st.layers.bodies && frame.ok[i] === 1 && ringPlane(sys.planet, st.t, s.pole, s.node);
+      mesh.visible = on;
+      if (!on) continue;
+      drawn.push(sys.planet);
+      toCamera(frame.world, rig.cam, s.rel, 3 * i);
+      mesh.position.set(s.rel[0]!, s.rel[1]!, s.rel[2]!);
+      sceneFromEcliptic(s.pole, s.sc);
+      s.p.set(s.sc[0]!, s.sc[1]!, s.sc[2]!);
+      sceneFromEcliptic(s.node, s.sc);
+      s.n.set(s.sc[0]!, s.sc[1]!, s.sc[2]!);
+      s.m.crossVectors(s.p, s.n);
+      // local x on the node, local z on the pole: ring longitude is measured from the node
+      mesh.quaternion.setFromRotationMatrix(s.basis.makeBasis(s.n, s.m, s.p));
+      mesh.scale.setScalar(frame.radius[i]! / radiusKm);
+      const u = mesh.material.uniforms;
+      if (sys.planet === 899) {
+        const shift = adamsArcShift(st.t);
+        (u.arcs!.value as Vector2[]).forEach((v, k) => (v.x = (ADAMS_ARCS[k]!.fromDeg + shift) % 360));
+      }
+      if (frame.ok[SUN]) {
+        s.sun.set(
+          frame.world[0]! - frame.world[3 * i]!,
+          frame.world[1]! - frame.world[3 * i + 1]!,
+          frame.world[2]! - frame.world[3 * i + 2]!,
+        );
+        u.sunLight!.value = 0.15 + 0.85 * Math.sqrt(Math.abs(s.sun.normalize().dot(s.p)));
+      }
+    }
+    const tag = drawn.join(",");
+    if (tag !== s.tag) {
+      s.tag = tag;
+      if (tag) gl.domElement.dataset.faintRings = tag;
+      else delete gl.domElement.dataset.faintRings;
+    }
+  }, PRIORITY.objects);
+
+  return (
+    <>
+      {systems.map(({ sys, mesh }) => (
+        <primitive key={sys.planet} object={mesh} />
+      ))}
+    </>
+  );
 }
