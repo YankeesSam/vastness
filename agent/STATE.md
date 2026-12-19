@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-261
-active_task: "printable scale strip (VN-WEB-009): SVG of the planets' distances on the date shown for a paper length"
+active_task_id: T-262
+active_task: "probe photos sweep (VN-EXT-036): terms check per agency, add allowed images, list the excluded with reasons"
 next_skill: vastness-execute
-session: 90
-updated: 2026-12-19T08:10:00-05:00
+session: 91
+updated: 2026-12-19T10:00:00-05:00
 branch: main
-last_commit: d010497
+last_commit: dbd53fa
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

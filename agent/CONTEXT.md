@@ -1,5 +1,6 @@
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/share/
-- src/core/walk.ts
-- src/app/walk/Walk.tsx
+- tools/nasaimages/wanted.ts
+- tools/nasaimages/build.ts
+- tools/nasaimages/parse.ts
+- docs/DATA_SOURCES.md
