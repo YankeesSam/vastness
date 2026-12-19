@@ -449,10 +449,12 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       )}
       {/* T-258 (VN-CAM-007) */}
       {entry?.type === "spacecraft" && <RideAlong craft={selection} name={name} attitudeIndex={attitudeIndex} />}
-      {/* T-211 (VN-EXT-021 rev T): natural bodies have their probe photos too */}
-      {(entry?.type === "spacecraft" || entry?.type === "landing" || (entry && NATURAL.has(entry.type))) && (
-        <MissionImages key={selection} craft={selection} />
-      )}
+      {/* T-211 (VN-EXT-021 rev T): natural bodies have their probe photos too; T-262 (VN-EXT-036): satellites, hardware */}
+      {(entry?.type === "spacecraft" ||
+        entry?.type === "satellite" ||
+        entry?.type === "hardware" ||
+        entry?.type === "landing" ||
+        (entry && NATURAL.has(entry.type))) && <MissionImages key={selection} craft={selection} />}
       {INSITU_CRAFT.has(selection) && <InsituPanel craft={selection} />}
       {entry?.type === "landing" && <LandingFacts site={landingById(selection)!} eph={eph} />}
       {(entry?.type === "spacecraft" || entry?.type === "satellite" || entry?.type === "hardware") && (

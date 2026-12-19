@@ -100,7 +100,7 @@ async function main(): Promise<void> {
         const e: MissionImage = {
           nasaId: w.id,
           title: displayTitle(meta, w.title),
-          credit: creditFor(meta),
+          credit: w.credit ?? creditFor(meta),
           date: meta.date,
           file: fileName(w.id),
           ...size,

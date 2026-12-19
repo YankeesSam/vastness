@@ -7,6 +7,8 @@
 export interface WantedImage {
   id: string;
   title?: string;
+  /** T-262: replaces the library's credit where it is malformed ("NASA\ Tony Gray") or truncated. */
+  credit?: string;
 }
 
 export const WANTED: Record<number, WantedImage[]> = {
@@ -105,4 +107,111 @@ export const WANTED: Record<number, WantedImage[]> = {
   [1000132]: [{ id: "sts083-410-009" }], // Hale-Bopp from Columbia
   [1003667]: [{ id: "NHQ202007180001" }], // NEOWISE and the ISS
   [1003913]: [{ id: "iss072e027484" }], // Tsuchinshan-ATLAS from the ISS
+  // T-262 (VN-EXT-036): the sweep of every spacecraft, satellite, hardware and landing site that had none, chosen
+  // from images-api.nasa.gov on 2026-12-19. Still NASA-made only; the agencies' own terms are in EXCLUDED below and in
+  // docs/DATA_SOURCES.md. Lunar sites seen from LRO (NASA/GSFC/ASU), Mars sites from MRO (HiRISE).
+  [-74]: [{ id: "PIA07245" }, { id: "PIA04143" }], // MRO
+  [-202]: [{ id: "PIA17487" }, { id: "201311180003HQ" }], // MAVEN
+  [-203]: [{ id: "PIA12028" }, { id: "KSC-07PD-2590", credit: "NASA/Tony Gray" }], // Dawn
+  [-236]: [{ id: "PIA18145" }, { id: "PIA18148" }], // MESSENGER
+  [-2]: [{ id: "PIA04594" }], // Mariner 2
+  [-6]: [{ id: "ARC-1982-AC82-0178", title: "The Pioneer family: Pioneers 6 to 13 (painting by Fornalski)" }],
+  [-55]: [
+    {
+      id: "90PC-1357",
+      title: "Ulysses and its upper stages moved into the payload canister at Kennedy, August 1990",
+      credit: "NASA/KSC",
+    },
+  ],
+  [-135]: [{ id: "PIA25329" }, { id: "NHQ202111230020" }], // DART
+  [-1023]: [{ id: "art001e000672" }, { id: "art001e001715" }], // Artemis I Orion
+  [-144]: [{ id: "KSC-20200120-PH-JBS01_0089" }], // Solar Orbiter, NASA photographer
+  [-125544]: [{ id: "iss072e316172" }], // ISS
+  [-120580]: [{ id: "s125e011768" }], // Hubble
+  [-151850]: [{ id: "KSC-20220301-PH-KLS01_0054", title: "GOES-T (GOES-18) lifts off on an Atlas V, 1 March 2022" }],
+  [-160133]: [{ id: "KSC-20240613-PH-JBS01_0025", title: "GOES-U (GOES-19) encapsulated for launch, June 2024" }],
+  [-142915]: [{ id: "KSC-20170818-PH_KLS01_0059", title: "TDRS-M (TDRS-13) lifts off on an Atlas V, 18 August 2017" }],
+  [-149260]: [{ id: "KSC-20210927-PH-KLS03_0018" }], // Landsat 9
+  [-143013]: [
+    { id: "VAFB-20171118-PH_KLS01_0015", title: "JPSS-1 (NOAA-20) lifts off on a Delta II, 18 November 2017" },
+  ],
+  [-399080]: [{ id: "as08-16-2584" }], // Apollo 8 S-IVB
+  [-399090]: [{ id: "as9-19-2919" }], // Apollo 9 S-IVB with LM-3
+  [-399101]: [{ id: "as10-34-5112" }], // Snoopy
+  [8000002]: [{ id: "PIA00460" }], // Venera 8 site, Magellan radar
+  [8000012]: [{ id: "PIA02976" }, { id: "PIA12910" }], // Surveyor 1
+  [8000015]: [{ id: "PIA02978" }, { id: "PIA12977" }], // Surveyor 5
+  [8000016]: [{ id: "PIA12978" }], // Surveyor 6
+  [8000020]: [{ id: "PIA12984", title: "Luna 16's descent stage seen by LRO" }],
+  [8000021]: [{ id: "PIA12967", title: "Luna 17, which carried Lunokhod 1, seen by LRO" }],
+  [8000024]: [{ id: "PIA12960", title: "Luna 20's descent stage seen by LRO" }],
+  [8000027]: [{ id: "PIA12976" }], // Luna 21
+  [8000036]: [
+    { id: "KSC-20250114-PH-KLS01_0033", title: "Blue Ghost Mission 1 on its Falcon 9 before launch, 14 January 2025" },
+  ],
+  [8000040]: [{ id: "PIA19107" }], // Beagle 2, HiRISE
+  [8000047]: [{ id: "PIA24914" }], // Zhurong, HiRISE
+  [8000048]: [{ id: "PIA06998" }], // the Huygens probe from Cassini
+  [8000050]: [{ id: "PIA03145" }], // NEAR's last images
+  [8000053]: [{ id: "jsc2024e006057", credit: "NASA/Erika Blumenfeld & Joseph Aebersold" }], // Nightingale's sample in the TAGSAM head
+};
+
+// T-262 (VN-EXT-036): every spacecraft, satellite, hardware and landing site with no image, and why. Terms read
+// 2026-12-19: ESA's website terms allow personal, non-commercial copying only (images marked CC BY-SA 3.0 IGO are
+// share-alike, outside ADR-0006 without the user's approval); CNSA asks for written permission; ISRO allows
+// reproduction with acknowledgement but names no licence (outside ADR-0006 without approval); JAXA's policy page
+// refused the request (HTTP 403), so its terms are unchecked; IKI/Roscosmos state no licence, and the reprocessed
+// Venera panoramas are third-party work; the commercial landers' and SpaceX's images are the companies'.
+export const EXCLUDE_REASON = {
+  esa: "ESA terms: personal, non-commercial use only; CC BY-SA 3.0 IGO items need the user's approval (ADR-0006)",
+  cnsa: "CNSA asks for written permission; no NASA-made image found",
+  isro: "ISRO allows reproduction with credit but names no licence (needs the user's approval, ADR-0006); no NASA-made image found",
+  jaxa: "JAXA's terms could not be read (policy page refused, HTTP 403); no NASA-made image found",
+  iki: "IKI/Roscosmos state no licence; reprocessed panoramas are third-party work; no NASA-made image found",
+  company: "the company's own images; no NASA-made image found",
+  none: "no NASA-made image found in the library",
+} as const;
+
+export const EXCLUDED: Record<number, keyof typeof EXCLUDE_REASON> = {
+  [-226]: "esa", // Rosetta
+  [-41]: "esa", // Mars Express (MGS saw it, but that image is a few pixels)
+  [-121]: "esa", // BepiColombo
+  [-91]: "esa", // Hera
+  [-37]: "jaxa", // Hayabusa2
+  [-9901491]: "cnsa", // Tianwen-1
+  [-20]: "none", // Pioneer 8 (the Pioneer family painting is shown with Pioneer 6)
+  [-111]: "none", // ICE
+  [-148274]: "cnsa", // Tiangong
+  [-149155]: "company", // Starlink
+  [-156287]: "company",
+  [-164157]: "company",
+  [-141836]: "jaxa", // Himawari-9 (JMA)
+  [-154743]: "esa", // Meteosat-12 (EUMETSAT)
+  [-143205]: "company", // Tesla Roadster
+  [-399100]: "none", // Apollo 10 S-IVB
+  [-399110]: "none", // Apollo 11 S-IVB
+  [-399120]: "none", // Apollo 12 S-IVB
+  [-54054450]: "none", // Surveyor 2 Centaur
+  [8000001]: "iki", // Venera 7
+  [8000003]: "iki",
+  [8000004]: "iki",
+  [8000005]: "iki",
+  [8000006]: "iki",
+  [8000007]: "iki",
+  [8000008]: "iki",
+  [8000009]: "iki", // Vega 1
+  [8000010]: "iki",
+  [8000011]: "iki", // Luna 9
+  [8000013]: "iki", // Luna 13
+  [8000028]: "iki", // Luna 24
+  [8000029]: "cnsa", // Chang'e 3
+  [8000030]: "cnsa",
+  [8000031]: "cnsa",
+  [8000035]: "cnsa", // Chang'e 6
+  [8000032]: "isro", // Chandrayaan-3
+  [8000033]: "jaxa", // SLIM
+  [8000051]: "jaxa", // Hayabusa
+  [8000052]: "jaxa", // Tamatebako
+  [8000034]: "company", // IM-1
+  [8000049]: "esa", // Philae
 };

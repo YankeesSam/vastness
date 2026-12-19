@@ -55,3 +55,23 @@ test("VN-EXT-021 rev T, VN-INF-008: Saturn's panel shows Cassini's portrait, and
     page.getByRole("complementary", { name: "Inspector" }).getByRole("heading", { name: "Cassini" }),
   ).toBeVisible();
 });
+
+test("VN-EXT-036: an Earth satellite's panel shows its photo (the ISS from a Dragon), loaded and credited", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("./?t=2026-06-01T00:00:00Z&still=1");
+  await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  const search = page.getByRole("combobox", { name: "Search objects" });
+  await search.fill("International Space Station");
+  await search.press("Enter");
+  const fig = page.locator("[data-images]");
+  await expect(fig).toHaveAttribute("data-image", "iss072e316172");
+  await expect(fig).toContainText("NASA/JSC");
+  const img = fig.getByRole("img");
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth)).toBe(480);
+  await page.screenshot({ path: test.info().outputPath("images-iss.png") });
+  expect(errors).toEqual([]);
+});

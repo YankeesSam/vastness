@@ -39,6 +39,13 @@ describe("mission images in a spacecraft's panel (T-123)", () => {
     expect(container.innerHTML).toBe("");
   });
 
+  it("VN-EXT-036: the sweep gives satellites, hardware and more landing sites their images", () => {
+    expect(missionImages(-125544).map((i) => i.nasaId)).toEqual(["iss072e316172"]); // ISS
+    expect(missionImages(-399101).map((i) => i.nasaId)).toEqual(["as10-34-5112"]); // Snoopy
+    expect(missionImages(8000012).map((i) => i.nasaId)).toEqual(["PIA02976", "PIA12910"]); // Surveyor 1
+    expect(missionImages(8000029)).toEqual([]); // Chang'e 3: CNSA asks for written permission
+  });
+
   it("VN-EXT-030: a landing site shows its library images, and an operating rover its raw images with sol and date", () => {
     const apollo11 = missionImages(8000018);
     expect(apollo11.map((i) => i.nasaId)).toEqual(["as11-40-5902", "as11-40-5863"]);

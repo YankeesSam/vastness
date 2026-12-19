@@ -1,6 +1,5 @@
 - agent/STATE.md
 - agent/PLAN.md
-- tools/nasaimages/wanted.ts
-- tools/nasaimages/build.ts
-- tools/nasaimages/parse.ts
+- tools/donki/build.ts
+- tools/donki/parse.ts
 - docs/DATA_SOURCES.md

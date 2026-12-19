@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-262
-active_task: "probe photos sweep (VN-EXT-036): terms check per agency, add allowed images, list the excluded with reasons"
+active_task_id: T-263
+active_task: "flare classes (VN-EXT-034): NCEI GOES XRS event lists matched to DONKI flares"
 next_skill: vastness-execute
-session: 91
-updated: 2026-12-19T10:00:00-05:00
+session: 92
+updated: 2026-12-19T12:00:00-05:00
 branch: main
 last_commit: dbd53fa
 push: ok

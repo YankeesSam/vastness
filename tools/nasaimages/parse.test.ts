@@ -20,7 +20,7 @@ import {
   type ImageMeta,
   type ImagesManifest,
 } from "./parse.ts";
-import { WANTED } from "./wanted.ts";
+import { EXCLUDE_REASON, EXCLUDED, WANTED } from "./wanted.ts";
 import landings from "../../data/landings.json";
 import { parseRawFeed, pickRaw, RAW_ROVERS, rawFeedUrl, rawTitle } from "./raw.ts";
 
@@ -117,7 +117,18 @@ describe("NASA Image and Video Library", () => {
   });
 
   it("VN-EXT-021, VN-EXT-030: every chosen ID belongs to a catalogue spacecraft, natural body (T-211) or landing site, chosen once", () => {
-    const natural = new Set(["spacecraft", "star", "planet", "moon", "dwarf", "asteroid", "comet"]);
+    // T-262 (VN-EXT-036): satellites and hardware too
+    const natural = new Set([
+      "spacecraft",
+      "satellite",
+      "hardware",
+      "star",
+      "planet",
+      "moon",
+      "dwarf",
+      "asteroid",
+      "comet",
+    ]);
     const craft = new Set([
       ...catalog.objects.filter((o) => natural.has(o.type)).map((o) => o.id),
       ...landings.sites.map((s) => s.id),
@@ -125,6 +136,25 @@ describe("NASA Image and Video Library", () => {
     const ids = Object.values(WANTED).flatMap((w) => w.map((x) => x.id));
     for (const k of Object.keys(WANTED)) expect(craft.has(Number(k))).toBe(true);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("VN-EXT-036: every spacecraft, satellite, hardware and landing site has images or a stated reason, never both", () => {
+    const made = new Set(["spacecraft", "satellite", "hardware"]);
+    const all = [
+      ...catalog.objects.filter((o) => made.has(o.type)).map((o) => ({ id: o.id, name: o.name })),
+      ...landings.sites.map((s) => ({ id: s.id, name: s.name })),
+    ];
+    const missing = all.filter((o) => !(o.id in WANTED) && !(o.id in EXCLUDED)).map((o) => o.name);
+    expect(missing).toEqual([]);
+    const both = all.filter((o) => o.id in WANTED && o.id in EXCLUDED).map((o) => o.name);
+    expect(both).toEqual([]);
+    const ids = new Set(all.map((o) => o.id));
+    for (const k of Object.keys(EXCLUDED)) expect(ids.has(Number(k))).toBe(true);
+    for (const r of Object.values(EXCLUDED)) expect(EXCLUDE_REASON[r]).toMatch(/\S/);
+    // the left-out are listed by name, with the reason, in docs/DATA_SOURCES.md
+    const doc = readFileSync(new URL("docs/DATA_SOURCES.md", root), "utf8");
+    const left = all.filter((o) => o.id in EXCLUDED).map((o) => o.name);
+    expect(left.filter((n) => !doc.includes(n))).toEqual([]);
   });
 
   it("VN-DOC-002, VN-EXT-021: public/images matches data/images.json, the chosen IDs, and the budget", () => {
