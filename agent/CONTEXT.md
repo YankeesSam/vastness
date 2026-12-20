@@ -1,4 +1,5 @@
-- agent/STATE.md
-- agent/PLAN.md
-- src/core/spaceweather/l1.ts
-- src/core/spaceweather/types.ts
+agent/STATE.md
+agent/PLAN.md
+src/core/spaceweather/magnetosphere.ts
+src/core/spaceweather/model.ts
+src/scene/spaceweather/

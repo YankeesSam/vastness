@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-267
-active_task: "Magnetospheres core (W-069): Shue et al. 1998 magnetopause and bow shock standoff from the measured solar wind (VN-SCN-020)"
+active_task_id: T-268
+active_task: "Magnetospheres scene (W-069): magnetopause, bow shock, Van Allen belts, Jupiter's magnetosphere (VN-SCN-020)"
 next_skill: vastness-execute
-session: 96
-updated: 2026-12-19T19:05:00-05:00
+session: 97
+updated: 2026-12-19T19:45:00-05:00
 branch: main
-last_commit: b878e4c
+last_commit: 709ac69
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
