@@ -33,7 +33,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Stars**: the bright stars, in their real directions.
 - **Milky Way** (off): a photograph of the Milky Way (ESO/S. Brunier) behind the stars, in its real place; dim it under Sky.
 - **Constellations** (off): the 88 IAU constellations: their usual line figures, their official boundaries (fainter) and their names, on the stars. The same figures show in the ground view.
-- **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown.
+- **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown. In true scale it also draws Earth's magnetopause and bow shock from the measured wind of the hour (only within the span NOAA SWPC served), the inner and outer Van Allen belts around the magnetic axis, and Jupiter's magnetopause at its compressed (45 Jupiter radii) and expanded (100) standoffs.
 - **Comets and their tails**, **Dwarf planets**, **Mission asteroids** (visited or targeted, from Vesta and Bennu to Apophis and Lucy's Trojans), **Major moons**: more objects.
 - **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.

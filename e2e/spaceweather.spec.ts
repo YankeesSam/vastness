@@ -271,3 +271,22 @@ test("VN-EXT-035: in 2012 the far side is STEREO-A and B of the same moment, in 
   // AIA 171 gold, not EUVI blue
   expect(r).toBeGreaterThan(b! + 20);
 });
+
+test("VN-SCN-020: Earth's magnetopause and bow shock from the measured L1 wind, the Van Allen belts, Jupiter's magnetosphere", async ({
+  page,
+}) => {
+  // public/spaceweather/swpc.json, hour 2026-11-27T02:00Z: 1.82 cm^-3, 287.8 km/s, Bz -0.02 nT: Dp 0.25 nPa, r0 14.0
+  await page.goto(`./?t=2026-11-27T02:30:00Z&cam=399,6e5,30,25&still=1&layers=bodies,spaceweather`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-magnetopause", /^14\.0,\d+\.\d,belts$/, { timeout: 10_000 });
+  await page.screenshot({ path: "test-results/magnetosphere.png" });
+  // outside SWPC's span: no measured wind, so no magnetopause; the belts stay
+  await page.goto(`./?t=2024-05-10T12:00:00Z&cam=399,6e5,30,25&still=1&layers=bodies,spaceweather`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-magnetopause", "belts", { timeout: 10_000 });
+  await page.goto(`./?t=2026-11-27T02:30:00Z&cam=599,3e7,30,25&still=1&layers=bodies,spaceweather`);
+  await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+  await expect(canvas).toHaveAttribute("data-jupiter-magnetopause", "45-100", { timeout: 10_000 });
+  await page.screenshot({ path: "test-results/magnetosphere-jupiter.png" });
+});

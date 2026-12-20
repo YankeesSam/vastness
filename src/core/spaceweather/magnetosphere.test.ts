@@ -1,5 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { bowShockRadius, dynamicPressure, magnetopauseRadius, magnetosphereOf } from "./magnetosphere";
+import {
+  BOW_SHOCK_THETA_MAX,
+  beltOutline,
+  bowShockProfile,
+  bowShockRadius,
+  dipoleAxis,
+  dynamicPressure,
+  JUPITER_ALPHA,
+  JUPITER_STANDOFF,
+  jupiterMagnetopauseProfile,
+  magnetopauseProfile,
+  magnetopauseRadius,
+  magnetosphereOf,
+  VAN_ALLEN,
+} from "./magnetosphere";
 import type { SolarWindHour } from "./types";
 
 // T-267 (VN-SCN-020): Earth's magnetopause (Shue et al. 1998, JGR 103, 17691) and bow shock from the measured solar
@@ -58,5 +72,67 @@ describe("magnetosphere (VN-SCN-020)", () => {
     const m = magnetosphereOf(hour(5, 400, null, null))!;
     expect(m.standoff).toBeCloseTo(magnetopauseRadius(dynamicPressure(5, 400), 0, 0), 10);
     expect(m.nominal).toEqual(["bz", "bt"]);
+  });
+});
+
+describe("magnetosphere shapes (T-268, VN-SCN-020)", () => {
+  const quiet = magnetosphereOf(hour(5, 400, 0, 5))!;
+
+  it("VN-SCN-020: the magnetopause profile starts at the standoff on the Sun line and flares to the tail", () => {
+    const p = magnetopauseProfile(quiet, 30);
+    expect(p.length).toBe(62);
+    expect(p[0]).toBeCloseTo(0, 12);
+    expect(p[1]).toBeCloseTo(quiet.standoff, 10);
+    const i90 = 18; // 90 deg of 150 over 30 steps
+    expect(p[2 * i90 + 1]).toBeCloseTo(0, 10);
+    expect(p[2 * i90]).toBeCloseTo(magnetopauseRadius(quiet.dp, quiet.bz, Math.PI / 2), 10);
+    expect(p[61]).toBeLessThan(-quiet.standoff); // tailward
+  });
+
+  it("VN-SCN-020: the bow shock profile lies outside the magnetopause at every angle it is drawn", () => {
+    const n = 26;
+    const bs = bowShockProfile(quiet, n)!;
+    expect(bs[1]).toBeCloseTo(quiet.bowShock, 10);
+    for (let i = 0; i <= n; i++) {
+      const th = (BOW_SHOCK_THETA_MAX * i) / n;
+      expect(Math.hypot(bs[2 * i]!, bs[2 * i + 1]!)).toBeGreaterThan(magnetopauseRadius(quiet.dp, quiet.bz, th));
+    }
+    expect(bowShockProfile({ ...quiet, bowShock: Infinity }, n)).toBeNull();
+  });
+
+  it("VN-SCN-020: the Van Allen belts sit at their usual L-shells along dipole field lines, the slot between", () => {
+    for (const { lIn, lOut } of [VAN_ALLEN.inner, VAN_ALLEN.outer]) {
+      const o = beltOutline(lIn, lOut, 21);
+      expect(o.length).toBe(84);
+      expect(Math.hypot(o[20]!, o[21]!)).toBeCloseTo(lOut, 10); // equator of the outer line
+      expect(Math.hypot(o[62]!, o[63]!)).toBeCloseTo(lIn, 10); // equator of the inner line
+      // every point on the outer line satisfies r = L cos^2(lat)
+      for (let i = 0; i < 21; i++) {
+        const r = Math.hypot(o[2 * i]!, o[2 * i + 1]!);
+        const lat = Math.asin(o[2 * i + 1]! / r);
+        expect(r).toBeCloseTo(lOut * Math.cos(lat) ** 2, 10);
+      }
+      // the ends of the outer line come down to radius lIn
+      expect(Math.hypot(o[0]!, o[1]!)).toBeCloseTo(lIn, 10);
+    }
+    expect(VAN_ALLEN.inner.lOut).toBeLessThan(VAN_ALLEN.outer.lIn); // the slot
+    expect(VAN_ALLEN.inner.lIn * 6371 - 6371).toBeGreaterThan(1000); // inner belt from about 1,000 km up
+  });
+
+  it("VN-SCN-020: the dipole axis is tilted about 9 deg from the spin axis, toward northern Canada", () => {
+    const a = dipoleAxis(new Float64Array(3));
+    expect(Math.hypot(a[0]!, a[1]!, a[2]!)).toBeCloseTo(1, 12);
+    expect((Math.acos(a[2]!) * 180) / Math.PI).toBeCloseTo(9.35, 2);
+    expect(a[1]).toBeLessThan(0); // west longitude
+  });
+
+  it("VN-SCN-020: Jupiter's magnetopause to scale, standoff 45 to 100 Jupiter radii", () => {
+    expect(JUPITER_STANDOFF.compressed).toBe(45);
+    expect(JUPITER_STANDOFF.expanded).toBe(100);
+    for (const r0 of [45, 100]) {
+      const p = jupiterMagnetopauseProfile(r0, 30);
+      expect(p[1]).toBeCloseTo(r0, 10);
+      expect(p[2 * 18]).toBeCloseTo(r0 * 2 ** JUPITER_ALPHA, 10);
+    }
   });
 });
