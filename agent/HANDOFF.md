@@ -1,30 +1,32 @@
 schema: 1
-from_session: 98
-to_session: 99
-completed: [T-268]
+from_session: 99
+to_session: 100
+completed: [T-269]
 failed: []
-next_task_id: T-269
-next_task: "Meteor showers (W-070): parent comets' debris streams crossing Earth's orbit (Swift-Tuttle/Perseids, Phaethon/Geminids, Halley/Orionids and Eta Aquariids), peak dates and radiants (VN-SCN-021)"
+next_task_id: T-270
+next_task: "Habitable zone and frost line (W-072): Kopparapu et al. 2013 conservative limits (runaway and maximum greenhouse, about 0.97-1.67 AU) and the frost line (about 2.7 AU, Hayashi 1981) as optional ecliptic rings; for an exoplanet host, its zone from luminosity and temperature by the same model (VN-SCN-022)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - src/scene/orbits/ (list first)
-  - src/core/orbits/ (list first)
+  - src/scene/heliosphere/ (list first)
+  - src/core/heliosphere.ts
+  - src/core/exoplanets.ts
+  - src/scene/orbits/MeteorStreams.tsx
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCN-021 is the one)
+  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCN-022 is the one)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather (list only), public/sun (list only), public/earth, public/stars.bin, public/stars, public/textures (list only), public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1402/1402; typecheck, prettier; e2e chromium spaceweather + visual + charts 31/31)."
+tests: "pass (vitest 1411/1411; typecheck, prettier; e2e chromium meteors + share + a11y + presets 9/9)."
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - T-268: src/scene/spaceweather/Magnetospheres.tsx, core profiles in src/core/spaceweather/magnetosphere.ts (revolvedProfile, magnetopauseProfile, bowShockProfile, beltOutline, dipoleAxis IGRF-13 2020, JUPITER_STANDOFF 45/100, JUPITER_ALPHA 0.5 schematic). Lathe shells, additive rim-lit; geometry rebuilt only when the wind hour changes.
-  - Magnetopause and bow shock only for hours SWPC served (swpc.json holds 2026-11-27 only); belts and Jupiter whenever the layer is on. Canvas data-magnetopause "r0,bs,belts" or "belts"; data-jupiter-magnetopause "45-100".
-  - True scale only: Earth x1000 in exaggerated scale would put the magnetopause near 0.5 AU.
-  - Screens: test-results/magnetosphere.png, magnetosphere-jupiter.png (not baselines).
-  - Still needs-user: T-296, T-194, T-259. D-043, D-044, D-045 open.
+  - T-269: src/core/meteors.ts (SBDB parent elements retrieved 2026-12-20, IMO 2026 calendar Table 5 values, Standish Earth; streamMeet, meetTime, streamArc, solarLongitude). Scene src/scene/orbits/MeteorStreams.tsx; new layer "meteors" (off), share-link letter M, the l= pattern now [a-zA-Z].
+  - Earth meets the streams: ETA +0.9 d, PER -0.7 d, GEM +0.3 d. ORI +4.3 d: D-046 (type:gap) open, bounded 2-5 d in meteors.test.
+  - MeteorStreams.tsx is a pattern for a layer of fixed heliocentric lines plus DeepBoard labels (likely useful for T-270 rings).
+  - Screens: test-results/meteors-*/meteors-inner.png, meteors-perseids.png (not baselines).
+  - Still needs-user: T-296, T-194, T-259. D-043, D-044, D-045, D-046 open.
   - Local e2e: E2E_PORT=4190 (inkstem may hold 4173). Firefox storage-state navigation fails locally (D-039).
 open_defects_blocking: []
 optimizations_applied: []

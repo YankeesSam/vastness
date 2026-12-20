@@ -70,6 +70,7 @@ describe("url sync", () => {
           lightsphere: false,
           constellations: false,
           transitzone: false,
+          meteors: false,
         },
       }),
     );
@@ -110,6 +111,7 @@ describe("url sync", () => {
       lightsphere: false,
       constellations: false,
       transitzone: false,
+      meteors: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

@@ -56,9 +56,10 @@ export type FragmentLayer =
   | "lighttime"
   | "lightsphere"
   | "constellations"
-  | "transitzone";
+  | "transitzone"
+  | "meteors";
 
-// T-255, T-283: c and z took the last two letters; a further layer needs the l= pattern below widened (say A-Z).
+// T-255, T-283: c and z took the last two lower-case letters; T-269 widened the l= pattern to upper case (M).
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["bodies", "b"],
   ["textures", "u"],
@@ -86,6 +87,7 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["lightsphere", "q"],
   ["constellations", "c"],
   ["transitzone", "z"],
+  ["meteors", "M"],
 ];
 
 export interface FragmentCamera {
@@ -210,7 +212,7 @@ export function decodeFragment(s: string, known: (id: number) => boolean): Parti
   }
 
   const l = f.get("l");
-  if (l !== undefined && /^[a-z]{0,26}$/.test(l)) {
+  if (l !== undefined && /^[a-zA-Z]{0,52}$/.test(l)) {
     out.layers = Object.fromEntries(LAYER_LETTERS.map(([k, letter]) => [k, l.includes(letter)])) as Record<
       FragmentLayer,
       boolean

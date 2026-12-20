@@ -41,6 +41,7 @@ const view: ViewFragment = {
     lightsphere: false,
     constellations: false,
     transitzone: false,
+    meteors: false,
   },
 };
 
@@ -107,6 +108,7 @@ describe("view fragment", () => {
         lightsphere: true, // q (T-223)
         constellations: false,
         transitzone: false,
+        meteors: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -140,6 +142,7 @@ describe("view fragment", () => {
       lightsphere: false,
       constellations: false,
       transitzone: false,
+      meteors: false,
     });
   });
 
@@ -147,6 +150,15 @@ describe("view fragment", () => {
     const all = Object.fromEntries(Object.keys(view.layers).map((k) => [k, true])) as typeof view.layers;
     expect(Object.keys(all).length).toBeGreaterThan(10);
     expect(decodeFragment(encodeFragment({ ...view, layers: all }), known).layers).toEqual(all);
+  });
+
+  it("VN-SCN-021: the meteor streams layer is M (upper case); links made before it open with it off", () => {
+    const on = { ...view, layers: { ...view.layers, meteors: true } };
+    const text = encodeFragment(on);
+    expect(text).toMatch(/&l=[a-zA-Z]*M/);
+    expect(decodeFragment(text, known).layers!.meteors).toBe(true);
+    expect(decodeFragment(text, known).layers!.markers).toBe(true);
+    expect(decodeFragment("v=1&l=bmowa", known).layers!.meteors).toBe(false);
   });
 
   it("VN-EXT-012: the Deep Space Network layer is r; links made before it open with it off", () => {

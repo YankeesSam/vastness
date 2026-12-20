@@ -65,6 +65,7 @@ const LAYER_SET: Record<Layer, true> = {
   lightsphere: true,
   constellations: true,
   transitzone: true,
+  meteors: true,
 };
 const LAYERS = Object.keys(LAYER_SET) as readonly Layer[];
 const DEG = Math.PI / 180;
@@ -121,6 +122,7 @@ export function parseTestParams(search: string): TestParams {
       lightsphere: false,
       constellations: false,
       transitzone: false,
+      meteors: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }

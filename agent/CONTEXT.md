@@ -1,4 +1,6 @@
 agent/STATE.md
 agent/PLAN.md
-src/scene/orbits/
-src/core/orbits/
+src/scene/heliosphere/
+src/core/heliosphere.ts
+src/core/exoplanets.ts
+src/scene/orbits/MeteorStreams.tsx

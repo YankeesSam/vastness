@@ -69,6 +69,7 @@ const NAMES: Record<Layer, string> = {
   lightsphere: "Light sphere and radio bubble",
   constellations: "Constellations",
   transitzone: "Earth's transit zone",
+  meteors: "Meteor shower streams",
 };
 
 /** VN-UI-003 (T-152): the layers in the groups the Layers popover shows them in; each layer in exactly one. */
@@ -79,7 +80,10 @@ export const LAYER_GROUPS: readonly (readonly [string, readonly Layer[]])[] = [
   ],
   ["Objects", ["moons", "dwarfs", "asteroids", "comets", "smallbodies", "exoplanets"]],
   ["Surfaces", ["topography", "names"]],
-  ["Data", ["spaceweather", "dsn", "hazard", "heliosphere", "gravity", "lighttime", "lightsphere", "transitzone"]],
+  [
+    "Data",
+    ["spaceweather", "dsn", "hazard", "heliosphere", "gravity", "lighttime", "lightsphere", "transitzone", "meteors"],
+  ],
 ];
 
 /**

@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-269
-active_task: "Meteor showers (W-070): parent streams, peaks and radiants (VN-SCN-021)"
+active_task_id: T-270
+active_task: "Habitable zone and frost line (W-072): Kopparapu 2013 limits for the Sun and hosts (VN-SCN-022)"
 next_skill: vastness-execute
-session: 98
-updated: 2026-12-19T23:50:00-05:00
+session: 99
+updated: 2026-12-20T09:15:00-05:00
 branch: main
 last_commit: dc93542
 push: ok

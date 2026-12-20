@@ -45,6 +45,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Where Earth sees them (light-time)** (off): each object drawn where its light now reaching Earth left it.
 - **Light sphere and radio bubble** (off): how far light from a date you pick, and our broadcasts since 1936, have spread; its tab lists the stars reached.
 - **Earth's transit zone** (off): the thin band of sky, 0.27° either side of the ecliptic, from which Earth can be seen crossing the Sun (Kaltenegger and Faherty 2021); the neighbour stars and exoplanet hosts inside it now are ringed (Wolf 359 is one).
+- **Meteor shower streams** (off): the debris streams of the η-Aquariids and Orionids (from Halley's Comet), the Perseids (comet Swift-Tuttle) and the Geminids (asteroid Phaethon), drawn along their parents' orbits where they cross Earth's, each labelled with its peak date and radiant from the International Meteor Organization's 2026 calendar. Set the date to August 13 and Earth sits in the Perseid stream. The Orionids' stream lies a little off Halley's present orbit, so Earth reaches the drawn stream about four days after the shower's peak.
 - **Named neighbour stars** (with the stars): once you are out of the solar system, the best-known nearby stars (Proxima and Alpha Centauri, Barnard's Star, Sirius, Vega, ...) are ringed and labelled with their distances in light-years and parsecs; where labels would overlap, the brighter star's name wins.
 
 ## Sky from the ground
