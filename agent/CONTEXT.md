@@ -1,6 +1,7 @@
 agent/STATE.md
 agent/PLAN.md
-src/scene/heliosphere/
-src/core/heliosphere.ts
+src/core/habitable.ts
 src/core/exoplanets.ts
-src/scene/orbits/MeteorStreams.tsx
+src/core/neighbours.ts (grep neighbourLuminosity, neighbourPosition)
+src/scene/neighbours/ (list first)
+src/scene/heliosphere/HabitableZone.tsx

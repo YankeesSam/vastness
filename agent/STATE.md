@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-270
-active_task: "Habitable zone and frost line (W-072): Kopparapu 2013 limits for the Sun and hosts (VN-SCN-022)"
+active_task_id: T-271
+active_task: "Exoplanet systems to scale (W-071): planets' orbits and habitable zone at hosts, inner solar system beside (VN-EXT-038)"
 next_skill: vastness-execute
-session: 99
-updated: 2026-12-20T09:15:00-05:00
+session: 100
+updated: 2026-12-20T12:20:00-05:00
 branch: main
 last_commit: c7961b3
 push: ok

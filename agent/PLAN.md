@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-270 P2 @phase9 slice: habitable zone and frost line (W-072): Kopparapu 2013 limits for the Sun and hosts  req: VN-SCN-022  files: src/core/habitable.ts, src/scene/heliosphere/  test: habitable.test Sun 0.97-1.67 AU
+- [ ] T-271 P2 @phase9 slice: exoplanet systems to scale (W-071): planets' orbits and HZ at hosts, inner solar system beside  req: VN-EXT-038  files: src/scene/neighbours/, src/core/exoplanets.ts  test: exoplanets.test TRAPPIST-1 orbits; e2e exoplanets
 
 ## Next
 
@@ -17,7 +17,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 ### Session 69 ideas, planned session 76 (P1 first, then in this order)
 
 - [ ] T-259 P2 @phase9 slice: mission stories (W-058): tour engine plays per-mission stories from docs/content; needs-user: the texts reviewed before release  req: VN-SCL-008  files: docs/content/, src/app/tour/  test: steps.test parses each story; e2e tour
-- [ ] T-271 P2 @phase9 slice: exoplanet systems to scale (W-071): planets' orbits and HZ at hosts, inner solar system beside  req: VN-EXT-038  files: src/scene/neighbours/, src/core/exoplanets.ts  test: exoplanets.test TRAPPIST-1 orbits; e2e exoplanets
 - [ ] T-272 P2 @phase9 slice: languages (W-077): i18n scaffold and four languages; needs-user: a reviewer per language before release  req: VN-UI-008  files: src/app/i18n/, docs/content/  test: i18n.test every key in every language
 - [ ] T-273 P2 @phase9 slice: embed mode (W-078): ?embed=1 minimal UI, CSP frame-ancestors decided and tested  req: VN-WEB-007  files: src/app/shell/, index.html, e2e/csp.spec.ts  test: e2e embed in an iframe
 - [ ] T-274 P2 @phase9 slice: challenges (W-079): question and answer test in the link, checked in the browser  req: VN-WEB-008  files: src/core/share/challenge.ts, src/app/share/  test: challenge.test Voyager 1 heliopause within 30 days
@@ -80,6 +79,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-270 P2 @phase9 slice: habitable zone and frost line (W-072): Kopparapu 2013 limits for the Sun and hosts  req: VN-SCN-022  files: src/core/habitable.ts, src/scene/heliosphere/  test: habitable.test Sun 0.97-1.67 AU  result: s100 src/core/habitable.ts: Kopparapu 2013 Table 3 fit (runaway, moist, maximum greenhouse; flagged outside 2600-7200 K), Hayashi 1981 frost line, hostZone for neighbours (luminosity from radius and Teff; TRAPPIST-1 extrapolated); Sun 0.975-1.705 AU vs Table 2's 0.97-1.70 within 0.01 (D-047: requirement says 1.67); scene src/scene/heliosphere/HabitableZone.tsx, layer habitable (off, share letter H); vitest 1418, e2e habitable 2/2
 - [x] T-269 P2 @phase9 slice: meteor showers (W-070): parent streams, peaks and radiants  req: VN-SCN-021  files: src/core/meteors.ts, src/scene/orbits/  test: meteors.test Earth meets each stream within 2 days of the IMO peak  result: s99 src/core/meteors.ts: parents' SBDB elements (Swift-Tuttle, Phaethon, Halley), IMO 2026 peaks and radiants, Standish Earth; meeting point = parent orbit's nearest approach to Earth's on a branch; Earth meets ETA +0.9 d, PER -0.7 d, GEM +0.3 d; ORI +4.3 d (D-046 open, bounded 2-5 d); scene src/scene/orbits/MeteorStreams.tsx (±0.35 AU arcs, labels with peak and radiant, data-meteors), layer meteors (link letter M, l= widened to A-Z); vitest 1411, e2e meteors+share+a11y+presets 9/9
 - [x] T-268 P2 @phase9 slice: magnetospheres scene (W-069): magnetopause, bow shock, Van Allen belts, Jupiter's magnetosphere  req: VN-SCN-020  files: src/scene/spaceweather/  test: e2e spaceweather (magnetopause drawn)  result: s98 src/scene/spaceweather/Magnetospheres.tsx: Shue magnetopause and Farris bow shock lathes from magnetosphereOf(windAt(t)) along the Earth-Sun line (measured hours only), Van Allen belts L 1.2-2 and 3-7 as dipole field-line crescents about the IGRF-13 2020 axis turned with Earth, Jupiter's magnetopause at 45 and 100 RJ; rim-lit additive shells, true scale only; core profiles in magnetosphere.ts; canvas data-magnetopause, data-jupiter-magnetopause; vitest 1402, e2e spaceweather+visual+charts 31/31
 - [x] T-267 P2 @phase9 slice: magnetospheres core (W-069): Shue 1998 magnetopause and bow shock from the measured solar wind  req: VN-SCN-020  files: src/core/spaceweather/magnetosphere.ts  test: magnetosphere.test standoff about 11 RE quiet, under 7 RE on 2024-05-10  result: s97 src/core/spaceweather/magnetosphere.ts: Shue 1998 r(theta), Farris-Russell 1994 bow shock standoff (fast Mach, nominal cs 50 km/s), Farris 1991 conic e 0.81; magnetosphereOf(hour); quiet 10.9 RE, storm under 7, bow shock ~14.3; vitest 1397

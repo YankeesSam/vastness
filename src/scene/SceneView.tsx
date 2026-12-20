@@ -52,6 +52,7 @@ import { AuroraOvals } from "./spaceweather/Aurora";
 import { L1Marker } from "./spaceweather/L1";
 import { Magnetospheres } from "./spaceweather/Magnetospheres";
 import { MeteorStreams } from "./orbits/MeteorStreams";
+import { HabitableZoneLayer } from "./heliosphere/HabitableZone";
 import { GravityLayer } from "./gravity/Gravity";
 import { LightSphereLayer } from "./stars/LightSphere";
 import { Storms } from "./spaceweather/Storms";
@@ -251,6 +252,7 @@ export function SceneView() {
           <AuroraOvals frame={frame} />
           <Magnetospheres frame={frame} />
           <MeteorStreams frame={frame} board={deep} />
+          <HabitableZoneLayer frame={frame} board={deep} />
           <Orbits eph={eph} frame={frame} />
           <Trails eph={eph} frame={frame} />
           <SpacecraftModels frame={frame} />

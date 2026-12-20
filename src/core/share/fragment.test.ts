@@ -42,6 +42,7 @@ const view: ViewFragment = {
     constellations: false,
     transitzone: false,
     meteors: false,
+    habitable: false,
   },
 };
 
@@ -109,6 +110,7 @@ describe("view fragment", () => {
         constellations: false,
         transitzone: false,
         meteors: false,
+        habitable: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -143,6 +145,7 @@ describe("view fragment", () => {
       constellations: false,
       transitzone: false,
       meteors: false,
+      habitable: false,
     });
   });
 
@@ -159,6 +162,13 @@ describe("view fragment", () => {
     expect(decodeFragment(text, known).layers!.meteors).toBe(true);
     expect(decodeFragment(text, known).layers!.markers).toBe(true);
     expect(decodeFragment("v=1&l=bmowa", known).layers!.meteors).toBe(false);
+  });
+
+  it("VN-SCN-022: the habitable zone layer is H; links made before it open with it off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, habitable: true } });
+    expect(text).toMatch(/&l=[a-zA-Z]*H/);
+    expect(decodeFragment(text, known).layers!.habitable).toBe(true);
+    expect(decodeFragment("v=1&l=bmowaM", known).layers!.habitable).toBe(false);
   });
 
   it("VN-EXT-012: the Deep Space Network layer is r; links made before it open with it off", () => {

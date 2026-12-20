@@ -42,6 +42,7 @@ describe("test params (F5)", () => {
       constellations: false,
       transitzone: false,
       meteors: false,
+      habitable: false,
     });
   });
 
@@ -93,6 +94,7 @@ describe("test params (F5)", () => {
       constellations: false,
       transitzone: false,
       meteors: false,
+      habitable: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));

@@ -57,7 +57,8 @@ export type FragmentLayer =
   | "lightsphere"
   | "constellations"
   | "transitzone"
-  | "meteors";
+  | "meteors"
+  | "habitable";
 
 // T-255, T-283: c and z took the last two lower-case letters; T-269 widened the l= pattern to upper case (M).
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
@@ -88,6 +89,7 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["constellations", "c"],
   ["transitzone", "z"],
   ["meteors", "M"],
+  ["habitable", "H"],
 ];
 
 export interface FragmentCamera {

@@ -1,32 +1,33 @@
 schema: 1
-from_session: 99
-to_session: 100
-completed: [T-269]
+from_session: 100
+to_session: 101
+completed: [T-270]
 failed: []
-next_task_id: T-270
-next_task: "Habitable zone and frost line (W-072): Kopparapu et al. 2013 conservative limits (runaway and maximum greenhouse, about 0.97-1.67 AU) and the frost line (about 2.7 AU, Hayashi 1981) as optional ecliptic rings; for an exoplanet host, its zone from luminosity and temperature by the same model (VN-SCN-022)"
+next_task_id: T-271
+next_task: "Exoplanet systems to scale (W-071): flying to a host with known planets (TRAPPIST-1, Proxima Centauri, ...) shows its planets' orbits and habitable zone (hostZone, VN-SCN-022), with the inner solar system's orbits beside them for comparison (VN-EXT-038)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
-  - src/scene/heliosphere/ (list first)
-  - src/core/heliosphere.ts
+  - src/core/habitable.ts
   - src/core/exoplanets.ts
-  - src/scene/orbits/MeteorStreams.tsx
+  - src/core/neighbours.ts (grep neighbourLuminosity, neighbourPosition)
+  - src/scene/neighbours/ (list first)
+  - src/scene/heliosphere/HabitableZone.tsx
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCN-022 is the one)
+  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-EXT-038 is the one)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather (list only), public/sun (list only), public/earth, public/stars.bin, public/stars, public/textures (list only), public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1411/1411; typecheck, prettier; e2e chromium meteors + share + a11y + presets 9/9)."
+tests: "pass (vitest 1418/1418; typecheck, prettier; e2e chromium habitable + share + a11y + presets 9/9)."
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - T-269: src/core/meteors.ts (SBDB parent elements retrieved 2026-12-20, IMO 2026 calendar Table 5 values, Standish Earth; streamMeet, meetTime, streamArc, solarLongitude). Scene src/scene/orbits/MeteorStreams.tsx; new layer "meteors" (off), share-link letter M, the l= pattern now [a-zA-Z].
-  - Earth meets the streams: ETA +0.9 d, PER -0.7 d, GEM +0.3 d. ORI +4.3 d: D-046 (type:gap) open, bounded 2-5 d in meteors.test.
-  - MeteorStreams.tsx is a pattern for a layer of fixed heliocentric lines plus DeepBoard labels (likely useful for T-270 rings).
-  - Screens: test-results/meteors-*/meteors-inner.png, meteors-perseids.png (not baselines).
-  - Still needs-user: T-296, T-194, T-259. D-043, D-044, D-045, D-046 open.
+  - T-270: src/core/habitable.ts: Kopparapu 2013 Table 3 coefficients checked against the arXiv v2 PDF text; Sun 0.975-1.705 AU (label "0.98–1.71"), frost line 2.71 AU (Hayashi). hostZone(neighbour) uses neighbourLuminosity; star-field exo hosts have no luminosity (null). TRAPPIST-1 (2475 K) flagged outsideFit, labelled "(extrapolated)".
+  - Scene: src/scene/heliosphere/HabitableZone.tsx, layer "habitable" (off), share letter H. Screen: test-results/habitable-*/habitable-inner.png (not a baseline).
+  - D-047 (type:req): VN-SCN-022 says 1.67 AU, the paper says 1.70; the requirement wording wants a fix through the inbox.
+  - USER_GUIDE sits at 2192 of its 2200-word cap (tests/docs.test.ts); the next layer's entry must be terse or trim others.
+  - Still needs-user: T-296, T-194, T-259. D-043..D-047 open.
   - Local e2e: E2E_PORT=4190 (inkstem may hold 4173). Firefox storage-state navigation fails locally (D-039).
 open_defects_blocking: []
 optimizations_applied: []

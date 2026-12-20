@@ -84,6 +84,7 @@ describe("view store", () => {
       constellations: false,
       transitzone: false,
       meteors: false,
+      habitable: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);

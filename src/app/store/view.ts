@@ -40,6 +40,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * constellations: VN-SCN-017 the IAU constellation figures, boundaries and names on the star background (off by default).
  * transitzone: VN-SCN-027 Earth's transit zone on the sky and the stars inside it (off by default).
  * meteors: VN-SCN-021 meteor shower streams along their parents' orbits where they meet Earth's, with peaks and radiants (off by default).
+ * habitable: VN-SCN-022 the Sun's habitable zone and frost line as rings in the ecliptic (off by default).
  */
 export type Layer =
   | "bodies"
@@ -68,7 +69,8 @@ export type Layer =
   | "lightsphere"
   | "constellations"
   | "transitzone"
-  | "meteors";
+  | "meteors"
+  | "habitable";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -213,6 +215,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       constellations: false,
       transitzone: false,
       meteors: false,
+      habitable: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",
