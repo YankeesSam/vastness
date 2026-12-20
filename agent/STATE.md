@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-268
-active_task: "Magnetospheres scene (W-069): magnetopause, bow shock, Van Allen belts, Jupiter's magnetosphere (VN-SCN-020)"
+active_task_id: T-269
+active_task: "Meteor showers (W-070): parent streams, peaks and radiants (VN-SCN-021)"
 next_skill: vastness-execute
-session: 97
-updated: 2026-12-19T19:45:00-05:00
+session: 98
+updated: 2026-12-19T23:50:00-05:00
 branch: main
-last_commit: 709ac69
+last_commit: dc93542
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
