@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-276 P2 @phase9 slice: Sun's wobble, scene (W-084): the path with the Sun's disc to scale  req: VN-SCN-024  files: src/scene/sun/, src/core/wobble.ts  test: wobble.test strongest period 11.86 yr within 5%; e2e
+- [ ] T-277 P2 @phase9 slice: where a number comes from (W-091): provenance popover per read-out  req: VN-INF-023  files: src/app/info/Provenance.tsx, src/app/info/InfoPanel.tsx  test: Provenance.test
 
 ## Next
 
@@ -18,7 +18,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 - [ ] T-259 P2 @phase9 slice: mission stories (W-058): tour engine plays per-mission stories from docs/content; needs-user: the texts reviewed before release  req: VN-SCL-008  files: docs/content/, src/app/tour/  test: steps.test parses each story; e2e tour
 - [ ] T-272 P2 @phase9 slice: languages (W-077): i18n scaffold and four languages; needs-user: a reviewer per language before release  req: VN-UI-008  files: src/app/i18n/, docs/content/  test: i18n.test every key in every language
-- [ ] T-277 P2 @phase9 slice: where a number comes from (W-091): provenance popover per read-out  req: VN-INF-023  files: src/app/info/Provenance.tsx, src/app/info/InfoPanel.tsx  test: Provenance.test
 - [ ] T-278 P2 @phase9 slice: uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud  req: VN-SCN-026  files: tools/neo/, src/core/uncertainty.ts, src/scene/neo/  test: uncertainty.test seeded sampling and growth away from the arc
 - [ ] T-279 P2 @phase9 slice: sonification (W-094): resonance rhythms and solar wind tone, Web Audio  req: VN-UI-010  files: src/app/audio/  test: audio.test schedule ratios 1:2:4
 - [ ] T-280 P2 @phase9 slice: spatial audio (W-095): panned object sounds and spoken name and distance  req: VN-ACC-005  files: src/app/audio/, src/app/a11y/  test: spatial.test pan from direction; e2e a11y
@@ -76,6 +75,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-276 P2 @phase9 slice: Sun's wobble, scene (W-084): the path with the Sun's disc to scale  req: VN-SCN-024  files: src/scene/sun/, src/core/wobble.ts  test: wobble.test strongest period 11.86 yr within 5%; e2e  result: s104 src/core/wobble.ts (path sampled every 30 days from the stored barycentre, strongest period by Fourier power within 5% of 11.86 yr), src/scene/sun/Wobble.tsx (layer wobble, W in links, off by default, true scale only: path hung on the barycentre's place at the time shown, last 12 years bright, cross and label with the distance in solar radii; 1.98 on 2022-06-01, 0.08 on 1990-06-01); vitest 1443, e2e wobble 2
 - [x] T-274 P2 @phase9 slice: challenges (W-079): question and answer test in the link, checked in the browser  req: VN-WEB-008  files: src/core/share/challenge.ts, src/app/share/  test: challenge.test Voyager 1 heliopause within 30 days  result: s103 src/core/share/challenge.ts (fragment fields q question, a day and tolerance, o object; a damaged test poses nothing), ChallengePanel.tsx (Check against the time and selection), ChallengeMaker.tsx (menu: Make a challenge; the link leaves the view out); url-sync keeps the question over a reload, Share leaves it out; vitest 1437, e2e challenge.spec
 - [x] T-273 P2 @phase9 slice: embed mode (W-078): ?embed=1 minimal UI, CSP frame-ancestors decided and tested  req: VN-WEB-007  files: src/app/shell/, index.html, e2e/csp.spec.ts  test: e2e embed in an iframe  result: s102 src/app/shell/Embed.tsx (view, time, play, Open in Vastness at the shown view), chosen in App.tsx by ?embed=1; any site may frame the app (ADR-0005: no frame-ancestors, no X-Frame-Options; check-pages.sh checks the live headers); guide says how; vitest 1428, e2e csp cross-site iframe
 - [x] T-271 P2 @phase9 slice: exoplanet systems to scale (W-071): planets' orbits and HZ at hosts, inner solar system beside  req: VN-EXT-038  files: src/scene/neighbours/, src/core/exoplanets.ts  test: exoplanets.test TRAPPIST-1 orbits; e2e exoplanets  result: s101 pscomppars rebuilt with pl_orbsmax and pl_orbeccen (2026-12-20; new host sig1 CrB); src/core/exosystem.ts (orbits, zone, comparison Mercury to Mars and out past the system's size); src/scene/stars/ExoSystem.tsx shown while the target is a host; flights to hosts frame the system; TRAPPIST-1 e, f, g in the zone; vitest 1423, e2e 19/19

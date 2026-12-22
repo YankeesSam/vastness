@@ -42,6 +42,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * transitzone: VN-SCN-027 Earth's transit zone on the sky and the stars inside it (off by default).
  * meteors: VN-SCN-021 meteor shower streams along their parents' orbits where they meet Earth's, with peaks and radiants (off by default).
  * habitable: VN-SCN-022 the Sun's habitable zone and frost line as rings in the ecliptic (off by default).
+ * wobble: VN-SCN-024 the Sun's path about the solar-system barycentre, 1900-2100 (off by default).
  */
 export type Layer =
   | "bodies"
@@ -71,7 +72,8 @@ export type Layer =
   | "constellations"
   | "transitzone"
   | "meteors"
-  | "habitable";
+  | "habitable"
+  | "wobble";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -220,6 +222,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       transitzone: false,
       meteors: false,
       habitable: false,
+      wobble: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",

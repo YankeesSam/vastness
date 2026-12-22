@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-276
-active_task: "Sun's wobble, scene (W-084): the path with the Sun's disc to scale (VN-SCN-024)"
+active_task_id: T-277
+active_task: "Where a number comes from (W-091): provenance popover per read-out (VN-INF-023)"
 next_skill: vastness-execute
-session: 103
-updated: 2026-12-22T01:22:18-05:00
+session: 104
+updated: 2026-12-22T07:43:32-05:00
 branch: main
 last_commit: 10b7088
 push: ok
