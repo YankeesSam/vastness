@@ -7,9 +7,9 @@ active_task_id: T-277
 active_task: "Where a number comes from (W-091): provenance popover per read-out (VN-INF-023)"
 next_skill: vastness-execute
 session: 104
-updated: 2026-12-22T07:43:32-05:00
+updated: 2026-12-22T07:53:43-05:00
 branch: main
-last_commit: 10b7088
+last_commit: 010786a
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
