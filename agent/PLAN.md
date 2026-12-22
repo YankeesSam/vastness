@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-297 P0 slice: fix D-051: ephem:refresh re-records F2 (testdata/reference) for the objects it asks for, at epochs the fit has not seen, so ephem:check judges the new prediction by the new Horizons; then one live refresh (about 4,200 requests, 1 h 50 min), checked and committed  req: VN-DAT-006, VN-DAT-010, VN-EPH-008  files: tools/ephem/refresh.ts, tools/ephem/check.ts, .github/workflows/refresh.yml  test: refresh.test references follow the refreshed objects; ephem:check
+- [ ] T-297 P0 @phase9 slice: fix D-051: ephem:refresh re-records F2 (testdata/reference) for the objects it asks for, at epochs the fit has not seen, so ephem:check judges the new prediction by the new Horizons; then one live refresh (about 4,200 requests, 1 h 50 min), checked and committed  req: VN-DAT-006, VN-DAT-010, VN-EPH-008  files: tools/ephem/refresh.ts, tools/ephem/check.ts, .github/workflows/refresh.yml  test: refresh.test references follow the refreshed objects; ephem:check
 
 ## Next
 
