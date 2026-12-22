@@ -5,6 +5,7 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { advanceTime, clampToRange, MAX_FRAME_DT_S, PLANET_COVERAGE, reverse, stepRate } from "../../core/time/clock";
 import { tdbFromUtc } from "../../core/time/scales";
 import type { QualityTier } from "../../core/quality";
+import type { Challenge } from "../../core/share/challenge";
 import type { FragmentCamera } from "../../core/share/fragment";
 import type { ScaleMode } from "../../core/scale/mapping";
 import type { Pulse, PulseOrigin } from "../../scene/pulse/pulse";
@@ -131,6 +132,9 @@ export interface ViewState {
   /** VN-SCN-014, VN-SCN-015: the body the paths are seen from, and whether they turn with it. */
   pathFrame: PathFrame;
   setPathFrame(frame: PathFrame): void;
+  /** VN-WEB-008: the question the link asked, or null. */
+  challenge: Challenge | null;
+  setChallenge(challenge: Challenge | null): void;
   tick(dtRealS: number): void;
   setTime(t: number): void;
   setRate(rate: number): void;
@@ -223,6 +227,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     setSunView: (sunView) => set({ sunView }),
     lightFrom: DEFAULT_LIGHT_FROM,
     setLightFrom: (lightFrom) => set({ lightFrom }),
+    challenge: null,
+    setChallenge: (challenge) => set({ challenge }),
     pathFrame: NO_FRAME,
     setPathFrame: (f) => set({ pathFrame: f.centre === null ? NO_FRAME : { centre: f.centre, rotating: f.rotating } }),
     trailDays: TRAIL_DEFAULT_DAYS,

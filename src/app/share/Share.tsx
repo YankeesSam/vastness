@@ -17,6 +17,8 @@ export interface ShareProps {
   store?: StoreApi<ViewState>;
   copy?: (text: string) => Promise<void>;
   href?: () => string;
+  /** What the link carries; by default the view. */
+  fragment?: () => string;
 }
 
 const clipboardCopy = (text: string) => navigator.clipboard.writeText(text);
@@ -24,7 +26,12 @@ const clipboardCopy = (text: string) => navigator.clipboard.writeText(text);
 type ShareState = { kind: "idle" } | { kind: "copied" } | { kind: "manual"; url: string };
 
 /** T-154: the share action and its outcome, for the Share button or a menu item (⋮ on a phone). */
-export function useShare({ store = viewStore, copy = clipboardCopy, href = () => location.href }: ShareProps = {}) {
+export function useShare({
+  store = viewStore,
+  copy = clipboardCopy,
+  href = () => location.href,
+  fragment = () => currentFragment(store),
+}: ShareProps = {}) {
   const [state, setState] = useState<ShareState>({ kind: "idle" });
 
   useEffect(() => {
@@ -34,7 +41,7 @@ export function useShare({ store = viewStore, copy = clipboardCopy, href = () =>
   }, [state]);
 
   const share = async () => {
-    const url = shareUrl(href(), currentFragment(store));
+    const url = shareUrl(href(), fragment());
     try {
       await copy(url);
       setState({ kind: "copied" });
@@ -46,7 +53,11 @@ export function useShare({ store = viewStore, copy = clipboardCopy, href = () =>
 }
 
 /** "Link copied", or the link to copy by hand. */
-export function ShareResult({ state, reset }: Pick<ReturnType<typeof useShare>, "state" | "reset">) {
+export function ShareResult({
+  state,
+  reset,
+  label = "Link to this view",
+}: Pick<ReturnType<typeof useShare>, "state" | "reset"> & { label?: string }) {
   return (
     <>
       <span role="status" className={styles.status}>
@@ -55,7 +66,7 @@ export function ShareResult({ state, reset }: Pick<ReturnType<typeof useShare>, 
       {state.kind === "manual" && (
         <input
           className={styles.field}
-          aria-label="Link to this view"
+          aria-label={label}
           readOnly
           value={state.url}
           autoFocus

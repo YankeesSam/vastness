@@ -81,6 +81,8 @@ Choosing an object opens the inspector right of the view (on a phone, atop the s
 
 **Share** copies a link that reopens this exact view: the time, rate, camera, selection, scale and layers. The view is kept in the part of the address after `#`, which your browser never sends to a server. Your theme, text size and quality are remembered on this device only.
 
+**Make a challenge** in the ⋮ menu makes a link that asks a question. Set the view to the answer first (the date, the selected object or both), type the question and say how many days off still count. Whoever opens the link sees the question, looks for the answer in the view and presses **Check**. The check runs in their browser: there are no accounts, and nobody is told the result. The answer is in the link for anyone who reads it closely, so use it for practice, not for marks.
+
 To put a view on your own web page, add `?embed=1` before the `#` of a shared link and use it as the `src` of an `iframe`. The embed shows the view, the time, a play button and a link to the full app.
 
 ## How accurate it is

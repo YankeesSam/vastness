@@ -8,7 +8,7 @@ import { Fallback } from "../fallback/Fallback";
 import { useShortcuts } from "../keys/useShortcuts";
 import { bindQualityPrefs, bindSkyPrefs, createPrefsStore } from "../settings/prefs";
 import { shareUrl } from "../share/Share";
-import { currentFragment } from "../store/url-sync";
+import { addressFragment } from "../store/url-sync";
 import { useView, viewStore } from "../store/view";
 import { browserOffset, formatTimeLabel, inputValue } from "../time/zone";
 import { FALLBACK_OBJECTS, useViewInsets } from "./Shell";
@@ -18,8 +18,8 @@ import styles from "./Embed.module.css";
 // The view comes from the address's fragment, so any shared link becomes an embed by adding ?embed=1 before its #.
 // Any site may frame the app: ADR-0005.
 
-/** The full app's address at the view shown now. */
-const fullAppUrl = (): string => shareUrl(location.href, currentFragment(viewStore));
+/** The full app's address at the view shown now, with the link's question if it asks one (VN-WEB-008). */
+const fullAppUrl = (): string => shareUrl(location.href, addressFragment(viewStore));
 
 const nothing = (): void => {};
 

@@ -1,0 +1,67 @@
+/* VN-WEB-008 (T-274): the question sits at the top of the view, clear of the phone's sheet and the scale bar. */
+.panel {
+  grid-area: main;
+  align-self: start;
+  justify-self: center;
+  z-index: 1;
+  width: min(30rem, calc(100% - 1.5rem));
+  margin-top: 0.75rem;
+  pointer-events: auto;
+}
+
+.question {
+  margin: 0 0 var(--space-2);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form fieldset {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.form input[type="number"] {
+  width: 5.5rem;
+}
+
+.questionField {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* in the dialog the link to copy by hand takes its own row instead of floating under the button */
+.link > input {
+  position: static;
+  flex: 1 1 100%;
+  width: 100%;
+  box-sizing: border-box;
+}

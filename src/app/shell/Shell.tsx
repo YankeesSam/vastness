@@ -19,6 +19,8 @@ import { TopoLegend } from "../scale/TopoLegend";
 import { ScaleNote, ScaleSelect } from "../scale/ScaleControls";
 import { LayersButton } from "./LayersButton";
 import { Share, ShareResult, useShare } from "../share/Share";
+import { ChallengePanel } from "../share/ChallengePanel";
+import { ChallengeMaker } from "../share/ChallengeMaker";
 import { Export } from "../share/Export";
 import { Poster } from "../share/Poster";
 import { chooseTier } from "../../core/quality";
@@ -244,6 +246,7 @@ export function Shell() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [walkOpen, setWalkOpen] = useState(false);
   const [posterOpen, setPosterOpen] = useState(false);
+  const [challengeOpen, setChallengeOpen] = useState(false);
   // VN-SCL-006: the "How vast is it?" tour
   const [tourOpen, setTourOpen] = useState(false);
   // T-249 (VN-SCN-016): the ground view and where it stands; this tab only, never stored or shared
@@ -495,6 +498,12 @@ export function Shell() {
                 </button>
               </li>
               <li role="none">
+                {/* T-274 (VN-WEB-008): a question and its answer test in a link */}
+                <button type="button" role="menuitem" onClick={api.choose(() => setChallengeOpen(true))}>
+                  Make a challenge
+                </button>
+              </li>
+              <li role="none">
                 <button type="button" role="menuitem" onClick={api.choose(() => setGuideOpen(true))}>
                   User guide
                 </button>
@@ -588,6 +597,7 @@ export function Shell() {
           onClose={() => update({ ...prefs, welcomed: true })}
         />
       )}
+      {!tourOpen && <ChallengePanel />}
       {tourOpen && <HowVastTour store={viewStore} onClose={() => setTourOpen(false)} />}
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}
@@ -605,6 +615,7 @@ export function Shell() {
       {exportOpen && <Export onClose={() => setExportOpen(false)} />}
       {walkOpen && <Walk onClose={() => setWalkOpen(false)} />}
       {posterOpen && <Poster onClose={() => setPosterOpen(false)} />}
+      {challengeOpen && <ChallengeMaker onClose={() => setChallengeOpen(false)} />}
       {guideOpen && (
         <Suspense fallback={null}>
           <UserGuide onClose={() => setGuideOpen(false)} />

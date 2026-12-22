@@ -21,6 +21,7 @@ import { PATH_CENTRES, type PathFrame } from "../pathframe";
 //      j drawn where Earth sees them (VN-SCN-012, likewise), q light sphere (VN-SCN-013, likewise)
 //   y  the light sphere's date, YYYY-MM-DD (VN-SCN-013); left out for the default, 2000-01-01
 //   x  scale: e exaggerated, t true; left out for true scale (links made before it still open, VN-SCL-002)
+//   q, a, o  a challenge's question and answer test (VN-WEB-008, challenge.ts)
 //
 // Decoding checks each field on its own and drops what does not pass, so a damaged link still opens what it can.
 // A different or missing version gives nothing.
@@ -28,7 +29,7 @@ import { PATH_CENTRES, type PathFrame } from "../pathframe";
 export const FRAGMENT_VERSION = 1;
 
 /** Longest fragment decoded; anything longer is not ours. */
-const MAX_LENGTH = 512;
+const MAX_LENGTH = 4096; // a question of 200 characters takes up to 9 each when escaped (VN-WEB-008)
 
 export type FragmentLayer =
   | "bodies"
@@ -150,7 +151,8 @@ export function encodeFragment(v: ViewFragment): string {
   return parts.join("&");
 }
 
-function fields(s: string): Map<string, string> | null {
+/** The raw fields of a fragment, unescaped, or null when it is empty, too long or badly escaped. */
+export function fragmentFields(s: string): Map<string, string> | null {
   const raw = s.startsWith("#") ? s.slice(1) : s;
   if (raw.length === 0 || raw.length > MAX_LENGTH) return null;
   const out = new Map<string, string>();
@@ -170,7 +172,7 @@ const INT = /^-?\d{1,10}$/;
 
 /** The fields of `s` that pass, keyed as in ViewFragment. `known` says whether an object ID exists. */
 export function decodeFragment(s: string, known: (id: number) => boolean): Partial<ViewFragment> {
-  const f = fields(s);
+  const f = fragmentFields(s);
   if (!f || f.get("v") !== String(FRAGMENT_VERSION)) return {};
   const out: Partial<ViewFragment> = {};
 

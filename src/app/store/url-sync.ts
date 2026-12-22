@@ -1,4 +1,5 @@
 import type { StoreApi } from "zustand/vanilla";
+import { decodeChallenge, encodeChallenge } from "../../core/share/challenge";
 import { decodeFragment, encodeFragment, type FragmentCamera } from "../../core/share/fragment";
 import { CATALOG_BY_ID } from "../catalog";
 import type { ViewState } from "./view";
@@ -39,10 +40,16 @@ export function currentFragment(store: StoreApi<ViewState>): string {
   });
 }
 
+/** VN-WEB-008: the view's fragment and the open challenge, so a reload keeps the question. Share leaves it out. */
+export function addressFragment(store: StoreApi<ViewState>): string {
+  const c = store.getState().challenge;
+  return currentFragment(store) + (c ? `&${encodeChallenge(c)}` : "");
+}
+
 /** Applies the fields of a fragment that pass its checks. */
 export function applyFragment(hash: string, store: StoreApi<ViewState>): void {
   const f = decodeFragment(hash, known);
-  const patch: Partial<ViewState> = {};
+  const patch: Partial<ViewState> = { challenge: decodeChallenge(hash, known) };
   if (f.t !== undefined) patch.t = f.t;
   if (f.rate !== undefined) patch.rate = f.rate;
   if (f.paused !== undefined) patch.paused = f.paused;
@@ -60,7 +67,7 @@ export function startUrlSync(store: StoreApi<ViewState>, win: UrlWindow, everyMs
   let last = win.location.hash.replace(/^#/, "");
   if (last) applyFragment(last, store);
   const write = () => {
-    const s = currentFragment(store);
+    const s = addressFragment(store);
     if (s === last) return;
     last = s;
     win.history.replaceState(null, "", `#${s}`);
