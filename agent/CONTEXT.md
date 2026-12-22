@@ -1,5 +1,7 @@
-# Context (T-277)
+# Context (T-297)
 - agent/STATE.md
 - agent/PLAN.md
-- src/app/info/InfoPanel.tsx
-- src/core/readouts.ts
+- tools/ephem/refresh.ts
+- tools/ephem/check.ts
+- tools/ephem/refresh.test.ts
+- .github/workflows/refresh.yml

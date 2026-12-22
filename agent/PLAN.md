@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-277 P2 @phase9 slice: where a number comes from (W-091): provenance popover per read-out  req: VN-INF-023  files: src/app/info/Provenance.tsx, src/app/info/InfoPanel.tsx  test: Provenance.test
+- [ ] T-297 P0 slice: fix D-051: ephem:refresh re-records F2 (testdata/reference) for the objects it asks for, at epochs the fit has not seen, so ephem:check judges the new prediction by the new Horizons; then one live refresh (about 4,200 requests, 1 h 50 min), checked and committed  req: VN-DAT-006, VN-DAT-010, VN-EPH-008  files: tools/ephem/refresh.ts, tools/ephem/check.ts, .github/workflows/refresh.yml  test: refresh.test references follow the refreshed objects; ephem:check
 
 ## Next
 
@@ -75,6 +75,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-277 P2 @phase9 slice: where a number comes from (W-091): provenance popover per read-out  req: VN-INF-023  files: src/app/info/Provenance.tsx, src/app/info/InfoPanel.tsx  test: Provenance.test  result: s105 public/ephem/provenance.json from the manifest (22 KB gz, loaded on request) and refresh.json written by ephem:refresh (empty until a refresh is merged, D-051); src/core/ephem/provenance.ts (the ephemerides a read-out is made of, shared centres cancel), src/app/info/Provenance.tsx (each read-out a button with a popover); vitest 1453, e2e 40/40 of the specs run
 - [x] T-276 P2 @phase9 slice: Sun's wobble, scene (W-084): the path with the Sun's disc to scale  req: VN-SCN-024  files: src/scene/sun/, src/core/wobble.ts  test: wobble.test strongest period 11.86 yr within 5%; e2e  result: s104 src/core/wobble.ts (path sampled every 30 days from the stored barycentre, strongest period by Fourier power within 5% of 11.86 yr), src/scene/sun/Wobble.tsx (layer wobble, W in links, off by default, true scale only: path hung on the barycentre's place at the time shown, last 12 years bright, cross and label with the distance in solar radii; 1.98 on 2022-06-01, 0.08 on 1990-06-01); vitest 1443, e2e wobble 2
 - [x] T-274 P2 @phase9 slice: challenges (W-079): question and answer test in the link, checked in the browser  req: VN-WEB-008  files: src/core/share/challenge.ts, src/app/share/  test: challenge.test Voyager 1 heliopause within 30 days  result: s103 src/core/share/challenge.ts (fragment fields q question, a day and tolerance, o object; a damaged test poses nothing), ChallengePanel.tsx (Check against the time and selection), ChallengeMaker.tsx (menu: Make a challenge; the link leaves the view out); url-sync keeps the question over a reload, Share leaves it out; vitest 1437, e2e challenge.spec
 - [x] T-273 P2 @phase9 slice: embed mode (W-078): ?embed=1 minimal UI, CSP frame-ancestors decided and tested  req: VN-WEB-007  files: src/app/shell/, index.html, e2e/csp.spec.ts  test: e2e embed in an iframe  result: s102 src/app/shell/Embed.tsx (view, time, play, Open in Vastness at the shown view), chosen in App.tsx by ?embed=1; any site may frame the app (ADR-0005: no frame-ancestors, no X-Frame-Options; check-pages.sh checks the live headers); guide says how; vitest 1428, e2e csp cross-site iframe
