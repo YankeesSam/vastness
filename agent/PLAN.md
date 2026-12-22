@@ -7,10 +7,11 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-278 P2 @phase9 slice: uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud  req: VN-SCN-026  files: tools/neo/, src/core/uncertainty.ts, src/scene/neo/  test: uncertainty.test seeded sampling and growth away from the arc
+- [ ] T-279 P2 @phase9 slice: sonification (W-094): resonance rhythms and solar wind tone, Web Audio  req: VN-UI-010  files: src/app/audio/  test: audio.test schedule ratios 1:2:4
 
 ## Next
 
+- [ ] T-278 P2 @phase9 slice: uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud  req: VN-SCN-026  files: tools/neo/, src/core/uncertainty.ts, src/scene/neo/  test: uncertainty.test seeded sampling and growth away from the arc  needs-user: D-053 (the wording of VN-SCN-026's Apophis clause); everything else landed s107 8823207: src/core/uncertainty.ts, tools/neo/uncertainty.ts, public/neo/uncertainty.json (13 objects), src/scene/neo/Uncertainty.tsx (layer uncertainty, U in links, off by default)
 - [ ] T-296 P2 @phase9 slice: (split from T-262, s92) the agency images T-262 left out for want of approval: needs-user: approve CC BY-SA 3.0 IGO (ESA: Rosetta, Philae, Mars Express, BepiColombo, Hera, Huygens surface) and ISRO's "reproduce with acknowledgement" terms (Chandrayaan-3) under ADR-0006, and a readable copy of JAXA's policy (global.jaxa.jp/policy.html refused automated reads); then a second source in tools/nasaimages with a per-item licence check  req: VN-EXT-036  files: tools/nasaimages/, public/images/, docs/DATA_SOURCES.md, docs/adr/0006-data-and-asset-licensing.md  test: parse.test licence allow-list
 - [ ] T-194 P2 @phase9 slice: (split from T-193, s66) Yutu (Chang'e 3) traverse (VN-EXT-031): Liu Z., Di K., Peng M. et al. 2014 Sci China PMA 58, doi:10.1007/s11433-014-5612-0, Table 3 (waypoints N0101.. in metres from N0101, lander 44.11884 N 19.51256 W by DOM matching, 114.8 m); Springer, ResearchGate and T&F all refuse automated fetches; needs-user: a readable copy of that table (paste it into agent/WORKINGLIST.md, or a PDF in the repo)  req: VN-EXT-031  files: data/traverse/, tools/traverse/, public/traverse/  test: tools/traverse/parse.test.ts
 
@@ -18,7 +19,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 - [ ] T-259 P2 @phase9 slice: mission stories (W-058): tour engine plays per-mission stories from docs/content; needs-user: the texts reviewed before release  req: VN-SCL-008  files: docs/content/, src/app/tour/  test: steps.test parses each story; e2e tour
 - [ ] T-272 P2 @phase9 slice: languages (W-077): i18n scaffold and four languages; needs-user: a reviewer per language before release  req: VN-UI-008  files: src/app/i18n/, docs/content/  test: i18n.test every key in every language
-- [ ] T-279 P2 @phase9 slice: sonification (W-094): resonance rhythms and solar wind tone, Web Audio  req: VN-UI-010  files: src/app/audio/  test: audio.test schedule ratios 1:2:4
 - [ ] T-280 P2 @phase9 slice: spatial audio (W-095): panned object sounds and spoken name and distance  req: VN-ACC-005  files: src/app/audio/, src/app/a11y/  test: spatial.test pan from direction; e2e a11y
 - [ ] T-281 P2 @phase9 slice: ambient mode (W-096): ?ambient=1, no UI, slow camera tour of what is happening  req: VN-UI-011  files: src/app/ambient/, src/core/camera/  test: ambient.test target order; e2e
 - [ ] T-282 P2 @phase9 slice: clocks (W-097): proper time along a spacecraft's ephemeris against TT  req: VN-INF-024  files: src/core/clocks.ts, src/app/info/Clock.tsx  test: clocks.test circular orbit within 1%; Voyager 1 since 1977

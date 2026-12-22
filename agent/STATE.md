@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-278
-active_task: "uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud"
+active_task_id: T-279
+active_task: "sonification (W-094): resonance rhythms and solar wind tone, Web Audio"
 next_skill: vastness-execute
-session: 106
-updated: 2026-12-22T10:34:11-05:00
+session: 107
+updated: 2026-12-22T13:02:41-05:00
 branch: main
-last_commit: 8414e13
+last_commit: 8823207
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

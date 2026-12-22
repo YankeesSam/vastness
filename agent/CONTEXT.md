@@ -1,6 +1,5 @@
-# Context (T-278)
+# Context (T-279)
 - agent/STATE.md
 - agent/PLAN.md
 - agent/DEFECTS.md
-- tools/neo/
-- src/scene/neo/
+- src/app/
