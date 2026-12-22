@@ -11,6 +11,7 @@ import {
   scoutUrl,
   sentryUrl,
 } from "./hazard.ts";
+import { parseUncertainty, uncertaintyUrl } from "./uncertainty.ts";
 
 // Shapes as the CNEOS close-approach API (cad.api, version 1.5) and the SBDB API (sbdb.api, version 1.3) return them:
 // every CAD value a string, in the order `fields` names; SBDB elements as { name, value, units } with string values.
@@ -344,5 +345,73 @@ describe("Sentry, Scout and fireballs (T-121)", () => {
     expect(JSON.stringify(buildHazard(parseSentry(SENTRY), scout, parseFireballs(FIREBALL), 2, "2026-12-03"))).toBe(
       JSON.stringify(h),
     );
+  });
+});
+
+describe("SBDB orbit covariances (T-278)", () => {
+  // sbdb.api with cov=mat: 6 elements, then the fitted non-gravitational parameters; values as strings or numbers
+  const labels = ["e", "q", "tp", "node", "peri", "i", "A1", "A2"];
+  const element = (name: string, value: string) => ({ name, value });
+  const elements = [
+    element("e", ".19"),
+    element("q", ".74"),
+    element("tp", "2459101.04"),
+    element("om", "204.0"),
+    element("w", "126.6"),
+    element("i", "3.3"),
+  ];
+  const par = (name: string, value: string) => ({ name, value });
+  const plain = [
+    par("A1", "5.E-13"),
+    par("A2", "-2.9E-14"),
+    par("ALN", "1."),
+    par("NK", "0."),
+    par("NM", "2."),
+    par("R0", "1."),
+  ];
+  const reply = (model_pars: unknown[], cov: object = {}, orbit: object = {}) => ({
+    object: { spkid: "20099942", des: "99942" },
+    orbit: {
+      orbit_id: "220",
+      equinox: "J2000",
+      epoch: "2461200.5",
+      first_obs: "2004-03-15",
+      last_obs: "2022-04-09",
+      elements: elements.map((e) => ({ ...e, value: "9" })),
+      model_pars,
+      covariance: {
+        epoch: "2459215.5",
+        labels,
+        elements,
+        data: labels.map((_, r) => labels.map((_, c) => String(10 * Math.min(r, c) + Math.max(r, c)))),
+        ...cov,
+      },
+      ...orbit,
+    },
+  });
+  const target = { id: 20099942, name: "Apophis", sstr: "99942", until: "2029-04-13" };
+
+  it("VN-SCN-026: keeps the elements at the covariance's epoch, and A1 and A2 where they are inverse-square", () => {
+    const o = parseUncertainty(reply(plain), target);
+    expect(o).toMatchObject({ epoch_jd_tdb: 2459215.5, e: 0.19, q_au: 0.74, a1: 5e-13, until: "2029-04-13" });
+    expect(o.cov).toHaveLength(36);
+    expect(o.cov.slice(6, 10)).toEqual([6, 7, 11, 12]);
+    // a comet's outgassing law, or one with a delay: the elements' block only
+    for (const pars of [
+      [par("A1", "1E-9"), par("A2", "1E-10")],
+      [...plain, par("DT", "28.")],
+    ]) {
+      const c = parseUncertainty(reply(pars), target);
+      expect(c.cov).toHaveLength(21);
+      expect(c.cov.slice(4, 8)).toEqual([4, 5, 11, 12]);
+      expect(c.a1).toBeUndefined();
+    }
+  });
+
+  it("VN-SCN-026: refuses another object, a missing covariance and elements at another epoch", () => {
+    expect(() => parseUncertainty(reply(plain), { ...target, id: 1 })).toThrow(/SPK-ID/);
+    expect(() => parseUncertainty(reply(plain, {}, { covariance: null }), target)).toThrow(/no covariance/);
+    expect(() => parseUncertainty(reply(plain, { elements: undefined }), target)).toThrow(/epoch/);
+    expect(uncertaintyUrl("C/1995 O1")).toContain("sstr=C%2F1995+O1&cov=mat&full-prec=true");
   });
 });

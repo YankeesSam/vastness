@@ -153,8 +153,8 @@ export function About({ onClose }: { onClose: () => void }) {
         </p>
         <p>
           Impact risk, new near-Earth objects and fireballs from NASA/JPL&apos;s Center for Near Earth Object Studies (
-          <a href="https://cneos.jpl.nasa.gov/">CNEOS</a>): Sentry, Scout and the fireball reports, fetched when the app
-          was built.
+          <a href="https://cneos.jpl.nasa.gov/">CNEOS</a>): Sentry, Scout and the fireball reports; orbit uncertainties
+          from the JPL Small-Body Database; fetched when the app was built.
         </p>
         <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
           Close

@@ -70,10 +70,15 @@ export const FEEDS: Feed[] = [
   },
   {
     name: "neo",
-    title: "Close approaches, Sentry, Scout and fireballs",
+    title: "Close approaches, Sentry, Scout, fireballs and orbit covariances",
     script: "tools/neo/build.ts",
     refreshArgs: ["--refresh"],
-    outputs: ["data/neo.json", "public/neo/close-approaches.json", "public/neo/hazard.json"],
+    outputs: [
+      "data/neo.json",
+      "public/neo/close-approaches.json",
+      "public/neo/hazard.json",
+      "public/neo/uncertainty.json",
+    ],
     prepare: (root, day) => moveDate(root, "data/neo.json", "build_date", day, "close-approach window start"),
   },
   {

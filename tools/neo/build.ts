@@ -1,8 +1,9 @@
 // T-087 (VN-EXT-002): fetches the CNEOS close approaches over the window in data/neo.json and each object's SBDB
 // orbit, and writes public/neo/close-approaches.json. T-121 (VN-EXT-019): then Sentry, Scout (one sampled orbit per
-// object) and the fireball reports, written to public/neo/hazard.json. Run by hand or by the refresh job:
+// object) and the fireball reports, written to public/neo/hazard.json. T-278 (VN-SCN-026):
+// last the SBDB orbit covariances of data/neo.json's `uncertainty` list, to public/neo/uncertainty.json. Run by hand or by the refresh job:
 //   node --experimental-strip-types --no-warnings tools/neo/build.ts [--offline] [--refresh]
-// --refresh (T-236, the weekly feed refresh) asks Sentry, Scout and the fireball list afresh, whose URLs never change;
+// --refresh (T-236, the weekly feed refresh) asks Sentry, Scout, the fireball list and the covariances afresh, whose URLs never change;
 // the close approaches follow data/neo.json's build_date, and an object's SBDB orbit stays cached.
 // Serially, 1 s apart, cached in .cache/neo (tools/net/polite.ts), so a rebuild on the same cache is byte-identical.
 
@@ -22,11 +23,15 @@ import {
   sentryUrl,
 } from "./hazard.ts";
 import { buildNeo, cadUrl, parseCad, parseSbdb, sbdbUrl, type NeoConfig, type SbdbOrbit } from "./parse.ts";
+import { buildUncertainty, parseUncertainty, uncertaintyUrl, type UncertaintyTarget } from "./uncertainty.ts";
 
 async function main(): Promise<void> {
   const root = new URL("../../", import.meta.url);
   const path = (p: string): string => fileURLToPath(new URL(p, root));
-  const cfg = JSON.parse(readFileSync(path("data/neo.json"), "utf8")) as NeoConfig & { sentry_max: number };
+  const cfg = JSON.parse(readFileSync(path("data/neo.json"), "utf8")) as NeoConfig & {
+    sentry_max: number;
+    uncertainty: UncertaintyTarget[];
+  };
   const offline = process.argv.includes("--offline");
   const client = new PoliteClient({ cacheDir: path(".cache/neo"), name: "SSD API", offline, budget: 400 });
   const retrieved: string[] = [];
@@ -77,6 +82,19 @@ async function main(): Promise<void> {
   console.log(
     `hazard: Sentry ${hazard.sentry.kept} of ${hazard.sentry.total}; Scout ${scout.length} (${scout.filter((o) => o.orbit).length} with an orbit); fireballs ${fireballs.events.length} located of ${fireballs.total}; ${hout.length} bytes; ${client.requests} requests, ${client.cacheHits} cached`,
   );
+
+  const dates: string[] = [];
+  const clouds = [];
+  for (const o of cfg.uncertainty) {
+    const r = await hazardClient.get(uncertaintyUrl(o.sstr));
+    dates.push(r.retrieved.slice(0, 10));
+    clouds.push(parseUncertainty(JSON.parse(r.body), o));
+  }
+  const uout = recordsJson(
+    buildUncertainty(clouds, dates.sort().at(-1) ?? cfg.build_date) as unknown as Record<string, unknown>,
+  );
+  writeFileSync(path("public/neo/uncertainty.json"), uout);
+  console.log(`uncertainty: ${clouds.length} orbit covariances; ${uout.length} bytes`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

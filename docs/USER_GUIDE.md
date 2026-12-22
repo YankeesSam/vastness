@@ -1,6 +1,6 @@
 # Vastness user guide
 
-Vastness shows the Sun, the planets, their major moons and the robotic explorers of deep space where they really are, at any moment from 1900 to 2100. Positions, distances and light-times come from NASA/JPL Horizons, the system mission navigators use. This guide takes a few minutes to read; press `?` at any time for the full list of keyboard shortcuts.
+Vastness shows the Sun, the planets, their major moons and the robotic explorers of deep space where they really are, at any moment from 1900 to 2100. Positions, distances and light-times come from NASA/JPL Horizons, the system mission navigators use. Press `?` at any time for the keyboard shortcuts.
 
 A welcome card on your first visit offers the "How vast is it?" tour.
 
@@ -32,23 +32,24 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Distances to the Sun and Earth**: lines with distances from the selected object.
 - **Stars**: the bright stars, in their real directions.
 - **Milky Way** (off): a photograph of the Milky Way (ESO/S. Brunier) behind the stars, in its real place; dim it under Sky.
-- **Constellations** (off): the 88 IAU constellations: their usual line figures, their official boundaries (fainter) and their names, on the stars. The same figures show in the ground view.
+- **Constellations** (off): the 88 IAU constellations: their usual line figures, their official boundaries (fainter) and their names, on the stars.
 - **Space weather (CMEs, flares, solar wind)**: coronal mass ejections, flares and the solar wind at L1 for the date shown. In true scale it also draws Earth's magnetopause and bow shock from the measured wind of the hour (only within the span NOAA SWPC served), the inner and outer Van Allen belts around the magnetic axis, and Jupiter's magnetopause at its compressed (45 Jupiter radii) and expanded (100) standoffs.
 - **Comets and their tails**, **Dwarf planets**, **Mission asteroids** (visited or targeted, from Vesta and Bennu to Apophis and Lucy's Trojans), **Major moons**: more objects.
-- **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not for finding one rock.
+- **Asteroids and Kuiper belt (approximate)**: a sample of the belts from orbital elements; good for their shape, not one rock.
 - **Surface names** and **Topography (elevation colours)**: named features and height maps on bodies that have them.
 - **Deep Space Network (snapshot)**: the three antenna complexes on Earth and the spacecraft they were talking to at the moment of the snapshot.
-- **Impact hazard (Sentry, Scout, fireballs)**: fireballs reported since 1988 as dots on Earth, larger for more energy; for each unconfirmed new object on Scout's list, one of the many orbits that fit its few observations; and in the panel, the objects with the highest impact risk on Sentry's list and Scout's new objects.
+- **Impact hazard (Sentry, Scout, fireballs)**: fireballs reported since 1988 as dots on Earth, larger for more energy; for each unconfirmed new object on Scout's list, one of the many orbits that fit its few observations; and in the panel, Sentry's highest impact risks and Scout's new objects.
 - **Heliosphere and Oort cloud** (on): zoomed out past the planets, faint shells for the termination shock, the heliopause (where it meets the interstellar medium; both Voyagers crossed it near 120 AU), the bow wave ahead of them, and, further out, the estimated inner and outer edges of the Oort cloud (2,000 and 100,000 AU; never observed). The sizes are published estimates. Beyond, faint points model the Oort cloud's comets (denser inward); not an observation.
-- **Exoplanet hosts** (off): rings on the stars known to have planets, from the NASA Exoplanet Archive: the named neighbour stars with planets (Proxima Centauri, Epsilon Eridani, Tau Ceti, ...) and the stars of the star field (to magnitude 6.5) that host them, labelled with how many. Search finds a host by name, HD or HR number; its panel lists its planets. Flying there draws their orbits and habitable zone; zoom out for ours to scale.
+- **Exoplanet hosts** (off): rings on the stars known to have planets, from the NASA Exoplanet Archive: named neighbour stars (Proxima Centauri, Tau Ceti, ...) and star-field stars (to magnitude 6.5), labelled with how many. Search finds a host by name, HD or HR number; its panel lists its planets. Flying there draws their orbits and habitable zone; zoom out for ours to scale.
 - **Lagrange points and Hill spheres** (off): Lagrange points of Sun-Earth, Earth-Moon and Sun-Jupiter; Hill sphere rings.
 - **Where Earth sees them (light-time)** (off): each object drawn where its light now reaching Earth left it.
 - **Light sphere and radio bubble** (off): how far light from a date you pick, and our broadcasts since 1936, have spread; its tab lists the stars reached.
 - **Earth's transit zone** (off): the thin band of sky, 0.27° either side of the ecliptic, from which Earth can be seen crossing the Sun (Kaltenegger and Faherty 2021); the neighbour stars and exoplanet hosts inside it now are ringed (Wolf 359 is one).
-- **Meteor shower streams** (off): the debris streams of the η-Aquariids and Orionids (from Halley's Comet), the Perseids (comet Swift-Tuttle) and the Geminids (asteroid Phaethon), drawn along their parents' orbits where they cross Earth's, each labelled with its peak date and radiant from the International Meteor Organization's 2026 calendar. Set the date to August 13 and Earth sits in the Perseid stream. The Orionids' stream lies a little off Halley's present orbit, so Earth reaches the drawn stream about four days after the shower's peak.
+- **Meteor shower streams** (off): the debris streams of the η-Aquariids and Orionids (from Halley's Comet), the Perseids (comet Swift-Tuttle) and the Geminids (asteroid Phaethon), drawn along their parents' orbits where they cross Earth's, labelled with peak date and radiant (International Meteor Organization, 2026). Set the date to August 13 and Earth sits in the Perseid stream. The Orionids' stream lies a little off Halley's present orbit, so Earth reaches the drawn stream about four days after the shower's peak.
 - **Habitable zone and frost line** (off): a green band, 0.98 to 1.71 AU, where an Earth-like planet could keep liquid water (Kopparapu 2013), and the frost line at 2.7 AU, beyond which ice formed (Hayashi 1981).
 - **Sun's wobble** (off, true scale only): close to the Sun, the path of its centre about the solar system's centre of mass (the cross) from 1900 to 2100, pulled mostly by Jupiter and Saturn; the last 12 years are bright. The view holds the Sun still, so the path moves past it.
-- **Named neighbour stars** (with the stars): once you are out of the solar system, the best-known nearby stars (Proxima and Alpha Centauri, Barnard's Star, Sirius, Vega, ...) are ringed and labelled with their distances in light-years and parsecs; where labels would overlap, the brighter star's name wins.
+- **Orbit uncertainty clouds** (off): around each comet, Apophis and the interstellar objects, points at true scale where it could be instead, from JPL's orbit uncertainties, spreading as its last observations recede. Zoom out from the object to see them. Apophis' cloud ends at its 2029 Earth pass.
+- **Named neighbour stars** (with the stars): once you are out of the solar system, the best-known nearby stars (Alpha Centauri, Sirius, ...) are ringed and labelled with their distances in light-years and parsecs; where labels would overlap, the brighter star's name wins.
 
 ## Sky from the ground
 

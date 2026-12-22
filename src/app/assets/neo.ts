@@ -1,4 +1,5 @@
 import type { HazardFile } from "../../core/neo/types";
+import type { UncertaintyFile } from "../../core/uncertainty";
 import { loadAsset } from "./loader";
 
 // T-121 (VN-EXT-019): the impact hazard file (Sentry, Scout, fireballs), fetched from our own origin the first time
@@ -19,4 +20,17 @@ export function loadHazard(): Promise<HazardFile> {
     pending = null; // a later toggle tries again
   });
   return pending;
+}
+
+let pendingClouds: Promise<UncertaintyFile> | null = null;
+
+/** T-278 (VN-SCN-026): the orbit covariances, fetched the first time their layer is turned on. */
+export function loadUncertainty(): Promise<UncertaintyFile> {
+  pendingClouds ??= loadAsset("neo/uncertainty.json").then(
+    (buf) => JSON.parse(new TextDecoder().decode(buf)) as UncertaintyFile,
+  );
+  pendingClouds.catch(() => {
+    pendingClouds = null;
+  });
+  return pendingClouds;
 }

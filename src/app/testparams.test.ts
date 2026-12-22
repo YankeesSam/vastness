@@ -44,6 +44,7 @@ describe("test params (F5)", () => {
       meteors: false,
       habitable: false,
       wobble: false,
+      uncertainty: false,
     });
   });
 
@@ -97,6 +98,7 @@ describe("test params (F5)", () => {
       meteors: false,
       habitable: false,
       wobble: false,
+      uncertainty: false,
     });
     s.tick(1);
     expect(store.getState().t).toBe(parseUtc("2026-01-01T00:00:00Z"));

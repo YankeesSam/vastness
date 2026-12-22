@@ -86,6 +86,7 @@ describe("view store", () => {
       meteors: false,
       habitable: false,
       wobble: false,
+      uncertainty: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);

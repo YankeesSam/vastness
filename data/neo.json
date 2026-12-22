@@ -1,1 +1,21 @@
-{ "build_date": "2026-11-28", "days": 60, "dist_max_au": 0.05, "sentry_max": 100 }
+{
+  "build_date": "2026-11-28",
+  "days": 60,
+  "dist_max_au": 0.05,
+  "sentry_max": 100,
+  "uncertainty": [
+    { "id": 20099942, "name": "Apophis", "sstr": "99942", "until": "2029-04-13" },
+    { "id": 1000036, "name": "Halley", "sstr": "1P" },
+    { "id": 1000025, "name": "Encke", "sstr": "2P" },
+    { "id": 1000093, "name": "Tempel 1", "sstr": "9P" },
+    { "id": 1000068, "name": "Pons-Brooks", "sstr": "12P" },
+    { "id": 1000012, "name": "Churyumov-Gerasimenko", "sstr": "67P", "from": "1959-02-04" },
+    { "id": 1000107, "name": "Wild 2", "sstr": "81P", "from": "1974-09-09", "until": "2058-08-24" },
+    { "id": 1000132, "name": "Hale-Bopp", "sstr": "C/1995 O1" },
+    { "id": 1003667, "name": "NEOWISE", "sstr": "C/2020 F3" },
+    { "id": 1003913, "name": "Tsuchinshan-ATLAS", "sstr": "C/2023 A3" },
+    { "id": 50788063, "name": "'Oumuamua", "sstr": "1I" },
+    { "id": 1003639, "name": "2I/Borisov", "sstr": "2I" },
+    { "id": 1004083, "name": "3I/ATLAS", "sstr": "3I" }
+  ]
+}

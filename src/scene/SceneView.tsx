@@ -28,6 +28,7 @@ import { CommandSignal } from "./signal/Signal";
 import { DsnLayer } from "./signal/Dsn";
 import { Traverses } from "./landings/Traverse";
 import { HazardLayer } from "./neo/Hazard";
+import { UncertaintyClouds } from "./neo/Uncertainty";
 import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { createDeepBoard, DeepLabels, DeepLabelsLayer } from "./labels/Deep";
@@ -271,6 +272,7 @@ export function SceneView() {
           <DsnLayer frame={frame} />
           <Traverses frame={frame} />
           <HazardLayer frame={frame} />
+          <UncertaintyClouds eph={eph} frame={frame} />
           <DeepLabelsLayer board={deep} />
           <ReadyMarker
             frame={frame}

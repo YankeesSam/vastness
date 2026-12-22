@@ -44,6 +44,7 @@ const view: ViewFragment = {
     meteors: false,
     habitable: false,
     wobble: false,
+    uncertainty: false,
   },
 };
 
@@ -113,6 +114,7 @@ describe("view fragment", () => {
         meteors: false,
         habitable: false,
         wobble: false,
+        uncertainty: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -149,6 +151,7 @@ describe("view fragment", () => {
       meteors: false,
       habitable: false,
       wobble: false,
+      uncertainty: false,
     });
   });
 
@@ -179,6 +182,13 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-zA-Z]*W/);
     expect(decodeFragment(text, known).layers!.wobble).toBe(true);
     expect(decodeFragment("v=1&l=bmowaMH", known).layers!.wobble).toBe(false);
+  });
+
+  it("VN-SCN-026: the orbit uncertainty layer is U; links made before it open with it off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, uncertainty: true } });
+    expect(text).toMatch(/&l=[a-zA-Z]*U/);
+    expect(decodeFragment(text, known).layers!.uncertainty).toBe(true);
+    expect(decodeFragment("v=1&l=bmowaMHW", known).layers!.uncertainty).toBe(false);
   });
 
   it("VN-EXT-012: the Deep Space Network layer is r; links made before it open with it off", () => {

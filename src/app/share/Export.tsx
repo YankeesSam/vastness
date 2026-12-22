@@ -33,6 +33,7 @@ const LAYER_CREDITS: [Layer, string][] = [
   ["names", "Surface names: IAU WGPSN and USGS Gazetteer of Planetary Nomenclature"],
   ["dsn", "Deep Space Network: NASA/JPL-Caltech DSN Now"],
   ["hazard", "Near-Earth objects: NASA/JPL CNEOS"],
+  ["uncertainty", "Orbit uncertainties: NASA/JPL Small-Body Database"],
 ];
 
 /** The lines drawn into an exported picture or video: the app, the time shown, then the sources of what is on. */

@@ -43,6 +43,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * meteors: VN-SCN-021 meteor shower streams along their parents' orbits where they meet Earth's, with peaks and radiants (off by default).
  * habitable: VN-SCN-022 the Sun's habitable zone and frost line as rings in the ecliptic (off by default).
  * wobble: VN-SCN-024 the Sun's path about the solar-system barycentre, 1900-2100 (off by default).
+ * uncertainty: VN-SCN-026 clouds of possible orbits about the comets, Apophis and the interstellar objects (off by default).
  */
 export type Layer =
   | "bodies"
@@ -73,7 +74,8 @@ export type Layer =
   | "transitzone"
   | "meteors"
   | "habitable"
-  | "wobble";
+  | "wobble"
+  | "uncertainty";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -223,6 +225,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       meteors: false,
       habitable: false,
       wobble: false,
+      uncertainty: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",
