@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-297
-active_task: "Fix D-051: the ephemeris refresh re-records its reference samples, then refresh the predicted spacecraft"
+active_task_id: T-278
+active_task: "uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud"
 next_skill: vastness-execute
-session: 105
-updated: 2026-12-22T08:27:08-05:00
+session: 106
+updated: 2026-12-22T10:34:11-05:00
 branch: main
 last_commit: 58ea768
 push: ok

@@ -1,7 +1,6 @@
-# Context (T-297)
+# Context (T-278)
 - agent/STATE.md
 - agent/PLAN.md
-- tools/ephem/refresh.ts
-- tools/ephem/check.ts
-- tools/ephem/refresh.test.ts
-- .github/workflows/refresh.yml
+- agent/DEFECTS.md
+- tools/neo/
+- src/scene/neo/

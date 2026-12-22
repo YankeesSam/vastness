@@ -1,7 +1,8 @@
 // T-047 (VN-DAT-006): `npm run ephem:refresh`. Regenerates the spacecraft whose stored coverage reaches within a
 // year of now (their Horizons solutions are predictions that the navigation teams update), asking Horizons afresh
 // instead of reading the cache, merges them into public/ephem, and reports each object that moved by more than its
-// fit tolerance against the files it replaced. The scheduled workflow (.github/workflows/refresh.yml) runs this,
+// fit tolerance against the files it replaced. The F2 references (testdata/reference) of the same objects are recorded
+// afresh with them (T-297), so ephem:check judges each new prediction by the Horizons solution it came from. The scheduled workflow (.github/workflows/refresh.yml) runs this,
 // refreshes the CelesTrak elements (VN-DAT-009) and opens a pull request with the report as its body.
 //
 //   npm run ephem:refresh [-- --report=refresh-report.md] [--ids=-170,-61] [--budget=N] [--now=2026-12-09]
@@ -13,14 +14,24 @@ import { evaluateFile } from "../../src/core/ephem/ephemeris.ts";
 import { findSegment, readEphemeris, type EphemerisFile } from "../../src/core/ephem/format.ts";
 import type { RefreshFile, RefreshRecord } from "../../src/core/ephem/provenance.ts";
 import { J2000_JD, SECONDS_PER_DAY } from "../../src/core/time/scales.ts";
+import { recordSpacecraftReferences } from "./check.ts";
 import { HorizonsClient } from "./client.ts";
-import { generate, heliocentricSpacecraft, mergeFiles, stableStringify, type BodiesFile } from "./main.ts";
+import {
+  generate,
+  heliocentricSpacecraft,
+  mergeFiles,
+  stableStringify,
+  type BodiesFile,
+  type Fetcher,
+} from "./main.ts";
 import type { OrbitersFile } from "./orbiters.ts";
 
 /** The manifest fields the refresh reads. */
 export interface RefreshObject {
   id: number;
   name: string;
+  /** UTC date (YYYY-MM-DD) its Horizons responses were retrieved. */
+  retrieved?: string;
   center?: number;
   tolerance_km?: number;
   coverage?: { start: number; end: number };
@@ -177,6 +188,34 @@ export function refreshRecords(previous: RefreshFile, rows: readonly MoveRow[], 
   return stableStringify({ objects });
 }
 
+/**
+ * T-297 (D-051): the F2 files of the refreshed objects, asked of the same Horizons solutions at the epochs `manifest`
+ * (the refreshed one) gives, which the fit does not sample. References of objects not refreshed stay as they are.
+ */
+export async function refreshReferences(
+  manifest: Parameters<typeof recordSpacecraftReferences>[0],
+  ids: readonly number[],
+  client: Fetcher,
+): Promise<Map<string, string>> {
+  const files = await recordSpacecraftReferences(
+    { objects: manifest.objects.filter((o) => ids.includes(o.id)) },
+    client,
+  );
+  for (const id of ids) if (!files.has(`${id}.json`)) throw new Error(`no references recorded for ${id}`);
+  return files;
+}
+
+/** VN-DOC-002: docs/DATA_SOURCES.md with this refresh's retrieval date(s) added to the end of the Horizons row. */
+export function creditRefresh(doc: string, dates: readonly string[]): string {
+  const lines = doc.split("\n");
+  const i = lines.findIndex((l) => l.startsWith("| NASA/JPL Horizons, Solar System Dynamics"));
+  if (i < 0) throw new Error("docs/DATA_SOURCES.md has no JPL Horizons row");
+  for (const d of [...new Set(dates)].sort()) {
+    if (!lines[i]!.includes(d)) lines[i] = lines[i]!.replace(/ \|\s*$/, `; predicted spacecraft refreshed ${d} |`);
+  }
+  return lines.join("\n");
+}
+
 async function main(): Promise<void> {
   const arg = (name: string): string | undefined =>
     process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -216,6 +255,10 @@ async function main(): Promise<void> {
         (f) => files.get(f)!,
       ),
     );
+  // Before anything is written, so a failed request leaves the ephemerides and their references as they were.
+  console.error("recording their references");
+  const references = await refreshReferences(after, ids, client);
+  for (const [name, text] of references) writeFileSync(join(root, "testdata/reference", name), text);
   // Merge: drop the refreshed objects' old chunk files, write the new ones and the merged manifest and index.
   for (const id of ids) {
     for (const c of byId.get(id)?.chunks ?? []) if (!files.has(c.file)) rmSync(join(out, c.file), { force: true });
@@ -229,6 +272,9 @@ async function main(): Promise<void> {
   const recordsPath = join(out, "refresh.json");
   const previous = JSON.parse(readFileSync(recordsPath, "utf8")) as RefreshFile;
   writeFileSync(recordsPath, refreshRecords(previous, rows, nowDate));
+  const credits = join(root, "docs/DATA_SOURCES.md");
+  const dates = after.objects.flatMap((o) => (ids.includes(o.id) && o.retrieved ? [o.retrieved] : []));
+  writeFileSync(credits, creditRefresh(readFileSync(credits, "utf8"), dates));
   const report = refreshReport(rows, nowDate);
   const reportPath = arg("report");
   if (reportPath) writeFileSync(resolve(reportPath), report);

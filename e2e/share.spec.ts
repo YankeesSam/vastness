@@ -31,10 +31,12 @@ test.describe("share", () => {
     expect(link).toMatch(/#v=1&t=2015-07-14T11:00:00\.000Z&r=60&p=1&s=-98&c=-98,/);
     expect(new URL(link).search).toBe("");
 
+    // D-052: the first page is done; left open it keeps drawing and takes half the software renderer from the second
+    await page.goto("about:blank");
     const other = await context.newPage();
     await other.goto(link);
     const c2 = other.locator("canvas");
-    await expect(c2).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(c2).toHaveAttribute("data-scene-ready", "1", { timeout: 40_000 });
     const bar2 = other.getByRole("contentinfo", { name: "Time" });
     await expect(bar2.locator("time")).toHaveText("2015-07-14 11:00:00 UTC");
     await expect(bar2).toContainText("Paused");

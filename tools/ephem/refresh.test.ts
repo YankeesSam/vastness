@@ -1,7 +1,18 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { writeEphemeris } from "../../src/core/ephem/format.ts";
-import { activeSpacecraft, compareObject, refreshRecords, refreshReport, type RefreshObject } from "./refresh.ts";
+import { checkEphemerides, spacecraftEpochs, type ReferenceFile } from "./check.ts";
+import type { CachedResponse } from "./client.ts";
+import { canonicalQuery } from "./horizons.ts";
+import {
+  activeSpacecraft,
+  compareObject,
+  creditRefresh,
+  refreshRecords,
+  refreshReferences,
+  refreshReport,
+  type RefreshObject,
+} from "./refresh.ts";
 import { gateProblems, workflowSteps } from "../../tests/workflow-steps.ts";
 
 const DAY = 86400;
@@ -120,6 +131,75 @@ describe("ephemeris refresh (T-047)", () => {
   });
 });
 
+describe("refresh re-records its references (T-297, D-051)", () => {
+  /** Horizons with the new solution: every craft sits still at x = 2e6 km. */
+  function horizons() {
+    const asked: Array<{ command: string; center: string; jds: string[] }> = [];
+    return {
+      asked,
+      async get(params: Record<string, string>): Promise<CachedResponse> {
+        const jds = params.TLIST!.split(" ").map((s) => s.replace(/'/g, ""));
+        asked.push({ command: params.COMMAND!, center: params.CENTER!, jds });
+        const result = [
+          "Target body name: craft (-170)   {source: new_prediction}",
+          "Center body name: Sun (10)       {source: DE441}",
+          "Reference frame : Ecliptic of J2000.0",
+          " JDTDB, Calendar Date (TDB), X, Y, Z, VX, VY, VZ,",
+          "$$SOE",
+          ...jds.map((jd) => `${jd}000, A.D. x, 2000000.0, 0.0, 0.0, 0.0, 0.0, 0.0,`),
+          "$$EOE",
+        ].join("\n");
+        return {
+          body: JSON.stringify({ result }),
+          retrieved: "2026-12-22",
+          fromCache: false,
+          query: canonicalQuery(params),
+        };
+      },
+    };
+  }
+
+  it("VN-DAT-006, VN-EPH-008: references follow the refreshed objects, so the check judges a moved prediction by the new Horizons", async () => {
+    const craft = (id: number, file: string, days: number) => ({
+      ...object(id, [{ file, t0: 0, t1: days * DAY }]),
+      kind: "spacecraft",
+    });
+    const files: Record<string, Uint8Array> = { "new.bin": still(0, 20 * DAY, 2e6), "kept.bin": still(0, 9 * DAY, 7) };
+    const manifest = { objects: [craft(-170, "new.bin", 20), craft(-31, "kept.bin", 9)] };
+    const client = horizons();
+    const recorded = await refreshReferences(manifest, [-170], client);
+
+    // only the refreshed craft is asked about, at the held-out epochs of its refreshed coverage
+    expect([...recorded.keys()]).toEqual(["-170.json"]);
+    expect(new Set(client.asked.map((a) => a.command))).toEqual(new Set(["'-170'"]));
+    expect(client.asked.flatMap((a) => a.jds)).toEqual(spacecraftEpochs(manifest.objects[0]!, 60, 60));
+    const ref = JSON.parse(recorded.get("-170.json")!) as ReferenceFile;
+    expect(ref).toMatchObject({ id: -170, center: 10, retrieved: "2026-12-22", source: "new_prediction" });
+
+    const check = (r: ReferenceFile) =>
+      checkEphemerides({ objects: [manifest.objects[0]!] }, (f) => files[f]!, [r])[0]!;
+    expect(check(ref)).toMatchObject({ pass: true, uncovered: 0, maxErrorKm: 0 });
+    // the old references hold the old prediction: the failure of D-051
+    const old = { ...ref, samples: ref.samples.map((x) => ({ ...x, x: 1e6 })) };
+    expect(check(old)).toMatchObject({ pass: false, note: "over tolerance" });
+  });
+
+  it("VN-DAT-006: a refreshed object that would keep its old references is an error, not a silent pass", async () => {
+    const manifest = { objects: [{ ...object(-170, [{ file: "a", t0: 0, t1: DAY }]), kind: "planet" }] };
+    await expect(refreshReferences(manifest, [-170], horizons())).rejects.toThrow(/no references recorded for -170/);
+  });
+});
+
+describe("refresh credits its retrieval date (T-297)", () => {
+  it("VN-DOC-002: the date joins the Horizons row once, and no other row changes", () => {
+    const doc = "| A | x | 2026-01-01 |\n| NASA/JPL Horizons, Solar System Dynamics (u) | v | 2026-12-14 |\n";
+    const once = creditRefresh(doc, ["2026-12-22", "2026-12-22"]);
+    expect(once).toBe(doc.replace("2026-12-14 |", "2026-12-14; predicted spacecraft refreshed 2026-12-22 |"));
+    expect(creditRefresh(once, ["2026-12-22"])).toBe(once);
+    expect(() => creditRefresh("| A |", ["2026-12-22"])).toThrow(/no JPL Horizons row/);
+  });
+});
+
 describe("refresh record (T-277)", () => {
   it("VN-INF-023: a run's objects replace their entries, the others keep theirs; nothing compared is null, not 0", () => {
     const row = { name: "", toleranceKm: 50, moved: true, oldEnd: 1, newEnd: 1 };
@@ -168,6 +248,10 @@ describe("refresh workflow checks itself (T-235)", () => {
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     expect(gateProblems(steps, GATES, PR)).toEqual([]);
     expect(steps.at(-1)!.run).toMatch(PR);
+    // T-297: the re-recorded references travel with the ephemerides they judge
+    expect(steps.at(-1)!.run).toMatch(
+      /git add [^\n]*public\/ephem[^\n]*testdata\/reference[^\n]*docs\/DATA_SOURCES\.md/,
+    );
     // the pull request says what was checked
     expect(steps.at(-1)!.run).toContain("VN-DAT-010");
   });
