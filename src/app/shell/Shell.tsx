@@ -48,7 +48,7 @@ const UserGuide = lazy(() => import("../help/UserGuide"));
 /** The Sun, planets and Moon in the order they are listed (from the Sun outwards). */
 const OBJECT_ORDER = DRAWN_BODIES.map((b) => b.horizonsId);
 /** VN-ACC-004: every catalog object for the fallback table: the bodies in OBJECT_ORDER, then the rest as listed. */
-const FALLBACK_OBJECTS = [
+export const FALLBACK_OBJECTS = [
   ...OBJECT_ORDER.flatMap((id) => CATALOG.objects.filter((o) => o.id === id)),
   ...CATALOG.objects.filter((o) => !(OBJECT_ORDER as readonly number[]).includes(o.id)),
 ];
@@ -94,7 +94,7 @@ function useNarrow(): boolean {
  * VN-UI-001 (T-151, D-025): measures how far the bars and panels reach into the view and hands it to the camera, so
  * its target is centred in the free area. On a narrow screen the sheet covers the view from the bottom.
  */
-function useViewInsets(refs: {
+export function useViewInsets(refs: {
   top: RefObject<HTMLElement | null>;
   side: RefObject<HTMLElement | null>;
   inspector: RefObject<HTMLElement | null>;

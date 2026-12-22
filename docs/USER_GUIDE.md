@@ -81,6 +81,8 @@ Choosing an object opens the inspector right of the view (on a phone, atop the s
 
 **Share** copies a link that reopens this exact view: the time, rate, camera, selection, scale and layers. The view is kept in the part of the address after `#`, which your browser never sends to a server. Your theme, text size and quality are remembered on this device only.
 
+To put a view on your own web page, add `?embed=1` before the `#` of a shared link and use it as the `src` of an `iframe`. The embed shows the view, the time, a play button and a link to the full app.
+
 ## How accurate it is
 
 Positions are not computed from simplified orbits. They are fitted to samples from NASA/JPL Horizons and checked against Horizons values the fit never saw: within 10 km for the planets and the Moon, within 50 km for spacecraft in cruise and within 2 km for those in low lunar orbit. The read-outs agree with Horizons within the same limits. Anything less exact says so: the asteroid and Kuiper belt sample is approximate, the heliosphere and Oort cloud shells are estimated sizes, and a lunar orbiter past the end of its stored trajectory is drawn on an illustrative orbit, with no read-outs. Space weather, the Deep Space Network and the impact hazard lists are snapshots taken when the app was built, not live feeds.

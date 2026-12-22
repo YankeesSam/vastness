@@ -122,4 +122,10 @@ describe("test params (F5)", () => {
     expect(parseTestParams("?ground=10,10,599").ground).toBeUndefined(); // no ground on Jupiter
     expect(parseTestParams("?ground=abc").ground).toBeUndefined();
   });
+
+  it("VN-WEB-007: embed=1 asks for the embed interface, anything else does not", () => {
+    expect(parseTestParams("?embed=1").embed).toBe(true);
+    expect(parseTestParams("?embed=0").embed).toBeUndefined();
+    expect(parseTestParams("").embed).toBeUndefined();
+  });
 });

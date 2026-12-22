@@ -16,6 +16,7 @@ import { GROUND_BODIES } from "./sky/PlacePicker";
 //   stats                      the frame-time and renderer overlay (VN-PRF-001); not a test-only switch
 //   ground=40.71,-74.01[,399]  the ground view open at that latitude and east longitude on that body (VN-SCN-016,
 //                              VN-SCN-025; default Earth); never written into a share link
+//   embed=1                    the minimal interface for an iframe on another site (VN-WEB-007); not a test-only switch
 // Anything that does not parse is ignored; with no parameters the app starts as usual.
 
 export interface TestCamera {
@@ -35,6 +36,7 @@ export interface TestParams {
   scale?: "exaggerated";
   stats?: boolean;
   ground?: Observer;
+  embed?: boolean;
 }
 
 // every layer, checked against the Layer type so a new one cannot be left out (T-200)
@@ -130,6 +132,7 @@ export function parseTestParams(search: string): TestParams {
   }
   if (q.get("scale") === "exaggerated") out.scale = "exaggerated";
   if (q.has("stats") && q.get("stats") !== "0") out.stats = true;
+  if (q.get("embed") === "1") out.embed = true;
   const g = q.get("ground")?.split(",").map(Number);
   if (
     g &&

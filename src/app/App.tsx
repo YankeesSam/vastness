@@ -1,6 +1,8 @@
 import "./theme.css";
+import { Embed } from "./shell/Embed";
 import { Shell } from "./shell/Shell";
+import { testParams } from "./testparams";
 
 export function App() {
-  return <Shell />;
+  return testParams.embed ? <Embed /> : <Shell />; // VN-WEB-007
 }

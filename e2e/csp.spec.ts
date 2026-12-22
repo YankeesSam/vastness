@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { expect, test, type Page } from "@playwright/test";
 
 // T-078: the built app ships a strict Content Security Policy as a meta tag (Pages cannot set headers), and the
@@ -81,5 +83,57 @@ test.describe("content security policy", () => {
     await page.waitForTimeout(500);
     expect(violations).toEqual([]);
     expect(errors).toEqual([]);
+  });
+
+  test("VN-WEB-007: the embed runs in an iframe on another site, and its link opens the full app", async ({
+    page,
+    context,
+    baseURL,
+    request,
+  }) => {
+    // Neither a response header nor the meta policy keeps other sites from framing the app.
+    const headers = (await request.get("./")).headers();
+    expect(headers["x-frame-options"]).toBeUndefined();
+    expect(headers["content-security-policy"] ?? "").not.toContain("frame-ancestors");
+
+    // A teacher's page: "localhost" is another site than the app's 127.0.0.1.
+    const src = `${baseURL}?embed=1#v=1&t=2026-06-21T12:00:00Z`;
+    const host = createServer((_req, res) => {
+      res.setHeader("content-type", "text/html");
+      res.end(`<!doctype html><title>Lesson</title><iframe title="Vastness" width="640" height="400" src="${src}">`);
+    });
+    await new Promise<void>((done) => host.listen(0, "127.0.0.1", done));
+    try {
+      const violations = await watchViolations(page);
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`http://localhost:${(host.address() as AddressInfo).port}/`);
+
+      const app = page.frameLocator("iframe");
+      await expect(app.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 30_000 });
+      await expect(app.getByRole("contentinfo", { name: "Time" })).toContainText("2026");
+      await expect(app.getByRole("banner")).toHaveCount(0);
+      await expect(app.getByRole("complementary")).toHaveCount(0);
+      await expect(app.getByRole("dialog")).toHaveCount(0);
+      const toggle = app.getByRole("button");
+      await expect(toggle).toHaveCount(1);
+      const was = await toggle.getAttribute("aria-label");
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-label", was === "Play" ? "Pause" : "Play");
+
+      const opened = context.waitForEvent("page");
+      await app.getByRole("link", { name: /Vastness/ }).click();
+      const full = await opened;
+      // a second software-rendered page beside the first starts slowly
+      await expect(full.getByRole("banner")).toBeVisible({ timeout: 25_000 });
+      expect(new URL(full.url()).origin).toBe(new URL(baseURL!).origin);
+      expect(full.url()).not.toContain("embed");
+      expect(full.url()).toContain("2026-06-21");
+      expect(violations).toEqual([]);
+      expect(errors).toEqual([]);
+    } finally {
+      host.closeAllConnections();
+      host.close();
+    }
   });
 });
