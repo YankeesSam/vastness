@@ -1,5 +1,5 @@
 {
-  "archiveEnd": "2026-11-27",
+  "archiveEnd": "2026-12-22",
   "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams; far side of 2011-2014 courtesy of STEREO/SECCHI consortium; Sun images rendered by Helioviewer.org (The Helioviewer Project)",
   "imageScale": 9.6,
   "images": [
@@ -1573,7 +1573,7 @@
     }
   ],
   "layer": "[SDO,AIA,AIA,171,1,100] (SDO AIA 171 Angstrom)",
-  "retrieved": "2026-12-19",
+  "retrieved": "2026-12-22",
   "sizePx": 256,
   "source": "https://api.helioviewer.org/v2 (takeScreenshot, getClosestImage)",
   "visible": [

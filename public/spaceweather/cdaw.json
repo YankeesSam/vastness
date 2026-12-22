@@ -1,6 +1,6 @@
 {
 "catalogUpdated":"2026-11-19",
-"counts":{"catalogRows":43559,"donki":8903,"matched":5958,"unmatched":2733},
+"counts":{"catalogRows":43559,"donki":8947,"matched":5958,"unmatched":2733},
 "credit":"CME mass and energy from the SOHO/LASCO CME catalog, generated and maintained at the CDAW Data Center by NASA and The Catholic University of America in cooperation with the Naval Research Laboratory; SOHO is a project of international cooperation between ESA and NASA",
 "matches":[
 {"cdaw":"2010-04-03T10:33:58Z","dtMin":40,"energy":7.2e+30,"id":"2010-04-03T09:54:00-CME-001","linearSpeed":668,"mass":3200000000000000,"pa":null,"poor":true,"remarks":"","width":360},
@@ -5962,7 +5962,7 @@
 {"cdaw":"2026-08-31T04:58:24Z","dtMin":-26,"energy":null,"id":"2026-08-31T05:24:00-CME-001","linearSpeed":387,"mass":null,"pa":83,"poor":true,"remarks":"Poor Event","width":36},
 {"cdaw":"2026-08-31T07:24:20Z","dtMin":0,"energy":null,"id":"2026-08-31T07:24:00-CME-001","linearSpeed":178,"mass":null,"pa":83,"poor":true,"remarks":"Poor Event","width":35}
 ],
-"retrieved":"2026-11-28",
+"retrieved":"2026-12-22",
 "rule":"a DONKI CME matches the CDAW row whose first C2 time is within 45 min of the DONKI start time and whose position angle agrees: a halo (width 360), a DONKI direction within 30 deg of disk centre, or a central PA within half the width plus 30 deg of the PA of the DONKI direction projected on the sky; among several, the nearest in time; each CDAW row matches at most one CME",
 "source":"https://cdaw.gsfc.nasa.gov/CME_list/UNIVERSAL_ver2/text_ver/univ_all.txt",
 "unmatched":[
