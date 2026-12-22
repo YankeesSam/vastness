@@ -43,6 +43,9 @@ import { Welcome } from "../welcome/Welcome";
 
 // VN-DOC-004: the user guide loads only when opened
 const UserGuide = lazy(() => import("../help/UserGuide"));
+// T-279 (VN-UI-010, VN-PRF-004): so does everything to do with sound
+const SoundDialog = lazy(() => import("../audio/SoundDialog").then((m) => ({ default: m.SoundDialog })));
+const StopSound = lazy(() => import("../audio/SoundDialog").then((m) => ({ default: m.StopSound })));
 
 // VN-UI-001: full-window 3D view under a top bar (search, time, scale mode, menu), a collapsible side panel
 // (object list, info panel) and a bottom time bar. Choosing an object selects it and flies the camera to it
@@ -247,6 +250,8 @@ export function Shell() {
   const [walkOpen, setWalkOpen] = useState(false);
   const [posterOpen, setPosterOpen] = useState(false);
   const [challengeOpen, setChallengeOpen] = useState(false);
+  const [soundOpen, setSoundOpen] = useState(false);
+  const [soundAsked, setSoundAsked] = useState(false); // nothing can play before the dialog was opened once
   // VN-SCL-006: the "How vast is it?" tour
   const [tourOpen, setTourOpen] = useState(false);
   // T-249 (VN-SCN-016): the ground view and where it stands; this tab only, never stored or shared
@@ -423,6 +428,11 @@ export function Shell() {
             <ShareResult state={shareApi.state} reset={shareApi.reset} />
           </span>
         )}
+        {soundAsked && (
+          <Suspense fallback={null}>
+            <StopSound className={styles.stopSound} />
+          </Suspense>
+        )}
         <MenuButton label="Menu" icon="⋮" className={styles.menuWrap} menuClassName={styles.menu}>
           {(api) => (
             <>
@@ -489,6 +499,19 @@ export function Shell() {
                 {/* T-253 (VN-UI-009): walk the solar system to scale with the phone's GPS */}
                 <button type="button" role="menuitem" onClick={api.choose(() => setWalkOpen(true))}>
                   Solar-system walk
+                </button>
+              </li>
+              <li role="none">
+                {/* T-279 (VN-UI-010): resonances as rhythm, the solar wind as a tone */}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={api.choose(() => {
+                    setSoundAsked(true);
+                    setSoundOpen(true);
+                  })}
+                >
+                  Sound
                 </button>
               </li>
               <li role="none">
@@ -614,6 +637,11 @@ export function Shell() {
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
       {exportOpen && <Export onClose={() => setExportOpen(false)} />}
       {walkOpen && <Walk onClose={() => setWalkOpen(false)} />}
+      {soundOpen && (
+        <Suspense fallback={null}>
+          <SoundDialog onClose={() => setSoundOpen(false)} />
+        </Suspense>
+      )}
       {posterOpen && <Poster onClose={() => setPosterOpen(false)} />}
       {challengeOpen && <ChallengeMaker onClose={() => setChallengeOpen(false)} />}
       {guideOpen && (

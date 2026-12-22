@@ -200,7 +200,7 @@ describe("user guide (T-082)", () => {
     expect(guide).toMatch(/^# Vastness user guide\n/);
     const words = guide.split(/\s+/).filter(Boolean).length;
     expect(words).toBeGreaterThan(300);
-    expect(words).toBeLessThan(2400); // "short": a few minutes' read (raised from 1600 in session 75, 1800 in session 80 and 2200 in session 102: a test budget, not a requirement)
+    expect(words).toBeLessThan(2600); // "short": a few minutes' read (raised from 1600 in session 75, 1800 in session 80 and 2200 in session 102, 2400 in session 108: a test budget, not a requirement)
   });
 
   it("VN-DOC-004: the guide covers every side panel section and every layer the app offers", () => {

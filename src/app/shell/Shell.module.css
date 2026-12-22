@@ -210,6 +210,13 @@
     min-width: 0;
   }
 
+  /* T-279: the bar has no room left on a phone, so the button hangs under its right end */
+  .stopSound {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: var(--space-2);
+  }
+
   .searchIcon {
     display: inline-flex;
     align-items: center;

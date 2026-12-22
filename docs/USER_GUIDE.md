@@ -7,7 +7,7 @@ A welcome card on your first visit offers the "How vast is it?" tour.
 ## Moving around
 
 - **Orbit**: drag with the mouse or one finger, or use the arrow keys.
-- **Zoom**: scroll, pinch, or press `+` and `−` (`Page Up` and `Page Down` zoom faster). One step always changes the distance by the same ratio, so you can go from a spacecraft a few metres away to the whole system in a few seconds.
+- **Zoom**: scroll, pinch, or press `+` and `−` (`Page Up` and `Page Down` zoom faster). Each step changes the distance by the same ratio.
 - **Fly to an object**: choose it in the side panel's Objects list, or press `/`, type part of its name and press `Enter`. The camera flies there and then follows the object as time runs.
 - **Stop following**: press `Esc` or pan the view. `F` flies back to the selected object and follows it again.
 
@@ -45,7 +45,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Where Earth sees them (light-time)** (off): each object drawn where its light now reaching Earth left it.
 - **Light sphere and radio bubble** (off): how far light from a date you pick, and our broadcasts since 1936, have spread; its tab lists the stars reached.
 - **Earth's transit zone** (off): the thin band of sky, 0.27° either side of the ecliptic, from which Earth can be seen crossing the Sun (Kaltenegger and Faherty 2021); the neighbour stars and exoplanet hosts inside it now are ringed (Wolf 359 is one).
-- **Meteor shower streams** (off): the debris streams of the η-Aquariids and Orionids (from Halley's Comet), the Perseids (comet Swift-Tuttle) and the Geminids (asteroid Phaethon), drawn along their parents' orbits where they cross Earth's, labelled with peak date and radiant (International Meteor Organization, 2026). Set the date to August 13 and Earth sits in the Perseid stream. The Orionids' stream lies a little off Halley's present orbit, so Earth reaches the drawn stream about four days after the shower's peak.
+- **Meteor shower streams** (off): the debris streams of the η-Aquariids and Orionids (from Halley's Comet), the Perseids (comet Swift-Tuttle) and the Geminids (asteroid Phaethon), drawn along their parents' orbits where they cross Earth's, labelled with peak date and radiant (International Meteor Organization, 2026). Set the date to August 13 and Earth sits in the Perseid stream. Earth reaches the drawn Orionid stream about four days after the shower's peak, as it lies a little off Halley's present orbit.
 - **Habitable zone and frost line** (off): a green band, 0.98 to 1.71 AU, where an Earth-like planet could keep liquid water (Kopparapu 2013), and the frost line at 2.7 AU, beyond which ice formed (Hayashi 1981).
 - **Sun's wobble** (off, true scale only): close to the Sun, the path of its centre about the solar system's centre of mass (the cross) from 1900 to 2100, pulled mostly by Jupiter and Saturn; the last 12 years are bright. The view holds the Sun still, so the path moves past it.
 - **Orbit uncertainty clouds** (off): around each comet, Apophis and the interstellar objects, points at true scale where it could be instead, from JPL's orbit uncertainties, spreading as its last observations recede. Zoom out from the object to see them. Apophis' cloud ends at its 2029 Earth pass.
@@ -54,6 +54,10 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 ## Sky from the ground
 
 Menu, **Sky from the ground** opens the sky as seen standing at a place: on Earth (a few cities, or any latitude and east longitude you type) or on the Moon, Mercury, Venus, Mars, Titan or Pluto (their landing sites, or any place). It shows the horizon, the compass points, an altitude-azimuth grid, the Sun, Moon and planets where they appear (light-time and aberration; on Earth, refraction near the horizon when ticked) and the bright stars, which fade out in daylight on Earth, Mars and Titan. Drag or use the arrow keys to look round; the wheel or plus and minus zoom; N, E, S, W and Up face a direction. A list says what is above the horizon. The buttons step the time by an hour or a day. The place stays in your browser tab: it is never sent anywhere or saved. From Apollo 11's site Earth hangs almost still in the sky; from Pluto the Sun is a dot about 1 arcminute across.
+
+## Sound
+
+Menu, **Sound** (silent until you press Play) plays orbital resonances as rhythm, one beat per orbit: Io, Europa and Ganymede, TRAPPIST-1's planets, Neptune and Pluto. It can also turn the solar wind measured at the time shown into a tone. ♪ at the top stops it.
 
 ## Time
 
