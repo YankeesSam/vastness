@@ -1,7 +1,7 @@
-# Context (T-274)
+# Context (T-276)
 - agent/STATE.md
 - agent/PLAN.md
+- src/scene/sun/SunGlow.tsx
+- src/scene/SceneView.tsx
 - src/core/share/fragment.ts
-- src/app/share/Share.tsx
-- src/app/store/url-sync.ts
-- src/app/shell/Shell.tsx
+- src/app/store/view.ts

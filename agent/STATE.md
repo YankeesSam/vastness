@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-274
-active_task: "Challenges (W-079): question and answer test in the link, checked in the browser (VN-WEB-008)"
+status: ready
+active_task_id: T-276
+active_task: "Sun's wobble, scene (W-084): the path with the Sun's disc to scale (VN-SCN-024)"
 next_skill: vastness-execute
 session: 103
-updated: 2026-12-22T00:47:06-05:00
+updated: 2026-12-22T01:22:18-05:00
 branch: main
-last_commit: fc057a7
+last_commit: 3e64643
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
