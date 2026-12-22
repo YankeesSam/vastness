@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-273
-active_task: "Embed mode (W-078): ?embed=1 minimal UI, CSP frame-ancestors decided and tested (VN-WEB-007)"
+status: ready
+active_task_id: T-274
+active_task: "Challenges (W-079): question and answer test in the link, checked in the browser (VN-WEB-008)"
 next_skill: vastness-execute
 session: 102
-updated: 2026-12-22T00:39:58-05:00
+updated: 2026-12-22T00:47:06-05:00
 branch: main
-last_commit: c9b471c
+last_commit: fc057a7
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
