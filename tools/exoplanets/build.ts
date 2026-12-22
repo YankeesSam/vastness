@@ -1,7 +1,7 @@
 // T-108 (VN-EXT-014): writes data/exoplanets.json from the NASA Exoplanet Archive (tools/exoplanets/parse.ts). Run by
 // hand: `npm run exoplanets [-- --offline]`. One TAP request through the polite client (tools/net/polite.ts), cached in
 // .cache/exoplanets by the URL, so a rebuild on the same cache is byte-identical; `-- --refresh` asks again. Needs
-// .cache/stars/heasarc_bsc5p.tdat.gz (`npm run stars -- --fetch`). A trimmed copy of the answer (five hosts) is
+// .cache/stars/heasarc_bsc5p.tdat.gz (`npm run stars -- --fetch`). A trimmed copy of the answer (six hosts) is
 // recorded in testdata/exoplanets/ for the tests.
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -12,7 +12,7 @@ import { parseTdat } from "../stars/build.ts";
 import { STAR_MAG_LIMIT } from "../../src/core/sky/stars.ts";
 import { crossMatch, parseHosts, tapUrl, type CatalogueStar } from "./parse.ts";
 
-const RECORDED = new Set(["51 Peg", "Proxima Cen", "eps Eri", "ups And", "tau Cet"]);
+const RECORDED = new Set(["51 Peg", "Proxima Cen", "eps Eri", "ups And", "tau Cet", "TRAPPIST-1"]);
 
 async function main(): Promise<void> {
   const root = new URL("../../", import.meta.url);

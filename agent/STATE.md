@@ -3,11 +3,11 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-271
-active_task: "Exoplanet systems to scale (W-071): planets' orbits and habitable zone at hosts, inner solar system beside (VN-EXT-038)"
+active_task_id: T-273
+active_task: "Embed mode (W-078): ?embed=1 minimal UI, CSP frame-ancestors decided and tested (VN-WEB-007)"
 next_skill: vastness-execute
-session: 100
-updated: 2026-12-20T12:20:00-05:00
+session: 101
+updated: 2026-12-22T09:00:00-05:00
 branch: main
 last_commit: 95641e3
 push: ok

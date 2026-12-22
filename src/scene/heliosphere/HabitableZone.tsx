@@ -15,7 +15,7 @@ import {
 import { viewStore } from "../../app/store/view";
 import { AU_KM } from "../../core/constants";
 import { sceneFromEcliptic } from "../../core/frames";
-import { frostLabel, SUN_FROST_AU, SUN_ZONE, zoneLabel } from "../../core/habitable";
+import { frostLabel, SUN_FROST_AU, SUN_ZONE, zoneLabel, type HabitableZone } from "../../core/habitable";
 import { pixelRadius } from "../../core/labels/declutter";
 import type { BodyFrame } from "../bodies/Bodies";
 import { pushDeep, type DeepBoard } from "../labels/Deep";
@@ -34,13 +34,13 @@ const SEGMENTS = 256;
 const LABEL_LON_DEG = 225;
 /** A ring smaller than this on screen (radius, px) is not labelled. */
 const LABEL_MIN_PX = 40;
-const ZONE_RGB = [0.35, 0.85, 0.45] as const;
+export const ZONE_RGB = [0.35, 0.85, 0.45] as const;
 const FROST_RGB = [0.55, 0.8, 1] as const;
-const ZONE_CSS = "#66e080";
+export const ZONE_CSS = "#66e080";
 const FROST_CSS = "#8cccff";
 
 /** A circle of radius rKm in the ecliptic, scene frame. */
-function circle(rKm: number, rgb: readonly [number, number, number], opacity: number): LineLoop {
+export function circle(rKm: number, rgb: readonly [number, number, number], opacity: number): LineLoop {
   const pos = new Float32Array(3 * SEGMENTS);
   const sc = new Float64Array(3);
   for (let k = 0; k < SEGMENTS; k++) {
@@ -55,6 +55,21 @@ function circle(rKm: number, rgb: readonly [number, number, number], opacity: nu
   line.frustumCulled = false;
   line.renderOrder = 3;
   return line;
+}
+
+/** A habitable zone as a faint annulus in the ecliptic, scene frame. */
+export function zoneAnnulus(z: HabitableZone): Mesh<RingGeometry, MeshBasicMaterial> {
+  // RingGeometry lies in its XY plane; the ecliptic is the scene's XZ plane (y is ecliptic north)
+  const annulus = new Mesh(
+    new RingGeometry(z.innerAu * AU_KM, z.outerAu * AU_KM, SEGMENTS, 1),
+    new MeshBasicMaterial({ transparent: true, opacity: 0.12, side: DoubleSide, depthWrite: false }),
+  );
+  annulus.material.color.setRGB(ZONE_RGB[0], ZONE_RGB[1], ZONE_RGB[2]);
+  annulus.rotation.x = -Math.PI / 2;
+  annulus.frustumCulled = false;
+  annulus.renderOrder = 2;
+  annulus.name = "habitable-annulus";
+  return annulus;
 }
 
 function labelPoint(rAu: number): Float64Array {
@@ -75,16 +90,7 @@ export function HabitableZoneLayer({ frame, board }: { frame: BodyFrame; board: 
     const group = new Group();
     group.name = "habitable-zone";
     group.visible = false;
-    // RingGeometry lies in its XY plane; the ecliptic is the scene's XZ plane (y is ecliptic north)
-    const annulus = new Mesh(
-      new RingGeometry(SUN_ZONE.innerAu * AU_KM, SUN_ZONE.outerAu * AU_KM, SEGMENTS, 1),
-      new MeshBasicMaterial({ transparent: true, opacity: 0.12, side: DoubleSide, depthWrite: false }),
-    );
-    annulus.material.color.setRGB(ZONE_RGB[0], ZONE_RGB[1], ZONE_RGB[2]);
-    annulus.rotation.x = -Math.PI / 2;
-    annulus.frustumCulled = false;
-    annulus.renderOrder = 2;
-    annulus.name = "habitable-annulus";
+    const annulus = zoneAnnulus(SUN_ZONE);
     const lines = [
       circle(SUN_ZONE.innerAu * AU_KM, ZONE_RGB, 0.6),
       circle(SUN_ZONE.outerAu * AU_KM, ZONE_RGB, 0.6),

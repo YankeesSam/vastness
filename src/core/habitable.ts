@@ -65,8 +65,10 @@ export function hostZone(s: Neighbour): HabitableZone | null {
 }
 
 /** "Habitable zone 0.98-1.71 AU" (conservative, Kopparapu et al. 2013). */
-export const zoneLabel = (z: HabitableZone): string =>
-  `Habitable zone ${z.innerAu.toFixed(2)}–${z.outerAu.toFixed(2)} AU${z.outsideFit ? " (extrapolated)" : ""}`;
+export function zoneLabel(z: HabitableZone): string {
+  const d = z.outerAu < 0.1 ? 3 : 2; // a red dwarf's zone is hundredths of an AU wide
+  return `Habitable zone ${z.innerAu.toFixed(d)}–${z.outerAu.toFixed(d)} AU${z.outsideFit ? " (extrapolated)" : ""}`;
+}
 
 /** "Frost line 2.7 AU". */
 export const frostLabel = (au: number): string => `Frost line ${au.toFixed(1)} AU`;

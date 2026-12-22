@@ -12,7 +12,7 @@ import {
 } from "./parse";
 
 // T-108 (VN-EXT-014): NASA Exoplanet Archive hosts cross-matched to the stars the app draws. The answer is a recorded
-// excerpt of the real one (testdata/exoplanets/pscomppars.json: 51 Peg, ups And, eps Eri, tau Cet, Proxima Cen).
+// excerpt of the real one (testdata/exoplanets/pscomppars.json: 51 Peg, ups And, eps Eri, tau Cet, Proxima Cen, TRAPPIST-1).
 
 const rows = readFileSync(new URL("../../testdata/exoplanets/pscomppars.json", import.meta.url), "utf8");
 const neighboursFile = JSON.parse(readFileSync(new URL("../../data/neighbours.json", import.meta.url), "utf8")) as {
@@ -43,7 +43,7 @@ describe("exoplanet hosts (VN-EXT-014)", () => {
 
   it("VN-EXT-014: rows grouped into hosts with their planets by period, with period, size, year and method", () => {
     const hosts = parseHosts(rows);
-    expect(hosts.map((h) => h.name)).toEqual(["51 Peg", "Proxima Cen", "eps Eri", "tau Cet", "ups And"]);
+    expect(hosts.map((h) => h.name)).toEqual(["51 Peg", "Proxima Cen", "TRAPPIST-1", "eps Eri", "tau Cet", "ups And"]);
     const peg = hosts.find((h) => h.name === "51 Peg")!;
     expect(peg.hd).toBe("HD 217014");
     expect(peg.planets).toHaveLength(1);
@@ -58,6 +58,15 @@ describe("exoplanet hosts (VN-EXT-014)", () => {
     expect(ups.planets[0]!.name).toBe("ups And b");
   });
 
+  it("VN-EXT-038: semi-major axis and eccentricity carried for orbits to scale", () => {
+    const t = parseHosts(rows).find((h) => h.name === "TRAPPIST-1")!;
+    expect(t.planets).toHaveLength(7);
+    // Agol et al. 2021 (PSJ 2, 1): TRAPPIST-1 b, a = 0.01154 AU, nearly circular
+    expect(t.planets[0]).toMatchObject({ name: "TRAPPIST-1 b", aAu: 0.01154 });
+    expect(t.planets[0]!.ecc!).toBeLessThan(0.02);
+    expect(QUERY).toMatch(/pl_orbsmax,pl_orbeccen/);
+  });
+
   it("VN-EXT-014: a malformed answer is refused with what came back", () => {
     expect(() => parseHosts('{"error":"bad query"}')).toThrow(/bad query/);
     expect(() => parseHosts('[{"pl_name":"x b"}]')).toThrow(/incomplete row/);
@@ -67,7 +76,7 @@ describe("exoplanet hosts (VN-EXT-014)", () => {
     const out = crossMatch(parseHosts(rows), NEIGHBOURS, BSC, "2026-12-04");
     const id = (name: string) => String(neighboursFile.stars.find((s) => s.name === name)!.id);
     expect(Object.keys(out.neighbours).sort()).toEqual(
-      [id("Proxima Centauri"), id("Epsilon Eridani"), id("Tau Ceti")].sort(),
+      [id("Proxima Centauri"), id("Epsilon Eridani"), id("Tau Ceti"), id("TRAPPIST-1")].sort(),
     );
     expect(out.neighbours[id("Proxima Centauri")]!.planets.map((p) => p.name).sort()).toEqual([
       "Proxima Cen b",

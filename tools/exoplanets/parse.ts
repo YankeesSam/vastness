@@ -19,6 +19,8 @@ export const COLUMNS = [
   "st_spectype",
   "st_teff",
   "pl_orbper",
+  "pl_orbsmax",
+  "pl_orbeccen",
   "pl_rade",
   "pl_bmasse",
   "pl_bmassprov",
@@ -47,6 +49,10 @@ export interface Planet {
   name: string;
   /** Orbital period, days. */
   periodDays: number | null;
+  /** Semi-major axis, AU (T-271). */
+  aAu: number | null;
+  /** Orbital eccentricity (T-271). */
+  ecc: number | null;
   /** Radius, Earth radii (measured by transit, or the archive's estimate from the mass when flagged so). */
   radiusEarth: number | null;
   /** Mass or minimum mass (M sin i), Earth masses. */
@@ -122,6 +128,8 @@ export function parseHosts(json: string): Host[] {
     h.planets.push({
       name,
       periodDays: sig(num(r.pl_orbper)),
+      aAu: sig(num(r.pl_orbsmax)),
+      ecc: sig(num(r.pl_orbeccen), 3),
       radiusEarth: sig(num(r.pl_rade), 3),
       massEarth: sig(num(r.pl_bmasse), 3),
       massKind: massKind(str(r.pl_bmassprov)),

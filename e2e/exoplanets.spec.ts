@@ -43,3 +43,34 @@ test.describe("Exoplanet hosts", () => {
     expect(errors).toEqual([]);
   });
 });
+
+// T-271 (VN-EXT-038): flying to a host draws its planets' orbits and habitable zone, the solar system's beside them.
+test.describe("Exoplanet systems to scale", () => {
+  test("VN-EXT-038: TRAPPIST-1 found by search: seven orbits and its zone; from above, ours beside", async ({
+    page,
+  }) => {
+    test.slow();
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const canvas = page.locator("canvas");
+    const labels = page.getByTestId("deep-labels");
+
+    await page.goto(`./?t=2026-12-03T00:00:00Z&still=1&cam=399,1e5,0,70`);
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    await expect(canvas).not.toHaveAttribute("data-exosystem", /.*/);
+    const search = page.getByRole("combobox", { name: "Search objects" });
+    await search.fill("trappist");
+    await search.press("Enter");
+    await expect(canvas).toHaveAttribute("data-exosystem", "TRAPPIST-1:7:zone:4", { timeout: 20_000 });
+    await expect(labels.getByText("TRAPPIST-1 h · 0.0619 AU")).toBeVisible({ timeout: 20_000 });
+    await expect(labels.getByText("Habitable zone 0.024–0.048 AU (extrapolated)")).toBeVisible();
+    await page.screenshot({ path: test.info().outputPath("trappist.png") });
+
+    await page.goto(`./?t=2026-12-03T00:00:00Z&still=1&cam=9000029,1.2e9,0,70`);
+    await expect(canvas).toHaveAttribute("data-exosystem", "TRAPPIST-1:7:zone:4", { timeout: 20_000 });
+    await expect(labels.getByText("Our solar system, same scale")).toBeVisible();
+    await expect(labels.getByText("Earth · 1.00 AU")).toBeVisible();
+    await page.screenshot({ path: test.info().outputPath("trappist-beside.png") });
+    expect(errors).toEqual([]);
+  });
+});

@@ -11,6 +11,10 @@ import type { Neighbour } from "./neighbours.ts";
 export interface Planet {
   readonly name: string;
   readonly periodDays: number | null;
+  /** Semi-major axis, AU (T-271). */
+  readonly aAu: number | null;
+  /** Orbital eccentricity (T-271). */
+  readonly ecc: number | null;
   readonly radiusEarth: number | null;
   readonly massEarth: number | null;
   /** What massEarth is: a mass, a minimum mass (M sin i, from radial velocity), or estimated from the radius. */

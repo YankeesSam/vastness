@@ -1,7 +1,7 @@
 {
   "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync (pscomppars)",
-  "query": "select pl_name,hostname,hd_name,hip_name,ra,dec,sy_dist,sy_vmag,st_spectype,st_teff,pl_orbper,pl_rade,pl_bmasse,pl_bmassprov,disc_year,discoverymethod from pscomppars where sy_vmag <= 7 or sy_dist <= 15",
-  "retrieved": "2026-12-04",
+  "query": "select pl_name,hostname,hd_name,hip_name,ra,dec,sy_dist,sy_vmag,st_spectype,st_teff,pl_orbper,pl_orbsmax,pl_orbeccen,pl_rade,pl_bmasse,pl_bmassprov,disc_year,discoverymethod from pscomppars where sy_vmag <= 7 or sy_dist <= 15",
+  "retrieved": "2026-12-20",
   "neighbours": {
     "9000001": {
       "host": "Proxima Cen",
@@ -9,6 +9,8 @@
         {
           "name": "Proxima Cen d",
           "periodDays": 5.123,
+          "aAu": 0.02881,
+          "ecc": 0,
           "radiusEarth": 0.692,
           "massEarth": 0.26,
           "massKind": "msini",
@@ -18,6 +20,8 @@
         {
           "name": "Proxima Cen b",
           "periodDays": 11.18,
+          "aAu": 0.04848,
+          "ecc": 0,
           "radiusEarth": 1.02,
           "massEarth": 1.05,
           "massKind": "msini",
@@ -32,6 +36,8 @@
         {
           "name": "Barnard d",
           "periodDays": 2.34,
+          "aAu": 0.0188,
+          "ecc": 0.04,
           "radiusEarth": 0.694,
           "massEarth": 0.263,
           "massKind": "msini",
@@ -41,6 +47,8 @@
         {
           "name": "Barnard b",
           "periodDays": 3.154,
+          "aAu": 0.0229,
+          "ecc": 0.03,
           "radiusEarth": 0.72,
           "massEarth": 0.299,
           "massKind": "msini",
@@ -50,6 +58,8 @@
         {
           "name": "Barnard c",
           "periodDays": 4.124,
+          "aAu": 0.0274,
+          "ecc": 0.08,
           "radiusEarth": 0.743,
           "massEarth": 0.335,
           "massKind": "msini",
@@ -59,6 +69,8 @@
         {
           "name": "Barnard e",
           "periodDays": 6.739,
+          "aAu": 0.0381,
+          "ecc": 0.04,
           "radiusEarth": 0.637,
           "massEarth": 0.193,
           "massKind": "msini",
@@ -73,6 +85,8 @@
         {
           "name": "GJ 411 b",
           "periodDays": 12.94,
+          "aAu": 0.07879,
+          "ecc": 0.063,
           "radiusEarth": 1.45,
           "massEarth": 2.69,
           "massKind": "msini",
@@ -82,6 +96,8 @@
         {
           "name": "HD 95735 c",
           "periodDays": 2946,
+          "aAu": 2.94,
+          "ecc": 0.132,
           "radiusEarth": 3.76,
           "massEarth": 13.6,
           "massKind": "msini",
@@ -96,6 +112,8 @@
         {
           "name": "eps Eri b",
           "periodDays": 2680,
+          "aAu": 3.53,
+          "ecc": 0.06,
           "radiusEarth": 13.8,
           "massEarth": 318,
           "massKind": "mass",
@@ -110,6 +128,8 @@
         {
           "name": "GJ 887 e",
           "periodDays": 4.425,
+          "aAu": 0.0417,
+          "ecc": null,
           "radiusEarth": 1.12,
           "massEarth": 1.46,
           "massKind": "msini",
@@ -119,6 +139,8 @@
         {
           "name": "GJ 887 b",
           "periodDays": 9.262,
+          "aAu": 0.0683,
+          "ecc": 0.14,
           "radiusEarth": 1.8,
           "massEarth": 3.9,
           "massKind": "msini",
@@ -128,6 +150,8 @@
         {
           "name": "GJ 887 c",
           "periodDays": 21.78,
+          "aAu": 0.121,
+          "ecc": 0.17,
           "radiusEarth": 2.43,
           "massEarth": 6.5,
           "massKind": "msini",
@@ -137,6 +161,8 @@
         {
           "name": "GJ 887 d",
           "periodDays": 50.77,
+          "aAu": 0.212,
+          "ecc": null,
           "radiusEarth": 2.34,
           "massEarth": 6.1,
           "massKind": "msini",
@@ -151,6 +177,8 @@
         {
           "name": "Ross 128 b",
           "periodDays": 9.866,
+          "aAu": 0.0496,
+          "ecc": 0.116,
           "radiusEarth": 1.11,
           "massEarth": 1.4,
           "massKind": "msini",
@@ -165,6 +193,8 @@
         {
           "name": "eps Ind A b",
           "periodDays": 25450,
+          "aAu": 15.76,
+          "ecc": 0.25,
           "radiusEarth": 12.7,
           "massEarth": 2070,
           "massKind": "mass",
@@ -179,6 +209,8 @@
         {
           "name": "tau Cet g",
           "periodDays": 20,
+          "aAu": 0.133,
+          "ecc": 0.06,
           "radiusEarth": 1.18,
           "massEarth": 1.75,
           "massKind": "msini",
@@ -188,6 +220,8 @@
         {
           "name": "tau Cet h",
           "periodDays": 49.41,
+          "aAu": 0.243,
+          "ecc": 0.23,
           "radiusEarth": 1.19,
           "massEarth": 1.83,
           "massKind": "msini",
@@ -197,6 +231,8 @@
         {
           "name": "tau Cet f",
           "periodDays": 636.1,
+          "aAu": 1.334,
+          "ecc": 0.16,
           "radiusEarth": 1.81,
           "massEarth": 3.93,
           "massKind": "msini",
@@ -211,6 +247,8 @@
         {
           "name": "GJ 273 c",
           "periodDays": 4.723,
+          "aAu": 0.03647,
+          "ecc": 0.17,
           "radiusEarth": 1.06,
           "massEarth": 1.18,
           "massKind": "msini",
@@ -220,6 +258,8 @@
         {
           "name": "GJ 273 b",
           "periodDays": 18.65,
+          "aAu": 0.0911,
+          "ecc": 0.1,
           "radiusEarth": 1.51,
           "massEarth": 2.89,
           "massKind": "msini",
@@ -234,6 +274,8 @@
         {
           "name": "Teegarden's Star b",
           "periodDays": 4.906,
+          "aAu": 0.0259,
+          "ecc": 0.03,
           "radiusEarth": 1.05,
           "massEarth": 1.16,
           "massKind": "msini",
@@ -243,6 +285,8 @@
         {
           "name": "Teegarden's Star c",
           "periodDays": 11.42,
+          "aAu": 0.0455,
+          "ecc": 0.04,
           "radiusEarth": 1.02,
           "massEarth": 1.05,
           "massKind": "msini",
@@ -252,6 +296,8 @@
         {
           "name": "Teegarden's Star d",
           "periodDays": 26.13,
+          "aAu": 0.0791,
+          "ecc": 0.07,
           "radiusEarth": 0.954,
           "massEarth": 0.82,
           "massKind": "msini",
@@ -266,6 +312,8 @@
         {
           "name": "Kapteyn c",
           "periodDays": 121.5,
+          "aAu": 0.311,
+          "ecc": 0.23,
           "radiusEarth": 2.54,
           "massEarth": 7,
           "massKind": "msini",
@@ -280,6 +328,8 @@
         {
           "name": "HD 62509 b",
           "periodDays": 589.6,
+          "aAu": 1.64,
+          "ecc": 0.02,
           "radiusEarth": 13.3,
           "massEarth": 731,
           "massKind": "msini",
@@ -294,6 +344,8 @@
         {
           "name": "TRAPPIST-1 b",
           "periodDays": 1.511,
+          "aAu": 0.01154,
+          "ecc": 0.00622,
           "radiusEarth": 1.12,
           "massEarth": 1.37,
           "massKind": "mass",
@@ -303,6 +355,8 @@
         {
           "name": "TRAPPIST-1 c",
           "periodDays": 2.422,
+          "aAu": 0.0158,
+          "ecc": 0.00654,
           "radiusEarth": 1.1,
           "massEarth": 1.31,
           "massKind": "mass",
@@ -312,6 +366,8 @@
         {
           "name": "TRAPPIST-1 d",
           "periodDays": 4.049,
+          "aAu": 0.02227,
+          "ecc": 0.00837,
           "radiusEarth": 0.788,
           "massEarth": 0.388,
           "massKind": "mass",
@@ -321,6 +377,8 @@
         {
           "name": "TRAPPIST-1 e",
           "periodDays": 6.101,
+          "aAu": 0.02925,
+          "ecc": 0.0051,
           "radiusEarth": 0.92,
           "massEarth": 0.692,
           "massKind": "mass",
@@ -330,6 +388,8 @@
         {
           "name": "TRAPPIST-1 f",
           "periodDays": 9.208,
+          "aAu": 0.03849,
+          "ecc": 0.0101,
           "radiusEarth": 1.04,
           "massEarth": 1.04,
           "massKind": "mass",
@@ -339,6 +399,8 @@
         {
           "name": "TRAPPIST-1 g",
           "periodDays": 12.35,
+          "aAu": 0.04683,
+          "ecc": 0.00208,
           "radiusEarth": 1.13,
           "massEarth": 1.32,
           "massKind": "mass",
@@ -348,6 +410,8 @@
         {
           "name": "TRAPPIST-1 h",
           "periodDays": 18.77,
+          "aAu": 0.06189,
+          "ecc": 0.00567,
           "radiusEarth": 0.755,
           "massEarth": 0.326,
           "massKind": "mass",
@@ -362,6 +426,8 @@
         {
           "name": "alf Tau b",
           "periodDays": 629,
+          "aAu": 1.46,
+          "ecc": 0.1,
           "radiusEarth": 12.7,
           "massEarth": 2060,
           "massKind": "msini",
@@ -386,6 +452,8 @@
         {
           "name": "HD 142 A d",
           "periodDays": 108.5,
+          "aAu": 0.474,
+          "ecc": 0.13,
           "radiusEarth": 10.9,
           "massEarth": 82.6,
           "massKind": "msini",
@@ -395,6 +463,8 @@
         {
           "name": "HD 142 b",
           "periodDays": 351.4,
+          "aAu": 1.039,
+          "ecc": 0.158,
           "radiusEarth": 12.7,
           "massEarth": 2260,
           "massKind": "mass",
@@ -404,6 +474,8 @@
         {
           "name": "HD 142 c",
           "periodDays": 10160,
+          "aAu": 9.811,
+          "ecc": 0.277,
           "radiusEarth": 12.4,
           "massEarth": 3460,
           "massKind": "mass",
@@ -428,6 +500,8 @@
         {
           "name": "HD 360 b",
           "periodDays": 273.1,
+          "aAu": 0.98,
+          "ecc": 0.139,
           "radiusEarth": 14,
           "massEarth": 238,
           "massKind": "msini",
@@ -452,6 +526,8 @@
         {
           "name": "HD 1461 b",
           "periodDays": 5.772,
+          "aAu": 0.0634,
+          "ecc": 0.172,
           "radiusEarth": 2.42,
           "massEarth": 6.44,
           "massKind": "msini",
@@ -461,6 +537,8 @@
         {
           "name": "HD 1461 c",
           "periodDays": 13.51,
+          "aAu": 0.1117,
+          "ecc": 0.305,
           "radiusEarth": 2.23,
           "massEarth": 5.59,
           "massKind": "msini",
@@ -485,6 +563,8 @@
         {
           "name": "HD 2952 b",
           "periodDays": 312.1,
+          "aAu": 1.117,
+          "ecc": 0.269,
           "radiusEarth": 13.9,
           "massEarth": 285,
           "massKind": "msini",
@@ -509,6 +589,8 @@
         {
           "name": "HD 3651 b",
           "periodDays": 62.25,
+          "aAu": 0.295,
+          "ecc": 0.645,
           "radiusEarth": 10.1,
           "massEarth": 72.5,
           "massKind": "msini",
@@ -533,6 +615,8 @@
         {
           "name": "HD 4732 b",
           "periodDays": 371.7,
+          "aAu": 1.129,
+          "ecc": 0.266,
           "radiusEarth": 13.4,
           "massEarth": 631,
           "massKind": "msini",
@@ -542,6 +626,8 @@
         {
           "name": "HD 4732 c",
           "periodDays": 3184,
+          "aAu": 4.725,
+          "ecc": 0.187,
           "radiusEarth": 13.1,
           "massEarth": 1070,
           "massKind": "msini",
@@ -566,6 +652,8 @@
         {
           "name": "HD 5608 b",
           "periodDays": 768.7,
+          "aAu": 1.79,
+          "ecc": 0.11,
           "radiusEarth": 13.7,
           "massEarth": 371,
           "massKind": "msini",
@@ -590,6 +678,8 @@
         {
           "name": "HD 6860 b",
           "periodDays": 663.9,
+          "aAu": 2.03,
+          "ecc": 0.28,
           "radiusEarth": 11.9,
           "massEarth": 8980,
           "massKind": "msini",
@@ -614,6 +704,8 @@
         {
           "name": "HD 8673 b",
           "periodDays": 1645,
+          "aAu": 2.97,
+          "ecc": 0.73,
           "radiusEarth": 12.3,
           "massEarth": 4210,
           "massKind": "mass",
@@ -638,6 +730,8 @@
         {
           "name": "ups And b",
           "periodDays": 4.617,
+          "aAu": 0.05922,
+          "ecc": 0.0215,
           "radiusEarth": 14,
           "massEarth": 219,
           "massKind": "msini",
@@ -647,6 +741,8 @@
         {
           "name": "ups And c",
           "periodDays": 241.3,
+          "aAu": 0.8278,
+          "ecc": 0.26,
           "radiusEarth": 12.3,
           "massEarth": 4440,
           "massKind": "mass",
@@ -656,6 +752,8 @@
         {
           "name": "ups And d",
           "periodDays": 1276,
+          "aAu": 2.513,
+          "ecc": 0.299,
           "radiusEarth": 12.5,
           "massEarth": 3260,
           "massKind": "mass",
@@ -680,6 +778,8 @@
         {
           "name": "HD 10647 b",
           "periodDays": 989.2,
+          "aAu": 2.015,
+          "ecc": 0.15,
           "radiusEarth": 13.8,
           "massEarth": 299,
           "massKind": "msini",
@@ -704,6 +804,8 @@
         {
           "name": "HD 10697 b",
           "periodDays": 1075,
+          "aAu": 2.051,
+          "ecc": 0.104,
           "radiusEarth": 12.8,
           "massEarth": 1830,
           "massKind": "mass",
@@ -728,6 +830,8 @@
         {
           "name": "HD 10975 b",
           "periodDays": 283.8,
+          "aAu": 0.95,
+          "ecc": 0.442,
           "radiusEarth": 14.3,
           "massEarth": 143,
           "massKind": "msini",
@@ -752,6 +856,8 @@
         {
           "name": "HD 11977 b",
           "periodDays": 711,
+          "aAu": 1.93,
+          "ecc": 0.4,
           "radiusEarth": 12.7,
           "massEarth": 2080,
           "massKind": "msini",
@@ -776,6 +882,8 @@
         {
           "name": "HD 12235 b",
           "periodDays": 4.363,
+          "aAu": 0.054,
+          "ecc": 0.376,
           "radiusEarth": 3.23,
           "massEarth": 10.5,
           "massKind": "msini",
@@ -785,6 +893,8 @@
         {
           "name": "HD 12235 c",
           "periodDays": 36340,
+          "aAu": 22.21,
+          "ecc": 0.174,
           "radiusEarth": 12.5,
           "massEarth": 3140,
           "massKind": "mass",
@@ -809,6 +919,8 @@
         {
           "name": "alf Ari b",
           "periodDays": 380.8,
+          "aAu": 1.2,
+          "ecc": 0.25,
           "radiusEarth": 13.4,
           "massEarth": 572,
           "massKind": "msini",
@@ -833,6 +945,8 @@
         {
           "name": "GJ 86 b",
           "periodDays": 15.76,
+          "aAu": 0.11,
+          "ecc": 0.04,
           "radiusEarth": 12.9,
           "massEarth": 1400,
           "massKind": "msini",
@@ -857,6 +971,8 @@
         {
           "name": "75 Cet b",
           "periodDays": 696.6,
+          "aAu": 1.912,
+          "ecc": 0.093,
           "radiusEarth": 13.3,
           "massEarth": 788,
           "massKind": "msini",
@@ -866,6 +982,8 @@
         {
           "name": "75 Cet c",
           "periodDays": 2052,
+          "aAu": 3.929,
+          "ecc": 0.023,
           "radiusEarth": 13.9,
           "massEarth": 290,
           "massKind": "msini",
@@ -890,6 +1008,8 @@
         {
           "name": "81 Cet b",
           "periodDays": 1006,
+          "aAu": 2.104,
+          "ecc": 0.037,
           "radiusEarth": 13.1,
           "massEarth": 1050,
           "massKind": "msini",
@@ -914,6 +1034,8 @@
         {
           "name": "HD 16417 b",
           "periodDays": 17.24,
+          "aAu": 0.14,
+          "ecc": 0.2,
           "radiusEarth": 5,
           "massEarth": 22.1,
           "massKind": "msini",
@@ -938,6 +1060,8 @@
         {
           "name": "HR 810 b",
           "periodDays": 302.8,
+          "aAu": 0.92,
+          "ecc": 0.14,
           "radiusEarth": 12.7,
           "massEarth": 1970,
           "massKind": "mass",
@@ -962,6 +1086,8 @@
         {
           "name": "HR 858 b",
           "periodDays": 3.585,
+          "aAu": 0.04888,
+          "ecc": 0,
           "radiusEarth": 2,
           "massEarth": 3.55,
           "massKind": "mass",
@@ -971,6 +1097,8 @@
         {
           "name": "HR 858 c",
           "periodDays": 5.974,
+          "aAu": 0.0687,
+          "ecc": 0,
           "radiusEarth": 1.98,
           "massEarth": 3.8,
           "massKind": "mass",
@@ -980,6 +1108,8 @@
         {
           "name": "HR 858 d",
           "periodDays": 11.23,
+          "aAu": 0.1046,
+          "ecc": 0,
           "radiusEarth": 2,
           "massEarth": 7.1,
           "massKind": "mass",
@@ -1004,6 +1134,8 @@
         {
           "name": "HD 18438 b",
           "periodDays": 803,
+          "aAu": 2.1,
+          "ecc": 0.1,
           "radiusEarth": 12.1,
           "massEarth": 6670,
           "massKind": "msini",
@@ -1028,6 +1160,8 @@
         {
           "name": "HD 19994 b",
           "periodDays": 466.2,
+          "aAu": 1.305,
+          "ecc": 0.063,
           "radiusEarth": 13.6,
           "massEarth": 435,
           "massKind": "msini",
@@ -1046,12 +1180,14 @@
       "decDeg": -43.0666533,
       "distPc": 6.003,
       "vmag": 4.26,
-      "spType": "G8",
-      "teffK": 5401,
+      "spType": "G6 V",
+      "teffK": 5368,
       "planets": [
         {
           "name": "HD 20794 b",
           "periodDays": 18.31,
+          "aAu": 0.1257,
+          "ecc": 0.064,
           "radiusEarth": 1.45,
           "massEarth": 2.7,
           "massKind": "mass",
@@ -1061,6 +1197,8 @@
         {
           "name": "HD 20794 d",
           "periodDays": 89.68,
+          "aAu": 0.3625,
+          "ecc": 0.077,
           "radiusEarth": 2.04,
           "massEarth": 4.8,
           "massKind": "mass",
@@ -1070,6 +1208,8 @@
         {
           "name": "HD 20794 e",
           "periodDays": 147,
+          "aAu": 0.509,
+          "ecc": 0.29,
           "radiusEarth": 2.03,
           "massEarth": 4.77,
           "massKind": "msini",
@@ -1079,6 +1219,8 @@
         {
           "name": "HD 20794 f",
           "periodDays": 647.6,
+          "aAu": 1.354,
+          "ecc": 0.45,
           "radiusEarth": 2.28,
           "massEarth": 5.82,
           "massKind": "msini",
@@ -1103,6 +1245,8 @@
         {
           "name": "GJ 2030 b",
           "periodDays": 2.381,
+          "aAu": 0.034,
+          "ecc": 0.239,
           "radiusEarth": 2.03,
           "massEarth": 4.77,
           "massKind": "msini",
@@ -1112,6 +1256,8 @@
         {
           "name": "GJ 2030 c",
           "periodDays": 25530,
+          "aAu": 16.76,
+          "ecc": 0.041,
           "radiusEarth": 12.3,
           "massEarth": 4070,
           "massKind": "mass",
@@ -1136,6 +1282,8 @@
         {
           "name": "HIP 18606 b",
           "periodDays": 674.9,
+          "aAu": 1.61,
+          "ecc": null,
           "radiusEarth": 14,
           "massEarth": 245,
           "massKind": "msini",
@@ -1160,6 +1308,8 @@
         {
           "name": "HD 25723 b",
           "periodDays": 457,
+          "aAu": 1.49,
+          "ecc": 0.04,
           "radiusEarth": 13.3,
           "massEarth": 795,
           "massKind": "msini",
@@ -1184,6 +1334,8 @@
         {
           "name": "HD 27442 b",
           "periodDays": 428.1,
+          "aAu": 1.271,
+          "ecc": 0.06,
           "radiusEarth": 13.5,
           "massEarth": 496,
           "massKind": "msini",
@@ -1208,6 +1360,8 @@
         {
           "name": "eps Tau b",
           "periodDays": 585.8,
+          "aAu": 1.878,
+          "ecc": 0.076,
           "radiusEarth": 12.7,
           "massEarth": 2290,
           "massKind": "msini",
@@ -1232,6 +1386,8 @@
         {
           "name": "HIP 21152 b",
           "periodDays": 22000,
+          "aAu": 17,
+          "ecc": 0.36,
           "radiusEarth": 12,
           "massEarth": 7630,
           "massKind": "mass",
@@ -1256,6 +1412,8 @@
         {
           "name": "51 Eri b",
           "periodDays": 9100,
+          "aAu": 10.4,
+          "ecc": 0.57,
           "radiusEarth": null,
           "massEarth": 3460,
           "massKind": "mass",
@@ -1280,6 +1438,8 @@
         {
           "name": "HD 29399 b",
           "periodDays": 892.7,
+          "aAu": 1.913,
+          "ecc": 0.05,
           "radiusEarth": 13.5,
           "massEarth": 499,
           "massKind": "msini",
@@ -1304,6 +1464,8 @@
         {
           "name": "HD 30562 b",
           "periodDays": 1157,
+          "aAu": 2.34,
+          "ecc": 0.76,
           "radiusEarth": 13.6,
           "massEarth": 467,
           "massKind": "mass",
@@ -1328,6 +1490,8 @@
         {
           "name": "HD 32518 b",
           "periodDays": 157.3,
+          "aAu": 0.594,
+          "ecc": 0.028,
           "radiusEarth": 13.2,
           "massEarth": 905,
           "massKind": "msini",
@@ -1352,6 +1516,8 @@
         {
           "name": "HD 33564 b",
           "periodDays": 388,
+          "aAu": 1.1,
+          "ecc": 0.34,
           "radiusEarth": 12.5,
           "massEarth": 2890,
           "massKind": "msini",
@@ -1376,6 +1542,8 @@
         {
           "name": "AF Lep b",
           "periodDays": 8905,
+          "aAu": 8.996,
+          "ecc": 0.015,
           "radiusEarth": 13,
           "massEarth": 1150,
           "massKind": "mass",
@@ -1400,6 +1568,8 @@
         {
           "name": "HD 36384 b",
           "periodDays": 490,
+          "aAu": 1.3,
+          "ecc": 0.2,
           "radiusEarth": 12.7,
           "massEarth": 2100,
           "massKind": "msini",
@@ -1424,6 +1594,8 @@
         {
           "name": "HD 38529 b",
           "periodDays": 14.31,
+          "aAu": 0.115,
+          "ecc": 0.256,
           "radiusEarth": 14.1,
           "massEarth": 207,
           "massKind": "msini",
@@ -1433,6 +1605,8 @@
         {
           "name": "HD 38529 c",
           "periodDays": 2128,
+          "aAu": 3.226,
+          "ecc": 0.357,
           "radiusEarth": 12.5,
           "massEarth": 3300,
           "massKind": "mass",
@@ -1457,6 +1631,8 @@
         {
           "name": "bet Pic c",
           "periodDays": 1202,
+          "aAu": 2.7,
+          "ecc": 0.307,
           "radiusEarth": 12.5,
           "massEarth": 2770,
           "massKind": "mass",
@@ -1466,6 +1642,8 @@
         {
           "name": "bet Pic b",
           "periodDays": 8682,
+          "aAu": 10.07,
+          "ecc": 0.105,
           "radiusEarth": 18.5,
           "massEarth": 2770,
           "massKind": "mass",
@@ -1475,6 +1653,8 @@
         {
           "name": "bet Pic d",
           "periodDays": 33200,
+          "aAu": 26,
+          "ecc": 0.44,
           "radiusEarth": 14.1,
           "massEarth": 763,
           "massKind": "mass",
@@ -1499,6 +1679,8 @@
         {
           "name": "pi Men c",
           "periodDays": 6.268,
+          "aAu": 0.069,
+          "ecc": 0.03,
           "radiusEarth": 2.11,
           "massEarth": 3.5,
           "massKind": "mass",
@@ -1508,6 +1690,8 @@
         {
           "name": "pi Men d",
           "periodDays": 123.1,
+          "aAu": 0.506,
+          "ecc": 0.41,
           "radiusEarth": 3.72,
           "massEarth": 13.4,
           "massKind": "msini",
@@ -1517,6 +1701,8 @@
         {
           "name": "HD 39091 b",
           "periodDays": 2089,
+          "aAu": 3.1,
+          "ecc": 0.64,
           "radiusEarth": 12.4,
           "massEarth": 3940,
           "massKind": "mass",
@@ -1541,6 +1727,8 @@
         {
           "name": "HD 40956 b",
           "periodDays": 578.6,
+          "aAu": 1.4,
+          "ecc": 0.24,
           "radiusEarth": 13.2,
           "massEarth": 858,
           "massKind": "msini",
@@ -1565,6 +1753,8 @@
         {
           "name": "HD 45184 b",
           "periodDays": 5.885,
+          "aAu": 0.0644,
+          "ecc": 0.07,
           "radiusEarth": 3.52,
           "massEarth": 12.2,
           "massKind": "msini",
@@ -1574,6 +1764,8 @@
         {
           "name": "HD 45184 c",
           "periodDays": 13.14,
+          "aAu": 0.11,
+          "ecc": 0.07,
           "radiusEarth": 2.91,
           "massEarth": 8.81,
           "massKind": "msini",
@@ -1598,6 +1790,8 @@
         {
           "name": "6 Lyn b",
           "periodDays": 919.9,
+          "aAu": 2.028,
+          "ecc": 0.042,
           "radiusEarth": 13.4,
           "massEarth": 598,
           "massKind": "msini",
@@ -1622,6 +1816,8 @@
         {
           "name": "7 CMa b",
           "periodDays": 735.1,
+          "aAu": 1.758,
+          "ecc": 0.06,
           "radiusEarth": 13.4,
           "massEarth": 588,
           "massKind": "mass",
@@ -1631,6 +1827,8 @@
         {
           "name": "7 CMa c",
           "periodDays": 996,
+          "aAu": 2.153,
+          "ecc": 0.08,
           "radiusEarth": 13.9,
           "massEarth": 277,
           "massKind": "mass",
@@ -1655,6 +1853,8 @@
         {
           "name": "HD 47366 b",
           "periodDays": 360.1,
+          "aAu": 1.207,
+          "ecc": 0.071,
           "radiusEarth": 13.4,
           "massEarth": 662,
           "massKind": "msini",
@@ -1664,6 +1864,8 @@
         {
           "name": "HD 47366 c",
           "periodDays": 677.5,
+          "aAu": 1.84,
+          "ecc": 0.161,
           "radiusEarth": 13.5,
           "massEarth": 484,
           "massKind": "msini",
@@ -1688,6 +1890,8 @@
         {
           "name": "HD 47536 b",
           "periodDays": 712.1,
+          "aAu": 1.93,
+          "ecc": 0.2,
           "radiusEarth": 12.6,
           "massEarth": 2330,
           "massKind": "msini",
@@ -1712,6 +1916,8 @@
         {
           "name": "HR 2562 b",
           "periodDays": null,
+          "aAu": 22.2,
+          "ecc": 0.34,
           "radiusEarth": 12.4,
           "massEarth": 6990,
           "massKind": "mass",
@@ -1736,6 +1942,8 @@
         {
           "name": "HD 52265 b",
           "periodDays": 119.3,
+          "aAu": 0.52,
+          "ecc": 0.27,
           "radiusEarth": 13.7,
           "massEarth": 385,
           "massKind": "msini",
@@ -1760,6 +1968,8 @@
         {
           "name": "tau Gem b",
           "periodDays": 305.5,
+          "aAu": 1.17,
+          "ecc": 0.031,
           "radiusEarth": 12.1,
           "massEarth": 6550,
           "massKind": "msini",
@@ -1784,6 +1994,8 @@
         {
           "name": "HD 59686 A b",
           "periodDays": 299.4,
+          "aAu": 1.086,
+          "ecc": 0.05,
           "radiusEarth": 12.7,
           "massEarth": 2200,
           "massKind": "msini",
@@ -1808,6 +2020,8 @@
         {
           "name": "HD 60532 b",
           "periodDays": 201.9,
+          "aAu": 0.77,
+          "ecc": 0.26,
           "radiusEarth": 13.8,
           "massEarth": 337,
           "massKind": "msini",
@@ -1817,6 +2031,8 @@
         {
           "name": "HD 60532 c",
           "periodDays": 600.1,
+          "aAu": 1.6,
+          "ecc": 0.03,
           "radiusEarth": 13.3,
           "massEarth": 798,
           "massKind": "msini",
@@ -1841,6 +2057,8 @@
         {
           "name": "HD 66141 b",
           "periodDays": 480.5,
+          "aAu": 1.2,
+          "ecc": 0.07,
           "radiusEarth": 12.8,
           "massEarth": 1910,
           "massKind": "msini",
@@ -1865,6 +2083,8 @@
         {
           "name": "HD 69123 b",
           "periodDays": 1193,
+          "aAu": 2.482,
+          "ecc": 0.19,
           "radiusEarth": 13.1,
           "massEarth": 982,
           "massKind": "mass",
@@ -1889,6 +2109,8 @@
         {
           "name": "bet Cnc b",
           "periodDays": 605.2,
+          "aAu": 1.7,
+          "ecc": 0.08,
           "radiusEarth": 12.6,
           "massEarth": 2480,
           "massKind": "msini",
@@ -1913,6 +2135,8 @@
         {
           "name": "HD 69830 b",
           "periodDays": 8.667,
+          "aAu": 0.0785,
+          "ecc": 0.1,
           "radiusEarth": 3.17,
           "massEarth": 10.2,
           "massKind": "msini",
@@ -1922,6 +2146,8 @@
         {
           "name": "HD 69830 c",
           "periodDays": 31.56,
+          "aAu": 0.186,
+          "ecc": 0.13,
           "radiusEarth": 3.46,
           "massEarth": 11.8,
           "massKind": "msini",
@@ -1931,6 +2157,8 @@
         {
           "name": "HD 69830 d",
           "periodDays": 197,
+          "aAu": 0.63,
+          "ecc": 0.07,
           "radiusEarth": 4.45,
           "massEarth": 18.1,
           "massKind": "msini",
@@ -1955,6 +2183,8 @@
         {
           "name": "omi UMa b",
           "periodDays": 1570,
+          "aAu": 3.691,
+          "ecc": 0.149,
           "radiusEarth": 13,
           "massEarth": 1160,
           "massKind": "msini",
@@ -1979,6 +2209,8 @@
         {
           "name": "4 UMa b",
           "periodDays": 270.3,
+          "aAu": 0.877,
+          "ecc": 0.453,
           "radiusEarth": 12.6,
           "massEarth": 2510,
           "massKind": "msini",
@@ -2003,6 +2235,8 @@
         {
           "name": "HD 75289 b",
           "periodDays": 3.509,
+          "aAu": 0.05,
+          "ecc": 0.03,
           "radiusEarth": 14.2,
           "massEarth": 156,
           "massKind": "msini",
@@ -2027,6 +2261,8 @@
         {
           "name": "55 Cnc e",
           "periodDays": 0.7365,
+          "aAu": 0.01544,
+          "ecc": 0.05,
           "radiusEarth": 1.88,
           "massEarth": 7.99,
           "massKind": "mass",
@@ -2036,6 +2272,8 @@
         {
           "name": "55 Cnc b",
           "periodDays": 14.65,
+          "aAu": 0.118,
+          "ecc": 0.0029,
           "radiusEarth": 13.9,
           "massEarth": 264,
           "massKind": "mass",
@@ -2045,6 +2283,8 @@
         {
           "name": "55 Cnc c",
           "periodDays": 44.39,
+          "aAu": 0.247,
+          "ecc": 0.088,
           "radiusEarth": 8.51,
           "massEarth": 54.5,
           "massKind": "mass",
@@ -2054,6 +2294,8 @@
         {
           "name": "55 Cnc f",
           "periodDays": 260.6,
+          "aAu": 0.802,
+          "ecc": 0.063,
           "radiusEarth": 7.59,
           "massEarth": 44.8,
           "massKind": "mass",
@@ -2063,6 +2305,8 @@
         {
           "name": "55 Cnc d",
           "periodDays": 4799,
+          "aAu": 5.6,
+          "ecc": 0.0913,
           "radiusEarth": 13,
           "massEarth": 1230,
           "massKind": "mass",
@@ -2087,6 +2331,8 @@
         {
           "name": "HD 79181 b",
           "periodDays": 273.1,
+          "aAu": 0.9,
+          "ecc": 0.259,
           "radiusEarth": 14.1,
           "massEarth": 203,
           "massKind": "msini",
@@ -2111,6 +2357,8 @@
         {
           "name": "HD 81688 b",
           "periodDays": 183.9,
+          "aAu": 0.648,
+          "ecc": 0.04,
           "radiusEarth": 13.5,
           "massEarth": 526,
           "massKind": "msini",
@@ -2135,6 +2383,8 @@
         {
           "name": "HD 81817 c",
           "periodDays": 623,
+          "aAu": 2.325,
+          "ecc": 0.095,
           "radiusEarth": 12,
           "massEarth": 7190,
           "massKind": "msini",
@@ -2144,6 +2394,8 @@
         {
           "name": "HD 81817 b",
           "periodDays": 1021,
+          "aAu": 3.233,
+          "ecc": 0.097,
           "radiusEarth": 12,
           "massEarth": 7670,
           "massKind": "mass",
@@ -2168,6 +2420,8 @@
         {
           "name": "mu Leo b",
           "periodDays": 357.8,
+          "aAu": 1.1,
+          "ecc": 0.09,
           "radiusEarth": 13.3,
           "massEarth": 763,
           "massKind": "msini",
@@ -2192,6 +2446,8 @@
         {
           "name": "HD 86728 b",
           "periodDays": 31.15,
+          "aAu": 0.1916,
+          "ecc": 0.067,
           "radiusEarth": 3.03,
           "massEarth": 9.43,
           "massKind": "msini",
@@ -2216,6 +2472,8 @@
         {
           "name": "HD 88986 b",
           "periodDays": 146.1,
+          "aAu": 0.58,
+          "ecc": 0.24,
           "radiusEarth": 2.49,
           "massEarth": 17.2,
           "massKind": "mass",
@@ -2240,6 +2498,8 @@
         {
           "name": "gam1 Leo b",
           "periodDays": 428.5,
+          "aAu": 1.19,
+          "ecc": 0.144,
           "radiusEarth": 12.5,
           "massEarth": 2790,
           "massKind": "msini",
@@ -2264,6 +2524,8 @@
         {
           "name": "HD 89744 b",
           "periodDays": 256.8,
+          "aAu": 0.917,
+          "ecc": 0.677,
           "radiusEarth": 12.6,
           "massEarth": 2650,
           "massKind": "msini",
@@ -2288,6 +2550,8 @@
         {
           "name": "HD 94890 b",
           "periodDays": 824.6,
+          "aAu": 2.07,
+          "ecc": 0.22,
           "radiusEarth": 13.3,
           "massEarth": 677,
           "massKind": "msini",
@@ -2297,6 +2561,8 @@
         {
           "name": "HD 94890 c",
           "periodDays": 2492,
+          "aAu": 4.33,
+          "ecc": 0.05,
           "radiusEarth": 12.5,
           "massEarth": 2830,
           "massKind": "msini",
@@ -2321,6 +2587,8 @@
         {
           "name": "47 UMa b",
           "periodDays": 1078,
+          "aAu": 2.1,
+          "ecc": 0.032,
           "radiusEarth": 13.2,
           "massEarth": 804,
           "massKind": "msini",
@@ -2330,6 +2598,8 @@
         {
           "name": "47 UMa c",
           "periodDays": 2391,
+          "aAu": 3.6,
+          "ecc": 0.098,
           "radiusEarth": 14.2,
           "massEarth": 172,
           "massKind": "msini",
@@ -2339,6 +2609,8 @@
         {
           "name": "47 UMa d",
           "periodDays": 14000,
+          "aAu": 11.6,
+          "ecc": 0.16,
           "radiusEarth": 13.5,
           "massEarth": 521,
           "massKind": "msini",
@@ -2363,6 +2635,8 @@
         {
           "name": "HD 99283 b",
           "periodDays": 310.4,
+          "aAu": 1.08,
+          "ecc": 0.2,
           "radiusEarth": 13.8,
           "massEarth": 308,
           "massKind": "msini",
@@ -2387,6 +2661,8 @@
         {
           "name": "HD 100655 b",
           "periodDays": 157.6,
+          "aAu": 0.68,
+          "ecc": 0.09,
           "radiusEarth": 13.5,
           "massEarth": 512,
           "massKind": "msini",
@@ -2411,6 +2687,8 @@
         {
           "name": "ups Leo b",
           "periodDays": 385.2,
+          "aAu": 1.18,
+          "ecc": 0.32,
           "radiusEarth": 14.2,
           "massEarth": 162,
           "massKind": "msini",
@@ -2435,6 +2713,8 @@
         {
           "name": "HD 102888 b",
           "periodDays": 252.1,
+          "aAu": 1.05,
+          "ecc": 0.11,
           "radiusEarth": 12.8,
           "massEarth": 1810,
           "massKind": "msini",
@@ -2459,6 +2739,8 @@
         {
           "name": "HD 104985 b",
           "periodDays": 199.7,
+          "aAu": 0.715,
+          "ecc": 0.047,
           "radiusEarth": 12.8,
           "massEarth": 1770,
           "massKind": "msini",
@@ -2483,6 +2765,8 @@
         {
           "name": "11 Com b",
           "periodDays": 323.2,
+          "aAu": 1.178,
+          "ecc": 0.238,
           "radiusEarth": 12.2,
           "massEarth": 4910,
           "massKind": "msini",
@@ -2507,6 +2791,8 @@
         {
           "name": "HD 110014 b",
           "periodDays": 835.5,
+          "aAu": 2.14,
+          "ecc": 0.462,
           "radiusEarth": 12.4,
           "massEarth": 3520,
           "massKind": "msini",
@@ -2531,6 +2817,8 @@
         {
           "name": "HD 111591 b",
           "periodDays": 1056,
+          "aAu": 2.5,
+          "ecc": 0.26,
           "radiusEarth": 12.9,
           "massEarth": 1400,
           "massKind": "msini",
@@ -2555,6 +2843,8 @@
         {
           "name": "HD 111998 b",
           "periodDays": 810,
+          "aAu": 1.91,
+          "ecc": 0.13,
           "radiusEarth": 12.9,
           "massEarth": 1530,
           "massKind": "mass",
@@ -2579,6 +2869,8 @@
         {
           "name": "HD 112300 b",
           "periodDays": 466.6,
+          "aAu": 1.33,
+          "ecc": 0.36,
           "radiusEarth": 12.2,
           "massEarth": 5030,
           "massKind": "msini",
@@ -2603,6 +2895,8 @@
         {
           "name": "HD 112570 b",
           "periodDays": 2615,
+          "aAu": 3.9,
+          "ecc": 0.2,
           "radiusEarth": 13.1,
           "massEarth": 1090,
           "massKind": "mass",
@@ -2627,6 +2921,8 @@
         {
           "name": "HD 113337 b",
           "periodDays": 317.6,
+          "aAu": 1.022,
+          "ecc": 0.28,
           "radiusEarth": 13.1,
           "massEarth": 1040,
           "massKind": "msini",
@@ -2636,6 +2932,8 @@
         {
           "name": "HD 113337 c",
           "periodDays": 5430,
+          "aAu": 6.805,
+          "ecc": 0.164,
           "radiusEarth": 12.1,
           "massEarth": 6300,
           "massKind": "mass",
@@ -2660,6 +2958,8 @@
         {
           "name": "HD 113996 b",
           "periodDays": 610.2,
+          "aAu": 1.6,
+          "ecc": 0.28,
           "radiusEarth": 12.7,
           "massEarth": 2000,
           "massKind": "msini",
@@ -2684,6 +2984,8 @@
         {
           "name": "GJ 504 b",
           "periodDays": null,
+          "aAu": 43.5,
+          "ecc": null,
           "radiusEarth": 12.1,
           "massEarth": 1270,
           "massKind": "mass",
@@ -2708,6 +3010,8 @@
         {
           "name": "61 Vir b",
           "periodDays": 4.215,
+          "aAu": 0.0502,
+          "ecc": 0.12,
           "radiusEarth": 2.11,
           "massEarth": 5.1,
           "massKind": "msini",
@@ -2717,6 +3021,8 @@
         {
           "name": "61 Vir c",
           "periodDays": 38.02,
+          "aAu": 0.2175,
+          "ecc": 0.14,
           "radiusEarth": 4.46,
           "massEarth": 18.2,
           "massKind": "msini",
@@ -2726,6 +3032,8 @@
         {
           "name": "61 Vir d",
           "periodDays": 123,
+          "aAu": 0.476,
+          "ecc": 0.35,
           "radiusEarth": 5.11,
           "massEarth": 22.9,
           "massKind": "msini",
@@ -2750,6 +3058,8 @@
         {
           "name": "70 Vir b",
           "periodDays": 116.7,
+          "aAu": 0.481,
+          "ecc": 0.399,
           "radiusEarth": 12.6,
           "massEarth": 2380,
           "massKind": "mass",
@@ -2774,6 +3084,8 @@
         {
           "name": "HR 5183 b",
           "periodDays": 27000,
+          "aAu": 18,
+          "ecc": 0.84,
           "radiusEarth": 13.1,
           "massEarth": 1050,
           "massKind": "mass",
@@ -2798,6 +3110,8 @@
         {
           "name": "HD 120084 b",
           "periodDays": 2142,
+          "aAu": 4.21,
+          "ecc": 0.483,
           "radiusEarth": 12.7,
           "massEarth": 2030,
           "massKind": "mass",
@@ -2822,6 +3136,8 @@
         {
           "name": "tau Boo b",
           "periodDays": 3.312,
+          "aAu": 0.049,
+          "ecc": 0.011,
           "radiusEarth": 12.8,
           "massEarth": 1890,
           "massKind": "mass",
@@ -2846,6 +3162,8 @@
         {
           "name": "HIP 67537 b",
           "periodDays": 2524,
+          "aAu": 4.807,
+          "ecc": 0.586,
           "radiusEarth": 12.3,
           "massEarth": 4310,
           "massKind": "mass",
@@ -2870,6 +3188,8 @@
         {
           "name": "HIP 67851 b",
           "periodDays": 89.23,
+          "aAu": 0.42,
+          "ecc": 0.13,
           "radiusEarth": 13.7,
           "massEarth": 366,
           "massKind": "msini",
@@ -2879,6 +3199,8 @@
         {
           "name": "HIP 67851 c",
           "periodDays": 3128,
+          "aAu": 4.55,
+          "ecc": 0.3,
           "radiusEarth": 12.7,
           "massEarth": 2200,
           "massKind": "mass",
@@ -2903,6 +3225,8 @@
         {
           "name": "24 Boo b",
           "periodDays": 30.33,
+          "aAu": 0.194,
+          "ecc": 0.032,
           "radiusEarth": 13.9,
           "massEarth": 281,
           "massKind": "msini",
@@ -2927,6 +3251,8 @@
         {
           "name": "b Cen AB b",
           "periodDays": 1790000,
+          "aAu": 556,
+          "ecc": 0.4,
           "radiusEarth": 12.4,
           "massEarth": 3460,
           "massKind": "mass",
@@ -2951,6 +3277,8 @@
         {
           "name": "bet UMi b",
           "periodDays": 522.3,
+          "aAu": 1.4,
+          "ecc": 0.19,
           "radiusEarth": 12.7,
           "massEarth": 1940,
           "massKind": "msini",
@@ -2975,6 +3303,8 @@
         {
           "name": "HD 134060 b",
           "periodDays": 3.27,
+          "aAu": 0.0444,
+          "ecc": 0.45,
           "radiusEarth": 3.16,
           "massEarth": 10.1,
           "massKind": "msini",
@@ -2984,6 +3314,8 @@
         {
           "name": "HD 134060 c",
           "periodDays": 1292,
+          "aAu": 2.393,
+          "ecc": 0.11,
           "radiusEarth": 5.91,
           "massEarth": 29.3,
           "massKind": "msini",
@@ -3003,11 +3335,13 @@
       "distPc": 26.18,
       "vmag": 6.47,
       "spType": "G5 V",
-      "teffK": 5736,
+      "teffK": 5585,
       "planets": [
         {
           "name": "HD 134987 b",
           "periodDays": 258.2,
+          "aAu": 0.81,
+          "ecc": 0.23,
           "radiusEarth": 13.5,
           "massEarth": 512,
           "massKind": "msini",
@@ -3017,6 +3351,8 @@
         {
           "name": "HD 134987 c",
           "periodDays": 5000,
+          "aAu": 5.8,
+          "ecc": 0.12,
           "radiusEarth": 13.9,
           "massEarth": 260,
           "massKind": "msini",
@@ -3041,6 +3377,8 @@
         {
           "name": "HD 136352 b",
           "periodDays": 11.58,
+          "aAu": 0.0964,
+          "ecc": 0,
           "radiusEarth": 1.66,
           "massEarth": 4.72,
           "massKind": "mass",
@@ -3050,6 +3388,8 @@
         {
           "name": "HD 136352 c",
           "periodDays": 27.59,
+          "aAu": 0.1721,
+          "ecc": 0,
           "radiusEarth": 2.92,
           "massEarth": 11.2,
           "massKind": "mass",
@@ -3059,6 +3399,8 @@
         {
           "name": "HD 136352 d",
           "periodDays": 107.2,
+          "aAu": 0.425,
+          "ecc": 0,
           "radiusEarth": 2.56,
           "massEarth": 8.82,
           "massKind": "mass",
@@ -3083,6 +3425,8 @@
         {
           "name": "omi CrB b",
           "periodDays": 187,
+          "aAu": 0.699,
+          "ecc": 0.105,
           "radiusEarth": 13.7,
           "massEarth": 356,
           "massKind": "msini",
@@ -3107,6 +3451,8 @@
         {
           "name": "11 UMi b",
           "periodDays": 516.2,
+          "aAu": 1.53,
+          "ecc": 0.08,
           "radiusEarth": 12.3,
           "massEarth": 4680,
           "massKind": "msini",
@@ -3131,6 +3477,8 @@
         {
           "name": "iot Dra b",
           "periodDays": 510.9,
+          "aAu": 1.453,
+          "ecc": 0.701,
           "radiusEarth": 12.4,
           "massEarth": 3760,
           "massKind": "msini",
@@ -3140,6 +3488,8 @@
         {
           "name": "iot Dra c",
           "periodDays": 25000,
+          "aAu": 19.4,
+          "ecc": 0.455,
           "radiusEarth": 12.2,
           "massEarth": 4960,
           "massKind": "msini",
@@ -3164,6 +3514,8 @@
         {
           "name": "gam Lib b",
           "periodDays": 414.9,
+          "aAu": 1.319,
+          "ecc": 0.16,
           "radiusEarth": 13.7,
           "massEarth": 358,
           "massKind": "msini",
@@ -3173,6 +3525,8 @@
         {
           "name": "gam Lib c",
           "periodDays": 966.5,
+          "aAu": 2.318,
+          "ecc": 0.065,
           "radiusEarth": 12.8,
           "massEarth": 1660,
           "massKind": "msini",
@@ -3197,6 +3551,8 @@
         {
           "name": "HD 139357 b",
           "periodDays": 1125,
+          "aAu": 2.949,
+          "ecc": 0.099,
           "radiusEarth": 12.1,
           "massEarth": 6320,
           "massKind": "mass",
@@ -3221,6 +3577,8 @@
         {
           "name": "HD 140901 b",
           "periodDays": 9.024,
+          "aAu": 0.085,
+          "ecc": 0.472,
           "radiusEarth": 4.07,
           "massEarth": 15.6,
           "massKind": "msini",
@@ -3230,6 +3588,8 @@
         {
           "name": "HD 140901 c",
           "periodDays": 14390,
+          "aAu": 11.8,
+          "ecc": 0.77,
           "radiusEarth": 13.4,
           "massEarth": 572,
           "massKind": "mass",
@@ -3254,6 +3614,8 @@
         {
           "name": "HD 141004 b",
           "periodDays": 15.51,
+          "aAu": 0.1238,
+          "ecc": 0.16,
           "radiusEarth": 3.77,
           "massEarth": 13.6,
           "massKind": "msini",
@@ -3278,6 +3640,8 @@
         {
           "name": "ome Ser b",
           "periodDays": 278.6,
+          "aAu": 0.838,
+          "ecc": 0.18,
           "radiusEarth": 14,
           "massEarth": 234,
           "massKind": "msini",
@@ -3302,8 +3666,10 @@
         {
           "name": "kap CrB b",
           "periodDays": 1254,
+          "aAu": 2.5,
+          "ecc": 0.04,
           "radiusEarth": 13.4,
-          "massEarth": 591,
+          "massEarth": 636,
           "massKind": "mass",
           "year": 2007,
           "method": "Radial Velocity"
@@ -3326,6 +3692,8 @@
         {
           "name": "HIP 77900 b",
           "periodDays": null,
+          "aAu": 3319,
+          "ecc": null,
           "radiusEarth": 12.1,
           "massEarth": 6670,
           "massKind": "mass",
@@ -3350,6 +3718,8 @@
         {
           "name": "eps CrB b",
           "periodDays": 417.9,
+          "aAu": 1.3,
+          "ecc": 0.11,
           "radiusEarth": 12.7,
           "massEarth": 2130,
           "massKind": "msini",
@@ -3374,6 +3744,8 @@
         {
           "name": "rho CrB e",
           "periodDays": 12.9,
+          "aAu": 0.1061,
+          "ecc": 0.082,
           "radiusEarth": 1.75,
           "massEarth": 3.71,
           "massKind": "msini",
@@ -3383,6 +3755,8 @@
         {
           "name": "rho CrB b",
           "periodDays": 39.85,
+          "aAu": 0.2245,
+          "ecc": 0.046,
           "radiusEarth": 13.7,
           "massEarth": 348,
           "massKind": "msini",
@@ -3392,6 +3766,8 @@
         {
           "name": "rho CrB c",
           "periodDays": 102,
+          "aAu": 0.4206,
+          "ecc": 0.048,
           "radiusEarth": 5.68,
           "massEarth": 27.4,
           "massKind": "msini",
@@ -3416,6 +3792,8 @@
         {
           "name": "HIP 79098 AB b",
           "periodDays": null,
+          "aAu": 345,
+          "ecc": null,
           "radiusEarth": 12.1,
           "massEarth": 6520,
           "massKind": "mass",
@@ -3440,6 +3818,8 @@
         {
           "name": "17 Sco b",
           "periodDays": 578.4,
+          "aAu": 1.45,
+          "ecc": 0.06,
           "radiusEarth": 12.9,
           "massEarth": 1370,
           "massKind": "msini",
@@ -3449,6 +3829,32 @@
       ],
       "id": 9106048,
       "hr": 6048
+    },
+    {
+      "name": "sig1 CrB",
+      "hd": "HD 146362",
+      "hip": "HIP 79607 B",
+      "raDeg": 243.6667728,
+      "decDeg": 33.8571887,
+      "distPc": 22.64,
+      "vmag": 5.18,
+      "spType": "G V",
+      "teffK": 5890,
+      "planets": [
+        {
+          "name": "sig1 CrB b",
+          "periodDays": 952,
+          "aAu": null,
+          "ecc": 0.22,
+          "radiusEarth": 13.7,
+          "massEarth": 350,
+          "massKind": "mass",
+          "year": 2026,
+          "method": "Astrometry"
+        }
+      ],
+      "id": 9106063,
+      "hr": 6063
     },
     {
       "name": "HD 147513",
@@ -3464,6 +3870,8 @@
         {
           "name": "HD 147513 b",
           "periodDays": 528.4,
+          "aAu": 1.32,
+          "ecc": 0.26,
           "radiusEarth": 13.7,
           "massEarth": 385,
           "massKind": "msini",
@@ -3488,6 +3896,8 @@
         {
           "name": "HD 150010 b",
           "periodDays": 562,
+          "aAu": 1.4,
+          "ecc": 0.2,
           "radiusEarth": 13.3,
           "massEarth": 763,
           "massKind": "msini",
@@ -3512,6 +3922,8 @@
         {
           "name": "HD 154391 b",
           "periodDays": 5163,
+          "aAu": 7.46,
+          "ecc": 0.2,
           "radiusEarth": 12.5,
           "massEarth": 2890,
           "massKind": "mass",
@@ -3536,6 +3948,8 @@
         {
           "name": "HD 156098 b",
           "periodDays": 21.86,
+          "aAu": 0.167,
+          "ecc": 0.109,
           "radiusEarth": 4.12,
           "massEarth": 15.9,
           "massKind": "msini",
@@ -3545,6 +3959,8 @@
         {
           "name": "HD 156098 c",
           "periodDays": 7842,
+          "aAu": 8.415,
+          "ecc": 0.391,
           "radiusEarth": 12.8,
           "massEarth": 1660,
           "massKind": "mass",
@@ -3569,6 +3985,8 @@
         {
           "name": "HD 158996 b",
           "periodDays": 820.2,
+          "aAu": 2.1,
+          "ecc": 0.13,
           "radiusEarth": 12.3,
           "massEarth": 4450,
           "massKind": "msini",
@@ -3593,6 +4011,8 @@
         {
           "name": "HD 160691 d",
           "periodDays": 9.639,
+          "aAu": 0.0952,
+          "ecc": 0,
           "radiusEarth": 3.23,
           "massEarth": 10.5,
           "massKind": "msini",
@@ -3602,6 +4022,8 @@
         {
           "name": "HD 160691 e",
           "periodDays": 307.9,
+          "aAu": 0.96,
+          "ecc": 0.0666,
           "radiusEarth": null,
           "massEarth": 2220,
           "massKind": "mass",
@@ -3611,6 +4033,8 @@
         {
           "name": "HD 160691 b",
           "periodDays": 645,
+          "aAu": 1.5,
+          "ecc": 0.0505,
           "radiusEarth": null,
           "massEarth": 1370,
           "massKind": "mass",
@@ -3620,6 +4044,8 @@
         {
           "name": "HD 160691 c",
           "periodDays": 3947,
+          "aAu": 4.17,
+          "ecc": 0.039,
           "radiusEarth": null,
           "massEarth": 1400,
           "massKind": "mass",
@@ -3644,6 +4070,8 @@
         {
           "name": "HD 161178 b",
           "periodDays": 279.3,
+          "aAu": 0.85,
+          "ecc": 0.044,
           "radiusEarth": 14.1,
           "massEarth": 181,
           "massKind": "msini",
@@ -3668,6 +4096,8 @@
         {
           "name": "psi1 Dra B b",
           "periodDays": 3117,
+          "aAu": 4.43,
+          "ecc": 0.4,
           "radiusEarth": 13.5,
           "massEarth": 486,
           "massKind": "msini",
@@ -3692,6 +4122,8 @@
         {
           "name": "nu Oph b",
           "periodDays": 529.9,
+          "aAu": 1.765,
+          "ecc": 0.126,
           "radiusEarth": 12,
           "massEarth": 7060,
           "massKind": "mass",
@@ -3701,6 +4133,8 @@
         {
           "name": "nu Oph c",
           "periodDays": 3181,
+          "aAu": 5.829,
+          "ecc": 0.179,
           "radiusEarth": 12,
           "massEarth": 7840,
           "massKind": "mass",
@@ -3725,6 +4159,8 @@
         {
           "name": "HD 167042 b",
           "periodDays": 417.7,
+          "aAu": 1.22,
+          "ecc": 0.01,
           "radiusEarth": 13.6,
           "massEarth": 444,
           "massKind": "msini",
@@ -3749,6 +4185,8 @@
         {
           "name": "HD 167768 b",
           "periodDays": 20.65,
+          "aAu": 0.1512,
+          "ecc": 0.149,
           "radiusEarth": 13.9,
           "massEarth": 270,
           "massKind": "msini",
@@ -3773,6 +4211,8 @@
         {
           "name": "HD 168009 b",
           "periodDays": 15.15,
+          "aAu": 0.1192,
+          "ecc": 0.12,
           "radiusEarth": 3.05,
           "massEarth": 9.53,
           "massKind": "msini",
@@ -3797,6 +4237,8 @@
         {
           "name": "HD 169830 b",
           "periodDays": 225.7,
+          "aAu": 0.765,
+          "ecc": 0.294,
           "radiusEarth": 13.2,
           "massEarth": 804,
           "massKind": "msini",
@@ -3806,6 +4248,8 @@
         {
           "name": "HD 169830 c",
           "periodDays": 1819,
+          "aAu": 3.075,
+          "ecc": 0.246,
           "radiusEarth": 12.6,
           "massEarth": 2440,
           "massKind": "mass",
@@ -3830,6 +4274,8 @@
         {
           "name": "HD 173416 b",
           "periodDays": 322,
+          "aAu": 1.158,
+          "ecc": 0.208,
           "radiusEarth": 13.4,
           "massEarth": 585,
           "massKind": "msini",
@@ -3854,6 +4300,8 @@
         {
           "name": "HD 174205 b",
           "periodDays": 582,
+          "aAu": 1.7,
+          "ecc": 0.4,
           "radiusEarth": 13,
           "massEarth": 1330,
           "massKind": "msini",
@@ -3878,6 +4326,8 @@
         {
           "name": "HD 177565 b",
           "periodDays": 44.51,
+          "aAu": 0.246,
+          "ecc": 0.0593,
           "radiusEarth": 4,
           "massEarth": 15.1,
           "massKind": "msini",
@@ -3902,6 +4352,8 @@
         {
           "name": "HD 179949 b",
           "periodDays": 3.093,
+          "aAu": 0.0443,
+          "ecc": 0.022,
           "radiusEarth": 13.9,
           "massEarth": 291,
           "massKind": "msini",
@@ -3926,6 +4378,8 @@
         {
           "name": "HD 184010 b",
           "periodDays": 286.6,
+          "aAu": 0.94,
+          "ecc": 0,
           "radiusEarth": 12.1,
           "massEarth": 98.5,
           "massKind": "msini",
@@ -3935,6 +4389,8 @@
         {
           "name": "HD 184010 c",
           "periodDays": 484.3,
+          "aAu": 1.334,
+          "ecc": 0,
           "radiusEarth": 11.8,
           "massEarth": 95.3,
           "massKind": "msini",
@@ -3944,6 +4400,8 @@
         {
           "name": "HD 184010 d",
           "periodDays": 836.4,
+          "aAu": 1.92,
+          "ecc": 0,
           "radiusEarth": 14.3,
           "massEarth": 143,
           "massKind": "msini",
@@ -3968,6 +4426,8 @@
         {
           "name": "DMPP-4 b",
           "periodDays": 3.498,
+          "aAu": 0.04853,
+          "ecc": 0.063,
           "radiusEarth": 3.53,
           "massEarth": 12.2,
           "massKind": "msini",
@@ -3992,6 +4452,8 @@
         {
           "name": "16 Cyg B b",
           "periodDays": 798.5,
+          "aAu": 1.66,
+          "ecc": 0.68,
           "radiusEarth": 13.5,
           "massEarth": 566,
           "massKind": "msini",
@@ -4016,6 +4478,8 @@
         {
           "name": "xi Aql b",
           "periodDays": 137,
+          "aAu": 0.625,
+          "ecc": 0.059,
           "radiusEarth": 13.4,
           "massEarth": 617,
           "massKind": "msini",
@@ -4040,6 +4504,8 @@
         {
           "name": "HD 189567 b",
           "periodDays": 14.29,
+          "aAu": 0.111,
+          "ecc": 0.189,
           "radiusEarth": 2.85,
           "massEarth": 8.5,
           "massKind": "msini",
@@ -4049,6 +4515,8 @@
         {
           "name": "HD 189567 c",
           "periodDays": 33.69,
+          "aAu": 0.197,
+          "ecc": 0.16,
           "radiusEarth": 2.54,
           "massEarth": 7,
           "massKind": "msini",
@@ -4073,6 +4541,8 @@
         {
           "name": "HD 190360 c",
           "periodDays": 17.12,
+          "aAu": 0.1298,
+          "ecc": 0.163,
           "radiusEarth": 5.53,
           "massEarth": 26.2,
           "massKind": "mass",
@@ -4082,6 +4552,8 @@
         {
           "name": "HD 190360 d",
           "periodDays": 88.69,
+          "aAu": 0.3886,
+          "ecc": 0.058,
           "radiusEarth": 3.48,
           "massEarth": 11.9,
           "massKind": "mass",
@@ -4091,6 +4563,8 @@
         {
           "name": "HD 190360 b",
           "periodDays": 2888,
+          "aAu": 3.965,
+          "ecc": 0.334,
           "radiusEarth": 13.5,
           "massEarth": 537,
           "massKind": "mass",
@@ -4115,6 +4589,8 @@
         {
           "name": "HD 192310 b",
           "periodDays": 74.72,
+          "aAu": 0.32,
+          "ecc": 0.13,
           "radiusEarth": 4.27,
           "massEarth": 16.9,
           "massKind": "mass",
@@ -4124,6 +4600,8 @@
         {
           "name": "HD 192310 c",
           "periodDays": 525.8,
+          "aAu": 1.18,
+          "ecc": 0.32,
           "radiusEarth": 5.25,
           "massEarth": 24,
           "massKind": "mass",
@@ -4148,6 +4626,8 @@
         {
           "name": "HIP 99770 b",
           "periodDays": 18600,
+          "aAu": 15.8,
+          "ecc": 0.31,
           "radiusEarth": 12.2,
           "massEarth": 5400,
           "massKind": "mass",
@@ -4172,6 +4652,8 @@
         {
           "name": "HD 196885 A b",
           "periodDays": 1333,
+          "aAu": 2.37,
+          "ecc": 0.48,
           "radiusEarth": 13.2,
           "massEarth": 820,
           "massKind": "msini",
@@ -4196,6 +4678,8 @@
         {
           "name": "18 Del b",
           "periodDays": 982.9,
+          "aAu": 2.476,
+          "ecc": 0.024,
           "radiusEarth": 12.5,
           "massEarth": 2930,
           "massKind": "msini",
@@ -4220,6 +4704,8 @@
         {
           "name": "HD 203387 b",
           "periodDays": 512.5,
+          "aAu": 1.771,
+          "ecc": 0.732,
           "radiusEarth": 13.1,
           "massEarth": 1110,
           "massKind": "msini",
@@ -4229,6 +4715,8 @@
         {
           "name": "HD 203387 c",
           "periodDays": 2481,
+          "aAu": 5.067,
+          "ecc": 0.202,
           "radiusEarth": 12.6,
           "massEarth": 2380,
           "massKind": "mass",
@@ -4253,6 +4741,8 @@
         {
           "name": "HIP 105854 b",
           "periodDays": 184.2,
+          "aAu": 0.81,
+          "ecc": 0.02,
           "radiusEarth": 12.6,
           "massEarth": 2610,
           "massKind": "msini",
@@ -4277,6 +4767,8 @@
         {
           "name": "nu Oct A b",
           "periodDays": 402.4,
+          "aAu": 1.24,
+          "ecc": 0.195,
           "radiusEarth": 13.3,
           "massEarth": 696,
           "massKind": "mass",
@@ -4301,6 +4793,8 @@
         {
           "name": "HN Peg b",
           "periodDays": null,
+          "aAu": 773,
+          "ecc": null,
           "radiusEarth": 11.8,
           "massEarth": 6990,
           "massKind": "mass",
@@ -4325,6 +4819,8 @@
         {
           "name": "HIP 107773 b",
           "periodDays": 144.3,
+          "aAu": 0.72,
+          "ecc": 0.09,
           "radiusEarth": 13.4,
           "massEarth": 629,
           "massKind": "msini",
@@ -4349,6 +4845,8 @@
         {
           "name": "HD 208527 b",
           "periodDays": 875.5,
+          "aAu": 2.1,
+          "ecc": 0.08,
           "radiusEarth": 12.5,
           "massEarth": 3150,
           "massKind": "msini",
@@ -4373,6 +4871,8 @@
         {
           "name": "HD 210702 b",
           "periodDays": 355.5,
+          "aAu": 1.079,
+          "ecc": 0.071,
           "radiusEarth": 13.6,
           "massEarth": 482,
           "massKind": "msini",
@@ -4397,6 +4897,8 @@
         {
           "name": "HD 216435 b",
           "periodDays": 1311,
+          "aAu": 2.56,
+          "ecc": 0.07,
           "radiusEarth": 13.7,
           "massEarth": 400,
           "massKind": "msini",
@@ -4421,6 +4923,8 @@
         {
           "name": "HD 216437 b",
           "periodDays": 1359,
+          "aAu": 2.57,
+          "ecc": 0.31,
           "radiusEarth": 13,
           "massEarth": 1330,
           "massKind": "mass",
@@ -4445,6 +4949,8 @@
         {
           "name": "51 Peg b",
           "periodDays": 4.231,
+          "aAu": 0.052,
+          "ecc": 0.0063,
           "radiusEarth": 14.1,
           "massEarth": 194,
           "massKind": "mass",
@@ -4469,6 +4975,8 @@
         {
           "name": "HD 217107 b",
           "periodDays": 7.127,
+          "aAu": 0.07359,
+          "ecc": 0.128,
           "radiusEarth": 13.6,
           "massEarth": 460,
           "massKind": "mass",
@@ -4478,6 +4986,8 @@
         {
           "name": "HD 217107 c",
           "periodDays": 5139,
+          "aAu": 5.922,
+          "ecc": 0.392,
           "radiusEarth": 12.9,
           "massEarth": 1390,
           "massKind": "mass",
@@ -4502,6 +5012,8 @@
         {
           "name": "HR 8799 e",
           "periodDays": 20820,
+          "aAu": 16.4,
+          "ecc": 0.15,
           "radiusEarth": 13.1,
           "massEarth": 3180,
           "massKind": "mass",
@@ -4511,6 +5023,8 @@
         {
           "name": "HR 8799 d",
           "periodDays": 37000,
+          "aAu": 24,
+          "ecc": 0.6,
           "radiusEarth": 13,
           "massEarth": 3000,
           "massKind": "mass",
@@ -4520,6 +5034,8 @@
         {
           "name": "HR 8799 c",
           "periodDays": 69000,
+          "aAu": 38,
+          "ecc": 0.5,
           "radiusEarth": 13,
           "massEarth": 3000,
           "massKind": "mass",
@@ -4529,6 +5045,8 @@
         {
           "name": "HR 8799 b",
           "periodDays": 170000,
+          "aAu": 68,
+          "ecc": null,
           "radiusEarth": 13,
           "massEarth": 2000,
           "massKind": "mass",
@@ -4553,6 +5071,8 @@
         {
           "name": "HD 219077 b",
           "periodDays": 5479,
+          "aAu": 5.935,
+          "ecc": 0.768,
           "radiusEarth": 12.5,
           "massEarth": 3060,
           "massKind": "mass",
@@ -4577,6 +5097,8 @@
         {
           "name": "HD 219134 b",
           "periodDays": 3.093,
+          "aAu": 0.03754,
+          "ecc": 0,
           "radiusEarth": 1.55,
           "massEarth": 4.61,
           "massKind": "mass",
@@ -4586,6 +5108,8 @@
         {
           "name": "HD 219134 c",
           "periodDays": 6.765,
+          "aAu": 0.06322,
+          "ecc": 0.062,
           "radiusEarth": 1.47,
           "massEarth": 4.24,
           "massKind": "mass",
@@ -4595,6 +5119,8 @@
         {
           "name": "HD 219134 f",
           "periodDays": 22.72,
+          "aAu": 0.1416,
+          "ecc": 0.148,
           "radiusEarth": 1.26,
           "massEarth": 7.3,
           "massKind": "mass",
@@ -4604,6 +5130,8 @@
         {
           "name": "HD 219134 d",
           "periodDays": 46.86,
+          "aAu": 0.2294,
+          "ecc": 0.138,
           "radiusEarth": 1.55,
           "massEarth": 16.2,
           "massKind": "mass",
@@ -4613,6 +5141,8 @@
         {
           "name": "HD 219134 g",
           "periodDays": 94.2,
+          "aAu": 0.3753,
+          "ecc": 0,
           "radiusEarth": 3.28,
           "massEarth": 10.8,
           "massKind": "msini",
@@ -4622,6 +5152,8 @@
         {
           "name": "HD 219134 h",
           "periodDays": 2247,
+          "aAu": 3.11,
+          "ecc": 0.06,
           "radiusEarth": 12.7,
           "massEarth": 108,
           "massKind": "msini",
@@ -4646,6 +5178,8 @@
         {
           "name": "HD 219139 b",
           "periodDays": 275.5,
+          "aAu": 0.94,
+          "ecc": 0.11,
           "radiusEarth": 14,
           "massEarth": 248,
           "massKind": "msini",
@@ -4670,6 +5204,8 @@
         {
           "name": "91 Aqr b",
           "periodDays": 181.4,
+          "aAu": 0.7,
+          "ecc": 0.027,
           "radiusEarth": 13.1,
           "massEarth": 1020,
           "massKind": "msini",
@@ -4694,6 +5230,8 @@
         {
           "name": "gam Psc b",
           "periodDays": 555.1,
+          "aAu": 1.32,
+          "ecc": 0.204,
           "radiusEarth": 13.6,
           "massEarth": 426,
           "massKind": "msini",
@@ -4718,6 +5256,8 @@
         {
           "name": "HD 220074 b",
           "periodDays": 672.1,
+          "aAu": 1.6,
+          "ecc": 0.14,
           "radiusEarth": 12.2,
           "massEarth": 5290,
           "massKind": "msini",
@@ -4742,6 +5282,8 @@
         {
           "name": "14 And b",
           "periodDays": 186.8,
+          "aAu": 0.775,
+          "ecc": 0,
           "radiusEarth": 13.1,
           "massEarth": 1130,
           "massKind": "msini",
@@ -4766,6 +5308,8 @@
         {
           "name": "HD 221420 b",
           "periodDays": 10090,
+          "aAu": 10.15,
+          "ecc": 0.14,
           "radiusEarth": 12,
           "massEarth": 7280,
           "massKind": "mass",
@@ -4790,6 +5334,8 @@
         {
           "name": "gam Cep b",
           "periodDays": 904,
+          "aAu": 1.978,
+          "ecc": 0.07,
           "radiusEarth": 12.5,
           "massEarth": 2990,
           "massKind": "mass",
@@ -4814,6 +5360,8 @@
         {
           "name": "kap And b",
           "periodDays": null,
+          "aAu": 55,
+          "ecc": null,
           "radiusEarth": 15.9,
           "massEarth": 5500,
           "massKind": "mass",

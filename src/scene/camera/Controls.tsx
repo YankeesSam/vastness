@@ -19,6 +19,8 @@ import {
 } from "../../core/camera/orbit";
 import { keepFramed } from "../../core/scale/mapping";
 import { flightAt, frameDistance, planFlight, type Flight } from "../../core/camera/flyto";
+import { exoSystem, systemDistanceKm } from "../../core/exosystem";
+import { neighbourById } from "../../core/neighbours";
 import type { BodyFrame } from "../bodies/Bodies";
 import { LANDING_BODY, objectIndex } from "../bodies/positions";
 import { useRig, type Rig } from "../rig";
@@ -74,6 +76,13 @@ export async function loadRiding(craft: number, instrument: string): Promise<Rid
 export function minDistance(rig: Rig, frame: BodyFrame): number {
   const i = objectIndex(rig.follow);
   return i >= 0 ? minDistanceFor(frame.radius[i]!) : MIN_DISTANCE_KM;
+}
+
+/** Where a flight to an object ends: a star with known planets frames its system (VN-EXT-038), the rest themselves. */
+function arrivalDistance(id: number, radiusKm: number): number {
+  const star = neighbourById(id);
+  const system = star ? exoSystem(star) : null;
+  return Math.max(frameDistance(radiusKm), system ? systemDistanceKm(system) : 0);
 }
 
 /** A fly-to in progress: from a fixed start focus to a body, timed in real seconds. */
@@ -247,7 +256,7 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       rig.follow = null;
       const instant = reducedMotion();
       flying.current = {
-        plan: planFlight(0, rig.orbit.distance, frameDistance(frame.radius[i]!), instant),
+        plan: planFlight(0, rig.orbit.distance, arrivalDistance(s.target, frame.radius[i]!), instant),
         instant,
         to: s.target,
         start: Float64Array.from(rig.focus),

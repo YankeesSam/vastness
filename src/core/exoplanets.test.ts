@@ -11,6 +11,8 @@ import {
   sizeText,
   type Planet,
 } from "./exoplanets";
+import { zoneLabel } from "./habitable";
+import { exoSystem, orbitLabel, systemDistanceKm } from "./exosystem";
 import { NEIGHBOURS, neighbourById, neighbourPc, withNeighbours } from "./neighbours";
 import type { Ephemeris } from "./ephem/ephemeris";
 import { PC_KM } from "./sky/gaia";
@@ -88,6 +90,8 @@ describe("exoplanet hosts (VN-EXT-014)", () => {
     const rv: Planet = {
       name: "x",
       periodDays: 4.2308,
+      aAu: null,
+      ecc: null,
       radiusEarth: 21,
       massEarth: 150,
       massKind: "msini",
@@ -97,6 +101,8 @@ describe("exoplanet hosts (VN-EXT-014)", () => {
     const tr: Planet = {
       name: "y",
       periodDays: 1.51,
+      aAu: null,
+      ecc: null,
       radiusEarth: 1.12,
       massEarth: 1.4,
       massKind: "mass",
@@ -114,5 +120,54 @@ describe("exoplanet hosts (VN-EXT-014)", () => {
     expect(sizeText({ ...rv, massEarth: null, radiusEarth: null })).toBeNull();
     expect(discoveryText(rv)).toBe("Found 1995 by radial velocity");
     expect(exoHostLabel(byName("51 Peg"))).toBe("51 Peg · 1 planet");
+  });
+});
+
+describe("exoplanet systems to scale (VN-EXT-038)", () => {
+  const trappist = NEIGHBOURS.find((s) => s.name === "TRAPPIST-1")!;
+
+  it("VN-EXT-038: TRAPPIST-1's seven orbits from the archive's semi-major axes, innermost first", () => {
+    const sys = exoSystem(trappist)!;
+    expect(sys.host).toBe("TRAPPIST-1");
+    expect(sys.orbits.map((o) => o.name)).toEqual("bcdefgh".split("").map((x) => `TRAPPIST-1 ${x}`));
+    // Agol et al. 2021 (PSJ 2, 1), Table 2: a = 0.01154 AU (b) to 0.06189 AU (h)
+    expect(sys.orbits[0]!.aAu).toBeCloseTo(0.01154, 5);
+    expect(sys.orbits[6]!.aAu).toBeCloseTo(0.06189, 5);
+    // the whole system fits a 50 degree view (half angle 25 degrees)
+    expect((sys.extentAu * 149_597_870.7) / systemDistanceKm(sys)).toBeLessThan(Math.tan((25 * Math.PI) / 180));
+    expect(orbitLabel(sys.orbits[3]!)).toBe("TRAPPIST-1 e · 0.0293 AU");
+  });
+
+  it("VN-EXT-038: TRAPPIST-1's zone holds e, f and g, not d or h (Gillon et al. 2017)", () => {
+    const sys = exoSystem(trappist)!;
+    const z = sys.zone!;
+    const inZone = sys.orbits.filter((o) => o.aAu >= z.innerAu && o.aAu <= z.outerAu).map((o) => o.name.slice(-1));
+    expect(inZone).toEqual(["e", "f", "g"]);
+    expect(zoneLabel(z)).toBe("Habitable zone 0.024–0.048 AU (extrapolated)");
+    expect(z.outsideFit).toBe(true); // 2475 K, below the fits' 2600 K
+  });
+
+  it("VN-EXT-038: the inner solar system beside it, at the same scale and clear of it", () => {
+    const sys = exoSystem(trappist)!;
+    expect(sys.compare.map((o) => o.name)).toEqual(["Mercury", "Venus", "Earth", "Mars"]);
+    expect(sys.compare[0]!.aAu).toBeCloseTo(0.387, 3);
+    // the whole system fits inside Mercury's orbit
+    expect(sys.extentAu).toBeLessThan(sys.compare[0]!.aAu);
+    expect(sys.offsetAu).toBeGreaterThan(sys.extentAu + sys.compare[3]!.aAu);
+  });
+
+  it("VN-EXT-038: Proxima Centauri's two planets; a wide system brings the outer planets into the comparison", () => {
+    const prox = exoSystem(NEIGHBOURS.find((s) => s.name === "Proxima Centauri")!)!;
+    expect(prox.orbits.map((o) => o.name)).toEqual(["Proxima Cen d", "Proxima Cen b"]);
+    expect(prox.zone).not.toBeNull();
+    // eps Eridani b, a = 3.5 AU (Mawet et al. 2019): Jupiter's orbit joins Mercury to Mars
+    const epsEri = exoSystem(NEIGHBOURS.find((s) => s.name === "Epsilon Eridani")!)!;
+    expect(epsEri.extentAu).toBeGreaterThan(3);
+    expect(epsEri.compare.map((o) => o.name)).toEqual(["Mercury", "Venus", "Earth", "Mars", "Jupiter"]);
+  });
+
+  it("VN-EXT-038: a star without planets has no system", () => {
+    const sun = { ...trappist, id: 9_000_999 };
+    expect(exoSystem(sun)).toBeNull();
   });
 });
