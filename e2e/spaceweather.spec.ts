@@ -182,6 +182,7 @@ test("VN-EXT-009: from far away the image is not fetched", async ({ page }) => {
 test("VN-EXT-018: the OVATION aurora ovals on Earth within the span SWPC served, and not outside it", async ({
   page,
 }) => {
+  test.slow(); // two full pages close to Earth in SwiftShader; 48 s to over 60 s on a CI runner (D-048)
   // public/spaceweather/ovation.json: observed 2026-12-03T13:00Z, forecast 2026-12-03T14:14Z
   await page.goto(`./?t=2026-12-03T13:30:00Z&cam=399,3e4,0,70&still=1&layers=bodies,textures,spaceweather`);
   const canvas = page.locator("canvas");

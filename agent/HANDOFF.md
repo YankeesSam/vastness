@@ -1,7 +1,7 @@
 schema: 1
 from_session: 103
 to_session: 104
-completed: [T-274]
+completed: [T-274, D-048]
 failed: []
 next_task_id: T-276
 next_task: "Sun's wobble, scene (W-084): the path with the Sun's disc to scale (VN-SCN-024)"
@@ -22,10 +22,11 @@ tests: "pass (vitest 1437/1437; typecheck, prettier; e2e chromium challenge, csp
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
+  - D-048 (CI red on 5d906e9, e2e timeouts) fixed in the specs; D-049 (CI shards repeat the same tests) is worth taking before T-276, CI is at 32 min.
   - T-274: src/core/share/challenge.ts, src/app/share/ChallengePanel.tsx and ChallengeMaker.tsx. addressFragment (url-sync) keeps the question in the address; currentFragment (Share) is the view only. The embed does not ask the question; its link to the full app carries it.
   - T-276 needs the Sun relative to the barycentre over 1900-2100: check first whether public/ephem already stores it (the requirement says one more stored object, so it may need a pipeline run and the vastness-ephemeris skill).
   - D-047 (type:req): VN-SCN-022 says 1.67 AU, the paper says 1.70; the requirement wording wants a fix through the inbox.
-  - Still needs-user: T-296, T-194, T-259, T-272. D-043..D-047 open.
+  - Still needs-user: T-296, T-194, T-259, T-272. D-043..D-047, D-049 open.
   - Local e2e: E2E_PORT=4190 (inkstem may hold 4173). Firefox storage-state navigation fails locally (D-039).
 open_defects_blocking: []
 optimizations_applied: []

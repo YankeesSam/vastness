@@ -31,7 +31,9 @@ test.describe("Charts", () => {
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`./?t=2024-05-11T01:00:00Z&still=1&layers=bodies,spaceweather`);
+    // a quiet day seen from afar: the chart is in the panel, and drawing a storm over a textured Earth in SwiftShader
+    // took most of the test's time (D-048)
+    await page.goto(`./?t=2026-01-01T00:00:00Z&cam=10,1e9,30,60&still=1&layers=bodies,spaceweather`);
     await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
     await page.getByRole("button", { name: "Chart the solar cycle" }).click();
     const section = page.locator("[data-cycle]");
