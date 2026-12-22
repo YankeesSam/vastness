@@ -1,5 +1,6 @@
-# Context (T-279)
+# Context (T-298)
 - agent/STATE.md
 - agent/PLAN.md
 - agent/DEFECTS.md
-- src/app/
+- playwright.config.ts
+- e2e/perf.spec.ts

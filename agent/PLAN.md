@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-279 P2 @phase9 slice: sonification (W-094): resonance rhythms and solar wind tone, Web Audio  req: VN-UI-010  files: src/app/audio/  test: audio.test schedule ratios 1:2:4
+- [ ] T-298 P0 @phase9 slice: fix D-055: the first-render test's server compresses like vastness.page does (vite preview sends the bundle raw), so VN-PRF-004 is measured on what ships; the 3 s limit stays  req: VN-PRF-004  files: playwright.config.ts, scripts/, e2e/perf.spec.ts  test: perf.spec checks the bundle arrived gzip-encoded, then first render under 3 s
 
 ## Next
 
@@ -73,6 +73,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-279 P2 @phase9 slice: sonification (W-094): resonance rhythms and solar wind tone, Web Audio  req: VN-UI-010  files: src/app/audio/  test: audio.test schedule ratios 1:2:4  result: s108 a1082af: src/app/audio/ (resonance.ts beats at the whole-number ratios, wind.ts 1 Hz per km/s, sound.ts scheduler over Web Audio, SoundDialog.tsx loaded when opened), Menu > Sound, Stop button while playing; vitest 1477, e2e of the specs run all pass
 - [x] T-278 P2 @phase9 slice: uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud  req: VN-SCN-026  files: tools/neo/, src/core/uncertainty.ts, src/scene/neo/  test: uncertainty.test seeded sampling and growth away from the arc  result: s107 8823207: src/core/uncertainty.ts, tools/neo/uncertainty.ts, public/neo/uncertainty.json (13 objects), src/scene/neo/Uncertainty.tsx (layer uncertainty, U in links, off by default); Apophis 2029 3 sigma 3.44 km against 3.28 published (D-053, wording agreed); vitest 1466, e2e 20/20
 - [x] T-297 P0 @phase9 slice: fix D-051: ephem:refresh re-records F2 (testdata/reference) for the objects it asks for, at epochs the fit has not seen, so ephem:check judges the new prediction by the new Horizons; then one live refresh (about 4,200 requests, 1 h 50 min), checked and committed  req: VN-DAT-006, VN-DAT-010, VN-EPH-008  files: tools/ephem/refresh.ts, tools/ephem/check.ts, .github/workflows/refresh.yml  test: refresh.test references follow the refreshed objects; ephem:check  result: s106 refreshReferences and creditRefresh in tools/ephem/refresh.ts (F2 and the DATA_SOURCES date follow the refreshed objects), refresh.yml commits them, timeout 180 min; live refresh 2026-12-22 of 24 spacecraft, 4302 requests, 8 moved; ephem:check 120/120, vitest 1456/1456
 - [x] T-277 P2 @phase9 slice: where a number comes from (W-091): provenance popover per read-out  req: VN-INF-023  files: src/app/info/Provenance.tsx, src/app/info/InfoPanel.tsx  test: Provenance.test  result: s105 public/ephem/provenance.json from the manifest (22 KB gz, loaded on request) and refresh.json written by ephem:refresh (empty until a refresh is merged, D-051); src/core/ephem/provenance.ts (the ephemerides a read-out is made of, shared centres cancel), src/app/info/Provenance.tsx (each read-out a button with a popover); vitest 1453, e2e 40/40 of the specs run
