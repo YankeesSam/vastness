@@ -524,10 +524,58 @@ interface ManifestFile {
   objects: ManifestObject[];
 }
 
-/** Adds manifest.json (provenance) and index.json (what the app reads) to the files. */
+/** Adds manifest.json (provenance), index.json (what the app reads) and provenance.json (its sources) to the files. */
 function setManifest(files: Map<string, Uint8Array>, manifest: unknown): void {
   files.set("manifest.json", new TextEncoder().encode(stableStringify(manifest)));
   files.set("index.json", new TextEncoder().encode(ephemIndex(manifest as ManifestFile)));
+  files.set("provenance.json", new TextEncoder().encode(ephemProvenance(manifest as ManifestFile)));
+}
+
+/**
+ * T-277 (VN-INF-023): the part of the manifest the info panel shows as a number's source, loaded only when asked for:
+ * per object the query, retrieval date, solution, tolerance and each file's fit error; one object per line. The query
+ * parameters all objects share are written once.
+ */
+export function ephemProvenance(manifest: { objects: unknown[] }): string {
+  interface Entry {
+    id: number;
+    name: string;
+    center?: number;
+    query?: Record<string, string>;
+    retrieved?: string;
+    source?: string;
+    tolerance_km?: number;
+    chunks?: Array<{
+      coverage: { start: number; end: number };
+      max_error_km: number;
+      center?: number;
+      target?: number | string;
+    }>;
+  }
+  const sorted = JSON.parse(stableStringify(manifest)) as { objects: Entry[] };
+  const own = new Set(["COMMAND", "CENTER", "STEP_SIZE"]);
+  const objects = sorted.objects.filter((o) => o.query !== undefined);
+  const shared = Object.entries(objects[0]?.query ?? {}).filter(([k]) => !own.has(k));
+  const lines = objects.map((o) => {
+    const query = Object.entries(o.query!).filter(([k, v]) => !shared.some(([sk, sv]) => sk === k && sv === v));
+    const entry = {
+      center: o.center,
+      chunks: o.chunks!.map((c) => ({
+        ...(c.center === undefined ? {} : { center: c.center }),
+        end: c.coverage.end,
+        km: c.max_error_km,
+        start: c.coverage.start,
+        ...(c.target === undefined || Number(c.target) === o.id ? {} : { target: Number(c.target) }),
+      })),
+      name: o.name,
+      query: Object.fromEntries(query),
+      retrieved: o.retrieved,
+      source: o.source,
+      tolerance_km: o.tolerance_km,
+    };
+    return `${JSON.stringify(String(o.id))}:${JSON.stringify(entry)}`;
+  });
+  return `{"query":${JSON.stringify(Object.fromEntries(shared))},"objects":{\n${lines.join(",\n")}\n}}\n`;
 }
 
 /**

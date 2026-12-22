@@ -11,9 +11,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateFile } from "../../src/core/ephem/ephemeris.ts";
 import { findSegment, readEphemeris, type EphemerisFile } from "../../src/core/ephem/format.ts";
+import type { RefreshFile, RefreshRecord } from "../../src/core/ephem/provenance.ts";
 import { J2000_JD, SECONDS_PER_DAY } from "../../src/core/time/scales.ts";
 import { HorizonsClient } from "./client.ts";
-import { generate, heliocentricSpacecraft, mergeFiles, type BodiesFile } from "./main.ts";
+import { generate, heliocentricSpacecraft, mergeFiles, stableStringify, type BodiesFile } from "./main.ts";
 import type { OrbitersFile } from "./orbiters.ts";
 
 /** The manifest fields the refresh reads. */
@@ -158,6 +159,24 @@ export function refreshReport(rows: readonly MoveRow[], retrieved: string): stri
   ].join("\n");
 }
 
+/**
+ * T-277 (VN-INF-023): public/ephem/refresh.json, the last comparison of each object, which the info panel shows. The
+ * objects of this run replace their entries in `previous`; the others keep the refresh they last had.
+ */
+export function refreshRecords(previous: RefreshFile, rows: readonly MoveRow[], retrieved: string): string {
+  const fresh = new Set(rows.map((r) => r.id));
+  const objects: RefreshRecord[] = [
+    ...previous.objects.filter((r) => !fresh.has(r.id)),
+    ...rows.map((r) => ({
+      id: r.id,
+      retrieved,
+      max_km: r.samples > 0 ? Number(r.maxKm.toFixed(3)) : null,
+      epoch: r.samples > 0 ? r.epoch : null,
+    })),
+  ].sort((a, b) => a.id - b.id);
+  return stableStringify({ objects });
+}
+
 async function main(): Promise<void> {
   const arg = (name: string): string | undefined =>
     process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -207,6 +226,9 @@ async function main(): Promise<void> {
     mkdirSync(dirname(p), { recursive: true });
     writeFileSync(p, bytes);
   }
+  const recordsPath = join(out, "refresh.json");
+  const previous = JSON.parse(readFileSync(recordsPath, "utf8")) as RefreshFile;
+  writeFileSync(recordsPath, refreshRecords(previous, rows, nowDate));
   const report = refreshReport(rows, nowDate);
   const reportPath = arg("report");
   if (reportPath) writeFileSync(resolve(reportPath), report);

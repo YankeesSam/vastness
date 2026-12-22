@@ -108,6 +108,8 @@ Before fitting, the pipeline checks that the response's target, centre, frame (E
 
 `public/ephem/index.json` (T-114) is written with it: per object the ID, name, centre, chunk files with their coverage, size and centre, and the illustrative edges, one object per line, without the provenance. The app reads only this (about 18 KB compressed against 149 KB for the manifest). `npm run ephem -- --only=<ids> --merge` runs some objects and puts them into the existing files, giving what a whole run would (VN-GEN-010).
 
+`public/ephem/provenance.json` (T-277, VN-INF-023) is written with it too: the query parameters all objects share, then per object, one per line, the rest of its query, retrieval date, Horizons solution, tolerance and each file's coverage and fit error (`km`). The app loads it only when a read-out's source is opened (about 22 KB compressed). `public/ephem/refresh.json` holds the last `ephem:refresh` comparison per object: `retrieved` (the day Horizons was asked again), `max_km` and `epoch` (the largest position change against the version it replaced, and when), null when no time was comparable; an object no refresh has replaced is not in it.
+
 ## Fitting method
 
 1. Sample the object from Horizons (geometric state vectors, TDB) over each chunk at `step_hours` (a divisor of 12 h, so every chunk has an even number of intervals). Even-indexed samples are fitted; odd-indexed ones, the midpoints, are held out.

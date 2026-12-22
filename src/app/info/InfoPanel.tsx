@@ -29,6 +29,7 @@ import styles from "./InfoPanel.module.css";
 import { SignalControl } from "./SignalControl";
 import { InsituPanel, INSITU_CRAFT } from "./InsituPanel";
 import { DeltaV } from "./DeltaV";
+import { Provenance, type ReadoutKind } from "./Provenance";
 import { EpicImage } from "./EpicImage";
 import { MissionImages } from "./MissionImages";
 import { BodyFacts } from "./BodyFacts";
@@ -360,6 +361,10 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
       </div>
     );
   }
+  // T-277 (VN-INF-023): each number opens its source
+  const source = (kind: ReadoutKind, label: string, value: string) => (
+    <Provenance key={`${kind}-${selection}`} kind={kind} label={label} value={value} selection={selection} />
+  );
   return (
     <div>
       {named && <h3 className={styles.name}>{name}</h3>}
@@ -370,16 +375,16 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
           {!isSun && (
             <>
               <dt>Distance from the Sun</dt>
-              <dd>{formatDistance(shown.r.sunKm, units)}</dd>
+              <dd>{source("sunDistance", "Distance from the Sun", formatDistance(shown.r.sunKm, units))}</dd>
             </>
           )}
           {!isEarth && (
             <>
               <dt>Distance from Earth</dt>
-              <dd>{formatDistance(shown.r.earthKm, units)}</dd>
+              <dd>{source("earthDistance", "Distance from Earth", formatDistance(shown.r.earthKm, units))}</dd>
               <dt>Light-time from Earth</dt>
               <dd>
-                {formatLightTime(shown.r.lightTimeS)}
+                {source("lightTime", "Light-time from Earth", formatLightTime(shown.r.lightTimeS))}
                 <small className={styles.note}>
                   A signal sent from Earth now reaches {name} after this long, and what we see of {name} left it this
                   long ago; a command needs that long to arrive.
@@ -390,13 +395,13 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
           {!isSun && (
             <>
               <dt>Speed around the Sun</dt>
-              <dd>{formatSpeed(shown.r.helioSpeedKmS, units)}</dd>
+              <dd>{source("sunSpeed", "Speed around the Sun", formatSpeed(shown.r.helioSpeedKmS, units))}</dd>
             </>
           )}
           {!isEarth && (
             <>
               <dt>Speed relative to Earth</dt>
-              <dd>{formatSpeed(shown.r.earthSpeedKmS, units)}</dd>
+              <dd>{source("earthSpeed", "Speed relative to Earth", formatSpeed(shown.r.earthSpeedKmS, units))}</dd>
             </>
           )}
         </dl>

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { writeEphemeris } from "../../src/core/ephem/format.ts";
-import { activeSpacecraft, compareObject, refreshReport, type RefreshObject } from "./refresh.ts";
+import { activeSpacecraft, compareObject, refreshRecords, refreshReport, type RefreshObject } from "./refresh.ts";
 import { gateProblems, workflowSteps } from "../../tests/workflow-steps.ts";
 
 const DAY = 86400;
@@ -117,6 +117,33 @@ describe("ephemeris refresh (T-047)", () => {
     expect(r.indexOf("JWST")).toBeLessThan(r.indexOf("Parker"));
     expect(r).toContain("| -170 | JWST | 812.500 | 2000-01-01 12:00 | 50 | same | **moved** |");
     expect(refreshReport(rows, "2026-12-09")).toBe(r);
+  });
+});
+
+describe("refresh record (T-277)", () => {
+  it("VN-INF-023: a run's objects replace their entries, the others keep theirs; nothing compared is null, not 0", () => {
+    const row = { name: "", toleranceKm: 50, moved: true, oldEnd: 1, newEnd: 1 };
+    const previous = {
+      objects: [
+        { id: -170, retrieved: "2026-12-01", max_km: 1, epoch: 5 },
+        { id: -31, retrieved: "2026-12-01", max_km: 0.2, epoch: 6 },
+      ],
+    };
+    const text = refreshRecords(
+      previous,
+      [
+        { ...row, id: -61, maxKm: 0, epoch: NaN, samples: 0 },
+        { ...row, id: -170, maxKm: 371.75049, epoch: 7, samples: 9 },
+      ],
+      "2026-12-21",
+    );
+    expect(JSON.parse(text)).toEqual({
+      objects: [
+        { id: -170, retrieved: "2026-12-21", max_km: 371.75, epoch: 7 },
+        { id: -61, retrieved: "2026-12-21", max_km: null, epoch: null },
+        { id: -31, retrieved: "2026-12-01", max_km: 0.2, epoch: 6 },
+      ],
+    });
   });
 });
 

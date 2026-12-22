@@ -11,6 +11,7 @@ import {
   CREDIT,
   generate,
   ephemIndex,
+  ephemProvenance,
   mergeFiles,
   horizonsCommand,
   stableStringify,
@@ -222,6 +223,7 @@ describe("npm run ephem (T-018)", () => {
       "399/2001.bin",
       "index.json",
       "manifest.json",
+      "provenance.json",
     ]);
     const out = new Float64Array(6);
     for (const id of [301, 399]) {
@@ -427,7 +429,7 @@ describe("npm run ephem (T-018)", () => {
     const rest = await generate({ bodies: SMALL, client: new FakeClient(), only: [10, 399] });
     const part = await generate({ bodies: SMALL, client: new FakeClient(), only: [301] });
     const merged = mergeFiles(JSON.parse(new TextDecoder().decode(rest.get("manifest.json")!)), part);
-    for (const k of ["manifest.json", "index.json"])
+    for (const k of ["manifest.json", "index.json", "provenance.json"])
       expect(new TextDecoder().decode(merged.get(k)!)).toBe(new TextDecoder().decode(whole.get(k)!));
     const own = [...merged.keys()].filter((k) => k.endsWith(".bin"));
     expect(own.length).toBeGreaterThan(0);
@@ -440,6 +442,12 @@ describe("npm run ephem (T-018)", () => {
     } as unknown as Parameters<typeof ephemIndex>[0];
     const reread = JSON.parse(stableStringify(manifest)) as Parameters<typeof ephemIndex>[0];
     expect(ephemIndex(manifest)).toBe(ephemIndex(reread));
+  });
+
+  it("VN-INF-023: the shipped provenance.json is the shipped manifest's", () => {
+    const dir = new URL("../../public/ephem/", import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL("manifest.json", dir), "utf8")) as { objects: unknown[] };
+    expect(readFileSync(new URL("provenance.json", dir), "utf8")).toBe(ephemProvenance(manifest));
   });
 
   it("VN-GEN-010: writeOutputs writes every file and removes stale chunks", () => {

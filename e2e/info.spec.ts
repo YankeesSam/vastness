@@ -26,6 +26,37 @@ test.describe("info panel", () => {
     await expect(page.getByRole("region", { name: "Info" }).getByLabel("Read-outs")).toContainText(/1\.\d{5} AU/);
   });
 
+  // T-277: the source behind a number, on a desktop and in the phone's sheet
+  for (const [where, viewport] of [
+    ["desktop", { width: 1280, height: 800 }],
+    ["phone", { width: 390, height: 844 }],
+  ] as const) {
+    test(`VN-INF-023: Mars's distance from Earth opens its Horizons sources (${where})`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("./?t=2026-01-01T00:00:00Z&still=1");
+      await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+      const info = page.getByRole("region", { name: "Info" });
+      if (where === "phone") await page.getByRole("button", { name: "Side panel" }).click();
+      await page.getByRole("button", { name: "Mars", exact: true }).click();
+      // a choice drops the phone's sheet to its peek (T-154): open it again to read
+      if (where === "phone") await page.getByRole("button", { name: /sheet/i }).press("ArrowUp");
+      const value = info.getByLabel("Read-outs").getByRole("button").nth(1);
+      await value.click();
+      const dialog = page.getByRole("dialog", { name: "Source of Distance from Earth" });
+      const mars = dialog.getByRole("region", { name: "Source of Mars" });
+      await expect(mars).toContainText("COMMAND='499'");
+      await expect(mars).toContainText(/at most [\d.]+ km from 20\d\d-01-01/);
+      await expect(dialog.getByRole("region", { name: "Source of Earth" })).toContainText("COMMAND='399'");
+      const box = (await dialog.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+      await page.screenshot({ path: test.info().outputPath(`info-source-${where}.png`) });
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(value).toBeFocused();
+    });
+  }
+
   // T-212..T-214 (VN-INF-009..011): measure to another object, travel times, and Earth as seen from the selection
   test("VN-INF-009, VN-INF-010, VN-INF-011: Mars measures to Jupiter, with travel times and Earth from Mars", async ({
     page,
