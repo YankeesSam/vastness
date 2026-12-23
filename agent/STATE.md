@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-298
-active_task: "fix D-055: the first-render test's server compresses like vastness.page"
+status: ready
+active_task_id: T-280
+active_task: "spatial audio (W-095): panned object sounds and spoken name and distance"
 next_skill: vastness-execute
 session: 109
-updated: 2026-12-22T20:29:18-05:00
+updated: 2026-12-22T20:42:34-05:00
 branch: main
-last_commit: a1082af
+last_commit: 0236fbf
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

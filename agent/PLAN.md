@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-298 P0 @phase9 slice: fix D-055: the first-render test's server compresses like vastness.page does (vite preview sends the bundle raw), so VN-PRF-004 is measured on what ships; the 3 s limit stays  req: VN-PRF-004  files: playwright.config.ts, scripts/, e2e/perf.spec.ts  test: perf.spec checks the bundle arrived gzip-encoded, then first render under 3 s
+- [ ] T-280 P2 @phase9 slice: spatial audio (W-095): panned object sounds and spoken name and distance  req: VN-ACC-005  files: src/app/audio/, src/app/a11y/  test: spatial.test pan from direction; e2e a11y
 
 ## Next
 
@@ -18,7 +18,6 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 - [ ] T-259 P2 @phase9 slice: mission stories (W-058): tour engine plays per-mission stories from docs/content; needs-user: the texts reviewed before release  req: VN-SCL-008  files: docs/content/, src/app/tour/  test: steps.test parses each story; e2e tour
 - [ ] T-272 P2 @phase9 slice: languages (W-077): i18n scaffold and four languages; needs-user: a reviewer per language before release  req: VN-UI-008  files: src/app/i18n/, docs/content/  test: i18n.test every key in every language
-- [ ] T-280 P2 @phase9 slice: spatial audio (W-095): panned object sounds and spoken name and distance  req: VN-ACC-005  files: src/app/audio/, src/app/a11y/  test: spatial.test pan from direction; e2e a11y
 - [ ] T-281 P2 @phase9 slice: ambient mode (W-096): ?ambient=1, no UI, slow camera tour of what is happening  req: VN-UI-011  files: src/app/ambient/, src/core/camera/  test: ambient.test target order; e2e
 - [ ] T-282 P2 @phase9 slice: clocks (W-097): proper time along a spacecraft's ephemeris against TT  req: VN-INF-024  files: src/core/clocks.ts, src/app/info/Clock.tsx  test: clocks.test circular orbit within 1%; Voyager 1 since 1977
 - [ ] T-284 P2 @phase9 slice: escaping probes' futures (W-100): asymptotes over 100,000 years and closest stellar encounters  req: VN-SCN-028  files: src/core/escape.ts, src/scene/heliosphere/  test: escape.test asymptote from the last state; encounter table loaded
@@ -73,6 +72,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Done
 
+- [x] T-298 P0 @phase9 slice: fix D-055: the first-render test's server compresses like vastness.page does (vite preview sends the bundle raw), so VN-PRF-004 is measured on what ships; the 3 s limit stays  req: VN-PRF-004  files: playwright.config.ts, scripts/, e2e/perf.spec.ts  test: perf.spec checks the bundle arrived gzip-encoded, then first render under 3 s  result: s109 0236fbf: the premise was wrong (vite preview already gzips the bundle; vastness.page has the same timeline); the time went to src/core/meteors.ts streamMeet, 742 ms before the first frame, now 2 ms with the same meeting points within 1 km; first render 2.52 to 1.79 s (means of six); perf.spec asserts gzip; vitest 1482/1482, e2e perf, meteors, smoke, camera, offline pass
 - [x] T-279 P2 @phase9 slice: sonification (W-094): resonance rhythms and solar wind tone, Web Audio  req: VN-UI-010  files: src/app/audio/  test: audio.test schedule ratios 1:2:4  result: s108 a1082af: src/app/audio/ (resonance.ts beats at the whole-number ratios, wind.ts 1 Hz per km/s, sound.ts scheduler over Web Audio, SoundDialog.tsx loaded when opened), Menu > Sound, Stop button while playing; vitest 1477, e2e of the specs run all pass
 - [x] T-278 P2 @phase9 slice: uncertainty clouds (W-092): SBDB covariance sampling, two-body propagation, point cloud  req: VN-SCN-026  files: tools/neo/, src/core/uncertainty.ts, src/scene/neo/  test: uncertainty.test seeded sampling and growth away from the arc  result: s107 8823207: src/core/uncertainty.ts, tools/neo/uncertainty.ts, public/neo/uncertainty.json (13 objects), src/scene/neo/Uncertainty.tsx (layer uncertainty, U in links, off by default); Apophis 2029 3 sigma 3.44 km against 3.28 published (D-053, wording agreed); vitest 1466, e2e 20/20
 - [x] T-297 P0 @phase9 slice: fix D-051: ephem:refresh re-records F2 (testdata/reference) for the objects it asks for, at epochs the fit has not seen, so ephem:check judges the new prediction by the new Horizons; then one live refresh (about 4,200 requests, 1 h 50 min), checked and committed  req: VN-DAT-006, VN-DAT-010, VN-EPH-008  files: tools/ephem/refresh.ts, tools/ephem/check.ts, .github/workflows/refresh.yml  test: refresh.test references follow the refreshed objects; ephem:check  result: s106 refreshReferences and creditRefresh in tools/ephem/refresh.ts (F2 and the DATA_SOURCES date follow the refreshed objects), refresh.yml commits them, timeout 180 min; live refresh 2026-12-22 of 24 spacecraft, 4302 requests, 8 moved; ephem:check 120/120, vitest 1456/1456

@@ -1,6 +1,6 @@
-# Context (T-298)
+# Context (T-280)
 - agent/STATE.md
 - agent/PLAN.md
-- agent/DEFECTS.md
-- playwright.config.ts
-- e2e/perf.spec.ts
+- src/app/audio/sound.ts
+- src/app/audio/SoundDialog.tsx
+- e2e/sound.spec.ts
