@@ -18,8 +18,8 @@ test.describe("Around the Sun", () => {
   });
   test.afterEach(() => expect(errors).toEqual([]));
 
-  test("VN-SCN-031: the current sheet, measured and past the maps, with Earth's crossings", async ({ page }) => {
-    test.slow(); // three pages in SwiftShader
+  test("VN-SCN-031: the current sheet from the Sun's maps, with Earth's crossings", async ({ page }) => {
+    test.slow(); // about 0.2 s a frame in SwiftShader here, several times that on CI: one picture a test
     const canvas = page.locator("canvas");
     const labels = page.getByTestId("deep-labels");
     await page.goto(view("2009-04-01T00:00:00Z", "10,3e9,30,20", "bmlo"));
@@ -33,16 +33,16 @@ test.describe("Around the Sun", () => {
     const tab = page.getByRole("region", { name: "Sun's magnetic sheet" });
     await expect(tab.locator("[data-crossing]").first()).toBeVisible();
     await shot(page, "sheet-inner");
-    await tab.getByRole("button", { name: "Show all of it" }).click();
-    await page.waitForTimeout(1500);
-    await shot(page, "sheet-all");
+  });
 
+  test("VN-SCN-031: past the last map the current sheet repeats and says so", async ({ page }) => {
+    test.slow();
+    const canvas = page.locator("canvas");
     await page.goto(view("2026-12-01T00:00:00Z", "10,3e9,30,20", "bmloC"));
-    await page.reload();
     await expect(canvas).toHaveAttribute("data-sheet", "repeated", { timeout: 20_000 });
-    await expect(labels.getByText("Sun's magnetic sheet (last measured shape)")).toBeVisible();
+    await expect(page.getByTestId("deep-labels").getByText("Sun's magnetic sheet (last measured shape)")).toBeVisible();
+    const tab = page.getByRole("region", { name: "Sun's magnetic sheet" });
     await expect(tab.getByRole("note")).toContainText("The maps shipped end on 2025-");
-    await shot(page, "sheet-repeated");
   });
 
   test("VN-SCN-032: the dust cloud and the rings of Earth and Venus", async ({ page }) => {

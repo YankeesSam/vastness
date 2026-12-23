@@ -46,13 +46,22 @@ test.describe("camera", () => {
     page,
   }) => {
     const canvas = page.locator("canvas");
-    const start = Date.now();
+    // D-059: timed inside the page, from the click's pointerdown to data-follow naming Mars, as D-005 does below:
+    // Playwright's polling adds up to seconds on a busy machine
+    await canvas.evaluate((el) => {
+      const w = window as unknown as { flyT0?: number; flyMs?: number };
+      document.addEventListener("pointerdown", () => (w.flyT0 ??= performance.now()), { capture: true });
+      new MutationObserver(() => {
+        if (el.dataset.follow === "499" && w.flyT0 !== undefined) w.flyMs ??= performance.now() - w.flyT0;
+      }).observe(el, { attributes: true, attributeFilter: ["data-follow"] });
+    });
     await page.getByRole("button", { name: "Mars", exact: true }).click();
     await expect(canvas).toHaveAttribute("data-flying", "499");
-    await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 6000 });
-    const elapsed = Date.now() - start;
+    await expect(canvas).toHaveAttribute("data-follow", "499", { timeout: 15_000 });
+    const elapsed = await page.evaluate(() => (window as unknown as { flyMs: number }).flyMs);
     test.info().annotations.push({ type: "fly-to-ms", description: String(elapsed) });
-    expect(elapsed).toBeLessThan(4500); // VN-CAM-002: 3.6 s cap plus input and frame latency
+    expect(elapsed).toBeGreaterThan(500); // it flew
+    expect(elapsed).toBeLessThan(4000); // VN-CAM-002
     await expect(canvas).toHaveAttribute("data-flying", "");
     await expect(canvas).toHaveAttribute("data-camera-distance", (3389.5 * 4).toPrecision(4)); // four radii
     await page.keyboard.press("Escape");
