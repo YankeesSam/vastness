@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: ready
+status: running
 active_task_id: T-298
 active_task: "fix D-055: the first-render test's server compresses like vastness.page"
 next_skill: vastness-execute
-session: 108
-updated: 2026-12-22T13:47:03-05:00
+session: 109
+updated: 2026-12-22T20:29:18-05:00
 branch: main
 last_commit: a1082af
 push: ok

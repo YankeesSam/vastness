@@ -249,27 +249,28 @@ export interface StreamMeet {
   lonDeg: number;
 }
 
-const EARTH_ORBIT_SAMPLES = 2048;
+/** Half-width (rad) of the search for Earth's nearest point about a point's own longitude. */
+const EARTH_BRACKET = 0.2;
 
-/** Distance (km) from p to Earth's orbit at `tdb`'s elements, and Earth's true anomaly there (refined). */
-function toEarthOrbit(p: Float64Array, el: ReturnType<typeof earthElements>, q: Float64Array): [number, number] {
+/**
+ * True anomaly of the point of Earth's orbit at p's ecliptic longitude. That orbit is nearly a circle in the ecliptic
+ * (e 0.017), so for a p anywhere near it this is almost its nearest point.
+ */
+function earthNuBeside(p: Float64Array, el: ReturnType<typeof earthElements>): number {
+  return Math.atan2(p[1]!, p[0]!) - el[3] - el[4];
+}
+
+/** Distance (km) from p to the point of Earth's orbit at true anomaly nu, which goes into q. */
+function toEarthPoint(p: Float64Array, el: ReturnType<typeof earthElements>, nu: number, q: Float64Array): number {
   const [a, e, i, node, peri] = el;
-  const pAu = a * (1 - e * e);
-  const at = (nu: number): number => {
-    conicPosition(pAu, e, i, node, peri, nu, q, 0);
-    return Math.hypot(q[0]! - p[0]!, q[1]! - p[1]!, q[2]! - p[2]!);
-  };
-  let best = 0;
-  let bestD = Infinity;
-  for (let k = 0; k < EARTH_ORBIT_SAMPLES; k++) {
-    const nu = (TWO_PI * k) / EARTH_ORBIT_SAMPLES;
-    const d = at(nu);
-    if (d < bestD) {
-      bestD = d;
-      best = nu;
-    }
-  }
-  const [nu, d] = goldenMin(at, best - TWO_PI / EARTH_ORBIT_SAMPLES, best + TWO_PI / EARTH_ORBIT_SAMPLES);
+  conicPosition(a * (1 - e * e), e, i, node, peri, nu, q, 0);
+  return Math.hypot(q[0]! - p[0]!, q[1]! - p[1]!, q[2]! - p[2]!);
+}
+
+/** Distance (km) from p, a point near Earth's orbit, to that orbit, and Earth's true anomaly there. */
+function toEarthOrbit(p: Float64Array, el: ReturnType<typeof earthElements>, q: Float64Array): [number, number] {
+  const near = earthNuBeside(p, el);
+  const [nu, d] = goldenMin((x) => toEarthPoint(p, el, x, q), near - EARTH_BRACKET, near + EARTH_BRACKET);
   return [d, nu];
 }
 
@@ -312,19 +313,22 @@ export function streamMeet(s: Shower, tdb: number): StreamMeet {
   const p = new Float64Array(3);
   const q = new Float64Array(3);
   const dist = (nu: number): number => toEarthOrbit(orbitPosition(s.parent, nu, p), el, q)[0];
-  // Scan the branch for the smallest distance; a branch (0..pi or -pi..0) crosses Earth's distance once.
+  // Scan the branch for the smallest distance; a branch (0..pi or -pi..0) crosses Earth's distance once. The scan
+  // measures to the point of Earth's orbit beside each sample, one evaluation each: this runs before the first frame
+  // (VN-PRF-004, D-055). The refinement then finds the nearest point itself, over a few steps either side.
   const step = Math.PI / PARENT_SAMPLES;
   let best = 0;
   let bestD = Infinity;
   for (let k = 1; k < PARENT_SAMPLES; k++) {
     const nu = s.branch * k * step;
-    const d = dist(nu);
+    orbitPosition(s.parent, nu, p);
+    const d = toEarthPoint(p, el, earthNuBeside(p, el), q);
     if (d < bestD) {
       bestD = d;
       best = nu;
     }
   }
-  const [nu, d] = goldenMin(dist, best - step, best + step);
+  const [nu, d] = goldenMin(dist, best - 3 * step, best + 3 * step);
   const point = orbitPosition(s.parent, nu, new Float64Array(3));
   const [, earthNu] = toEarthOrbit(point, el, q);
   const [a, e, i, node, peri] = el;

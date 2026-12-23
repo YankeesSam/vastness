@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { AU_KM } from "./constants";
-import { meetTime, SHOWERS, solarLongitude, streamArc, streamMeet, timeAtSolarLongitude } from "./meteors";
+import {
+  earthPosition,
+  meetTime,
+  orbitPosition,
+  SHOWERS,
+  solarLongitude,
+  streamArc,
+  streamMeet,
+  timeAtSolarLongitude,
+} from "./meteors";
 import { tdbFromUtc } from "./time/scales";
 
 const DAY = 86_400;
@@ -65,4 +74,41 @@ describe("meteor showers", () => {
     expect(len / AU_KM).toBeGreaterThan(0.38);
     expect(len / AU_KM).toBeLessThan(0.42);
   });
+
+  it("VN-PRF-004 (D-055): finding every stream's meeting point does not hold up the first frame", () => {
+    // Runs before the first frame. It took about 0.8 s of the 3 s budget; now a few ms. Best of three, wide margin.
+    const t = tdbOf("2026-12-22T00:00:00Z");
+    let best = Infinity;
+    for (let k = 0; k < 3; k++) {
+      const start = performance.now();
+      for (const s of SHOWERS) streamMeet(s, t);
+      best = Math.min(best, performance.now() - start);
+    }
+    expect(best).toBeLessThan(100);
+  });
+
+  for (const s of SHOWERS) {
+    it(`VN-SCN-021 (D-055): the ${s.code} meeting point is the closest of a dense scan of both orbits`, () => {
+      const t = tdbOf(s.peakUtc);
+      const m = streamMeet(s, t);
+      expect(Math.sign(m.nu)).toBe(s.branch);
+      // Earth's orbit as positions over a year, every 6 hours: independent of streamMeet's own search.
+      const n = 1461;
+      const earth = new Float64Array(3 * n);
+      for (let k = 0; k < n; k++) earthPosition(t + k * 0.25 * DAY, earth, 3 * k);
+      const p = new Float64Array(3);
+      let best = Infinity;
+      for (let j = 1; j < 600; j++) {
+        orbitPosition(s.parent, (s.branch * j * Math.PI) / 600, p);
+        for (let k = 0; k < n; k++)
+          best = Math.min(
+            best,
+            Math.hypot(p[0]! - earth[3 * k]!, p[1]! - earth[3 * k + 1]!, p[2]! - earth[3 * k + 2]!),
+          );
+      }
+      // the scan's own spacing is about 0.005 AU, so it can only miss the minimum from above, and by less than that
+      expect(m.distanceKm).toBeLessThanOrEqual(best + 100);
+      expect(best - m.distanceKm).toBeLessThan(0.01 * AU_KM);
+    });
+  }
 });

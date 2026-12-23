@@ -31,8 +31,11 @@ test("VN-PRF-004: first render under 3 s on simulated fast 4G with an empty cach
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
   await cdp.send("Network.emulateNetworkConditions", FAST_4G);
 
+  // D-055 (T-298): the bundle must arrive gzipped, as vastness.page sends it, or the time is not the shipped app's.
+  const bundle = page.waitForResponse((r) => /\/assets\/index-[^/]+\.js$/.test(r.url()));
   const start = Date.now();
   await page.goto("./", { waitUntil: "commit" });
+  expect((await bundle).headers()["content-encoding"]).toBe("gzip");
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-first-frame", "1", { timeout: 10_000 });
   const seen = Date.now() - start;
