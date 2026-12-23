@@ -7,6 +7,7 @@ import { EventsPanel } from "../info/EventsPanel";
 import { HazardPanel } from "../info/HazardPanel";
 import { InfoPanel } from "../info/InfoPanel";
 import { BeltPanel } from "../info/BeltPanel";
+import { BeyondPanel } from "../info/BeyondPanel";
 import { LightSpherePanel } from "../info/LightSpherePanel";
 import { SpaceWeatherPanel } from "../info/SpaceWeatherPanel";
 import { Tabs, type Tab } from "../ui/Tabs";
@@ -29,6 +30,8 @@ export interface InspectorProps {
   lightSphere?: boolean;
   /** VN-INF-020: the asteroid belt's histogram while the small-body layer is on */
   belt?: boolean;
+  /** VN-SCN-028, VN-SCN-029, VN-SCL-009 */
+  beyond?: boolean;
   onClose(): void;
   className?: string | undefined;
 }
@@ -44,6 +47,7 @@ export function Inspector({
   hazard,
   lightSphere = false,
   belt = false,
+  beyond = false,
   onClose,
   className,
 }: InspectorProps) {
@@ -115,6 +119,17 @@ export function Inspector({
       panel: (
         <section aria-label="Asteroid belt">
           <BeltPanel />
+        </section>
+      ),
+    });
+
+  if (beyond)
+    tabs.push({
+      id: "beyond",
+      label: "Beyond",
+      panel: (
+        <section aria-label="Beyond the solar system">
+          <BeyondPanel />
         </section>
       ),
     });

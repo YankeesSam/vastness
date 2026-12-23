@@ -68,3 +68,31 @@
 .markName.startAt {
   transform: none;
 }
+
+/* VN-INF-026: the emptiness meter, over the scale bar; the overlay lets presses through to the view, this takes them */
+.emptiness {
+  max-width: min(30rem, 100%);
+  box-sizing: border-box;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: auto;
+}
+
+.emptiness summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.emptiness summary span {
+  color: var(--fg);
+}
+
+.emptiness p {
+  margin: 0.3rem 0 0;
+  line-height: 1.35;
+}

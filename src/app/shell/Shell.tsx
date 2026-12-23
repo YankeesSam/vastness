@@ -13,6 +13,7 @@ import { About } from "../about/About";
 import { LoadingIndicator } from "../assets/LoadingIndicator";
 import { Inspector } from "../inspector/Inspector";
 import { setViewInsets } from "../../scene/camera/insets";
+import { EmptinessMeter } from "../scale/EmptinessMeter";
 import { ScaleBar } from "../scale/ScaleBar";
 import { SmallBodyNote } from "../scale/SmallBodyNote";
 import { TopoLegend } from "../scale/TopoLegend";
@@ -263,13 +264,17 @@ export function Shell() {
   const hazard = useView((s) => s.layers.hazard);
   const lightSphere = useView((s) => s.layers.lightsphere);
   const belt = useView((s) => s.layers.smallbodies); // T-231 (VN-INF-020)
+  const beyond = useView((s) => s.layers.beyond); // T-284, T-285, T-291
   const isNarrow = useNarrow();
   // VN-UI-001 (T-151): the inspector opens on a selection or a data layer, and ✕ or Escape closes it until the next
   const [inspectorClosed, setInspectorClosed] = useState(false);
   const targetSeq = useView((s) => s.targetSeq); // choosing the selected object again counts too
-  useEffect(() => setInspectorClosed(false), [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere, belt]);
+  useEffect(
+    () => setInspectorClosed(false),
+    [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere, belt, beyond],
+  );
   const inspectorOpen =
-    !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard || lightSphere || belt);
+    !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard || lightSphere || belt || beyond);
   const topRef = useRef<HTMLElement>(null);
   const sideRef = useRef<HTMLElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -333,6 +338,7 @@ export function Shell() {
       hazard={hazard}
       lightSphere={lightSphere}
       belt={belt}
+      beyond={beyond}
       onClose={() => setInspectorClosed(true)}
     />
   );
@@ -594,6 +600,7 @@ export function Shell() {
           <SmallBodyNote className={styles.note} />
           <TopoLegend className={styles.note} />
           <ScaleNote className={styles.note} />
+          <EmptinessMeter />
           <ScaleBar />
         </div>
       )}

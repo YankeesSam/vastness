@@ -73,6 +73,7 @@ const NAMES: Record<Layer, string> = {
   habitable: "Habitable zone and frost line",
   wobble: "Sun's wobble",
   uncertainty: "Orbit uncertainty clouds",
+  beyond: "Beyond the solar system",
 };
 
 /** VN-UI-003 (T-152): the layers in the groups the Layers popover shows them in; each layer in exactly one. */
@@ -98,6 +99,7 @@ export const LAYER_GROUPS: readonly (readonly [string, readonly Layer[]])[] = [
       "habitable",
       "wobble",
       "uncertainty",
+      "beyond",
     ],
   ],
 ];

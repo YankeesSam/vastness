@@ -45,6 +45,7 @@ const view: ViewFragment = {
     habitable: false,
     wobble: false,
     uncertainty: false,
+    beyond: false,
   },
 };
 
@@ -115,6 +116,7 @@ describe("view fragment", () => {
         habitable: false,
         wobble: false,
         uncertainty: false,
+        beyond: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -152,6 +154,7 @@ describe("view fragment", () => {
       habitable: false,
       wobble: false,
       uncertainty: false,
+      beyond: false,
     });
   });
 
@@ -189,6 +192,13 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-zA-Z]*U/);
     expect(decodeFragment(text, known).layers!.uncertainty).toBe(true);
     expect(decodeFragment("v=1&l=bmowaMHW", known).layers!.uncertainty).toBe(false);
+  });
+
+  it("VN-SCN-028: the layer beyond the solar system is B; links made before it open with it off", () => {
+    const text = encodeFragment({ ...view, layers: { ...view.layers, beyond: true } });
+    expect(text).toMatch(/&l=[a-zA-Z]*B/);
+    expect(decodeFragment(text, known).layers!.beyond).toBe(true);
+    expect(decodeFragment("v=1&l=bmowaMHWU", known).layers!.beyond).toBe(false);
   });
 
   it("VN-EXT-012: the Deep Space Network layer is r; links made before it open with it off", () => {

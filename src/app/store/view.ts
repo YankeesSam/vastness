@@ -1,6 +1,7 @@
 import { NO_FRAME, type PathFrame } from "../../core/pathframe";
 import { useStore } from "zustand";
 import { DEFAULT_LIGHT_FROM } from "../../core/lighttime";
+import { DEFAULT_LENS_STAR } from "../../core/sgl";
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { advanceTime, clampToRange, MAX_FRAME_DT_S, PLANET_COVERAGE, reverse, stepRate } from "../../core/time/clock";
 import { tdbFromUtc } from "../../core/time/scales";
@@ -44,6 +45,7 @@ export { advanceTime, MAX_FRAME_DT_S };
  * habitable: VN-SCN-022 the Sun's habitable zone and frost line as rings in the ecliptic (off by default).
  * wobble: VN-SCN-024 the Sun's path about the solar-system barycentre, 1900-2100 (off by default).
  * uncertainty: VN-SCN-026 clouds of possible orbits about the comets, Apophis and the interstellar objects (off by default).
+ * beyond: VN-SCN-028, VN-SCN-029, VN-SCL-009 the escaping probes' futures, two stellar flybys and the solar gravitational lens (off by default).
  */
 export type Layer =
   | "bodies"
@@ -75,7 +77,8 @@ export type Layer =
   | "meteors"
   | "habitable"
   | "wobble"
-  | "uncertainty";
+  | "uncertainty"
+  | "beyond";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -133,6 +136,9 @@ export interface ViewState {
   /** VN-SCN-013: the date (TDB s) the light sphere's light left Earth. */
   lightFrom: number;
   setLightFrom(t: number): void;
+  /** VN-SCL-009: the star (neighbour id) the solar gravitational lens looks at. */
+  lensStar: number;
+  setLensStar(id: number): void;
   /** VN-SCN-014, VN-SCN-015: the body the paths are seen from, and whether they turn with it. */
   pathFrame: PathFrame;
   setPathFrame(frame: PathFrame): void;
@@ -226,6 +232,7 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       habitable: false,
       wobble: false,
       uncertainty: false,
+      beyond: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",
@@ -233,6 +240,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     setSunView: (sunView) => set({ sunView }),
     lightFrom: DEFAULT_LIGHT_FROM,
     setLightFrom: (lightFrom) => set({ lightFrom }),
+    lensStar: DEFAULT_LENS_STAR,
+    setLensStar: (lensStar) => set({ lensStar }),
     challenge: null,
     setChallenge: (challenge) => set({ challenge }),
     pathFrame: NO_FRAME,

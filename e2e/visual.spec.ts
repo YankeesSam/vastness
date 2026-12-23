@@ -27,6 +27,10 @@ async function shot(page: Page, cam: string, layers: string, t = T): Promise<Buf
         requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => r()))),
       ),
   );
+  // VN-INF-026: the emptiness meter lies over the view and is not part of it (the CSP blocks screenshot's style option)
+  const meter = page.locator("[data-emptiness]");
+  await expect(meter).toBeAttached();
+  await meter.evaluate((el: HTMLElement) => (el.style.visibility = "hidden"));
   return page.screenshot({
     mask: [
       page.locator("header"),

@@ -49,6 +49,7 @@ The **Layers** button in the top bar opens two tabs. **Layers** switches parts o
 - **Habitable zone and frost line** (off): a green band, 0.98 to 1.71 AU, where an Earth-like planet could keep liquid water (Kopparapu 2013), and the frost line at 2.7 AU, beyond which ice formed (Hayashi 1981).
 - **Sun's wobble** (off, true scale only): close to the Sun, the path of its centre about the solar system's centre of mass (the cross) from 1900 to 2100, pulled mostly by Jupiter and Saturn; the last 12 years are bright. The view holds the Sun still, so the path moves past it.
 - **Orbit uncertainty clouds** (off): around each comet, Apophis and the interstellar objects, points at true scale where it could be instead, from JPL's orbit uncertainties, spreading as its last observations recede. Zoom out from the object to see them. Apophis' cloud ends at its 2029 Earth pass.
+- **Beyond the solar system** (off): from light-years out, the next 100,000 years of the five escaping probes with the stars they pass; Scholz's star and Gliese 710 on their way through the Oort cloud; and the line, from 548 AU, where the Sun's gravity focuses a star's light. The Beyond tab has dates, a choice of star and a button to each view.
 - **Named neighbour stars** (with the stars): once you are out of the solar system, the best-known nearby stars (Alpha Centauri, Sirius, ...) are ringed and labelled with their distances in light-years and parsecs; where labels would overlap, the brighter star's name wins.
 
 ## Sky from the ground
@@ -78,6 +79,8 @@ The Scale menu in the top bar has two modes.
 - **Exaggerated**: the Sun, planets and moons are drawn larger so you can see them side by side, and the Moon is drawn farther from Earth. A note under the view gives the factors. Distances between planets stay true.
 
 The scale bar in the corner shows a distance on screen. The "How vast is it?" button in the top bar starts a short tour of these distances, from light crossing the solar system out past the heliopause and the Oort cloud to Proxima Centauri and Alpha Centauri, with how long light, Voyager 1 and Parker Solar Probe would take to get there; use `←` and `→` to step through it and `Esc` to leave.
+
+Above the scale bar, **Around the camera** gives how many atoms or molecules a cubic centimetre holds where you are; choose it to compare with air and the best vacuum on Earth.
 
 ## The inspector
 

@@ -34,6 +34,10 @@ const LAYER_CREDITS: [Layer, string][] = [
   ["dsn", "Deep Space Network: NASA/JPL-Caltech DSN Now"],
   ["hazard", "Near-Earth objects: NASA/JPL CNEOS"],
   ["uncertainty", "Orbit uncertainties: NASA/JPL Small-Body Database"],
+  [
+    "beyond",
+    "Stellar encounters: Bailer-Jones and Farnocchia 2019; Bailer-Jones et al. 2018; Mamajek et al. 2015; ESA Gaia DR2",
+  ],
 ];
 
 /** The lines drawn into an exported picture or video: the app, the time shown, then the sources of what is on. */

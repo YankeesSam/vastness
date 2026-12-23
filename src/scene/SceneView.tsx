@@ -12,7 +12,8 @@ import { Atmospheres } from "./bodies/Atmospheres";
 import { Bodies, createBodyFrame, type BodyFrame } from "./bodies/Bodies";
 import { amountFor, stepAmount } from "../core/scale/mapping";
 import { viewWidthKm } from "../core/scale/indicator";
-import { viewReadout } from "../app/scale/readout";
+import { airDensity, AIRS } from "../core/density";
+import { cameraPlace, viewReadout } from "../app/scale/readout";
 import { apparentPositions, DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./bodies/positions";
 
 /** Indices of the spacecraft in SCENE_OBJECTS (not the dwarf planets or comets, T-084, T-107). */
@@ -32,6 +33,7 @@ import { UncertaintyClouds } from "./neo/Uncertainty";
 import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { createDeepBoard, DeepLabels, DeepLabelsLayer } from "./labels/Deep";
+import { BeyondLayer } from "./heliosphere/Beyond";
 import { HeliosphereLayer } from "./heliosphere/Heliosphere";
 import { Markers } from "./labels/Markers";
 import { createScreenFrame } from "./labels/screen";
@@ -105,6 +107,9 @@ function BodyStates({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame })
   return null;
 }
 
+/** VN-INF-026: the bodies with air and their places in the frame. */
+const AIR_AT = AIRS.map((air) => ({ air, i: SCENE_OBJECTS.findIndex((o) => o.id === air.id) })).filter((a) => a.i >= 0);
+
 const VOYAGER_1 = SCENE_OBJECTS.findIndex((o) => o.id === -31);
 
 /** VN-SCL-004: measures the view for the scale bar: its width at the focus and Voyager 1's distance from the Sun. */
@@ -123,6 +128,31 @@ function ScaleProbe({ frame }: { frame: BodyFrame }) {
             frame.truth[3 * v + 2]! - frame.truth[2]!,
           )
         : null;
+    // VN-INF-026: scene axes (x, z, -y) back to ecliptic; heights only where bodies are at their true size
+    const c = cameraPlace;
+    c.ok = frame.ok[0] === 1 && frame.scale.amount === 0;
+    const x = rig.cam[0]! - frame.world[0]!;
+    const y = rig.cam[1]! - frame.world[1]!;
+    const z = rig.cam[2]! - frame.world[2]!;
+    c.sun[0] = x;
+    c.sun[1] = -z;
+    c.sun[2] = y;
+    c.airId = null;
+    let densest = 0;
+    for (const { air, i } of AIR_AT) {
+      if (!frame.ok[i]) continue;
+      const h =
+        Math.hypot(
+          rig.cam[0]! - frame.world[3 * i]!,
+          rig.cam[1]! - frame.world[3 * i + 1]!,
+          rig.cam[2]! - frame.world[3 * i + 2]!,
+        ) - SCENE_OBJECTS[i]!.radiusKm;
+      const n = airDensity(air, h);
+      if (n <= densest) continue;
+      densest = n;
+      c.airId = air.id;
+      c.heightKm = Math.max(0, h);
+    }
   }, PRIORITY.objects);
   return null;
 }
@@ -236,6 +266,7 @@ export function SceneView() {
           <NeighbourStars frame={frame} board={deep} />
           <StarSpheres frame={frame} />
           <HeliosphereLayer frame={frame} board={deep} />
+          <BeyondLayer eph={eph} frame={frame} board={deep} />
           <ExoSystemLayer frame={frame} board={deep} />
           <ExoHosts frame={frame} board={deep} />
           <TransitZone frame={frame} board={deep} />
