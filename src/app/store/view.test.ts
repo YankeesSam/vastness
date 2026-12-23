@@ -88,6 +88,9 @@ describe("view store", () => {
       wobble: false,
       uncertainty: false,
       beyond: false,
+      currentsheet: false,
+      dust: false,
+      ism: false,
     });
     s.setLayer("orbits", false);
     expect(store.getState().layers.orbits).toBe(false);

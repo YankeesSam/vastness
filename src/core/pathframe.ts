@@ -1,3 +1,4 @@
+import { SUN_GALACTIC_ECL } from "./galactic";
 import { isMoon, moonParent } from "./moons.ts";
 
 // VN-SCN-014, VN-SCN-015: paths seen from a chosen body. A point of an object's path at time t' is taken relative to
@@ -11,6 +12,22 @@ export const SUN = 10;
 
 /** VN-SCN-014: bodies the paths may be centred on, in the order offered. */
 export const PATH_CENTRES: readonly number[] = [199, 299, 399, 301, 499, 599, 699, 799, 899];
+
+/**
+ * VN-SCN-033: the Galaxy as a centre (no Horizons ID): the paths as seen by someone at rest about its centre, with the
+ * Sun moving at SUN_GALACTIC. Frame coordinates are the object's place about the Sun plus that motion times TDB, so
+ * they do not depend on the time shown; the Sun then is at galaxyShift.
+ */
+export const GALAXY = 0;
+
+/** Where the Sun is in the Galaxy's frame at TDB t, km (ecliptic axes; the origin is its place at J2000). */
+export function galaxyShift(t: number, out: Float64Array, o = 0): Float64Array {
+  for (let i = 0; i < 3; i++) out[o + i] = SUN_GALACTIC_ECL[i]! * t;
+  return out;
+}
+
+/** The centres a shared link may name. */
+export const isPathCentre = (id: number): boolean => id === GALAXY || PATH_CENTRES.includes(id);
 
 /** The chosen frame: centre null is the default heliocentric view (paths as they are). */
 export interface PathFrame {
@@ -132,7 +149,7 @@ function stateOrSun(stateOf: StateOf, id: number, t: number, out: Float64Array):
  */
 export function frameAxes(stateOf: StateOf, frame: PathFrame, t: number, out: Float64Array): boolean {
   if (frame.centre === null) return false;
-  if (!frame.rotating) {
+  if (!frame.rotating || frame.centre === GALAXY) {
     out.fill(0, 0, 9);
     out[0] = out[4] = out[8] = 1;
     return true;
@@ -156,6 +173,11 @@ export function pathPoint(
 ): boolean {
   if (frame.centre === null) return false;
   if (!stateOrSun(stateOf, id, t, sObj)) return false;
+  if (frame.centre === GALAXY) {
+    galaxyShift(t, out, o);
+    for (let i = 0; i < 3; i++) out[o + i]! += sObj[i]!;
+    return true;
+  }
   if (!stateOrSun(stateOf, frame.centre, t, sCen)) return false;
   if (!frame.rotating) {
     intoFrame(sObj, sCen, null, out, o);

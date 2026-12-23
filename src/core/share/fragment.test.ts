@@ -46,6 +46,9 @@ const view: ViewFragment = {
     wobble: false,
     uncertainty: false,
     beyond: false,
+    currentsheet: false,
+    dust: false,
+    ism: false,
   },
 };
 
@@ -117,6 +120,9 @@ describe("view fragment", () => {
         wobble: false,
         uncertainty: false,
         beyond: false,
+        currentsheet: false,
+        dust: false,
+        ism: false,
       },
     });
     expect(decodeFragment("v=1&s=499&c=999,1e6,0,0", known)).toEqual({ selection: 499 });
@@ -155,6 +161,9 @@ describe("view fragment", () => {
       wobble: false,
       uncertainty: false,
       beyond: false,
+      currentsheet: false,
+      dust: false,
+      ism: false,
     });
   });
 
@@ -199,6 +208,26 @@ describe("view fragment", () => {
     expect(text).toMatch(/&l=[a-zA-Z]*B/);
     expect(decodeFragment(text, known).layers!.beyond).toBe(true);
     expect(decodeFragment("v=1&l=bmowaMHWU", known).layers!.beyond).toBe(false);
+  });
+
+  it("VN-SCN-030..032: the current sheet is C, dust D and the interstellar medium I, off in older links", () => {
+    for (const [layer, letter] of [
+      ["currentsheet", "C"],
+      ["dust", "D"],
+      ["ism", "I"],
+    ] as const) {
+      const text = encodeFragment({ ...view, layers: { ...view.layers, [layer]: true } });
+      expect(text).toMatch(new RegExp(`&l=[a-zA-Z]*${letter}`));
+      expect(decodeFragment(text, known).layers![layer]).toBe(true);
+      expect(decodeFragment("v=1&l=bmowaMHWUB", known).layers![layer]).toBe(false);
+    }
+  });
+
+  it("VN-SCN-033: z=0 is the Galaxy's frame, which does not turn", () => {
+    const text = encodeFragment({ ...view, pathFrame: { centre: 0, rotating: false } });
+    expect(text).toContain("&z=0");
+    expect(decodeFragment(text, known).pathFrame).toEqual({ centre: 0, rotating: false });
+    expect(decodeFragment("v=1&z=0r", known).pathFrame).toEqual({ centre: 0, rotating: false });
   });
 
   it("VN-EXT-012: the Deep Space Network layer is r; links made before it open with it off", () => {

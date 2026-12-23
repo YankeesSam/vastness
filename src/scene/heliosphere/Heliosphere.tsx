@@ -144,6 +144,19 @@ function oortPoints(n: number): Points<BufferGeometry, ShaderMaterial> {
   return p;
 }
 
+/** A shell brightest at its limb: an `upwind` attribute (cos from the nose) is needed only with `upwindOnly`. */
+export function limbMaterial(colour: readonly [number, number, number], upwindOnly = false): ShaderMaterial {
+  return new ShaderMaterial({
+    vertexShader: vertex,
+    fragmentShader: fragment,
+    uniforms: { colour: { value: colour }, opacity: { value: 0 }, upwindOnly: { value: upwindOnly ? 1 : 0 } },
+    transparent: true,
+    depthWrite: false,
+    side: DoubleSide,
+    blending: AdditiveBlending,
+  });
+}
+
 function shellMesh(b: Boundary): Mesh<BufferGeometry, ShaderMaterial> {
   const m = boundaryMesh(b, RINGS, SEGMENTS);
   const pos = new Float32Array(m.positions.length);
@@ -159,20 +172,7 @@ function shellMesh(b: Boundary): Mesh<BufferGeometry, ShaderMaterial> {
   g.setAttribute("upwind", new BufferAttribute(m.upwind, 1));
   g.setIndex(new BufferAttribute(m.index, 1));
   g.computeVertexNormals();
-  const mat = new ShaderMaterial({
-    vertexShader: vertex,
-    fragmentShader: fragment,
-    uniforms: {
-      colour: { value: b.colour },
-      opacity: { value: 0 },
-      upwindOnly: { value: b.upwindOnly ? 1 : 0 },
-    },
-    transparent: true,
-    depthWrite: false,
-    side: DoubleSide,
-    blending: AdditiveBlending,
-  });
-  const mesh = new Mesh(g, mat);
+  const mesh = new Mesh(g, limbMaterial(b.colour, b.upwindOnly));
   mesh.name = `boundary-${b.id}`;
   mesh.frustumCulled = false;
   mesh.visible = false;

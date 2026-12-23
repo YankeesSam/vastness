@@ -75,6 +75,9 @@ describe("url sync", () => {
           wobble: false,
           uncertainty: false,
           beyond: false,
+          currentsheet: false,
+          dust: false,
+          ism: false,
         },
       }),
     );
@@ -120,6 +123,9 @@ describe("url sync", () => {
       wobble: false,
       uncertainty: false,
       beyond: false,
+      currentsheet: false,
+      dust: false,
+      ism: false,
     });
     expect(s.cameraSeq).toBe(1);
     expect(s.cameraRequest!.target).toBe(899);

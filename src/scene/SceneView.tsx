@@ -34,7 +34,10 @@ import { Labels } from "./labels/Labels";
 import { createNameFrame, SurfaceLabels, SurfaceNamesLayer } from "./labels/Surface";
 import { createDeepBoard, DeepLabels, DeepLabelsLayer } from "./labels/Deep";
 import { BeyondLayer } from "./heliosphere/Beyond";
+import { DustLayer } from "./heliosphere/Dust";
 import { HeliosphereLayer } from "./heliosphere/Heliosphere";
+import { LocalIsmLayer } from "./heliosphere/LocalIsm";
+import { CurrentSheetLayer } from "./spaceweather/CurrentSheet";
 import { Markers } from "./labels/Markers";
 import { createScreenFrame } from "./labels/screen";
 import { Orbits } from "./orbits/Orbits";
@@ -267,6 +270,9 @@ export function SceneView() {
           <StarSpheres frame={frame} />
           <HeliosphereLayer frame={frame} board={deep} />
           <BeyondLayer eph={eph} frame={frame} board={deep} />
+          <LocalIsmLayer frame={frame} board={deep} />
+          <DustLayer frame={frame} board={deep} />
+          <CurrentSheetLayer frame={frame} board={deep} />
           <ExoSystemLayer frame={frame} board={deep} />
           <ExoHosts frame={frame} board={deep} />
           <TransitZone frame={frame} board={deep} />

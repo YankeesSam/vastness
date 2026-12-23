@@ -72,6 +72,9 @@ const LAYER_SET: Record<Layer, true> = {
   wobble: true,
   uncertainty: true,
   beyond: true,
+  currentsheet: true,
+  dust: true,
+  ism: true,
 };
 const LAYERS = Object.keys(LAYER_SET) as readonly Layer[];
 const DEG = Math.PI / 180;
@@ -133,6 +136,9 @@ export function parseTestParams(search: string): TestParams {
       wobble: false,
       uncertainty: false,
       beyond: false,
+      currentsheet: false,
+      dust: false,
+      ism: false,
     };
     for (const l of layers) if ((LAYERS as readonly string[]).includes(l)) out.layers[l as Layer] = true;
   }

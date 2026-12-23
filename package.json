@@ -57,6 +57,7 @@
     "neighbours": "node --experimental-strip-types --no-warnings tools/neighbours/build.ts",
     "exoplanets": "node --experimental-strip-types --no-warnings tools/exoplanets/build.ts",
     "traverse": "node --experimental-strip-types --no-warnings tools/traverse/build.ts",
+    "wso": "node --experimental-strip-types --no-warnings tools/wso/build.ts",
     "constellations": "node --experimental-strip-types --no-warnings tools/sky/constellations.ts",
     "milkyway": "node --experimental-strip-types --no-warnings tools/sky/build.ts"
   },

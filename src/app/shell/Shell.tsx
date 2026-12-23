@@ -265,16 +265,18 @@ export function Shell() {
   const lightSphere = useView((s) => s.layers.lightsphere);
   const belt = useView((s) => s.layers.smallbodies); // T-231 (VN-INF-020)
   const beyond = useView((s) => s.layers.beyond); // T-284, T-285, T-291
+  const currentSheet = useView((s) => s.layers.currentsheet); // T-288
   const isNarrow = useNarrow();
   // VN-UI-001 (T-151): the inspector opens on a selection or a data layer, and ✕ or Escape closes it until the next
   const [inspectorClosed, setInspectorClosed] = useState(false);
   const targetSeq = useView((s) => s.targetSeq); // choosing the selected object again counts too
   useEffect(
     () => setInspectorClosed(false),
-    [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere, belt, beyond],
+    [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere, belt, beyond, currentSheet],
   );
   const inspectorOpen =
-    !inspectorClosed && (selection !== null || spaceWeather || dsn || hazard || lightSphere || belt || beyond);
+    !inspectorClosed &&
+    (selection !== null || spaceWeather || dsn || hazard || lightSphere || belt || beyond || currentSheet);
   const topRef = useRef<HTMLElement>(null);
   const sideRef = useRef<HTMLElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -339,6 +341,7 @@ export function Shell() {
       lightSphere={lightSphere}
       belt={belt}
       beyond={beyond}
+      currentSheet={currentSheet}
       onClose={() => setInspectorClosed(true)}
     />
   );

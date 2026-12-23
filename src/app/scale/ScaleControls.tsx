@@ -74,6 +74,9 @@ const NAMES: Record<Layer, string> = {
   wobble: "Sun's wobble",
   uncertainty: "Orbit uncertainty clouds",
   beyond: "Beyond the solar system",
+  currentsheet: "Sun's magnetic sheet (current sheet)",
+  dust: "Dust cloud and dust rings",
+  ism: "Local cloud and Local Bubble",
 };
 
 /** VN-UI-003 (T-152): the layers in the groups the Layers popover shows them in; each layer in exactly one. */
@@ -100,6 +103,9 @@ export const LAYER_GROUPS: readonly (readonly [string, readonly Layer[]])[] = [
       "wobble",
       "uncertainty",
       "beyond",
+      "currentsheet",
+      "dust",
+      "ism",
     ],
   ],
 ];

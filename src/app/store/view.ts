@@ -46,6 +46,9 @@ export { advanceTime, MAX_FRAME_DT_S };
  * wobble: VN-SCN-024 the Sun's path about the solar-system barycentre, 1900-2100 (off by default).
  * uncertainty: VN-SCN-026 clouds of possible orbits about the comets, Apophis and the interstellar objects (off by default).
  * beyond: VN-SCN-028, VN-SCN-029, VN-SCL-009 the escaping probes' futures, two stellar flybys and the solar gravitational lens (off by default).
+ * currentsheet: VN-SCN-031 the heliospheric current sheet out to the heliopause (off by default).
+ * dust: VN-SCN-032 the zodiacal dust cloud and the rings along Earth's and Venus' orbits (off by default).
+ * ism: VN-SCN-030 the Local Interstellar Cloud, the Local Bubble and the young clusters about it (off by default).
  */
 export type Layer =
   | "bodies"
@@ -78,7 +81,10 @@ export type Layer =
   | "habitable"
   | "wobble"
   | "uncertainty"
-  | "beyond";
+  | "beyond"
+  | "currentsheet"
+  | "dust"
+  | "ism";
 
 /** VN-SCN-005, VN-SCN-007: the sky and Sun settings, each 0 (off) to 1 (full) or a size factor. */
 export interface SkySettings {
@@ -233,6 +239,9 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
       wobble: false,
       uncertainty: false,
       beyond: false,
+      currentsheet: false,
+      dust: false,
+      ism: false,
     },
     sky: { ...DEFAULT_SKY },
     quality: "high",

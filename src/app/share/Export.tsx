@@ -38,6 +38,9 @@ const LAYER_CREDITS: [Layer, string][] = [
     "beyond",
     "Stellar encounters: Bailer-Jones and Farnocchia 2019; Bailer-Jones et al. 2018; Mamajek et al. 2015; ESA Gaia DR2",
   ],
+  ["currentsheet", "Current sheet: Wilcox Solar Observatory, Stanford University"],
+  ["dust", "Dust: Kelsall et al. 1998 (COBE/DIRBE); Venus' ring: Jones et al. 2013, Stenborg et al. 2021"],
+  ["ism", "Local cloud: Linsky et al. 2019; Local Bubble: Zucker et al. 2022"],
 ];
 
 /** The lines drawn into an exported picture or video: the app, the time shown, then the sources of what is on. */

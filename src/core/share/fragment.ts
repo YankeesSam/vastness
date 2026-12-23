@@ -3,7 +3,7 @@ import type { ScaleMode } from "../scale/mapping";
 import { PLANET_COVERAGE, RATE_LADDER } from "../time/clock";
 import { formatUtc, parseUtc } from "../time/scales";
 import { DEFAULT_LIGHT_FROM } from "../lighttime";
-import { PATH_CENTRES, type PathFrame } from "../pathframe";
+import { GALAXY, isPathCentre, type PathFrame } from "../pathframe";
 
 // VN-UI-002, VN-WEB-002: the view state as a URL fragment, so a link reopens the same view. The fragment never
 // reaches a server. It is versioned (v=1 first), compact and readable:
@@ -62,7 +62,10 @@ export type FragmentLayer =
   | "habitable"
   | "wobble"
   | "uncertainty"
-  | "beyond";
+  | "beyond"
+  | "currentsheet"
+  | "dust"
+  | "ism";
 
 // T-255, T-283: c and z took the last two lower-case letters; T-269 widened the l= pattern to upper case (M).
 const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
@@ -97,6 +100,9 @@ const LAYER_LETTERS: readonly [FragmentLayer, string][] = [
   ["wobble", "W"],
   ["uncertainty", "U"],
   ["beyond", "B"],
+  ["currentsheet", "C"],
+  ["dust", "D"],
+  ["ism", "I"],
 ];
 
 export interface FragmentCamera {
@@ -120,7 +126,7 @@ export interface ViewFragment {
   scale?: ScaleMode;
   /** VN-SCN-013: the light sphere's date, TDB s (a UTC midnight); absent means the default. */
   lightFrom?: number;
-  /** VN-SCN-014, VN-SCN-015: the body the paths are seen from (z=399, z=399r turning); absent means none. */
+  /** VN-SCN-014, VN-SCN-015: the body the paths are seen from (z=399, z=399r turning, z=0 the Galaxy); absent means none. */
   pathFrame?: PathFrame;
 }
 
@@ -241,6 +247,7 @@ export function decodeFragment(s: string, known: (id: number) => boolean): Parti
   }
   const z = f.get("z");
   const zm = z === undefined ? null : /^(\d+)(r?)$/.exec(z);
-  if (zm && PATH_CENTRES.includes(Number(zm[1]))) out.pathFrame = { centre: Number(zm[1]), rotating: zm[2] === "r" };
+  if (zm && isPathCentre(Number(zm[1])))
+    out.pathFrame = { centre: Number(zm[1]), rotating: zm[2] === "r" && Number(zm[1]) !== GALAXY };
   return out;
 }

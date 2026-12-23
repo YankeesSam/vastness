@@ -38,6 +38,7 @@ import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
 import { Gravity } from "./Gravity";
 import { CompanionFrameOffer, FramePlace } from "./FramePlace";
+import { Speedometer } from "./Speedometer";
 import { PROFILE_TYPES, ProfileChart } from "./ProfileChart";
 import { SeenFromEarth } from "./SeenFromEarth";
 import { StarFacts } from "./StarFacts";
@@ -415,6 +416,8 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
         </p>
       )}
       {isEarth && <EpicImage />}
+      {/* T-290 (VN-SCN-033) */}
+      {isEarth && eph && shown.status === "ok" && <Speedometer eph={eph} />}
       {eph && shown.status === "ok" && (
         <Measure key={`measure-${selection}`} selection={selection} eph={eph} units={units} />
       )}

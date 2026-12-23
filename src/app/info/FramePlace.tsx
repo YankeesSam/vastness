@@ -4,6 +4,7 @@ import type { Ephemeris } from "../../core/ephem/ephemeris";
 import {
   EARTH_COMPANIONS,
   EARTH_TURNING,
+  GALAXY,
   pathPoint,
   primaryOf,
   type PathFrame,
@@ -37,7 +38,7 @@ export function FramePlace({ selection, eph }: { selection: number; eph: Ephemer
   const frame = useView((s) => s.pathFrame);
   const [p, setP] = useState<Float64Array | null>(null);
   useEffect(() => {
-    if (frame.centre === null || frame.centre === selection) {
+    if (frame.centre === null || frame.centre === GALAXY || frame.centre === selection) {
       setP(null);
       return;
     }
@@ -46,7 +47,7 @@ export function FramePlace({ selection, eph }: { selection: number; eph: Ephemer
     const timer = setInterval(update, READOUT_INTERVAL_MS);
     return () => clearInterval(timer);
   }, [eph, selection, frame]);
-  if (frame.centre === null || frame.centre === selection || !p) return null;
+  if (frame.centre === null || frame.centre === GALAXY || frame.centre === selection || !p) return null;
   const centre = nameOf(frame.centre);
   const d = Math.hypot(p[0]!, p[1]!, p[2]!);
   const [x, y, z] = [p[0]!, p[1]!, p[2]!];

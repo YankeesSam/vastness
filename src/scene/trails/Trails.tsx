@@ -7,8 +7,9 @@ import { QUALITY } from "../../core/quality";
 import { mapTrail } from "../../core/scale/mapping";
 import type { Ephemeris } from "../../core/ephem/ephemeris";
 import { sceneFromEcliptic } from "../../core/frames";
-import { frameAxes, pathPoint, type PathFrame, type StateOf } from "../../core/pathframe";
+import { frameAxes, GALAXY, galaxyShift, pathPoint, SUN, type PathFrame, type StateOf } from "../../core/pathframe";
 import { splitDouble, type Evaluate } from "../../core/orbits/sample";
+import { PLANET_COVERAGE } from "../../core/time/clock";
 import {
   createTrailSamples,
   sampleTrail,
@@ -30,6 +31,8 @@ import { PRIORITY } from "../Scene";
 // (relative to the centre at its own time, in turning axes when co-rotating); the basis uniform turns them into the
 // scene's axes as they are at the time shown and the offset places them about the centre's drawn place. The planets
 // and the Moon have trails only then (their orbits are hidden). Not pushed out of enlarged bodies in that view.
+// VN-SCN-033 (T-290): in the Galaxy's frame the Sun moves too, so the vertices are places along its way (galaxyShift)
+// and are drawn about where the Sun was at J2000; the Sun gets a trail, the straight line the planets wind about.
 
 const vertex = /* glsl */ `
 #include <common>
@@ -134,7 +137,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
           o.kind !== "dwarf" &&
           o.kind !== "asteroid" &&
           o.kind !== "body") ||
-        !eph.has(o.id)
+        (!eph.has(o.id) && o.id !== SUN)
       )
         return;
       const samples = createTrailSamples(points);
@@ -180,7 +183,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         frameKey: "",
         layer:
           o.kind === "comet" ? "comets" : o.kind === "dwarf" ? "dwarfs" : o.kind === "asteroid" ? "asteroids" : null,
-        coverage: eph.coverage(o.id),
+        coverage: o.id === SUN ? PLANET_COVERAGE : eph.coverage(o.id),
         range: { t0: 0, now: 0, t1: 0 },
         samples,
         evaluate,
@@ -257,6 +260,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
   const off = useMemo(() => new Float64Array(3), []);
   const axes = useMemo(() => new Float64Array(9), []);
   const col = useMemo(() => new Float64Array(3), []);
+  const shift = useMemo(() => new Float64Array(3), []);
   const centreIndex = useMemo(() => new Map(SCENE_OBJECTS.map((o, i) => [o.id, i])), []);
 
   useFrame(() => {
@@ -273,7 +277,8 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
     const pf = st.pathFrame;
     look.frame = pf;
     const key = pf.centre === null ? "" : `${pf.centre}${pf.rotating ? "r" : ""}`;
-    const ci = pf.centre === null ? -1 : (centreIndex.get(pf.centre) ?? -1);
+    const galaxy = pf.centre === GALAXY;
+    const ci = pf.centre === null ? -1 : (centreIndex.get(galaxy ? SUN : pf.centre) ?? -1);
     const framed = key !== "" && ci >= 0 && frame.ok[ci] === 1 && frameAxes(look.stateOf, pf, st.t, axes);
     if (framed) {
       const e = basisMatrix.elements;
@@ -285,6 +290,9 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
         e[3 * k + 2] = col[2]!;
       }
     }
+    // the frame's origin from the drawn centre: none, or how far back along its way the Sun was at J2000
+    shift.fill(0);
+    if (galaxy) sceneFromEcliptic(galaxyShift(st.t, col), shift);
     const dk = framed ? key : "none";
     if (canvas.dataset.pathFrame !== dk) canvas.dataset.pathFrame = dk;
     for (const tr of trails) {
@@ -300,7 +308,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       if (
         !st.layers.trails ||
         (key !== "" && !framed) ||
-        (tr.body && (key === "" || tr.id === pf.centre)) ||
+        (tr.body && (key === "" || tr.id === pf.centre || (tr.id === SUN && !galaxy))) ||
         (tr.layer !== null && !st.layers[tr.layer]) ||
         !cov ||
         !trailRange(st.t, st.trailDays, st.trailDays, cov, tr.range)
@@ -377,7 +385,7 @@ export function Trails({ eph, frame }: { eph: Ephemeris | null; frame: BodyFrame
       const lo = u.offLow!.value as Vector3;
       (u.basis!.value as Matrix3).copy(key === "" ? IDENTITY : basisMatrix);
       for (let k = 0; k < 3; k++) {
-        off[k] = (key === "" ? 0 : frame.world[3 * ci + k]!) - rig.cam[k]!; // float64 on the CPU
+        off[k] = (key === "" ? 0 : frame.world[3 * ci + k]! - shift[k]!) - rig.cam[k]!; // float64 on the CPU
         splitDouble(off[k]!, split, 0);
         hi.setComponent(k, split[0]!);
         lo.setComponent(k, split[1]!);

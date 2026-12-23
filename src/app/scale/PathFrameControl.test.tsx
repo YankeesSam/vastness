@@ -32,4 +32,12 @@ describe("path frame control (T-226)", () => {
     expect(box.checked).toBe(true);
     expect(viewStore.getState().pathFrame).toEqual({ centre: 301, rotating: true });
   });
+
+  it("VN-SCN-033: the Galaxy is a choice, and does not turn", () => {
+    viewStore.getState().setPathFrame({ centre: 399, rotating: true });
+    render(<PathFrameControl />);
+    fireEvent.change(screen.getByRole("combobox", { name: "Paths seen from" }), { target: { value: "0" } });
+    expect(viewStore.getState().pathFrame).toEqual({ centre: 0, rotating: false });
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
 });
