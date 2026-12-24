@@ -1,5 +1,7 @@
 import { execFile } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
@@ -14,17 +16,33 @@ const e2eJobs = (ci: string): { name: string; browsers: string[]; args: string[]
     args: m[3]!.split(" "),
   }));
 
-/** The tests `playwright test` would run in CI, one "[project] › file:line:col › title" each; nothing is started. */
+/**
+ * The tests `playwright test` would run in CI, one "[project] › file:line:col › title" each; nothing is started. Each
+ * call has its own transform cache: calls side by side on one cold cache read half-written entries and give a test the
+ * line it has in the compiled file.
+ */
 async function listTests(args: string[], env: Record<string, string> = {}): Promise<string[]> {
-  const { stdout } = await promisify(execFile)("npx", ["playwright", "test", "--list", "--reporter=list", ...args], {
-    cwd: fileURLToPath(new URL("../", import.meta.url)),
-    env: { ...process.env, CI: "1", VASTNESS_BROWSERS: "chromium,firefox,webkit", E2E_PORT: "4173", ...env },
-    maxBuffer: 16 * 1024 * 1024,
-  });
-  return stdout
-    .split("\n")
-    .map((l) => l.trim())
-    .filter((l) => l.startsWith("["));
+  const cache = mkdtempSync(join(tmpdir(), "vastness-pw-"));
+  try {
+    const { stdout } = await promisify(execFile)("npx", ["playwright", "test", "--list", "--reporter=list", ...args], {
+      cwd: fileURLToPath(new URL("../", import.meta.url)),
+      env: {
+        ...process.env,
+        CI: "1",
+        VASTNESS_BROWSERS: "chromium,firefox,webkit",
+        E2E_PORT: "4173",
+        PWTEST_CACHE_DIR: cache,
+        ...env,
+      },
+      maxBuffer: 16 * 1024 * 1024,
+    });
+    return stdout
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l.startsWith("["));
+  } finally {
+    rmSync(cache, { recursive: true, force: true });
+  }
 }
 
 describe("CI workflow (T-006)", () => {

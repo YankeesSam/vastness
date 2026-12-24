@@ -19,7 +19,7 @@ No unit test touches the network (VN-DAT-007). Only `tools/ephem/record.ts`, `np
 | Unit and guards | `npm test` | every task |
 | Types | `npm run typecheck` | every task |
 | Format | `npx prettier --check .` | every task |
-| e2e and screenshots | `npm run e2e` | tasks touching src/app or src/scene |
+| e2e and screenshots | `npm run e2e` (`E2E_PORT=4273` when 4173 is taken; not a port browsers block, such as 4190) | tasks touching src/app or src/scene |
 | Accuracy | `npm run ephem:check` | tasks touching tools/ephem, data/, public/ephem |
 | Benchmarks | `npm run bench` | T-023 and evaluation changes; first run (session 7, this machine, F3 2020s): Earth state 67 ns, Moon geocentric 71 ns, Moon heliocentric (composed) 143 ns per call; budget 2 µs (VN-EPH-005) |
 
@@ -80,7 +80,7 @@ Horizons, CelesTrak, CNEOS and SBDB need no key. Actions uses its built-in `GITH
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push to main and every pull request (superseded runs are cancelled): `npm ci`, `check-deps`, `typecheck`, `format:check`, `npm test`, `npm run build`, then Playwright Chromium e2e once `playwright.config.ts` exists (T-005). Node 22 with the npm cache. `scripts/check-env.sh` prints the latest run on main; `gh run list --workflow ci.yml --branch main --limit 1` shows it in full.
+`.github/workflows/ci.yml` runs on every push to main and every pull request (superseded runs are cancelled): `npm ci`, `check-deps`, `typecheck`, `format:check`, `npm test`, `npm run build`, with the e2e suite beside them in five jobs that share no test (T-299): Chromium in three shards, Firefox with WebKit, and the timed specs alone. Node 22 with the npm cache. `scripts/check-env.sh` prints the latest run on main; `gh run list --workflow ci.yml --branch main --limit 1` shows it in full.
 
 ## Agent access
 
