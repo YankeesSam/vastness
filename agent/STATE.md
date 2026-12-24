@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-282
-active_task: "batch: T-282 clocks, T-280 spatial audio, T-281 ambient mode, D-044 ride read-out, D-054 phone top bar"
+status: ready
+active_task_id: T-299
+active_task: "fix D-049: CI e2e jobs each run different tests"
 next_skill: vastness-execute
 session: 112
-updated: 2026-12-24T00:15:13-05:00
+updated: 2026-12-24T00:34:59-05:00
 branch: main
-last_commit: 2f1505c
+last_commit: cbba98e
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
