@@ -85,11 +85,17 @@ function arrivalDistance(id: number, radiusKm: number): number {
   return Math.max(frameDistance(radiusKm), system ? systemDistanceKm(system) : 0);
 }
 
+/** VN-UI-011: ambient mode's camera: the length of a flight, s, and how fast it turns about what it looks at, rad/s. */
+const AMBIENT_FLIGHT_S = 9;
+const AMBIENT_TURN = (1.2 * Math.PI) / 180;
+
 /** A fly-to in progress: from a fixed start focus to a body, timed in real seconds. */
 interface Flying {
   plan: Flight;
   /** VN-CAM-006: reduced motion, so the flight is an instant cut. */
   instant: boolean;
+  /** VN-UI-011: a slow flight's length, s. */
+  seconds: number | undefined;
   to: number;
   start: Float64Array;
   elapsed: number;
@@ -255,9 +261,12 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       if (i < 0) return;
       rig.follow = null;
       const instant = reducedMotion();
+      const seconds = s.ambient ? AMBIENT_FLIGHT_S : undefined;
+      const end = s.targetDistanceKm ?? arrivalDistance(s.target, frame.radius[i]!);
       flying.current = {
-        plan: planFlight(0, rig.orbit.distance, arrivalDistance(s.target, frame.radius[i]!), instant),
+        plan: planFlight(0, rig.orbit.distance, end, instant, seconds),
         instant,
+        seconds,
         to: s.target,
         start: Float64Array.from(rig.focus),
         elapsed: 0,
@@ -299,7 +308,7 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       if (f.elapsed === 0) {
         // Planned on the first frame with the end position; the end keeps moving with its body after that.
         const D = Math.hypot(ex - f.start[0]!, ey - f.start[1]!, ez - f.start[2]!);
-        f.plan = planFlight(D, f.plan.w0, f.plan.w1, f.instant);
+        f.plan = planFlight(D, f.plan.w0, f.plan.w1, f.instant, f.seconds);
       }
       f.elapsed += dt; // wall-clock: a slow or hidden frame shortens the rest of the flight, never lengthens it
       const tau = f.plan.duration > 0 ? f.elapsed / f.plan.duration : 1;
@@ -338,6 +347,7 @@ export function Controls({ frame }: { frame: BodyFrame }) {
       rig.focus[1] = frame.world[3 * i + 1]!;
       rig.focus[2] = frame.world[3 * i + 2]!;
     }
+    if (viewStore.getState().ambient && !reducedMotion()) orbit(rig.orbit, AMBIENT_TURN * dt, 0);
     const min = minDistance(rig, frame);
     if (rig.orbit.distance < min) rig.orbit.distance = min;
     eyeOffset(rig.orbit, scratch.eye);

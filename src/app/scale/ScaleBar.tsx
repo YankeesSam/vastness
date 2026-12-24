@@ -21,9 +21,13 @@ const ANCHOR: Readonly<Record<string, string | undefined>> = {
 
 const pct = (p: number) => `${(100 * p).toFixed(2)}%`;
 
+const deg = (x: number): string => `${Number(x.toPrecision(2))}°`;
+
+/** The caption: the width of the view at the focus or, riding along, the field of view (D-044). */
 function text(r: ViewReadout): string {
+  if (r.rideFov) return `Field of view ${deg(r.rideFov.h)} × ${deg(r.rideFov.v)}`;
   const ind = indicator(r.widthKm, r.voyager1Km);
-  return `${ind.km} · ${ind.au} · ${ind.light}`;
+  return `View width ${ind.km} · ${ind.au} · ${ind.light}`;
 }
 
 export function ScaleBar({
@@ -44,11 +48,12 @@ export function ScaleBar({
     let lastV = "";
     const step = () => {
       const ind = indicator(readout.widthKm, readout.voyager1Km);
-      const s = `${ind.km} · ${ind.au} · ${ind.light}`;
+      const s = text(readout);
       if (s !== last && width.current && pointer.current) {
         last = s;
         width.current.textContent = s;
         pointer.current.style.left = pct(ind.position);
+        pointer.current.hidden = readout.rideFov !== null;
       }
       const v = ind.marks[VOYAGER];
       const vs = v ? pct(v.position) : "";
@@ -66,7 +71,7 @@ export function ScaleBar({
   return (
     <figure className={`${styles.scale} ${className ?? ""}`} aria-label="Scale">
       <figcaption>
-        View width <span ref={width}>{text(readout)}</span>
+        <span ref={width}>{text(readout)}</span>
       </figcaption>
       <div className={styles.bar}>
         {/* names alternate above and below the bar so neighbours do not collide */}
@@ -85,7 +90,13 @@ export function ScaleBar({
           {/* below, like Earth–Sun: Earth–Sun's name ends at its mark and Voyager 1's starts at its own */}
           <span className={`${styles.markName} ${styles.below} ${styles.startAt}`}>Voyager 1</span>
         </span>
-        <span ref={pointer} className={styles.pointer} style={{ left: pct(first.position) }} aria-hidden="true" />
+        <span
+          ref={pointer}
+          className={styles.pointer}
+          style={{ left: pct(first.position) }}
+          hidden={readout.rideFov !== null}
+          aria-hidden="true"
+        />
       </div>
     </figure>
   );

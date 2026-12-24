@@ -7,6 +7,7 @@ import { ensureSpaceWeather, spaceWeatherCache } from "../assets/spaceweather";
 import aboutStyles from "../about/About.module.css";
 import shareStyles from "../share/Share.module.css";
 import { viewStore } from "../store/view";
+import { AroundPart, SpokenSelection } from "./AroundYou";
 import { cycleDays, offRatio, RESONANCES, speedUp, type Resonance } from "./resonance";
 import { CYCLES_S, sound } from "./sound";
 import { windTone, type WindTone } from "./wind";
@@ -97,6 +98,8 @@ export function SoundDialog({ onClose }: { onClose: () => void }) {
         </p>
         <h3>Solar wind</h3>
         <WindPart toggle={toggle("wind", "the solar wind")} />
+        <h3>Around you</h3>
+        <AroundPart toggle={toggle("around", "the objects around you")} on={playing === "around"} />
         <p className={shareStyles.exportNote}>What plays goes on when you close this; ♪ at the top stops it.</p>
         <button ref={closeRef} type="button" className={aboutStyles.close} onClick={onClose}>
           Close
@@ -172,3 +175,5 @@ export function StopSound({ className }: { className?: string | undefined }) {
     </button>
   );
 }
+
+export { SpokenSelection };

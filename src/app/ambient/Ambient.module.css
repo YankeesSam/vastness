@@ -1,0 +1,29 @@
+/* VN-UI-011: over the whole view, taking every press; only the caption shows */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: auto;
+  cursor: none;
+}
+
+/* the sky is dark in every theme (T-157), so the caption is light in every theme */
+.caption {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  max-width: calc(100vw - 4rem);
+  color: var(--sky-fg, #e6e9f0);
+  text-shadow:
+    0 0 4px #000,
+    0 0 2px #000;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption strong {
+  font-size: 1.25rem;
+}

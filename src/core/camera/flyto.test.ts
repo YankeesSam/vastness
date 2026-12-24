@@ -91,4 +91,12 @@ describe("fly-to with reduced motion", () => {
     expect(p.u).toBe(1);
     expect(p.w).toBe(w1);
   });
+
+  it("VN-UI-011: a slow flight takes the length asked for along the same path; reduced motion still cuts", () => {
+    const quick = planFlight(1e8, 1e5, 1e6);
+    const slow = planFlight(1e8, 1e5, 1e6, false, 9);
+    expect(slow.duration).toBe(9);
+    expect(slow.S).toBe(quick.S);
+    expect(planFlight(1e8, 1e5, 1e6, true, 9).duration).toBe(0);
+  });
 });

@@ -3,13 +3,12 @@ import { useEffect, useMemo } from "react";
 import { Mesh, MeshBasicMaterial, RingGeometry } from "three";
 import { spaceWeatherCache } from "../../app/assets/spaceweather";
 import { viewStore } from "../../app/store/view";
-import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { l1Position } from "../../core/spaceweather/l1";
 import { windAt } from "../../core/spaceweather/model";
 import type { BodyFrame } from "../bodies/Bodies";
 import { objectIndex } from "../bodies/positions";
 import { toCamera } from "../origin";
-import { useRig } from "../rig";
+import { useRig, viewFov } from "../rig";
 import { PRIORITY } from "../Scene";
 
 // T-102 (VN-EXT-007): the Sun-Earth L1 point, where SWPC's solar wind is measured: a small diamond, bright while
@@ -18,7 +17,6 @@ import { PRIORITY } from "../Scene";
 
 const SUN = 0;
 const EARTH = objectIndex(399);
-const FOV = (VERTICAL_FOV_DEG * Math.PI) / 180;
 
 export function L1Marker({ frame }: { frame: BodyFrame }) {
   const rig = useRig();
@@ -57,7 +55,7 @@ export function L1Marker({ frame }: { frame: BodyFrame }) {
     const d = Math.hypot(s.rel[0]!, s.rel[1]!, s.rel[2]!);
     mesh.position.set(s.rel[0]!, s.rel[1]!, s.rel[2]!);
     mesh.quaternion.copy(camera.quaternion);
-    mesh.scale.setScalar((7 * 2 * d * Math.tan(FOV / 2)) / Math.max(1, size.height));
+    mesh.scale.setScalar((7 * 2 * d * Math.tan(viewFov(rig) / 2)) / Math.max(1, size.height));
     mesh.material.opacity = windAt(sw, st.t) ? 0.95 : 0.35;
   }, PRIORITY.objects);
 

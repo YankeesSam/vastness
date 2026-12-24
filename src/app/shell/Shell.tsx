@@ -46,7 +46,11 @@ import { Welcome } from "../welcome/Welcome";
 const UserGuide = lazy(() => import("../help/UserGuide"));
 // T-279 (VN-UI-010, VN-PRF-004): so does everything to do with sound
 const SoundDialog = lazy(() => import("../audio/SoundDialog").then((m) => ({ default: m.SoundDialog })));
+const SpokenSelection = lazy(() => import("../audio/SoundDialog").then((m) => ({ default: m.SpokenSelection })));
 const StopSound = lazy(() => import("../audio/SoundDialog").then((m) => ({ default: m.StopSound })));
+
+// T-281 (VN-UI-011): and ambient mode
+const Ambient = lazy(() => import("../ambient/Ambient").then((m) => ({ default: m.Ambient })));
 
 // VN-UI-001: full-window 3D view under a top bar (search, time, scale mode, menu), a collapsible side panel
 // (object list, info panel) and a bottom time bar. Choosing an object selects it and flies the camera to it
@@ -267,6 +271,15 @@ export function Shell() {
   const beyond = useView((s) => s.layers.beyond); // T-284, T-285, T-291
   const currentSheet = useView((s) => s.layers.currentsheet); // T-288
   const isNarrow = useNarrow();
+  // VN-UI-011: ambient mode hides the bars and panels (Shell.module.css) and leaves the cards and dialogs out
+  const ambient = useView((s) => s.ambient);
+  useEffect(() => {
+    if (testParams.ambient && webgl2) viewStore.getState().setAmbient(true);
+  }, [webgl2]);
+  const ambientFrom = useRef<Element | null>(null); // the menu's button, which gets the focus back
+  useEffect(() => {
+    if (!ambient && ambientFrom.current instanceof HTMLElement) ambientFrom.current.focus();
+  }, [ambient]);
   // VN-UI-001 (T-151): the inspector opens on a selection or a data layer, and ✕ or Escape closes it until the next
   const [inspectorClosed, setInspectorClosed] = useState(false);
   const targetSeq = useView((s) => s.targetSeq); // choosing the selected object again counts too
@@ -275,6 +288,7 @@ export function Shell() {
     [selection, targetSeq, spaceWeather, dsn, hazard, lightSphere, belt, beyond, currentSheet],
   );
   const inspectorOpen =
+    !ambient &&
     !inspectorClosed &&
     (selection !== null || spaceWeather || dsn || hazard || lightSphere || belt || beyond || currentSheet);
   const topRef = useRef<HTMLElement>(null);
@@ -347,7 +361,7 @@ export function Shell() {
   );
 
   return (
-    <div ref={shellRef} className={styles.shell}>
+    <div ref={shellRef} className={styles.shell} data-ambient={ambient || undefined}>
       {/* T-153 (VN-ACC-001): skip links, shown when focused */}
       <nav className={styles.skip} aria-label="Skip links">
         <a href={`#${webgl2 ? VIEW_ID : OBJECT_LIST_ID}`} onClick={skipTo(webgl2 ? VIEW_ID : OBJECT_LIST_ID)}>
@@ -365,6 +379,12 @@ export function Shell() {
         <Fallback objects={FALLBACK_OBJECTS} units={prefs.units} onChoose={(id) => viewStore.getState().select(id)} />
       )}
       <Announcements />
+      {soundAsked && (
+        <Suspense fallback={null}>
+          {/* T-280 (VN-ACC-005) */}
+          <SpokenSelection units={prefs.units} />
+        </Suspense>
+      )}
 
       <header ref={topRef} className={styles.top}>
         <button
@@ -523,6 +543,23 @@ export function Shell() {
                   Sound
                 </button>
               </li>
+              {webgl2 && (
+                <li role="none">
+                  {/* T-281 (VN-UI-011): no interface, a slow camera */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={api.choose(() => {
+                      setTourOpen(false);
+                      setGround(null);
+                      ambientFrom.current = document.activeElement;
+                      viewStore.getState().setAmbient(true);
+                    })}
+                  >
+                    Ambient mode
+                  </button>
+                </li>
+              )}
               <li role="none">
                 {/* T-261 (VN-WEB-009): the planets' distances on paper, to scale */}
                 <button type="button" role="menuitem" onClick={api.choose(() => setPosterOpen(true))}>
@@ -617,7 +654,7 @@ export function Shell() {
         <SelectionTimeline />
       </TimeBar>
 
-      {!prefs.welcomed && (
+      {!ambient && !prefs.welcomed && (
         <Welcome
           onTour={
             webgl2
@@ -630,7 +667,12 @@ export function Shell() {
           onClose={() => update({ ...prefs, welcomed: true })}
         />
       )}
-      {!tourOpen && <ChallengePanel />}
+      {!ambient && !tourOpen && <ChallengePanel />}
+      {ambient && (
+        <Suspense fallback={null}>
+          <Ambient units={prefs.units} onLeave={() => viewStore.getState().setAmbient(false)} />
+        </Suspense>
+      )}
       {tourOpen && <HowVastTour store={viewStore} onClose={() => setTourOpen(false)} />}
       {testParams.stats && <StatsOverlay />}
       {aboutOpen && <About onClose={() => setAboutOpen(false)} />}

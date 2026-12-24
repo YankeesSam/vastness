@@ -16,7 +16,6 @@ import {
 import sun from "../../../data/sun.json";
 import { loadAsset } from "../../app/assets/loader";
 import { viewStore } from "../../app/store/view";
-import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { tdbFromIso } from "../../core/spaceweather/cme";
 import {
   AIA171_GLSL,
@@ -33,7 +32,7 @@ import { srsReportAt } from "../../app/assets/srs";
 import type { SunView } from "../../app/store/view";
 import type { BodyFrame } from "../bodies/Bodies";
 import { toCamera } from "../origin";
-import { useRig } from "../rig";
+import { useRig, viewFov } from "../rig";
 import { PRIORITY } from "../Scene";
 
 // T-104 (VN-EXT-009): the real Sun. With the space weather layer on and the Sun drawn larger than MIN_PX, the
@@ -88,7 +87,6 @@ const VIEW_LIST: Record<SunView, { times: Float64Array; offset: number }> = {
 /** Drawn radius (px) above which the image is shown and fetched. */
 export const MIN_PX = 20;
 const SUN = 0;
-const FOV = (VERTICAL_FOV_DEG * Math.PI) / 180;
 
 /** The view used: visible light only when the build has those images. */
 export const sunViewUsed = (view: SunView): SunView =>
@@ -391,7 +389,7 @@ export function SunImage({ frame }: { frame: BodyFrame }) {
       toCamera(frame.world, rig.cam, st.rel, 3 * SUN);
       d = Math.hypot(st.rel[0]!, st.rel[1]!, st.rel[2]!);
       r = frame.radius[SUN]!;
-      const px = (r / Math.max(d, r) / Math.tan(FOV / 2)) * (size.height / 2);
+      const px = (r / Math.max(d, r) / Math.tan(viewFov(rig) / 2)) * (size.height / 2);
       on = px >= MIN_PX && d > r * 1.02;
     }
     if (on) {

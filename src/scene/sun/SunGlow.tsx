@@ -2,11 +2,10 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { Color, CustomBlending, Mesh, OneFactor, PlaneGeometry, ShaderMaterial } from "three";
 import { viewStore } from "../../app/store/view";
-import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { glowRadiusKm } from "../../core/sky/glow";
 import type { BodyFrame } from "../bodies/Bodies";
 import { toCamera } from "../origin";
-import { useRig } from "../rig";
+import { useRig, viewFov } from "../rig";
 import { PRIORITY } from "../Scene";
 
 // VN-SCN-005: the Sun's glow, a camera-facing disc at the Sun drawn additively after the bodies (planets in front hide
@@ -42,7 +41,6 @@ void main() {
 }
 `;
 
-const FOV_RAD = (VERTICAL_FOV_DEG * Math.PI) / 180;
 /** The Sun's index in the frame (DRAWN_BODIES starts with the Sun). */
 const SUN = 0;
 
@@ -95,7 +93,7 @@ export function SunGlow({ frame }: { frame: BodyFrame }) {
     const k = d > GLOW_MAX_KM ? GLOW_MAX_KM / d : 1;
     mesh.position.set(rel[0]! * k, rel[1]! * k, rel[2]! * k);
     mesh.quaternion.copy(camera.quaternion);
-    mesh.scale.setScalar(k * glowRadiusKm(frame.radius[SUN]!, d, FOV_RAD, size.height, st.sky.glowSize));
+    mesh.scale.setScalar(k * glowRadiusKm(frame.radius[SUN]!, d, viewFov(rig), size.height, st.sky.glowSize));
     mesh.material.uniforms.brightness!.value = st.sky.glow;
   }, PRIORITY.objects);
 

@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: ready
-active_task_id: T-280
-active_task: "spatial audio (W-095): panned object sounds and spoken name and distance"
+status: running
+active_task_id: T-282
+active_task: "batch: T-282 clocks, T-280 spatial audio, T-281 ambient mode, D-044 ride read-out, D-054 phone top bar"
 next_skill: vastness-execute
-session: 111
-updated: 2026-12-23T15:40:13-05:00
+session: 112
+updated: 2026-12-24T00:15:13-05:00
 branch: main
 last_commit: 2f1505c
 push: ok

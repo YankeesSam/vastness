@@ -2,6 +2,7 @@ import { reducedMotion } from "./motion";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { CaptureProbe } from "./capture";
 import { useEffect, useMemo, useState } from "react";
+import { Quaternion, Vector3 } from "three";
 import { preloadEphemeris, streamSpacecraft } from "../app/assets/loader";
 import { useView, viewStore } from "../app/store/view";
 import { QUALITY } from "../core/quality";
@@ -13,6 +14,7 @@ import { Bodies, createBodyFrame, type BodyFrame } from "./bodies/Bodies";
 import { amountFor, stepAmount } from "../core/scale/mapping";
 import { viewWidthKm } from "../core/scale/indicator";
 import { airDensity, AIRS } from "../core/density";
+import { bearings } from "../app/audio/bearings";
 import { cameraPlace, viewReadout } from "../app/scale/readout";
 import { apparentPositions, DRAWN_BODIES, drawnPositions, SCENE_OBJECTS, worldPositions } from "./bodies/positions";
 
@@ -39,7 +41,7 @@ import { HeliosphereLayer } from "./heliosphere/Heliosphere";
 import { LocalIsmLayer } from "./heliosphere/LocalIsm";
 import { CurrentSheetLayer } from "./spaceweather/CurrentSheet";
 import { Markers } from "./labels/Markers";
-import { createScreenFrame } from "./labels/screen";
+import { createScreenFrame, type ScreenFrame } from "./labels/screen";
 import { Orbits } from "./orbits/Orbits";
 import { SpacecraftModels } from "./spacecraft/Model";
 import { SmallBodies, wantMoons } from "./bodies/Small";
@@ -122,6 +124,14 @@ function ScaleProbe({ frame }: { frame: BodyFrame }) {
   useFrame(() => {
     const aspect = size.height > 0 ? size.width / size.height : 1;
     viewReadout.widthKm = viewWidthKm(rig.orbit.distance, (VERTICAL_FOV_DEG * Math.PI) / 180, aspect);
+    const ride = rig.ride;
+    if (!ride) viewReadout.rideFov = null;
+    else {
+      const tan = Math.tan((ride.fovDeg * Math.PI) / 360);
+      viewReadout.rideFov ??= { h: 0, v: 0 };
+      viewReadout.rideFov.h = (360 / Math.PI) * Math.atan(tan * aspect);
+      viewReadout.rideFov.v = ride.fovDeg;
+    }
     const v = VOYAGER_1;
     viewReadout.voyager1Km =
       v >= 0 && frame.ok[v] && frame.ok[0]
@@ -156,6 +166,40 @@ function ScaleProbe({ frame }: { frame: BodyFrame }) {
       c.airId = air.id;
       c.heightKm = Math.max(0, h);
     }
+  }, PRIORITY.objects);
+  return null;
+}
+
+/**
+ * T-280 (VN-ACC-005): while the sound around you is on, where the labelled objects and the selected one are from the
+ * camera, in its axes. After Markers, which chooses the labels.
+ */
+function BearingsProbe({ frame, screen }: { frame: BodyFrame; screen: ScreenFrame }) {
+  const rig = useRig();
+  const camera = useThree((s) => s.camera);
+  const s = useMemo(() => ({ inverse: new Quaternion(), v: new Vector3() }), []);
+  useFrame(() => {
+    if (!bearings.wanted) return;
+    const { selection } = viewStore.getState();
+    s.inverse.copy(camera.quaternion).invert();
+    let n = 0;
+    for (let i = 0; i < SCENE_OBJECTS.length; i++) {
+      const o = SCENE_OBJECTS[i]!;
+      const selected = o.id === selection;
+      if (!frame.ok[i] || !(selected || screen.set.shown[i])) continue;
+      const w = frame.world;
+      s.v.set(w[3 * i]! - rig.cam[0]!, w[3 * i + 1]! - rig.cam[1]!, w[3 * i + 2]! - rig.cam[2]!);
+      s.v.applyQuaternion(s.inverse);
+      const b = (bearings.list[n++] ??= { id: 0, kind: "body", x: 0, y: 0, z: 0, priority: 0, selected: false });
+      b.id = o.id;
+      b.kind = o.kind;
+      b.x = s.v.x;
+      b.y = s.v.y;
+      b.z = s.v.z;
+      b.priority = screen.set.priority[i]!;
+      b.selected = selected;
+    }
+    bearings.list.length = n;
   }, PRIORITY.objects);
   return null;
 }
@@ -299,6 +343,7 @@ export function SceneView() {
           <Trails eph={eph} frame={frame} />
           <SpacecraftModels frame={frame} />
           <Markers frame={frame} screen={screen} />
+          <BearingsProbe frame={frame} screen={screen} />
           <SurfaceNamesLayer frame={frame} names={names} />
           <Picker screen={screen} />
           <ScaleProbe frame={frame} />

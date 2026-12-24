@@ -24,12 +24,16 @@ test.describe("ride along", () => {
     await expect(canvas).toHaveAttribute("data-ride", "-31:issna", { timeout: 20_000 });
     await expect(canvas).toHaveAttribute("data-ride-image", "yes");
     await expect(region).toContainText("Looking along the Narrow-angle camera (ISS)");
+    // D-044: no width of a view about the spacecraft while looking out of it
+    const caption = page.getByRole("figure", { name: "Scale" }).locator("figcaption");
+    await expect(caption).toHaveText(/^Field of view [\d.]+° × [\d.]+°$/);
     await page.waitForTimeout(1500);
     await page.screenshot({ path: test.info().outputPath("voyager-1-ride-jupiter.png") });
     await canvas.focus();
     await page.keyboard.press("Escape");
     await expect(canvas).toHaveAttribute("data-ride", "");
     await expect(canvas).toHaveAttribute("data-follow", "-31");
+    await expect(caption).toHaveText(/^View width /);
     expect(errors).toEqual([]);
   });
 

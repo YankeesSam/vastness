@@ -4,6 +4,8 @@
 export interface ViewReadout {
   /** Width of the view at the focus, km. */
   widthKm: number;
+  /** VN-CAM-007 (D-044): riding along there is no focus to measure at: the horizontal and vertical fields, degrees. */
+  rideFov: { h: number; v: number } | null;
   /** Voyager 1's true distance from the Sun, km, or null when it is not placed. */
   voyager1Km: number | null;
 }
@@ -21,4 +23,4 @@ export interface CameraPlace {
 
 export const cameraPlace: CameraPlace = { ok: false, sun: new Float64Array(3), airId: null, heightKm: 0 };
 
-export const viewReadout: ViewReadout = { widthKm: 0, voyager1Km: null };
+export const viewReadout: ViewReadout = { widthKm: 0, rideFov: null, voyager1Km: null };

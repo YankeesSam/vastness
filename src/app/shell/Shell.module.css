@@ -11,6 +11,11 @@
   pointer-events: none;
 }
 
+/* VN-UI-011: ambient mode shows the view alone */
+.shell[data-ambient] > :is(nav, header, aside, footer, .overlay) {
+  display: none;
+}
+
 .view {
   position: absolute;
   inset: 0;
@@ -321,6 +326,22 @@
 @media (max-width: 419.98px) {
   .title {
     display: none;
+  }
+
+  /* D-054: with large text the bar's gaps and buttons give way, then the scale select, so the menu stays on screen */
+  .top {
+    gap: var(--space-1);
+  }
+
+  .scale,
+  .scale select {
+    min-width: 0;
+  }
+
+  .top > button,
+  .top > div > button,
+  .top select {
+    padding-inline: 0.35rem;
   }
 }
 

@@ -116,6 +116,11 @@ export interface ViewState {
   following: number | null;
   /** Bumped by every setTarget, so choosing the current target again flies back to it. */
   targetSeq: number;
+  /** How far from the target the flight ends, km, where whoever asked for it said so; else null. */
+  targetDistanceKm: number | null;
+  /** VN-UI-011: ambient mode: the interface is hidden and the camera flies and turns slowly. */
+  ambient: boolean;
+  setAmbient(on: boolean): void;
   layers: Record<Layer, boolean>;
   /** VN-UI-002: a camera to jump to (a shared link), applied by the scene when cameraSeq changes. */
   cameraRequest: FragmentCamera | null;
@@ -163,7 +168,7 @@ export interface ViewState {
   /** VN-TIM-003: the current UTC instant (ms since the Unix epoch, default the wall clock), playing at real time. */
   now(ms?: number): void;
   select(id: number | null): void;
-  setTarget(id: number): void;
+  setTarget(id: number, distanceKm?: number): void;
   setFollowing(id: number | null): void;
   setLayer(layer: Layer, on: boolean): void;
   /** Places the camera at once (no fly-to) and makes its target the camera target. */
@@ -206,6 +211,9 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     selection: null,
     target: init.target ?? 399,
     targetSeq: 0,
+    targetDistanceKm: null,
+    ambient: false,
+    setAmbient: (ambient) => set({ ambient }),
     following: null,
     layers: {
       bodies: true,
@@ -276,7 +284,8 @@ export function createViewStore(init: ViewInit = {}): StoreApi<ViewState> {
     reverse: () => set((s) => ({ rate: reverse(s.rate) })),
     now: (ms) => set({ t: tdbNow(ms), rate: 1, paused: false }),
     select: (selection) => set({ selection }),
-    setTarget: (target) => set((s) => ({ target, targetSeq: s.targetSeq + 1 })),
+    setTarget: (target, distanceKm) =>
+      set((s) => ({ target, targetSeq: s.targetSeq + 1, targetDistanceKm: distanceKm ?? null })),
     setFollowing: (following) => set({ following }),
     cameraRequest: null,
     cameraSeq: 0,

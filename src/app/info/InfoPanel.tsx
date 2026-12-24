@@ -36,6 +36,7 @@ import { BodyFacts } from "./BodyFacts";
 import { Visits } from "./Visits";
 import { Measure } from "./Measure";
 import { EarthFromHere } from "./EarthFromHere";
+import { Clock } from "./Clock";
 import { Gravity } from "./Gravity";
 import { CompanionFrameOffer, FramePlace } from "./FramePlace";
 import { Speedometer } from "./Speedometer";
@@ -439,6 +440,10 @@ export function InfoPanel({ selection, units, onUnits, ephemeris, attitudeIndex,
           units={units}
           crossings={entry.type === "spacecraft"}
         />
+      )}
+      {/* T-282 (VN-INF-024) */}
+      {entry?.type === "spacecraft" && eph && shown.status === "ok" && (
+        <Clock key={`clock-${selection}`} craft={selection} name={name} eph={eph} />
       )}
       {/* T-229 (VN-INF-018): speed and distance over the stored span, on request */}
       {eph && shown.status === "ok" && entry && PROFILE_TYPES.has(entry.type) && (

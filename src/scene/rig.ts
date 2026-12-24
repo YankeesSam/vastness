@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { RideView } from "../core/camera/boresight";
+import { VERTICAL_FOV_DEG } from "../core/camera/presets";
 import { createOrbit, type OrbitState } from "../core/camera/orbit";
 
 // The camera rig: mutable per-frame camera state in float64 world km (scene frame, y-up). Not in the view store:
@@ -21,6 +22,9 @@ export interface Rig {
    */
   ride: { up: Float64Array; fovDeg: number; views: RideView[]; main: number } | null;
 }
+
+/** The vertical field of view drawn now, radians: the ride's while riding along (VN-CAM-007), else the usual one. */
+export const viewFov = (rig: Rig): number => ((rig.ride?.fovDeg ?? VERTICAL_FOV_DEG) * Math.PI) / 180;
 
 export function createRig(distance = 2e4, follow: number | null = 399): Rig {
   return {

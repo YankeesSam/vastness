@@ -20,7 +20,6 @@ import {
 import { ensureSpaceWeather, spaceWeatherCache } from "../../app/assets/spaceweather";
 import { CATALOG } from "../../app/catalog";
 import { viewStore, useView } from "../../app/store/view";
-import { VERTICAL_FOV_DEG } from "../../core/camera/presets";
 import { sceneFromEcliptic } from "../../core/frames";
 import { bodyToEcliptic } from "../../core/rotation";
 import { AU_KM } from "../../core/constants";
@@ -40,7 +39,7 @@ import type { InFlight } from "../../core/spaceweather/cme";
 import type { BodyFrame } from "../bodies/Bodies";
 import { objectIndex } from "../bodies/positions";
 import { toCamera } from "../origin";
-import { useRig } from "../rig";
+import { useRig, viewFov } from "../rig";
 import { PRIORITY } from "../Scene";
 
 // T-101 (VN-EXT-005), T-125, T-205, T-206 (VN-EXT-022): space weather in the scene, each kind of event with a look of
@@ -74,7 +73,6 @@ const MAX_FLARES = 8;
 const MAX_RINGS = 12;
 const SUN = 0;
 const EARTH = objectIndex(399);
-const FOV = (VERTICAL_FOV_DEG * Math.PI) / 180;
 const Z_AXIS = new Vector3(0, 0, 1);
 
 /** DONKI place names to scene object indices (catalog names; "Earth" and the planets included). */
@@ -394,7 +392,7 @@ export function Storms({ frame }: { frame: BodyFrame }) {
       const sunX = s.rel[0]!;
       const sunY = s.rel[1]!;
       const sunZ = s.rel[2]!;
-      const pxKm = (d: number) => (2 * d * Math.tan(FOV / 2)) / Math.max(1, size.height);
+      const pxKm = (d: number) => (2 * d * Math.tan(viewFov(rig) / 2)) / Math.max(1, size.height);
 
       cmesInFlight(sw, st.t, s.list);
       // the newest first when there are more than the pool holds

@@ -140,4 +140,9 @@ describe("test params (F5)", () => {
     expect(parseTestParams("?embed=0").embed).toBeUndefined();
     expect(parseTestParams("").embed).toBeUndefined();
   });
+
+  it("VN-UI-011: ambient=1 starts in ambient mode, anything else does not", () => {
+    expect(parseTestParams("?ambient=1").ambient).toBe(true);
+    expect(parseTestParams("?ambient=0").ambient).toBeUndefined();
+  });
 });

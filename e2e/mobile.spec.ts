@@ -251,3 +251,23 @@ test("T-154 VN-PRF-005: the sheet has a drag handle with peek, half and full sna
   const [, sy] = ((await page.locator("canvas").getAttribute("data-view-shift")) ?? "0,0").split(",").map(Number);
   expect(844 / 2 + sy!).toBeLessThan(sheetTop); // the target is centred above the sheet
 });
+
+test("VN-PRF-005, VN-ACC-003 (D-054): on a 360 px phone with large text the whole top bar is on screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(VIEW);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("menu").getByText("Large text", { exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-text", "large");
+  const ends = await page
+    .locator("header")
+    .locator("button:visible, select:visible")
+    .evaluateAll((all) => all.map((e) => e.getBoundingClientRect()).map((r) => ({ right: r.right, width: r.width })));
+  expect(ends.length).toBeGreaterThanOrEqual(5);
+  for (const e of ends) {
+    expect(e.right).toBeLessThanOrEqual(360);
+    expect(e.width).toBeGreaterThanOrEqual(24); // WCAG 2.5.8
+  }
+  await page.screenshot({ path: test.info().outputPath("top-bar-360.png") });
+});
