@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 jobs:
-  # D-038: the e2e suite runs in SHARDS parallel jobs beside the checks, so no single job nears its limit as the suite
+  # D-038: the e2e suite runs in parallel jobs beside the checks, so no single job nears its limit as the suite
   # grows (one job with e2e at its end hit 20 min on every push from 2026-12-10, and Pages, which deploys after a green
   # CI, stopped). The workflow is green only when every job is, so Pages still waits for all of it.
   check:
@@ -41,13 +41,23 @@ jobs:
       - name: Load budget
         run: npm run check-size
 
+  # D-049: each job names its projects and passes --no-deps. The "timed" project depends on all the others, and
+  # Playwright runs a project's dependencies whole in every shard that holds one of its tests, so a plain --shard ran
+  # the same tests in several jobs. The timed specs get a runner to themselves, which is what the dependency is for
+  # (D-017). tests/ci.test.ts checks that the jobs' test lists do not overlap and add up to the whole suite.
   e2e:
+    name: e2e (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        include:
+          - { name: chromium-1, browsers: chromium, args: "--project=chromium --shard=1/3" }
+          - { name: chromium-2, browsers: chromium, args: "--project=chromium --shard=2/3" }
+          - { name: chromium-3, browsers: chromium, args: "--project=chromium --shard=3/3" }
+          - { name: firefox-webkit, browsers: firefox webkit, args: "--project=firefox --project=webkit" }
+          - { name: timed, browsers: chromium, args: "--project=timed" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -55,17 +65,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Playwright browsers (Chromium, Firefox, WebKit; T-076, VN-GEN-011)
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: e2e (shard ${{ matrix.shard }} of 3)
+      - name: Playwright browsers (T-076, VN-GEN-011)
+        run: npx playwright install --with-deps ${{ matrix.browsers }}
+      - name: e2e
         # Headless Firefox has no GL surface without a display and offers no WebGL (the app falls back to VN-ACC-004);
         # a virtual X display gives it Mesa's software GL (T-076). Chromium and WebKit are unaffected. The web server
-        # (playwright.config.ts) builds the app in each shard.
-        run: xvfb-run -a npm run e2e -- --shard=${{ matrix.shard }}/3
+        # (playwright.config.ts) builds the app in each job.
+        run: xvfb-run -a npm run e2e -- --no-deps ${{ matrix.args }}
       - name: Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-${{ matrix.shard }}
+          name: playwright-report-${{ matrix.name }}
           path: playwright-report/
           retention-days: 7

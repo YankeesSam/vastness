@@ -1,5 +1,6 @@
 # GitHub Pages (T-007, VN-WEB-001, OI-3): deploys main to https://vastness.page/ after the CI workflow passed on it,
-# or on demand. Pages source is "GitHub Actions" with the custom domain vastness.page and HTTPS enforced (repository
+# or on demand. A dispatch, by hand or by an app's repository, builds the newest push to main whose CI is green, not
+# main's head, which may be untested or red (T-300, D-050). Pages source is "GitHub Actions" with the custom domain vastness.page and HTTPS enforced (repository
 # settings, T-080, VN-WEB-004); GitHub redirects yankeessam.github.io/vastness/ and www.vastness.page to it. The app
 # is built with the root base; scripts/check-pages.sh probes the site, its build.json commit and the redirects.
 # Apps from other private repos are served under their own path: Inkstem at /inkstem/ and DotCanvas at /dotcanvas/.
@@ -20,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # the CI runs, to choose the commit
   pages: write
   id-token: write
 
@@ -33,9 +35,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Choose the commit (its CI is green)
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          sha="$TESTED_SHA"
+          if [ -z "$sha" ]; then
+            sha="$(gh run list --workflow ci.yml --branch main --event push --status success --limit 1 --json headSha --jq '.[].headSha')"
+          fi
+          if [ -z "$sha" ]; then
+            echo "::error::no green CI run on main; nothing is deployed." >&2
+            exit 1
+          fi
+          echo "building $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ steps.commit.outputs.sha }}
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:

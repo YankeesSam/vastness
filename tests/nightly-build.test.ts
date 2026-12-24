@@ -29,6 +29,10 @@ const zipList = (zip: string): string[] =>
     .split("\n")
     .filter((l) => l && !l.endsWith("/"));
 
+// D-056: a full run on a busy machine once passed the two builds' old limit of 120 s, which failed this file and
+// skipped its 8 tests. The limit is only there to end a hung build, so it is far above the time one takes.
+const BUILD_LIMIT = 600_000;
+
 let files: string[] = [];
 let ver = "";
 
@@ -37,7 +41,7 @@ beforeAll(async () => {
   await build(outB);
   files = readdirSync(outA).sort();
   ver = (JSON.parse(readFileSync(join(outA, "build.json"), "utf8")) as { version: string }).version;
-}, 120_000);
+}, 2 * BUILD_LIMIT);
 
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
@@ -109,7 +113,7 @@ describe("release build (T-083)", () => {
   beforeAll(async () => {
     await build(out, "v1.0.0");
     files = readdirSync(out).sort();
-  }, 180_000);
+  }, BUILD_LIMIT);
 
   it("VN-EPH-008: the version is the tag and ACCURACY.md is attached and summed", () => {
     expect((JSON.parse(readFileSync(join(out, "build.json"), "utf8")) as { version: string }).version).toBe("v1.0.0");

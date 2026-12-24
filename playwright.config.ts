@@ -5,6 +5,13 @@ import { defineConfig, devices } from "@playwright/test";
 // the production build served by `vite preview` (T-005).
 // E2E_PORT: another local project may already serve 4173, and reuseExistingServer would test that app instead.
 const port = Number(process.env.E2E_PORT ?? 4173);
+// D-039: browsers refuse to open the Fetch standard's blocked ports (https://fetch.spec.whatwg.org/#port-blocking).
+// Headless Chromium lets Playwright through on 4190, but Firefox failed every spec there with "Error setting storage
+// state: Navigation is interrupted by another navigation", so say what is wrong instead. Those from 1024 up:
+const BLOCKED_PORTS = [
+  1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080,
+];
+if (BLOCKED_PORTS.includes(port)) throw new Error(`E2E_PORT=${port} is blocked by browsers; use another, such as 4273`);
 
 const browser = {
   ...devices["Desktop Chrome"],
