@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-299
-active_task: "fix D-049: CI e2e jobs each run different tests"
+active_task_id: T-303
+active_task: "fix D-043: grey banded wash behind Earth in exaggerated scale"
 next_skill: vastness-execute
-session: 112
-updated: 2026-12-24T00:34:59-05:00
+session: 113
+updated: 2026-12-24T04:22:41-05:00
 branch: main
-last_commit: cbba98e
+last_commit: e8195a2
 push: ok
 git_owner: YankeesSam
 git_repo: vastness

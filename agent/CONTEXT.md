@@ -1,7 +1,7 @@
-# Context (T-299)
+# Context (T-303)
 - agent/STATE.md
 - agent/PLAN.md
 - agent/DEFECTS.md
-- .github/workflows/ci.yml
-- playwright.config.ts
-- tests/ci.test.ts
+- src/scene/SceneView.tsx
+- src/scene/bodies/Bodies.tsx
+- src/scene/bodies/positions.ts
