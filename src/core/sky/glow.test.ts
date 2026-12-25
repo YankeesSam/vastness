@@ -1,3 +1,4 @@
+import { AU_KM, BODIES } from "../constants";
 import { describe, expect, it } from "vitest";
 import { GLOW_MIN_PX, GLOW_RADII, glowProfile, glowRadiusKm } from "./glow.ts";
 
@@ -29,5 +30,15 @@ describe("Sun glow (VN-SCN-005)", () => {
     }
     expect(glowProfile(0.3, 2)).toBeCloseTo(2 * glowProfile(0.3), 12);
     expect(glowProfile(0.3, 0)).toBe(0);
+  });
+
+  it("VN-SCL-002, D-043: the glow of the Sun drawn at x40 shows round its disc but stops short of Venus and Earth", () => {
+    const drawn = 40 * BODIES[10].radiusKm;
+    const r = glowRadiusKm(drawn, AU_KM, (50 * Math.PI) / 180, 800);
+    expect(r).toBeGreaterThan(2 * drawn);
+    expect(r).toBeLessThan(0.718 * AU_KM); // Venus' perihelion
+    // from far off the smallest size on screen still holds
+    const far = glowRadiusKm(drawn, 1000 * AU_KM, (50 * Math.PI) / 180, 800);
+    expect(far).toBeGreaterThan(r);
   });
 });

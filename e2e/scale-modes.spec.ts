@@ -100,4 +100,39 @@ test.describe("scale modes", () => {
     await expect(canvas).toHaveAttribute("data-scale-amount", "0.00");
     await expect.poll(async () => Number(await canvas.getAttribute("data-trail-gap"))).toBeLessThan(1);
   });
+
+  // T-303 (D-043, VN-SCN-005): the glow of the Sun drawn at x40 reaches past Earth. Its quad once took the camera's
+  // rotation, so with the Sun beside the view its plane passed close to the camera and greyed the whole background.
+  for (const [name, glow] of [
+    ["the Sun's glow on", 1],
+    ["the Sun's glow off", 0],
+  ] as const) {
+    test(`VN-SCL-002: the sky behind Earth stays dark with the Sun beside the view, ${name}`, async ({ page }) => {
+      await page.addInitScript(
+        (g) => localStorage.setItem("vastness.prefs", JSON.stringify({ welcomed: true, sky: { glow: g } })),
+        glow,
+      );
+      await page.goto("./?t=2026-06-21T00:00:00Z&cam=399,4e7,90,10&still=1&layers=bodies,textures&scale=exaggerated");
+      await expect(page.locator("canvas")).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+      const shot = (await page.screenshot({ path: test.info().outputPath("sky.png") })).toString("base64");
+      const sky = await page.evaluate(async (b64) => {
+        const raw = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+        const img = await createImageBitmap(new Blob([raw], { type: "image/png" }));
+        const g = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+        g.drawImage(img, 0, 0);
+        // the brightest channel at points clear of Earth, the panels and the note
+        return [
+          [320, 120],
+          [320, 500],
+          [780, 120],
+          [1000, 600],
+          [1240, 120],
+          [1240, 400],
+          [1240, 700],
+        ].map(([x, y]) => Math.max(...g.getImageData(x!, y!, 1, 1).data.slice(0, 3)));
+      }, shot);
+      // the page's own background is at most 11; the wash was 30 to 75
+      expect(Math.max(...sky), `brightest channel at each point: ${sky.join(", ")}`).toBeLessThan(20);
+    });
+  }
 });

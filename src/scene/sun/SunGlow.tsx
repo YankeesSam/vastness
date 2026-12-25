@@ -8,9 +8,10 @@ import { toCamera } from "../origin";
 import { useRig, viewFov } from "../rig";
 import { PRIORITY } from "../Scene";
 
-// VN-SCN-005: the Sun's glow, a camera-facing disc at the Sun drawn additively after the bodies (planets in front hide
-// it through the logarithmic depth test; the Sun's own sphere hides the part behind it). Its size and brightness come
-// from the sky settings; the radius and profile from src/core/sky/glow.ts (the profile below is glowProfile).
+// VN-SCN-005: the Sun's glow, a disc at the Sun facing the camera's position (the render origin), drawn additively
+// after the bodies (planets in front hide it through the logarithmic depth test; the Sun's own sphere hides the part
+// behind it). Its size and brightness come from the sky settings; the radius and profile from src/core/sky/glow.ts
+// (the profile below is glowProfile).
 
 /** Farthest the glow quad is drawn from the camera, km (the old camera limit, where it still drew right). */
 const GLOW_MAX_KM = 1e11;
@@ -46,7 +47,6 @@ const SUN = 0;
 
 export function SunGlow({ frame }: { frame: BodyFrame }) {
   const rig = useRig();
-  const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const mesh = useMemo(() => {
     const m = new Mesh(
@@ -92,7 +92,10 @@ export function SunGlow({ frame }: { frame: BodyFrame }) {
     // same factor, so it covers the same pixels.
     const k = d > GLOW_MAX_KM ? GLOW_MAX_KM / d : 1;
     mesh.position.set(rel[0]! * k, rel[1]! * k, rel[2]! * k);
-    mesh.quaternion.copy(camera.quaternion);
+    // T-303 (D-043): square to the line of sight, not to the view axis. With the camera's own rotation and
+    // the Sun beside the view, the quad's plane passes close to the camera, and from inside the glow's radius it
+    // greyed the whole view.
+    mesh.lookAt(0, 0, 0);
     mesh.scale.setScalar(k * glowRadiusKm(frame.radius[SUN]!, d, viewFov(rig), size.height, st.sky.glowSize));
     mesh.material.uniforms.brightness!.value = st.sky.glow;
   }, PRIORITY.objects);
