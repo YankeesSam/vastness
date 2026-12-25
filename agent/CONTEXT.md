@@ -1,7 +1,7 @@
-# Context (T-303)
+# Context (T-304)
 - agent/STATE.md
 - agent/PLAN.md
 - agent/DEFECTS.md
-- src/scene/SceneView.tsx
-- src/scene/bodies/Bodies.tsx
-- src/scene/bodies/positions.ts
+- src/scene/bodies/opal.ts
+- src/scene/bodies/daily.ts
+- tools/textures/ (list, then the OPAL step)

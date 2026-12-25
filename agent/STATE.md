@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-303
-active_task: "fix D-043: grey banded wash behind Earth in exaggerated scale"
+active_task_id: T-304
+active_task: "fix D-045: feathered edge where an OPAL map meets the planet's base map"
 next_skill: vastness-execute
-session: 113
-updated: 2026-12-24T04:22:41-05:00
+session: 114
+updated: 2026-12-24T20:15:11-05:00
 branch: main
-last_commit: e8195a2
+last_commit: b80bfb8
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
