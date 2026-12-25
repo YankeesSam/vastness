@@ -3,13 +3,13 @@ project: vastness
 milestone: M6
 phase: 6
 status: ready
-active_task_id: T-304
-active_task: "fix D-045: feathered edge where an OPAL map meets the planet's base map"
+active_task_id: T-305
+active_task: "fix D-061: blocky white fragments on a dark body's edge in exaggerated scale"
 next_skill: vastness-execute
-session: 114
-updated: 2026-12-24T20:15:11-05:00
+session: 115
+updated: 2026-12-24T21:29:24-05:00
 branch: main
-last_commit: b80bfb8
+last_commit: 7840422
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
