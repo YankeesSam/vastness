@@ -2,8 +2,8 @@ import opal from "../../../data/opal.json";
 import { tdbFromIso } from "../../core/spaceweather/cme";
 
 // T-266 (VN-EXT-037): Hubble OPAL's global map of Jupiter, Saturn, Uranus or Neptune for the year shown, the nearest
-// observed year's otherwise (data/opal.json, public/textures/opal), drawn in place of the planet's base map, which
-// fills the pixels OPAL did not image (the poles, the hemisphere turned away), as Earth's GIBS days are.
+// observed year's otherwise (data/opal.json, public/textures/opal), drawn in place of the planet's base map. What
+// OPAL did not image (the poles, the hemisphere turned away) the build fills from that base map (tools/textures/opal.ts).
 
 export interface OpalMap {
   id: number;

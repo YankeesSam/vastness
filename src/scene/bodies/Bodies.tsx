@@ -104,11 +104,10 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
   useEffect(() => () => nights.dispose(), [nights]);
   const night = useMemo(() => nightUniforms(), []);
   const daily = useMemo(() => dailyUniforms(), []);
-  // T-266 (VN-EXT-037): Hubble OPAL's map of the year shown for the outer planets, over their base maps as Earth's day
+  // T-266 (VN-EXT-037): Hubble OPAL's map of the year shown for the outer planets, in place of their base maps
   const years = useMemo(() => new BodyTextures(edge, () => invalidate(), OPAL_FILES), [edge, invalidate]);
   useEffect(() => () => years.dispose(), [years]);
   const yearShown = useRef(new Map<number, number>());
-  const yearBlend = useMemo(() => new Map(OPAL_PLANETS.map((id) => [id, dailyUniforms()])), []);
   const white = useMemo(() => new Color("#ffffff"), []);
   // VN-SCN-010: per body the shadow uniforms its material reads (the Sun's disc is not shadowed)
   const shadows = useMemo(() => DRAWN_BODIES.map(() => shadowUniforms()), []);
@@ -120,12 +119,8 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
     );
     withDailyBlend(ms[EARTH] as MeshLambertMaterial, daily);
     withNightLights(ms[EARTH] as MeshLambertMaterial, night);
-    DRAWN_BODIES.forEach((b, i) => {
-      const u = yearBlend.get(b.horizonsId);
-      if (u) withDailyBlend(ms[i] as MeshLambertMaterial, u);
-    });
     return ms;
-  }, [shadows, daily, night, yearBlend]);
+  }, [shadows, daily, night]);
   const ringLook = useMemo(() => ringLookup(), []);
   useEffect(
     () => () => {
@@ -176,16 +171,13 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
         night.nightCentre.value.copy(m.position);
       }
       let yearMap = null;
-      const blend = yearBlend.get(id);
-      if (blend) {
+      if (OPAL_PLANETS.includes(id)) {
         const k = wantMap ? opalMapAt(id, st.t) : -1;
         const was = yearShown.current.get(id) ?? -1;
         if (k !== was) years.want(was, false);
         yearShown.current.set(id, k);
         years.want(k, k >= 0 && maps.get(id) !== null && wantTexture(px, years.get(k) !== null));
         yearMap = maps.get(id) ? years.get(k) : null;
-        blend.dailyOn.value = yearMap ? 1 : 0;
-        blend.dailyBase.value = yearMap ? maps.get(id) : null;
       }
       const mat = m.material;
       if (mat instanceof MeshLambertMaterial) {
@@ -246,9 +238,9 @@ export function Bodies({ frame }: { frame: BodyFrame }) {
     const shown = daily.dailyOn.value ? EARTH_DAYS[day.current]!.date : "";
     if (canvas.dataset.earthDay !== shown) canvas.dataset.earthDay = shown;
     // T-266: the OPAL year each outer planet shows, "599:2016,699:2018" (for e2e specs)
-    const opalShown = [...yearBlend.entries()]
-      .filter(([, u]) => u.dailyOn.value)
-      .map(([id]) => `${id}:${OPAL_MAPS[yearShown.current.get(id)!]!.year}`)
+    const opalShown = [...yearShown.current]
+      .filter(([id, k]) => maps.get(id) && years.get(k))
+      .map(([id, k]) => `${id}:${OPAL_MAPS[k]!.year}`)
       .join(",");
     if (canvas.dataset.opal !== opalShown) canvas.dataset.opal = opalShown;
   }, PRIORITY.objects);

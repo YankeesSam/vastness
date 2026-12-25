@@ -5,8 +5,8 @@
 //   npm run opal [-- --offline]
 // The maps' layout changes between years (Uranus's longitude runs the other way from 2021, Neptune 2015 starts at
 // 180 W), so each map's own readme is read for its longitude, latitude kind, radii and date; a readme that says
-// anything else stops the build. Pixels OPAL did not image are black and stay black: the app fills them from the
-// planet's base map.
+// anything else stops the build. Pixels OPAL did not image are filled from the planet's base map
+// (public/textures/<planet>.jpg), tinted to the OPAL map's median and feathered into it (D-045).
 
 import { chromium } from "@playwright/test";
 import { createHash } from "node:crypto";
@@ -272,6 +272,154 @@ export function trimFringes(rgb: Uint8Array, w: number, h: number, deg = 12, tol
   return removed;
 }
 
+/** Degrees over which an OPAL map fades into the base map's fill. */
+export const FEATHER_DEG = 10;
+/** Small holes inside the map (patches under SPOT_DEG2 square degrees) are interpolated, with this much round them. */
+const SPOT_MARGIN_DEG = 1;
+const SPOT_DEG2 = 60;
+/** The base map is tinted to the OPAL map's median over the imaged pixels this near (degrees) to the edge. */
+const TINT_DEG = 30;
+
+/** Marks the unimaged pixels: 1 in a patch (4-connected, longitude wrapping) of under `min` pixels, 2 in a larger one. */
+function holes(rgb: Uint8Array, w: number, h: number, min: number): Uint8Array {
+  const seen = new Uint8Array(w * h);
+  const out = new Uint8Array(w * h);
+  for (let start = 0; start < w * h; start++) {
+    if (seen[start] || imagedAt(rgb, start)) continue;
+    const patch = [start];
+    seen[start] = 1;
+    for (let k = 0; k < patch.length; k++) {
+      const p = patch[k]!;
+      const x = p % w;
+      const row = p - x;
+      const next = [row + ((x + 1) % w), row + ((x + w - 1) % w)];
+      if (row > 0) next.push(p - w);
+      if (row + w < w * h) next.push(p + w);
+      for (const q of next) {
+        if (seen[q] || imagedAt(rgb, q)) continue;
+        seen[q] = 1;
+        patch.push(q);
+      }
+    }
+    for (const p of patch) out[p] = patch.length < min ? 1 : 2;
+  }
+  return out;
+}
+
+/** Degrees on the sphere (to about 8%, a chamfer transform) from each pixel to the nearest one marked `kind`. */
+function distanceTo(marks: Uint8Array, kind: number, w: number, h: number): Float32Array {
+  const cell = 180 / h;
+  const dist = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) dist[i] = marks[i] === kind ? 0 : Infinity;
+  const relax = (i: number, from: number, step: number): void => {
+    if (dist[from]! + step < dist[i]!) dist[i] = dist[from]! + step;
+  };
+  // down then up the rows, twice each way along a row for the wrap in longitude
+  for (const dir of [1, -1])
+    for (let r = 0; r < h; r++) {
+      const j = dir === 1 ? r : h - 1 - r;
+      const row = j * w;
+      const dx = (360 / w) * Math.cos(((90 - (j + 0.5) * cell) * Math.PI) / 180);
+      const diagonal = Math.hypot(dx, cell);
+      if (r > 0) {
+        const last = row - dir * w;
+        for (let i = 0; i < w; i++) {
+          relax(row + i, last + i, cell);
+          relax(row + i, last + ((i + 1) % w), diagonal);
+          relax(row + i, last + ((i + w - 1) % w), diagonal);
+        }
+      }
+      for (let k = 0; k < 2 * w; k++) relax(row + ((k + 1) % w), row + (k % w), dx);
+      for (let k = 2 * w; k > 0; k--) relax(row + ((k - 1) % w), row + (k % w), dx);
+    }
+  return dist;
+}
+
+/**
+ * Interpolates (in place) the pixels marked in `gap` from those around them: layer by layer from the outside in, then
+ * smoothed. Pixels in `hole` (the large unimaged part) are not used.
+ */
+function interpolate(rgb: Uint8Array, gap: Uint8Array, hole: Uint8Array, w: number, h: number): void {
+  const known = new Uint8Array(w * h);
+  let todo: number[] = [];
+  for (let i = 0; i < w * h; i++) {
+    if (gap[i]) todo.push(i);
+    else if (hole[i] !== 2) known[i] = 1;
+  }
+  const inside = todo;
+  const values = new Map<number, number[]>();
+  const mean = (p: number): number[] | null => {
+    const x = p % w;
+    const j = (p - x) / w;
+    const sum = [0, 0, 0];
+    let count = 0;
+    for (let dj = -1; dj <= 1; dj++)
+      for (let di = -1; di <= 1; di++) {
+        if ((!di && !dj) || j + dj < 0 || j + dj >= h) continue;
+        const q = (j + dj) * w + ((x + di + w) % w);
+        if (!known[q]) continue;
+        const v = values.get(q);
+        for (let c = 0; c < 3; c++) sum[c]! += v ? v[c]! : rgb[3 * q + c]!;
+        count++;
+      }
+    return count ? sum.map((v) => v / count) : null;
+  };
+  while (todo.length) {
+    const layer = todo.map((p) => [p, mean(p)] as const).filter((e) => e[1]);
+    if (!layer.length) break; // nothing known around it: left to the base map
+    for (const [p, v] of layer) {
+      values.set(p, v!);
+      known[p] = 1;
+    }
+    todo = todo.filter((p) => !known[p]);
+  }
+  for (let k = 0; k < 100; k++) for (const p of inside) if (known[p]) values.set(p, mean(p) ?? values.get(p)!);
+  for (const [p, v] of values) rgb.set(v.map(Math.round), 3 * p);
+}
+
+/**
+ * Fills (in place) what OPAL did not image from the planet's base map `base` (the same size and layout) and fades the
+ * OPAL map into the fill over the `deg` degrees next to the edge, so that neither a jump in colour nor the ragged
+ * edge shows (D-045). Each channel of the base map is shifted by the difference of the two maps' medians over the same
+ * pixels, the imaged ones near the edge: OPAL's colours are contrast-enhanced, so a ratio would exaggerate the base
+ * map's own features. Small holes inside the map (left by trimFringes, or a moon's shadow) are interpolated instead.
+ */
+export function fillUnimaged(rgb: Uint8Array, base: Uint8Array, w: number, h: number, deg = FEATHER_DEG): void {
+  if (rgb.length !== 3 * w * h || base.length !== rgb.length) throw new Error("base map is not the map's size");
+  const marks = holes(rgb, w, h, SPOT_DEG2 / (180 / h) ** 2);
+  const edge = distanceTo(marks, 2, w, h);
+  const gap = distanceTo(marks, 1, w, h).map((d, i) => (d <= SPOT_MARGIN_DEG && marks[i] !== 2 ? 1 : 0));
+  interpolate(rgb, Uint8Array.from(gap), marks, w, h);
+  const shift = [0, 1, 2].map((c) => {
+    const ours = new Uint32Array(256);
+    const theirs = new Uint32Array(256);
+    for (let i = 0; i < w * h; i++) {
+      // the outer half of the feather is where OPAL's colours are least sure
+      if (marks[i] === 2 || edge[i]! < deg / 2 || (edge[i]! > TINT_DEG && edge[i] !== Infinity)) continue;
+      ours[rgb[3 * i + c]!]!++;
+      theirs[base[3 * i + c]!]!++;
+    }
+    return histogramMedian(ours) - histogramMedian(theirs);
+  });
+  for (let i = 0; i < w * h; i++) {
+    const s = Math.min(1, edge[i]! / deg);
+    if (s === 1) continue;
+    const own = s * s * (3 - 2 * s);
+    for (let c = 0; c < 3; c++) {
+      const fill = Math.max(0, Math.min(255, base[3 * i + c]! + shift[c]!));
+      rgb[3 * i + c] = Math.round(fill + (rgb[3 * i + c]! - fill) * own);
+    }
+  }
+}
+
+/** The median value of a 256-bin histogram. */
+function histogramMedian(bins: Uint32Array): number {
+  const half = bins.reduce((a, b) => a + b, 0) / 2;
+  let sum = 0;
+  for (let v = 0; v < 256; v++) if ((sum += bins[v]!) > half) return v;
+  return 0;
+}
+
 /** The share of a map's pixels with any data (not black). */
 export function coverage(rgb: Uint8Array): number {
   let n = 0;
@@ -292,7 +440,7 @@ export interface OpalEntry {
   bytes: number;
   width: number;
   height: number;
-  /** Share of the map OPAL imaged; the rest is the base map in the app. */
+  /** Share of the map OPAL imaged; the rest is the tinted base map. */
   coverage: number;
 }
 
@@ -372,6 +520,35 @@ async function main(): Promise<void> {
   let retrieved = "";
   try {
     const page = await browser.newPage();
+    const bases = new Map<string, Uint8Array>();
+    const baseMap = async (planet: Planet, w: number, h: number): Promise<Uint8Array> => {
+      const key = `${planet} ${w}`;
+      let rgb = bases.get(key);
+      if (!rgb) {
+        const data = readFileSync(path(`public/textures/${planet}.jpg`)).toString("base64");
+        const pixels = await page.evaluate(
+          async ([data, w, h]) => {
+            const img = new Image();
+            img.src = `data:image/jpeg;base64,${data}`;
+            await img.decode();
+            const c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            const g = c.getContext("2d")!;
+            g.imageSmoothingQuality = "high";
+            g.drawImage(img, 0, 0, w, h);
+            const rgba = g.getImageData(0, 0, w, h).data;
+            let s = "";
+            for (let i = 0; i < rgba.length; i += 4) s += String.fromCharCode(rgba[i]!, rgba[i + 1]!, rgba[i + 2]!);
+            return btoa(s);
+          },
+          [data, w, h] as const,
+        );
+        rgb = new Uint8Array(Buffer.from(pixels, "base64"));
+        bases.set(key, rgb);
+      }
+      return rgb;
+    };
     for (const files of byYear.values()) {
       for (const f of files) {
         const dir = f.path.slice(0, f.path.lastIndexOf("/") + 1);
@@ -397,7 +574,8 @@ async function main(): Promise<void> {
         }
         const [w, h] = outputSize(src);
         const rgb = reproject(src, layout, w, h);
-        trimFringes(rgb, w, h);
+        // Neptune is the smallest disc: its fringes reach furthest in
+        trimFringes(rgb, w, h, f.planet === "neptune" ? 20 : undefined);
         const cov = coverage(rgb);
         if (cov < 0.2) {
           console.warn(`${f.path}: only ${(cov * 100).toFixed(0)}% imaged; next rotation`);
@@ -406,6 +584,7 @@ async function main(): Promise<void> {
         const year = Number(layout.date.slice(0, 4));
         const id = PLANETS[f.planet];
         if (maps.some((m) => m.id === id && m.year === year)) break; // e.g. Neptune 2025 from cycles 31 and 32
+        fillUnimaged(rgb, await baseMap(f.planet, w, h), w, h);
         const jpeg = await page.evaluate(
           async ([data, q]) => {
             const img = new Image();
@@ -452,9 +631,9 @@ async function main(): Promise<void> {
       "This work used data acquired from the NASA/ESA HST Space Telescope, associated with OPAL program (PI: Simon, GO13937), and archived by the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-26555. All maps are available at http://dx.doi.org/10.17909/T9G593.",
     retrieved,
     projection:
-      "equirectangular, longitude -180 at the left edge to +180 east at the right, planetocentric latitude, north up; unimaged pixels black",
+      "equirectangular, longitude -180 at the left edge to +180 east at the right, planetocentric latitude, north up; unimaged pixels from the planet's base map (public/textures), tinted to the OPAL map's median and feathered into it",
     built:
-      "tools/textures/opal.ts: the first readable rotation of each year, reprojected from OPAL's planetographic layout given in each map's readme",
+      "tools/textures/opal.ts: the first readable rotation of each year, reprojected from OPAL's planetographic layout given in each map's readme, its unimaged part filled from the base map",
     maps,
   };
   writeFileSync(path("data/opal.json"), stableStringify(manifest));

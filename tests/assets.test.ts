@@ -98,6 +98,8 @@ describe("OPAL maps of the year (T-266)", () => {
       expect(e.width).toBe(2 * e.height);
       expect(e.bytes).toBeLessThanOrEqual(MAX_BYTES);
     }
+    // what OPAL did not image comes from the base map (D-045), and the sources say so
+    expect(opal.projection).toContain("unimaged pixels from the planet's base map");
     // at least eight years of each of the four planets
     for (const id of [599, 699, 799, 899])
       expect(opal.maps.filter((e) => e.id === id).length).toBeGreaterThanOrEqual(8);

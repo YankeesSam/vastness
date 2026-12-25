@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   colourMaps,
   coverage,
+  fillUnimaged,
   trimFringes,
   outputSize,
   parseReadme,
@@ -176,6 +177,62 @@ describe("OPAL maps (VN-EXT-037)", () => {
     for (let j = 92; j < 100; j++) expect([...rgb.subarray(3 * (j * w), 3 * (j * w) + 3)]).toEqual([0, 0, 0]);
     expect([...rgb.subarray(3 * (41 * w + 102), 3 * (41 * w + 102) + 3)]).toEqual([200, 60, 40]);
     expect([...rgb.subarray(3 * (95 * w + 1), 3 * (95 * w + 1) + 3)]).toEqual([120, 200, 190]);
+  });
+
+  it("VN-SCN-009, VN-EXT-037: fills what OPAL did not image from the base map, tinted to OPAL's median, over a feathered edge (D-045)", () => {
+    // 360 x 180, a degree a pixel: imaged south of row 60 (30 N) in pale cyan; the base map deep blue with a bright band
+    const w = 360;
+    const h = 180;
+    const rgb = new Uint8Array(3 * w * h);
+    const base = new Uint8Array(3 * w * h);
+    const px = (a: Uint8Array, i: number, j: number): number[] => [...a.subarray(3 * (j * w + i), 3 * (j * w + i) + 3)];
+    for (let j = 0; j < h; j++)
+      for (let i = 0; i < w; i++) {
+        if (j >= 60) rgb.set([120, 200, 190], 3 * (j * w + i));
+        base.set(j === 20 ? [50, 90, 210] : [40, 80, 200], 3 * (j * w + i));
+      }
+    // a lone speck in the unimaged part, and a small hole left by trimFringes far inside the imaged part
+    rgb.set([120, 30, 30], 3 * (40 * w + 200));
+    rgb.fill(0, 3 * (120 * w + 90), 3 * (120 * w + 92));
+    for (let j = 110; j < 130; j++)
+      for (let i = 80; i < 100; i++) if (px(rgb, i, j)[0]) rgb.set([240, 220, 150], 3 * (j * w + i));
+    const before = Uint8Array.from(rgb);
+    fillUnimaged(rgb, base, w, h, 10);
+    // the base map's median colour becomes OPAL's, its features stay
+    expect(px(rgb, 10, 30)).toEqual([120, 200, 190]);
+    expect(px(rgb, 10, 20)).toEqual([130, 210, 200]);
+    // the speck fades into the fill
+    expect(Math.abs(px(rgb, 200, 40)[1]! - 200)).toBeLessThan(20);
+    // the small hole is filled from the OPAL pixels around it (not the base map), and only it: everything further than the feather from the edge stays
+    expect(px(rgb, 90, 120)).toEqual([240, 220, 150]);
+    before.set([240, 220, 150, 240, 220, 150], 3 * (120 * w + 90));
+    expect(rgb.subarray(3 * 71 * w)).toEqual(before.subarray(3 * 71 * w));
+
+    // where the fill differs from the map, no step along a meridian or across the 180 degree seam is a jump
+    const map = Uint8Array.from(before);
+    for (let j = 60; j < 75; j++) for (let i = 0; i < w; i++) map.set([200, 200, 190], 3 * (j * w + i));
+    fillUnimaged(map, base, w, h, 10);
+    for (const i of [0, 90, 359]) {
+      expect(px(map, i, 50)[0]).toBe(120);
+      expect(px(map, i, 71)[0]).toBe(200);
+      for (let j = 50; j < 72; j++) expect(Math.abs(px(map, i, j + 1)[0]! - px(map, i, j)[0]!)).toBeLessThan(15);
+    }
+  });
+
+  it("VN-EXT-037: the feather is measured on the sphere and across the 180 degree meridian (D-045)", () => {
+    // unimaged: longitude columns 0..19; the edge at column 359 is as near as the one at column 20
+    const w = 360;
+    const h = 180;
+    const rgb = new Uint8Array(3 * w * h);
+    const base = new Uint8Array(3 * w * h).fill(100);
+    for (let j = 0; j < h; j++)
+      for (let i = 20; i < w; i++) rgb.set(j < 80 ? [200, 200, 200] : [100, 100, 100], 3 * (j * w + i));
+    fillUnimaged(rgb, base, w, h, 10);
+    const at = (i: number, j: number): number => rgb[3 * (j * w + i)]!;
+    for (const d of [1, 4, 8]) expect(at(19 + d, 60)).toBe(at(360 - d, 60));
+    // at 60 N a degree of longitude is half a degree: 15 columns in is still in the feather, at 14 N it is not
+    expect(at(19 + 15, 29)).not.toBe(200);
+    expect(at(19 + 15, 75)).toBe(200);
   });
 
   it("VN-EXT-037: measures how much of a map is imaged, and sizes the output from the source", () => {
