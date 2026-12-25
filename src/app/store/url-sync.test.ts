@@ -171,4 +171,38 @@ describe("url sync", () => {
     vi.advanceTimersByTime(2000);
     expect(w.location.hash).not.toContain("r=60");
   });
+
+  it("VN-UI-002, VN-WEB-002: a link opened just before the timer's write is applied, not written over (D-062)", () => {
+    vi.useFakeTimers();
+    const store = createViewStore({ t: 0 });
+    const w = fakeWindow("#v=1&t=2026-01-01T00:00:00Z&p=1&l=bm");
+    const stop = startUrlSync(store, w, 500);
+    store.getState().setRate(3600); // a write is due
+    // the browser changes the fragment at once but tells the page later: the timer can come between
+    w.location.hash = "#v=1&t=2000-01-01T12:00:00Z&r=60&p=1&s=499&l=b";
+    vi.advanceTimersByTime(500);
+    w.fire();
+    expect(store.getState().selection).toBe(499);
+    expect(store.getState().rate).toBe(60);
+    vi.advanceTimersByTime(500);
+    expect(w.location.hash).toContain("s=499");
+    stop();
+  });
+
+  it("VN-UI-002: a browser that spells the written fragment its own way does not undo later changes", () => {
+    vi.useFakeTimers();
+    const store = createViewStore({ t: 0 });
+    const w = fakeWindow("#v=1&t=2026-01-01T00:00:00Z&p=1&l=bm");
+    w.history.replaceState = (_d, _u, url) => {
+      w.location.hash = url.replaceAll(",", "%2C");
+    };
+    setCameraSource(() => cam);
+    const stop = startUrlSync(store, w, 500);
+    vi.advanceTimersByTime(500);
+    store.getState().setRate(3600);
+    vi.advanceTimersByTime(1000);
+    expect(store.getState().rate).toBe(3600);
+    expect(w.location.hash).toContain("r=3600");
+    stop();
+  });
 });

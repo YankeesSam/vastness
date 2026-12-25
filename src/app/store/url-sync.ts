@@ -64,19 +64,27 @@ export function applyFragment(hash: string, store: StoreApi<ViewState>): void {
 
 /** Applies the page's fragment, then keeps it in step with the view. Returns a stop function. */
 export function startUrlSync(store: StoreApi<ViewState>, win: UrlWindow, everyMs = 1000): () => void {
-  let last = win.location.hash.replace(/^#/, "");
+  const read = () => win.location.hash.replace(/^#/, "");
+  let last = read();
+  let written = last;
   if (last) applyFragment(last, store);
-  const write = () => {
-    const s = addressFragment(store);
-    if (s === last) return;
-    last = s;
-    win.history.replaceState(null, "", `#${s}`);
-  };
+  /** Applies a fragment the page did not write itself; false when there is none. */
   const changed = () => {
-    const h = win.location.hash.replace(/^#/, "");
-    if (h === last) return;
-    last = h;
+    const h = read();
+    if (h === last) return false;
+    last = written = h;
     applyFragment(h, store);
+    return true;
+  };
+  const write = () => {
+    // D-062: the browser changes the fragment before it tells the page, so on a busy page this timer can come first;
+    // writing then would replace the link just opened with the old view. The next turn writes the new view.
+    if (changed()) return;
+    const s = addressFragment(store);
+    if (s === written) return;
+    written = s;
+    win.history.replaceState(null, "", `#${s}`);
+    last = read(); // as the browser spells it
   };
   const timer = setInterval(write, everyMs);
   win.addEventListener("hashchange", changed);
