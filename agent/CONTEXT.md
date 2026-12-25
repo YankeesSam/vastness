@@ -1,5 +1,7 @@
-# Context (T-305)
+# Context (T-306)
 - agent/STATE.md
 - agent/PLAN.md
 - agent/DEFECTS.md
-- src/scene/bodies/ (list, then what draws a body's edge: Bodies.tsx, limbs, shadows)
+- e2e/surroundings.spec.ts
+- e2e/beyond.spec.ts
+- playwright.config.ts

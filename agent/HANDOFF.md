@@ -1,26 +1,29 @@
 schema: 1
-from_session: 115
-to_session: 116
-completed: [T-304, D-045]
+from_session: 116
+to_session: 117
+completed: [T-305, D-061]
 failed: []
-next_task_id: T-305
-next_task: "fix D-061: blocky white fragments on a dark body's edge in exaggerated scale (find the cause first)"
+next_task_id: T-306
+next_task: "fix D-062: e2e specs that time out waiting for loaded data in a full local run (find the cause first)"
 next_skill: vastness-execute
 read_next:
   - agent/STATE.md
   - agent/PLAN.md
   - agent/DEFECTS.md
-  - src/scene/bodies/ (list, then what draws a body's edge: Bodies.tsx, limbs, shadows)
+  - e2e/surroundings.spec.ts
+  - e2e/beyond.spec.ts
+  - playwright.config.ts
 do_not_read:
-  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCL-002)
+  - docs/REQUIREMENTS.md (grep VN- IDs only; VN-SCN-028, VN-SCN-031)
   - docs/architecture/VASTNESS_ARCHITECTURE.md
   - public/ephem, public/attitude, public/neo, public/spaceweather (list only), public/sun (list only), public/earth, public/stars.bin, public/stars, public/textures (list only), public/topo, public/names, public/smallbodies, public/models, public/og, public/dsn, public/insitu, public/images, public/shapes, public/traverse, public/milkyway.webp, testdata, .cache, dist, nightly, release
   - data/*.json (generated or long)
-tests: "pass (vitest 1571/1571; typecheck, prettier; e2e local: 244 passed and 1 failed in the full run (D-062, beyond.spec), which passed 3 of 3 alone; timed 7/7 run apart)."
+tests: "pass (vitest 1572/1572; typecheck, prettier; e2e local 253/253, timed included)."
 commit: see STATE.last_commit
 push: see STATE.push
 notes:
-  - T-305 is the last Next task that does not need the user (T-296, T-194, T-259, T-272 do); plan more after it.
+  - T-306 is the only open task that does not need the user (T-296, T-194, T-259, T-272 do); plan more after it.
+  - Markers on the ground (landings, rovers) must pass facesCamera first, then groundMarkerPull (src/core/landings.ts): pulled forward, their own body no longer hides them.
   - OPAL maps hold no black pixels now: unimaged parts are the tinted base map (npm run opal -- --offline rebuilds them; needs public/textures/<planet>.jpg).
   - CI e2e is five jobs with --no-deps; a new Playwright project must be added to a job in ci.yml (tests/ci.test.ts fails otherwise).
   - Sound (T-279, T-280) is not checked by ear, nor the speech by a real voice: the tests see the notes, directions and words handed to the browser.
@@ -28,7 +31,7 @@ notes:
   - D-060 (type:req): VN-INF-024 leaves out L_G, 22 ms a year; the app counts it.
   - The feed refresh pull request 1 waited for the user's review at session 111.
   - docs/USER_GUIDE.md has a 3000 word cap (tests/docs.test.ts, a test budget, not a requirement).
-  - Open defects: D-046, D-047, D-057, D-058, D-060..D-062.
+  - Open defects: D-046, D-047, D-057, D-058, D-060, D-062.
   - WSO's maps end 2025-10 (CR 2302, partial): at today's date the current sheet repeats CR 2301 and says so. npm run wso -- --refresh picks up new rotations; it is not in refresh-feeds.
   - The current sheet costs about 0.15 s a frame in SwiftShader (vertices): keep its specs to one picture a test (D-059).
   - The Local Bubble is the paper's sphere. Its measured, irregular shell is on Harvard Dataverse, which refuses automated reads: a hand download would allow it.

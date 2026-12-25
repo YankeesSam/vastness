@@ -7,7 +7,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 
 ## Now
 
-- [ ] T-305 P2 @phase9 slice: fix D-061: blocky white fragments on a dark body's edge in exaggerated scale (find the cause first)  req: VN-SCL-002  files: src/scene/bodies/  test: an e2e pixel check in the defect's view
+- [ ] T-306 P2 @phase9 slice: fix D-062: e2e specs that time out waiting for loaded data in a full local run (find the cause first)  req: VN-SCN-028, VN-SCN-031  files: e2e/surroundings.spec.ts, e2e/beyond.spec.ts, playwright.config.ts  test: both specs pass repeated under the full run's load
 
 ## Next
 
@@ -60,6 +60,7 @@ Stack (ADR-0001): TypeScript strict, React 19, three.js + @react-three/fiber, Zu
 - [ ] P2 note: Launch Library 2 (The Space Devs) upcoming launches; not NASA, rate-limited free tier, check terms
 
 ## Done
+- [x] T-305 P2 @phase9 slice: fix D-061: blocky white fragments on a dark body's edge in exaggerated scale (find the cause first)  req: VN-SCL-002  files: src/scene/bodies/  test: an e2e pixel check in the defect's view  result: s116 5f0d882: not the Moon's shading but the rovers' 7 px points, drawn whatever the layers and cut by the ground beside them, as every landing marker was, in true scale too; both are now drawn on their line of sight at the depth of the body's nearest point (groundMarkerPull), the rovers' as discs with the Markers layer and only on the near side; 1572 unit tests, 253 e2e
 - [x] T-304 P2 @phase9 slice: fix D-045: feathered edge where an OPAL map meets the planet's base map, the base tinted to OPAL's median  req: VN-SCN-009  files: tools/textures/, src/scene/  test: tools/textures unit test of the edge step; the defect's Neptune view  result: s115 7840422: the build fills what OPAL did not image from the base map, each channel shifted to OPAL's median near the edge, faded in over 10 degrees on the sphere; small trim holes interpolated; the 43 maps rebuilt from the cache and the app's own OPAL blend removed; 1571 unit tests
 - [x] T-303 P2 @phase9 slice: fix D-043: the grey, faintly banded wash behind Earth in exaggerated scale (find the cause first: the Sun at x40, its glare, or the Moon at x1000)  req: VN-SCL-002  files: src/scene/, src/core/scale/  test: an e2e pixel check of the background in the defect's view  result: s114 b80bfb8: the Sun's glow: at x40 it reached 1.5 AU, past Earth, on a quad turned with the camera, whose plane passed close to it; the quad now faces the camera's position and the glow stops at 0.5 AU (true scale never reaches that); e2e sky pixels under 20 of 255 with the glow on and off (were 31 to 66)
 - [x] T-299 P1 @phase9 slice: fix D-049: CI's e2e jobs each run different tests  req: VN-GEN-011, VN-DOC-005  files: .github/workflows/ci.yml, tests/ci.test.ts  test: the jobs' test lists do not overlap and add up to the whole suite; CI green  result: s113 3f16c11: five jobs with --no-deps (chromium in 3 shards, firefox with webkit, timed alone), each installing only its browsers; tests/ci.test.ts lists every job's tests against the whole suite; first run 51552059387: 263 tests once each, slowest job 12.7 min against 26 (its check job failed on the new test, whose side-by-side listings raced on Playwright's transform cache; fixed after)

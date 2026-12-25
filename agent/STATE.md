@@ -2,14 +2,14 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: running
-active_task_id: T-305
-active_task: "fix D-061: blocky white fragments on a dark body's edge in exaggerated scale"
+status: ready
+active_task_id: T-306
+active_task: "fix D-062: e2e specs that time out waiting for loaded data in a full local run (find the cause first)"
 next_skill: vastness-execute
 session: 116
-updated: 2026-12-24T22:00:34-05:00
+updated: 2026-12-24T22:36:32-05:00
 branch: main
-last_commit: 7840422
+last_commit: 5f0d882
 push: ok
 git_owner: YankeesSam
 git_repo: vastness
