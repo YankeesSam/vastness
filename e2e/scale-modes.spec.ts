@@ -135,4 +135,26 @@ test.describe("scale modes", () => {
       expect(Math.max(...sky), `brightest channel at each point: ${sky.join(", ")}`).toBeLessThan(20);
     });
   }
+
+  // T-305 (D-061): the rovers' points on the Moon showed with the markers off, cut into triangles by its surface
+  test("VN-SCL-002: the dark Moon beside Earth shows no bright fragments with the markers off", async ({ page }) => {
+    await page.goto("./?t=2026-06-21T00:00:00Z&still=1&layers=bodies&scale=exaggerated&cam=399,4e7,0,10");
+    const canvas = page.locator("canvas");
+    await expect(canvas).toHaveAttribute("data-scene-ready", "1", { timeout: 20_000 });
+    // the paths are fetched after the first frame; the rovers' points come with them
+    await expect(canvas).toHaveAttribute("data-traverse", /Lunokhod 1.*Yutu-2/, { timeout: 20_000 });
+    await page.waitForTimeout(500);
+    const shot = (await page.screenshot({ path: test.info().outputPath("moon.png") })).toString("base64");
+    const bright = await page.evaluate(async (b64) => {
+      const raw = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+      const img = await createImageBitmap(new Blob([raw], { type: "image/png" }));
+      const g = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(475, 345, 90, 90).data; // the Moon, 36 px in radius about (519, 389)
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (Math.max(d[i]!, d[i + 1]!, d[i + 2]!) > 150) n++;
+      return n;
+    }, shot);
+    expect(bright, "pixels brighter than 150 (103 before the fix)").toBe(0);
+  });
 });

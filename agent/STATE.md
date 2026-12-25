@@ -2,12 +2,12 @@ schema: 1
 project: vastness
 milestone: M6
 phase: 6
-status: ready
+status: running
 active_task_id: T-305
 active_task: "fix D-061: blocky white fragments on a dark body's edge in exaggerated scale"
 next_skill: vastness-execute
-session: 115
-updated: 2026-12-24T21:29:24-05:00
+session: 116
+updated: 2026-12-24T22:00:34-05:00
 branch: main
 last_commit: 7840422
 push: ok

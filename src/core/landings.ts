@@ -152,6 +152,18 @@ export function facesCamera(p: Float64Array, o: number, c: Float64Array, oc: num
   return dot > 0;
 }
 
+/**
+ * D-061: the factor to scale a surface point's camera-relative position by before its marker is drawn. A marker is a
+ * flat disc some pixels wide at one depth, so at the point's own depth the nearer ground beside it cuts into the disc.
+ * Scaled, it stays on the same pixel at the depth of the body's nearest point, clear of its own body and still behind
+ * whatever else is in front. `pointKm` and `bodyKm` are the camera's distances to the point and to the body's centre.
+ * A far-side point is not hidden by its body any more: test facesCamera first.
+ */
+export function groundMarkerPull(pointKm: number, bodyKm: number, bodyRadius: number): number {
+  const nearest = bodyKm - bodyRadius;
+  return nearest > 0 && nearest < pointKm ? nearest / pointKm : 1;
+}
+
 const KIND_TEXT: Record<LandingKind, string> = {
   crewed: "crewed landing",
   lander: "lander",

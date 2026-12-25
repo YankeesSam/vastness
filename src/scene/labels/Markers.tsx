@@ -25,7 +25,7 @@ import { CATALOG_BY_ID } from "../../app/catalog";
 import { LANDING_BODY, SCENE_OBJECTS, objectIndex } from "../bodies/positions";
 import { isExoHostId, planetsOf } from "../../core/exoplanets";
 import { satelliteShown } from "../satellites/satellites";
-import { facesCamera, landingShown } from "../../core/landings";
+import { facesCamera, groundMarkerPull, landingShown } from "../../core/landings";
 import { cameraFade } from "../stars/Gaia";
 import { drawnRadiusKm } from "../spacecraft/model";
 import { colourOf } from "../colours";
@@ -44,7 +44,8 @@ import type { ScreenFrame } from "./screen";
 /** Marker diameter, px. */
 export const MARKER_SIZE_PX = 7;
 
-function discTexture(size = 32): DataTexture {
+/** A white antialiased disc for point markers. */
+export function discTexture(size = 32): DataTexture {
   const data = new Uint8Array(size * size * 4);
   const r = size / 2;
   for (let y = 0; y < size; y++)
@@ -157,14 +158,15 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       const b = SCENE_OBJECTS[i]!;
       if (b.kind === "satellite" && !satelliteShown(toEarth, st.selection === b.id)) continue;
       // VN-EXT-029: landing sites only while the camera is near their body (or the site is selected)
+      let toBody = 0;
       if (b.kind === "landing") {
         const j = LANDING_BODY[i]!;
-        const d = Math.hypot(
+        toBody = Math.hypot(
           frame.world[3 * j]! - rig.cam[0]!,
           frame.world[3 * j + 1]! - rig.cam[1]!,
           frame.world[3 * j + 2]! - rig.cam[2]!,
         );
-        if (!landingShown(d, frame.radius[j]!, st.selection === b.id)) continue;
+        if (!landingShown(toBody, frame.radius[j]!, st.selection === b.id)) continue;
         if (!facesCamera(frame.world, 3 * i, frame.world, 3 * j, rig.cam)) continue;
       }
       // VN-EXT-015: comets are a layer; a selected comet is shown anyway
@@ -200,7 +202,9 @@ export function Markers({ frame, screen }: { frame: BodyFrame; screen: ScreenFra
       screen.radiusPx[i] = pixelRadius(drawn, dist, fov, size.height);
       if (st.layers.markers && markerShown(screen.radiusPx[i]!) && scratch.star[i] === 0) {
         screen.marker[i] = 1;
-        pos.setXYZ(k, x, y, z);
+        // D-061: a marker on the ground is not cut by the ground beside it
+        const f = b.kind === "landing" ? groundMarkerPull(dist, toBody, frame.radius[LANDING_BODY[i]!]!) : 1;
+        pos.setXYZ(k, f * x, f * y, f * z);
         const c = scratch.colours[i]!;
         col.setXYZ(k, c.r, c.g, c.b);
         k++;

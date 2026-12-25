@@ -4,18 +4,20 @@ import { BufferAttribute, BufferGeometry, Group, Line, LineBasicMaterial, Points
 import { loadTraverse, traverseCache } from "../../app/assets/traverse";
 import { viewStore } from "../../app/store/view";
 import { sceneFromEcliptic } from "../../core/frames";
-import { landingById, landingShown } from "../../core/landings";
+import { facesCamera, groundMarkerPull, landingById, landingShown } from "../../core/landings";
 import { bodyToEcliptic } from "../../core/rotation";
 import { bodyFixedUnit, createRoverState, roverAt, TRAVERSE_SITES, type Traverse } from "../../core/traverse";
 import type { BodyFrame } from "../bodies/Bodies";
 import { LANDING_BODY, objectIndex } from "../bodies/positions";
+import { discTexture, MARKER_SIZE_PX } from "../labels/Markers";
 import { useRig } from "../rig";
 import { PRIORITY } from "../Scene";
 
 // T-140 (VN-EXT-031): each rover's published path, drawn on its body's surface up to the simulation time, with the
 // rover at its interpolated position. Loaded when the rover's body is near the camera (as its landing marker is) or
 // the site is selected. Points are fixed in the body frame and turned with it each frame; positions are taken
-// relative to the camera in float64 before they go to the GPU (ADR-0004).
+// relative to the camera in float64 before they go to the GPU (ADR-0004). The rover's point is a marker: it goes with
+// the Markers layer, hides on the far side, and is drawn clear of the ground beside it (D-061).
 
 const PATH_COLOUR = 0x7dffa8;
 const ROVER_COLOUR = 0xffffff;
@@ -60,9 +62,18 @@ export function Traverses({ frame }: { frame: BodyFrame }) {
     const roverPos = new BufferAttribute(new Float32Array(3 * slots.length), 3);
     const rovers = new Points(
       new BufferGeometry().setAttribute("position", roverPos),
-      new PointsMaterial({ color: ROVER_COLOUR, size: 7, sizeAttenuation: false }),
+      new PointsMaterial({
+        color: ROVER_COLOUR,
+        size: MARKER_SIZE_PX,
+        sizeAttenuation: false,
+        map: discTexture(),
+        transparent: true,
+        alphaTest: 0.05,
+        depthWrite: false,
+      }),
     );
     rovers.frustumCulled = false;
+    rovers.renderOrder = 1; // as the markers
     g.add(rovers);
     return { g, slots, rovers, roverPos };
   }, []);
@@ -73,6 +84,7 @@ export function Traverses({ frame }: { frame: BodyFrame }) {
         s.line.material.dispose();
       }
       parts.rovers.geometry.dispose();
+      parts.rovers.material.map?.dispose();
       parts.rovers.material.dispose();
     },
     [parts],
@@ -83,6 +95,7 @@ export function Traverses({ frame }: { frame: BodyFrame }) {
       ecl: new Float64Array(3),
       sc: new Float64Array(3),
       fixed: new Float64Array(3),
+      at: new Float64Array(3),
       rover: createRoverState(),
       label: "",
     }),
@@ -135,11 +148,18 @@ export function Traverses({ frame }: { frame: BodyFrame }) {
       for (let j = 0; j <= r.index; j++) put(u[3 * j]!, u[3 * j + 1]!, u[3 * j + 2]!, j, slot.pos!);
       bodyFixedUnit(r.lat, r.lon, s.fixed);
       put(s.fixed[0]!, s.fixed[1]!, s.fixed[2]!, r.index + 1, slot.pos!);
-      put(s.fixed[0]!, s.fixed[1]!, s.fixed[2]!, nRovers, parts.roverPos);
+      // the last put left the rover's offset from the body's centre in s.sc
+      for (let c = 0; c < 3; c++) s.at[c] = w[3 * b + c]! + s.sc[c]!;
+      if (st.layers.markers && facesCamera(s.at, 0, w, 3 * b, cam)) {
+        const x = s.at[0]! - cam[0]!;
+        const y = s.at[1]! - cam[1]!;
+        const z = s.at[2]! - cam[2]!;
+        const f = groundMarkerPull(Math.hypot(x, y, z), toBody, R);
+        parts.roverPos.setXYZ(nRovers++, f * x, f * y, f * z);
+      }
       slot.pos!.needsUpdate = true;
       slot.line.geometry.setDrawRange(0, r.index + 2);
       slot.line.visible = true;
-      nRovers++;
       shown.push(`${slot.name}:${r.index + 1}`);
     }
     parts.roverPos.needsUpdate = true;

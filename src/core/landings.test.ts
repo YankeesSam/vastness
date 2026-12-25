@@ -9,6 +9,7 @@ import {
   bodyName,
   bodyRadiusKm,
   facesCamera,
+  groundMarkerPull,
   landingKindText,
   siteRadiusKm,
   LANDING_ID_MIN,
@@ -178,6 +179,24 @@ describe("landing sites (VN-EXT-029)", () => {
     expect(facesCamera(site, 0, centre, 0, Float64Array.of(0, 0, 20000))).toBe(true);
     expect(facesCamera(site, 0, centre, 0, Float64Array.of(0, 0, -20000))).toBe(false);
     expect(facesCamera(site, 0, centre, 0, Float64Array.of(20000, 0, 0))).toBe(false); // below the horizon
+  });
+
+  it("VN-EXT-029: a ground marker is drawn no farther than any of its body's surface, on its line of sight (D-061)", () => {
+    const R = 1737.4;
+    for (const D of [R * 1.01, R * 1.5, R * 30])
+      for (let deg = 0; deg <= 90; deg += 5) {
+        const a = (deg * Math.PI) / 180;
+        // the camera at distance D from the centre, the site a degrees round from the point under it
+        const d = Math.hypot(D - R * Math.cos(a), R * Math.sin(a));
+        const k = groundMarkerPull(d, D, R);
+        expect(k).toBeGreaterThan(0);
+        expect(k).toBeLessThanOrEqual(1);
+        expect(k * d).toBeLessThanOrEqual((D - R) * (1 + 1e-12)); // D - R: the nearest surface point
+      }
+    // straight below the camera it stays on the ground
+    expect(groundMarkerPull(R, 2 * R, R)).toBe(1);
+    // under the mean radius (a valley of a small body's shape) it stays where it is
+    expect(groundMarkerPull(0.1, 0.9 * R, R)).toBe(1);
   });
 
   it("VN-EXT-029: markers show near their body or when selected", () => {
