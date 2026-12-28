@@ -930,7 +930,7 @@
           "t1": 2840270400
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "tesla_s11",
       "tolerance_km": 50
@@ -1664,7 +1664,7 @@
           "t1": 835104000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 89.698,
@@ -2327,7 +2327,7 @@
           "t1": 920160600
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 31399.7,
@@ -5894,7 +5894,7 @@
           "t1": 465565800
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "MAVEN_merged",
       "stored": "mission",
@@ -5904,7 +5904,7 @@
       "center": 10,
       "chunks": [
         {
-          "bytes": 28064,
+          "bytes": 24704,
           "coverage": {
             "end": 946728000,
             "end_tdb": "2030-01-01 00:00",
@@ -5914,38 +5914,38 @@
           "degree": 10,
           "file": "-170/2021.bin",
           "max_error_km": 24.6414,
-          "requests": 12,
-          "segments": 100,
-          "sha256": "07cf17264a53bf347f247f9ad3345b7908aa5cc8c076140b6d409abe75300086",
+          "requests": 7,
+          "segments": 88,
+          "sha256": "d956d44ca21e558c9b23b8bae1448ce1ea7def072b0baaa2b561bad625f074c6",
           "target": -170
         },
         {
-          "bytes": 3408,
+          "bytes": 3808,
           "coverage": {
-            "end": 1008244800,
-            "end_tdb": "2031-12-14 00:00",
+            "end": 1008849600,
+            "end_tdb": "2031-12-21 00:00",
             "start": 946728000,
             "start_tdb": "2030-01-01 00:00"
           },
-          "degree": 11,
+          "degree": 7,
           "file": "-170/2030.bin",
-          "max_error_km": 22.3813,
-          "requests": 1,
-          "segments": 11,
-          "sha256": "3fb41227c69aacca77424a09c985c0331e423fa85315afa0c01b37ed00bf736a",
+          "max_error_km": 20.6497,
+          "requests": 2,
+          "segments": 18,
+          "sha256": "9efaeec3b72b09bdb41c33072b8ebe88f5f3b6ee95c368feeb6ff81fd59992e5",
           "target": -170
         }
       ],
       "coverage": {
-        "end": 1008244800,
-        "end_tdb": "2031-12-14 00:00",
+        "end": 1008849600,
+        "end_tdb": "2031-12-21 00:00",
         "start": 693709800,
         "start_tdb": "2021-12-25 13:10"
       },
       "fallbacks": [],
       "horizons_coverage": {
         "first": 693709269.1837,
-        "last": 1008244869.1834
+        "last": 1008849669.1836
       },
       "id": -170,
       "kind": "spacecraft",
@@ -5999,39 +5999,18 @@
           "t1": 826420200
         },
         {
-          "step_minutes": 30,
-          "t0": 852685800,
-          "t1": 852916200
-        },
-        {
-          "step_minutes": 240,
-          "t0": 852685800,
-          "t1": 854068200
-        },
-        {
-          "step_minutes": 5,
-          "t0": 852887400,
-          "t1": 852916200
-        },
-        {
-          "step_minutes": 1,
-          "t0": 852897000,
-          "t1": 852901800
-        },
-        {
           "step_minutes": 5,
           "t0": 946516200,
           "t1": 946728000
-        }
-      ],
-      "retrieved": "2026-12-22",
-      "seams": [
+        },
         {
-          "jump_km": 381.6,
-          "t": 852897669,
-          "t_after": 852897670
+          "step_minutes": 30,
+          "t0": 1008763200,
+          "t1": 1008849600
         }
       ],
+      "retrieved": "2026-12-28",
+      "seams": [],
       "source": "JWST_merged",
       "tolerance_km": 50
     },
@@ -6039,7 +6018,7 @@
       "center": 10,
       "chunks": [
         {
-          "bytes": 26064,
+          "bytes": 26688,
           "coverage": {
             "end": 946728000,
             "end_tdb": "2030-01-01 00:00",
@@ -6049,9 +6028,9 @@
           "degree": 7,
           "file": "-159/2024.bin",
           "max_error_km": 23.232,
-          "requests": 35,
-          "segments": 125,
-          "sha256": "0c352e795a652123d96ceb995c309d15586ee4c651c29dafa5453d5970dce978",
+          "requests": 36,
+          "segments": 128,
+          "sha256": "051079b0e5b04f33db44cf947502447e34271f5b7179dcb5fa5e003365f46ed3",
           "target": -159
         },
         {
@@ -6224,24 +6203,29 @@
           "t1": 849601200
         },
         {
-          "step_minutes": 30,
-          "t0": 852006000,
-          "t1": 852092400
+          "step_minutes": 240,
+          "t0": 852697200,
+          "t1": 853388400
         },
         {
           "step_minutes": 240,
-          "t0": 852006000,
-          "t1": 852697200
+          "t0": 860991600,
+          "t1": 861682800
+        },
+        {
+          "step_minutes": 30,
+          "t0": 861164400,
+          "t1": 861250800
         },
         {
           "step_minutes": 5,
-          "t0": 852027600,
-          "t1": 852038400
+          "t0": 861186000,
+          "t1": 861196800
         },
         {
           "step_minutes": 1,
-          "t0": 852033000,
-          "t1": 852035400
+          "t0": 861191400,
+          "t1": 861193800
         },
         {
           "step_minutes": 240,
@@ -7304,7 +7288,7 @@
           "t1": 1094143200
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 33.5,
@@ -7322,9 +7306,9 @@
           "t_after": 785592070
         },
         {
-          "jump_km": 4202,
-          "t": 852033669,
-          "t_after": 852033670
+          "jump_km": 8485.2,
+          "t": 861192069,
+          "t_after": 861192070
         }
       ],
       "source": "Europa_Clipper_merged",
@@ -7749,7 +7733,7 @@
           "t1": 974652600
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 133.8,
@@ -9332,7 +9316,7 @@
           "t1": 860673600
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 71.1,
@@ -9773,7 +9757,7 @@
           "t1": 1577880000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 1196.8,
@@ -10629,7 +10613,7 @@
           "t1": 1040616000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 79821.1,
@@ -10843,7 +10827,7 @@
           "t1": 853070400
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "Hera_latest",
       "tolerance_km": 50
@@ -12658,7 +12642,7 @@
           "t1": 849451200
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 248.248,
@@ -15245,29 +15229,29 @@
           "max_error_km": 23.6955,
           "segment_kind": "elements",
           "segments": 31,
-          "sha256": "6254e3bd0241efe3627f91c9d5294d34efc8593ee3dadfe6fbee048d9bb35ec4",
+          "sha256": "b70a87b438f65b1fbac844747b6c8a049ffa069adb12d79e15a84433cdf7b898",
           "target": -74
         },
         {
-          "bytes": 480,
+          "bytes": 3680,
           "coverage": {
-            "end": 852316800,
-            "end_tdb": "2027-01-04 06:40",
+            "end": 862975200,
+            "end_tdb": "2027-05-07 15:20",
             "start": 852033600,
             "start_tdb": "2027-01-01 00:00"
           },
           "degree": 7,
           "file": "-74/2027-01-01T0000.bin",
-          "max_error_km": 16.7079,
+          "max_error_km": 23.6658,
           "segment_kind": "elements",
-          "segments": 1,
-          "sha256": "250a89b696dcdaba99eb00e573bf6fd5306147520566c341f4492b6d099731ce",
+          "segments": 9,
+          "sha256": "82ac76251724e28c6df829371dd380bbfcb887ba76fa602dfa81f733fe676820",
           "target": -74
         }
       ],
       "coverage": {
-        "end": 852316800,
-        "end_tdb": "2027-01-04 06:40",
+        "end": 862975200,
+        "end_tdb": "2027-05-07 15:20",
         "start": 177123000,
         "start_tdb": "2005-08-12 12:50"
       },
@@ -15301,21 +15285,21 @@
       "fallbacks": [],
       "horizons_coverage": {
         "first": 177122516,
-        "last": 852317280
+        "last": 862975500
       },
       "id": -74,
       "illustrative": {
         "after": {
           "elements": [
-            3656.94119043111,
-            0.00868848559420866,
-            1.61260750896045,
-            6.13474454904279,
-            4.2686677330016,
-            6.0396000960418
+            3656.50688106021,
+            0.00908807622451391,
+            2.03552690281049,
+            0.949600963836987,
+            4.50029789926401,
+            3.35004544276682
           ],
           "mu": 42828.375816,
-          "t": 852316800
+          "t": 862975200
         }
       },
       "kind": "spacecraft",
@@ -15327,10 +15311,10 @@
       "misses": [],
       "mission": {
         "budget_bytes": 5000000,
-        "bytes": 466272,
+        "bytes": 469472,
         "coverage": {
-          "end": 852316800,
-          "end_tdb": "2027-01-04 06:40",
+          "end": 862975200,
+          "end_tdb": "2027-05-07 15:20",
           "start": 177123000,
           "start_tdb": "2005-08-12 12:50"
         },
@@ -15884,25 +15868,25 @@
           {
             "candidates": [
               {
-                "bytes": 480,
+                "bytes": 3680,
                 "degree": 7,
                 "files": 1,
                 "kind": "elements",
-                "max_error_km": 16.7079,
+                "max_error_km": 23.6658,
                 "misses": 0,
-                "segments": 1
+                "segments": 9
               },
               {
-                "bytes": 7488,
-                "degree": 8,
+                "bytes": 294976,
+                "degree": 9,
                 "files": 1,
                 "kind": "position",
-                "max_error_km": 26.5375,
+                "max_error_km": 13.9899,
                 "misses": 0,
-                "segments": 32
+                "segments": 1152
               }
             ],
-            "end_tdb": "2027-01-04 06:40",
+            "end_tdb": "2027-05-07 15:20",
             "kept": "elements",
             "start_tdb": "2027-01-01 00:00"
           }
@@ -16087,7 +16071,7 @@
           "t1": 204717600
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "MRO_MERGED",
       "stored": "mission",
@@ -16463,7 +16447,7 @@
           "t1": 953712000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 1132,
@@ -17474,7 +17458,7 @@
           "t1": 853512000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "Juno_merged",
       "stored": "mission",
@@ -20069,7 +20053,7 @@
           "t1": 1577923200
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 460.1,
@@ -21004,7 +20988,7 @@
           "t1": 1047616800
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "Lucy_merged_DE430",
       "tolerance_km": 50
@@ -22561,7 +22545,7 @@
           "t1": 128059200
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 214.554,
@@ -26492,7 +26476,7 @@
           "t1": 847684800
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 1995.8,
@@ -28123,7 +28107,7 @@
           "t1": 2840184000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 13366.1,
@@ -28509,7 +28493,7 @@
           "t1": 2840184000
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 65167.1,
@@ -28754,7 +28738,7 @@
           "t1": 995653200
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [],
       "source": "JUICE_merged",
       "tolerance_km": 50
@@ -29205,7 +29189,7 @@
           "t1": 1577880600
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 777.2,
@@ -29627,7 +29611,7 @@
           "t1": 1577880600
         }
       ],
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-28",
       "seams": [
         {
           "jump_km": 6515.4,
