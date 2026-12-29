@@ -367,7 +367,7 @@
 {"date":"2006-12-30","regions":[],"ssn":11},
 {"date":"2006-12-31","regions":[[933,-4,-78,60,1,1]],"ssn":28}
 ],
-"retrieved":"2026-12-05",
+"retrieved":"2026-12-16",
 "source":"ftp://ftp.swpc.noaa.gov/pub/warehouse/2006/2006_SRS.tar.gz, ftp://ftp.swpc.noaa.gov/pub/warehouse/2006/2006_DSD.txt",
 "year":2006
 }

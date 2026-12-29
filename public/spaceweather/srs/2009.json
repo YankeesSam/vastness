@@ -367,7 +367,7 @@
 {"date":"2009-12-30","regions":[[1039,-28,-6,80,9,7]],"ssn":15},
 {"date":"2009-12-31","regions":[[1039,-27,8,50,6,5]],"ssn":16}
 ],
-"retrieved":"2026-12-05",
+"retrieved":"2026-12-16",
 "source":"ftp://ftp.swpc.noaa.gov/pub/warehouse/2009/2009_SRS.tar.gz, ftp://ftp.swpc.noaa.gov/pub/warehouse/2009/2009_DSD.txt",
 "year":2009
 }
