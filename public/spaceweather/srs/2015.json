@@ -367,7 +367,7 @@
 {"date":"2015-12-30","regions":[[2472,4,30,10,7,6],[2473,-21,33,470,16,28]],"ssn":34},
 {"date":"2015-12-31","regions":[[2472,4,44,10,1,1],[2473,-21,47,240,15,13]],"ssn":18}
 ],
-"retrieved":"2026-12-05",
+"retrieved":"2026-12-16",
 "source":"ftp://ftp.swpc.noaa.gov/pub/warehouse/2015/2015_SRS.tar.gz, ftp://ftp.swpc.noaa.gov/pub/warehouse/2015/2015_DSD.txt",
 "year":2015
 }

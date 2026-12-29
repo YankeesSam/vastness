@@ -368,7 +368,7 @@
 {"date":"2016-12-30","regions":[],"ssn":11},
 {"date":"2016-12-31","regions":[[2622,12,59,10,1,1]],"ssn":11}
 ],
-"retrieved":"2026-12-05",
+"retrieved":"2026-12-16",
 "source":"ftp://ftp.swpc.noaa.gov/pub/warehouse/2016/2016_SRS.tar.gz, ftp://ftp.swpc.noaa.gov/pub/warehouse/2016/2016_DSD.txt",
 "year":2016
 }

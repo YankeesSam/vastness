@@ -368,7 +368,7 @@
 {"date":"2004-12-30","regions":[[713,-9,91,150,12,4],[715,4,-61,260,8,3]],"ssn":34},
 {"date":"2004-12-31","regions":[[715,4,-47,350,5,12],[716,-16,-52,10,4,2]],"ssn":60}
 ],
-"retrieved":"2026-12-05",
+"retrieved":"2026-12-16",
 "source":"ftp://ftp.swpc.noaa.gov/pub/warehouse/2004/2004_SRS.tar.gz, ftp://ftp.swpc.noaa.gov/pub/warehouse/2004/2004_DSD.txt",
 "year":2004
 }
